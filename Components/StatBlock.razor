@@ -10,7 +10,7 @@
          CREATURE HEADER
          ================================= -->
 
-    <header class="rt-statblock-header">
+    <header class="rt-statblock-header @(HeaderActions is not null ? "rt-statblock-header-with-actions" : "")">
 
         <h2>
             @Data.Title
@@ -35,6 +35,13 @@
                     Context="GlossaryContext.StatBlockCreatureLine" />
 
             </p>
+        }
+
+        @if (HeaderActions is not null)
+        {
+            <div class="rt-statblock-header-actions">
+                @HeaderActions
+            </div>
         }
 
     </header>
@@ -1359,6 +1366,9 @@
     [EditorRequired]
     public StatBlockData Data { get; set; } =
         new();
+
+    [Parameter]
+    public RenderFragment? HeaderActions { get; set; }
 
     private MonsterPathSurgeEntry? _selectedPathSurge;
 

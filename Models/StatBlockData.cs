@@ -10,6 +10,9 @@ namespace Website_of_Everything.Models;
 
 public sealed class StatBlockData
 {
+    // Used only for transient CR previews. The alteration service replaces every collection it edits.
+    internal StatBlockData CopyForAlteration() => (StatBlockData)MemberwiseClone();
+
     // =====================================
     // ID
     // =====================================

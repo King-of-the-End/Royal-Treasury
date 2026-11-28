@@ -1,0 +1,258 @@
+@using System.Globalization
+@using System.Text.RegularExpressions
+@using Website_of_Everything.Models
+@using Website_of_Everything.Services
+
+@if (preview is not null)
+{
+    <div class="rt-alteration-tools">
+        <div class="rt-alteration-banner" role="status">
+            <div>
+                <strong>Temporary stat block alteration</strong>
+                <span>CR @MonsterScalingCurves.Label(preview.OriginalCr) → @MonsterScalingCurves.Label(preview.TargetCr) · @StyleName(preview.Style) scaling (BETA). The original stat block is unchanged.</span>
+            </div>
+            <button type="button" class="rt-alteration-secondary" @onclick="ResetPreview">Restore original</button>
+        </div>
+    </div>
+}
+
+@if (preview is not null)
+{
+    var before = MonsterScalingCurves.At(preview.OriginalCr, preview.Style);
+    var after = MonsterScalingCurves.At(preview.TargetCr, preview.Style);
+    var originalHp = ReadLeadingInt(Data.HitPoints);
+    var alteredHp = ReadLeadingInt(preview.Data.HitPoints);
+    var originalAc = ReadLeadingInt(Data.ArmorClass);
+    var alteredAc = ReadLeadingInt(preview.Data.ArmorClass);
+    var originalPb = ReadJsonSignedInt(Data.ProficiencyBonus) ?? MonsterScalingCurves.Proficiency(preview.OriginalCr);
+    var alteredPb = ReadJsonSignedInt(preview.Data.ProficiencyBonus) ?? MonsterScalingCurves.Proficiency(preview.TargetCr);
+    var attackDelta = Delta(after.Hit - before.Hit);
+    var dcDelta = Delta(after.Dc - before.Dc);
+    <details class="rt-alteration-review">
+        <summary>Alteration details and BETA review notes</summary>
+        <div class="rt-alteration-metrics">
+            <div><dt>Challenge Rating</dt><dd>@MonsterScalingCurves.Label(preview.OriginalCr) → @MonsterScalingCurves.Label(preview.TargetCr)</dd></div>
+            <div><dt>Hit Points</dt><dd>@MetricChange(originalHp, alteredHp, preview.HpMultiplier, suffix: " HP")</dd></div>
+            <div><dt>Armor Class</dt><dd>@MetricChange(originalAc, alteredAc)</dd></div>
+            <div><dt>Attack Rolls</dt><dd>@Signed(attackDelta)</dd></div>
+            <div><dt>Save DCs</dt><dd>@Signed(dcDelta)</dd></div>
+            <div><dt>Saving Throws</dt><dd>Derived from ability scores and proficiency</dd></div>
+            <div><dt>Damage Budget</dt><dd>×@(preview.DamageMultiplier.ToString("0.00", CultureInfo.InvariantCulture))</dd></div>
+            <div><dt>Proficiency Bonus</dt><dd>@MetricChange(originalPb, alteredPb)</dd></div>
+        </div>
+        <table class="rt-alteration-ability-changes">
+            <thead><tr><th>Ability</th><th>Score</th><th>Check</th><th>Save</th></tr></thead>
+            <tbody>
+                @foreach (var pair in Data.AbilityScores)
+                {
+                    if (!preview.Data.AbilityScores.TryGetValue(pair.Key, out var updated)) continue;
+                    <tr>
+                        <th scope="row">@pair.Key</th>
+                        <td>@MetricChange(pair.Value.Score, updated.Score)</td>
+                        <td>@RollChange(ReadAbilityCheck(pair.Value), ReadAbilityCheck(updated))</td>
+                        <td>@RollChange(ReadAbilitySave(Data, pair.Key, pair.Value), ReadAbilitySave(preview.Data, pair.Key, updated))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (preview.Notes.Count > 0)
+        {
+            <ul>
+                @foreach (var note in preview.Notes)
+                {
+                    <li>@note</li>
+                }
+            </ul>
+        }
+        <p>Review conditional abilities, spell damage, summons, transformations, thresholds and other custom effects before using this preview in play.</p>
+    </details>
+}
+
+<StatBlock @key="DisplayedData" Data="@DisplayedData">
+    <HeaderActions>
+        <button type="button" class="rt-alteration-launch" @onclick="OpenAlteration" @ref="launchButton"
+                aria-haspopup="dialog" disabled="@(!CanAlter)">
+            <span class="rt-alteration-icon" aria-hidden="true">⚙</span>
+            <span>Stat Block<br />Alteration</span>
+        </button>
+    </HeaderActions>
+</StatBlock>
+
+@if (isOpen)
+{
+    <div class="rt-alteration-backdrop" @onclick="CloseAlteration">
+        <section class="rt-alteration-dialog" role="dialog" aria-modal="true" aria-labelledby="rt-alteration-title"
+                 @onclick:stopPropagation="true" @onkeydown="OnDialogKey">
+            <header class="rt-alteration-dialog-header">
+                <h2 id="rt-alteration-title">Stat Block Alteration</h2>
+                <button type="button" class="rt-alteration-close" aria-label="Close stat block alteration" @onclick="CloseAlteration">×</button>
+            </header>
+            @if (!showSimple)
+            {
+                <div class="rt-alteration-body">
+                    <p>Choose how you want to alter this creature's stat block.</p>
+                    <button type="button" class="rt-alteration-option" @onclick="SelectSimple" @ref="initialFocus">
+                        <strong>Simple CR Alteration (BETA)</strong>
+                        <span>Increase or decrease challenge rating using N19 or DnD scaling.</span>
+                    </button>
+                </div>
+            }
+            else
+            {
+                <div class="rt-alteration-body">
+                    <button type="button" class="rt-alteration-back" @onclick="BackToOptions">← Alteration options</button>
+                    <h3>Simple CR Alteration (BETA)</h3>
+                    <p>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong>. Each alteration starts from the original stat block.</p>
+                    <label for="rt-alteration-cr">Target Challenge Rating</label>
+                    <select id="rt-alteration-cr" @bind="TargetCrValue" @ref="initialFocus">
+                        @foreach (var rating in MonsterScalingCurves.Ratings)
+                        {
+                            <option value="@rating.ToString(CultureInfo.InvariantCulture)">@MonsterScalingCurves.Label(rating)</option>
+                        }
+                    </select>
+                    <label for="rt-alteration-style">Scaling style</label>
+                    <select id="rt-alteration-style" @bind="style">
+                        <option value="N19">N19</option>
+                        <option value="DnD">DnD (2014)</option>
+                    </select>
+                    @if (targetCr != sourceCr)
+                    {
+                        var before = MonsterScalingCurves.At(sourceCr, style);
+                        var after = MonsterScalingCurves.At(targetCr, style);
+                        <div class="rt-alteration-estimate">
+                            <div><span>Hit points</span><strong>×@((after.Hp / before.Hp).ToString("0.00", CultureInfo.InvariantCulture))</strong></div>
+                            <div><span>Armor Class</span><strong>@Signed(Delta(after.Ac - before.Ac))</strong></div>
+                            <div><span>Attack Rolls</span><strong>@Signed(Delta(after.Hit - before.Hit))</strong></div>
+                            <div><span>Save DCs</span><strong>@Signed(Delta(after.Dc - before.Dc))</strong></div>
+                            <div><span>Checks and saves</span><strong>Ability &amp; proficiency based</strong></div>
+                            <div><span>Damage Budget</span><strong>×@((after.Dpr / before.Dpr).ToString("0.00", CultureInfo.InvariantCulture))</strong></div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(error))
+                    {
+                        <p class="rt-alteration-error" role="alert">@error</p>
+                    }
+                    <div class="rt-alteration-footer">
+                        <button type="button" class="rt-alteration-secondary" @onclick="CloseAlteration">Cancel</button>
+                        <button type="button" class="rt-alteration-primary" @onclick="Apply" disabled="@(targetCr == sourceCr)">Alter</button>
+                    </div>
+                </div>
+            }
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public StatBlockData Data { get; set; } = new();
+    private StatBlockData? original;
+    private MonsterStatBlockAlteration.Result? preview;
+    private StatBlockData DisplayedData => preview?.Data ?? Data;
+    private bool CanAlter => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out _);
+    private bool isOpen, showSimple, focusDialog, focusLaunch;
+    private ElementReference initialFocus, launchButton;
+    private double sourceCr, targetCr;
+    private string TargetCrValue
+    {
+        get => targetCr.ToString(CultureInfo.InvariantCulture);
+        set { if (double.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed) && MonsterScalingCurves.Ratings.Contains(parsed)) targetCr = parsed; }
+    }
+    private MonsterScalingStyle style = MonsterScalingStyle.N19;
+    private string? error;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(original, Data)) return;
+        original = Data;
+        preview = null;
+        isOpen = false;
+        showSimple = false;
+        error = null;
+        MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out sourceCr);
+        targetCr = sourceCr;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (focusDialog && isOpen)
+        {
+            focusDialog = false;
+            await initialFocus.FocusAsync();
+        }
+        if (focusLaunch && !isOpen)
+        {
+            focusLaunch = false;
+            await launchButton.FocusAsync();
+        }
+    }
+
+    private static string StyleName(MonsterScalingStyle value) => value == MonsterScalingStyle.N19 ? "N19" : "DnD (2014)";
+    private static int Delta(double value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);
+    private static int? ReadLeadingInt(string? value)
+    {
+        var match = Regex.Match(value ?? string.Empty, @"\d+");
+        return match.Success && int.TryParse(match.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) ? parsed : null;
+    }
+    private static int? ReadJsonSignedInt(System.Text.Json.JsonElement value)
+    {
+        return value.ValueKind switch
+        {
+            System.Text.Json.JsonValueKind.String => TrySignedInt(value.GetString(), out var parsed) ? parsed : null,
+            System.Text.Json.JsonValueKind.Number => value.TryGetInt32(out var parsed) ? parsed : null,
+            _ => null
+        };
+    }
+    private static bool TrySignedInt(string? value, out int result) => int.TryParse((value ?? string.Empty).Replace("−", "-").Replace("+", string.Empty).Replace(" ", string.Empty).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out result);
+    private static string Signed(int value) => value > 0 ? $"+{value}" : value.ToString(CultureInfo.InvariantCulture);
+    private static int ReadAbilityCheck(StatBlockAbilityScore ability) =>
+        TrySignedInt(ability.Check, out var check) || TrySignedInt(ability.Modifier, out check) ? check : (int)Math.Floor((ability.Score - 10) / 2.0);
+    private static int ReadAbilitySave(StatBlockData data, string key, StatBlockAbilityScore ability)
+    {
+        if (TrySignedInt(ability.Save, out var save)) return save;
+        var prefix = key.Length >= 3 ? key[..3] : key;
+        foreach (var line in data.SavingThrows)
+        {
+            var match = Regex.Match(line, @"\b" + Regex.Escape(prefix) + @"[a-z]*\s*([+−-]?\s*\d+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            if (match.Success && TrySignedInt(match.Groups[1].Value, out save)) return save;
+        }
+        return ReadAbilityCheck(ability);
+    }
+    private static string RollChange(int before, int after) => before == after ? Signed(before) : $"{Signed(before)} → {Signed(after)} ({Signed(after - before)})";
+
+    private static string MetricChange(int? before, int? after, double? multiplier = null, string suffix = "")
+    {
+        if (before is null && after is null) return multiplier is double factorOnly ? $"×{factorOnly.ToString("0.00", CultureInfo.InvariantCulture)}" : "—";
+        if (before is null || after is null) return after is int onlyAfter ? $"{onlyAfter}{suffix}" : (before is int onlyBefore ? $"{onlyBefore}{suffix}" : "—");
+        var delta = after.Value - before.Value;
+        var deltaText = delta == 0 ? "no change" : $"{Signed(delta)}";
+        var core = $"{before.Value}{suffix} → {after.Value}{suffix} ({deltaText})";
+        return multiplier is double factor ? core + $" · ×{factor.ToString("0.00", CultureInfo.InvariantCulture)}" : core;
+    }
+    private void OpenAlteration()
+    {
+        if (!CanAlter) return;
+        isOpen = true;
+        showSimple = false;
+        targetCr = preview?.TargetCr ?? sourceCr;
+        style = preview?.Style ?? style;
+        error = null;
+        focusDialog = true;
+    }
+    private void SelectSimple() { showSimple = true; focusDialog = true; }
+    private void BackToOptions() { showSimple = false; error = null; focusDialog = true; }
+    private void CloseAlteration() { isOpen = false; error = null; focusLaunch = true; }
+    private void ResetPreview() { preview = null; targetCr = sourceCr; focusLaunch = true; }
+    private void OnDialogKey(KeyboardEventArgs args) { if (args.Key == "Escape") CloseAlteration(); }
+    private void Apply()
+    {
+        try
+        {
+            if (targetCr == sourceCr) return;
+            preview = MonsterStatBlockAlteration.Alter(Data, targetCr, style);
+            CloseAlteration();
+        }
+        catch (Exception)
+        {
+            error = "This stat block could not be altered safely. The original has not been changed.";
+        }
+    }
+}
