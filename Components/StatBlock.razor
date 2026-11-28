@@ -483,6 +483,21 @@
                         }
 
 
+                        <!-- Mythic Awakening CR appears on the Monster stat block only. -->
+                        @if (!string.IsNullOrWhiteSpace(Data.MythicChallengeRating))
+                        {
+                            <div>
+                                <dt>Mythic Awakening CR</dt>
+                                <dd>
+                                    @Data.MythicChallengeRating.Trim().TrimStart('≈', '~').Trim()
+                                    @if (Data.MythicTotalXp > 0)
+                                    {
+                                        <span> (@Data.MythicTotalXp.ToString("N0") XP)</span>
+                                    }
+                                </dd>
+                            </div>
+                        }
+
                         <!-- PROFICIENCY BONUS -->
 
                         @if (

@@ -109,6 +109,17 @@ else
 
             </button>
 
+            <button
+                type="button"
+                role="tab"
+                aria-selected="@(activeTab == DetailTab.Loot)"
+                class="@DetailTabClass(DetailTab.Loot)"
+                @onclick="() => SetTab(DetailTab.Loot)">
+
+                Loot
+
+            </button>
+
         </div>
 
 
@@ -1013,6 +1024,32 @@ else
             </section>
         }
 
+        <!-- =================================
+             LOOT TAB: UNIQUE + UNIVERSAL HARVESTING
+             ================================= -->
+        @if (activeTab == DetailTab.Loot)
+        {
+            <section class="monster-detail-tab-panel monster-loot-panel" role="tabpanel">
+                @if (monsterVariants.Count > 1)
+                {
+                    <div class="monster-variant-tabs" role="tablist" aria-label="Loot by stat-block version">
+                        @foreach (var variant in monsterVariants)
+                        {
+                            <button type="button" role="tab"
+                                    aria-selected="@IsSelectedMonsterVariant(variant)"
+                                    class="@MonsterVariantTabClass(variant)"
+                                    @onclick="() => SetMonsterVariant(variant)">
+                                @MonsterVariantLabel(variant)
+                            </button>
+                        }
+                    </div>
+                }
+                @if (selectedMonsterVariant is not null)
+                {
+                    <MonsterLoot Data="@selectedMonsterVariant" />
+                }
+            </section>
+        }
     </article>
 }
 
@@ -1026,7 +1063,8 @@ else
     private enum DetailTab
     {
         Lore,
-        Monster
+        Monster,
+        Loot
     }
 
 
@@ -1072,6 +1110,22 @@ else
     private DetailTab activeTab =
         DetailTab.Lore;
 
+    private string? loadedMonsterRoute;
+
+    private DetailTab TabFromUrl()
+    {
+        var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
+        var query = QueryHelpers.ParseQuery(uri.Query);
+        var tab = query.TryGetValue("tab", out var value)
+            ? value.FirstOrDefault()
+            : null;
+        return tab?.ToLowerInvariant() switch
+        {
+            "monster" => DetailTab.Monster,
+            "loot" => DetailTab.Loot,
+            _ => DetailTab.Lore
+        };
+    }
 
     private int selectedImageIndex =
         0;
@@ -1084,24 +1138,17 @@ else
     protected override async Task
         OnParametersSetAsync()
     {
-        // =================================
-        // BEGIN LOADING
-        // =================================
+        // Update the visible tab when only the query/fragment changes.
+        // Do not reload the monster and reset its selected variant/loot plan.
+        activeTab = TabFromUrl();
 
-        isLoading =
-            true;
+        var routeKey = $"{ChallengeRating}/{Slug}";
+        if (string.Equals(loadedMonsterRoute, routeKey, StringComparison.OrdinalIgnoreCase))
+            return;
 
-
-        // =================================
-        // DEFAULT TO LORE
-        // =================================
-
-        activeTab =
-            DetailTab.Lore;
-
-
-        selectedImageIndex =
-            0;
+        loadedMonsterRoute = routeKey;
+        isLoading = true;
+        selectedImageIndex = 0;
 
 
         // =================================
@@ -1207,8 +1254,21 @@ else
     private void SetTab(
         DetailTab tab)
     {
-        activeTab =
-            tab;
+        activeTab = tab;
+
+        var tabValue = tab switch
+        {
+            DetailTab.Monster => "monster",
+            DetailTab.Loot => "loot",
+            _ => "lore"
+        };
+
+        var url = Navigation.GetUriWithQueryParameter("tab", tabValue);
+        // Remove any previous section anchor when changing the main tab.
+        var hashIndex = url.IndexOf('#');
+        if (hashIndex >= 0)
+            url = url[..hashIndex];
+        Navigation.NavigateTo(url, replace: true);
     }
 
 

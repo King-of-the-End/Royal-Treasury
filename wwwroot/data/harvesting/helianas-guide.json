@@ -1,0 +1,2127 @@
+{
+  "source": "Heliana's Guide to Monster Hunting, Chapter 4: Harvesting, pp. 87-101 (PDF pp. 2-16)",
+  "sizes": [
+    {
+      "name": "Tiny",
+      "time": "5 minutes",
+      "maxHelpers": 0
+    },
+    {
+      "name": "Small",
+      "time": "10 minutes",
+      "maxHelpers": 1
+    },
+    {
+      "name": "Medium",
+      "time": "15 minutes",
+      "maxHelpers": 2
+    },
+    {
+      "name": "Large",
+      "time": "30 minutes",
+      "maxHelpers": 4
+    },
+    {
+      "name": "Huge",
+      "time": "2 hours",
+      "maxHelpers": 6
+    },
+    {
+      "name": "Gargantuan",
+      "time": "12 hours",
+      "maxHelpers": 10
+    }
+  ],
+  "essences": [
+    {
+      "minCr": 3,
+      "maxCr": 6,
+      "name": "Frail essence",
+      "dc": 25,
+      "rarity": "Uncommon",
+      "sell": 50,
+      "buy": 100,
+      "sellWithSupplies": 75,
+      "buyWithSupplies": 150
+    },
+    {
+      "minCr": 7,
+      "maxCr": 11,
+      "name": "Robust essence",
+      "dc": 30,
+      "rarity": "Rare",
+      "sell": 250,
+      "buy": 500,
+      "sellWithSupplies": 280,
+      "buyWithSupplies": 560
+    },
+    {
+      "minCr": 12,
+      "maxCr": 17,
+      "name": "Potent essence",
+      "dc": 35,
+      "rarity": "Very rare",
+      "sell": 1500,
+      "buy": 3000,
+      "sellWithSupplies": 1535,
+      "buyWithSupplies": 3070
+    },
+    {
+      "minCr": 18,
+      "maxCr": 24,
+      "name": "Mythic essence",
+      "dc": 40,
+      "rarity": "Legendary",
+      "sell": 8000,
+      "buy": 16000,
+      "sellWithSupplies": 8040,
+      "buyWithSupplies": 16080
+    },
+    {
+      "minCr": 25,
+      "maxCr": 100,
+      "name": "Deific essence",
+      "dc": 50,
+      "rarity": "Artifact",
+      "sell": 80000,
+      "buy": 160000,
+      "sellWithSupplies": 80050,
+      "buyWithSupplies": 160100
+    }
+  ],
+  "types": [
+    {
+      "name": "Aberration",
+      "skill": "Arcana",
+      "components": [
+        {
+          "name": "Antenna",
+          "dc": 5,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tentacle",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of mucus",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Stinger",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Chitin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Hide",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Main eye",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Pouch of claws is used only for monster-forged items."
+      ],
+      "valueNote": "",
+      "special": ""
+    },
+    {
+      "name": "Beast",
+      "skill": "Survival",
+      "components": [
+        {
+          "name": "Antenna",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "May be used as eyes in meals"
+        },
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Antler",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Beak",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fin",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pincer",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Talon",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Tusk",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Poison gland",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Stinger",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tentacle",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Chitin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pelt",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Antler, pincer and talon are only used for monster-forged items."
+      ],
+      "valueNote": "Optional supply-and-demand rule: halve trade prices.",
+      "special": ""
+    },
+    {
+      "name": "Celestial",
+      "skill": "Religion",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of dust",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Skin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Soul",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Extraplanar recall: only pouches of dust can be harvested if slain outside its home plane and outside a magic circle."
+      ],
+      "valueNote": "Optional supply-and-demand rule: double trade prices.",
+      "special": "extraplanar"
+    },
+    {
+      "name": "Construct",
+      "skill": "Investigation",
+      "components": [
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of oil",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Fat in meals"
+        },
+        {
+          "name": "Flesh",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Plating",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Stone",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Gears",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Instructions",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Lifespark",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [],
+      "valueNote": "",
+      "special": ""
+    },
+    {
+      "name": "Dragon",
+      "skill": "Survival",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Breath sac",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [],
+      "valueNote": "Optional supply-and-demand rule: double trade prices.",
+      "special": ""
+    },
+    {
+      "name": "Elemental",
+      "skill": "Arcana",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Primordial dust",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Volatile mote of air/earth/fire/water",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Core of air/earth/fire/water",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "On a failed volatile harvest, GM may trigger an elemental effect: air/lightning bolt, earth/depth charge, fire/fireball, water/wind wall-like wave. Save DC 13 for mote or 16 for core."
+      ],
+      "valueNote": "",
+      "special": "elemental"
+    },
+    {
+      "name": "Fey",
+      "skill": "Arcana",
+      "components": [
+        {
+          "name": "Antenna",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "May be used as eyes in meals"
+        },
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Antler",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Beak",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Talon",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Tusk",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Poison gland",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tentacle",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tongue",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Skin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pelt",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Psyche",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Volatile psyche: if harvesting is started but unfinished, carving harvester makes a DC 15 Charisma save or becomes possessed; see PDF p. 14.",
+        "Some horn, antler, claw, talon and tusk parts are for monster-forged items only."
+      ],
+      "valueNote": "",
+      "special": "fey"
+    },
+    {
+      "name": "Fiend",
+      "skill": "Religion",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of dust",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Poison gland",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Skin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Soul",
+          "dc": 25,
+          "edible": false,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Extraplanar recall: only pouches of dust can be harvested if slain outside its home plane and outside a magic circle.",
+        "Demon, devil and yugoloth components are distinct subtypes for crafting; preserve the creature’s fiend subtype."
+      ],
+      "valueNote": "",
+      "special": "extraplanar"
+    },
+    {
+      "name": "Giant",
+      "skill": "Medicine",
+      "components": [
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Nail",
+          "dc": 5,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tooth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Skin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [],
+      "valueNote": "",
+      "special": ""
+    },
+    {
+      "name": "Humanoid",
+      "skill": "Medicine",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Brain",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Skin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [],
+      "valueNote": "Optional supply-and-demand rule: halve trade prices.",
+      "special": ""
+    },
+    {
+      "name": "Monstrosity",
+      "skill": "Survival",
+      "components": [
+        {
+          "name": "Antenna",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "May be used as eyes in meals"
+        },
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Flesh",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Antler",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Beak",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Egg",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Fin",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Horn",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pincer",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of claws",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Talon",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tusk",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": true,
+          "note": ""
+        },
+        {
+          "name": "Heart",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Liver",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Poison gland",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of feathers",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of scales",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Stinger",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Tentacle",
+          "dc": 15,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Chitin",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pelt",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Tusk is used only for monster-forged items."
+      ],
+      "valueNote": "",
+      "special": ""
+    },
+    {
+      "name": "Ooze",
+      "skill": "Nature",
+      "components": [
+        {
+          "name": "Phial of acid",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Blood in meals"
+        },
+        {
+          "name": "Phial of mucus",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Fat in meals"
+        },
+        {
+          "name": "Vesicle",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Liver in meals"
+        },
+        {
+          "name": "Membrane",
+          "dc": 20,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [
+        "Optional hard bits: roll d100 on the Ooze Random Components table; use the other creature type’s table for DC."
+      ],
+      "valueNote": "",
+      "special": "ooze"
+    },
+    {
+      "name": "Plant",
+      "skill": "Nature",
+      "components": [
+        {
+          "name": "Phial of sap",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Blood in meals"
+        },
+        {
+          "name": "Tuber",
+          "dc": 5,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Flesh in meals"
+        },
+        {
+          "name": "Bundle of roots",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Bones in meals"
+        },
+        {
+          "name": "Phial of wax",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Fat in meals"
+        },
+        {
+          "name": "Pouch of hyphae",
+          "dc": 10,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Bones in meals"
+        },
+        {
+          "name": "Pouch of leaves",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Poison gland",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Livers in meals"
+        },
+        {
+          "name": "Pouch of pollen",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Pouch of spores",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Bark",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Hearts in meals"
+        },
+        {
+          "name": "Membrane",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Hearts in meals"
+        }
+      ],
+      "notes": [],
+      "valueNote": "",
+      "special": ""
+    },
+    {
+      "name": "Undead",
+      "skill": "Medicine",
+      "components": [
+        {
+          "name": "Eye",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Bone",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Phial of congealed blood",
+          "dc": 5,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Marrow",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Pouch of teeth",
+          "dc": 10,
+          "edible": false,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Rancid fat",
+          "dc": 10,
+          "edible": true,
+          "crafting": false,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Ethereal ichor",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": "Spice"
+        },
+        {
+          "name": "Undying flesh",
+          "dc": 15,
+          "edible": true,
+          "crafting": true,
+          "volatile": false,
+          "monsterForgedOnly": false,
+          "note": ""
+        },
+        {
+          "name": "Undying heart",
+          "dc": 20,
+          "edible": true,
+          "crafting": true,
+          "volatile": true,
+          "monsterForgedOnly": false,
+          "note": ""
+        }
+      ],
+      "notes": [],
+      "valueNote": "",
+      "special": ""
+    }
+  ],
+  "oozeRandomComponents": [
+    {
+      "roll": "1-20",
+      "component": "Nothing"
+    },
+    {
+      "roll": "21",
+      "component": "Pouch of claws (aberration)"
+    },
+    {
+      "roll": "22",
+      "component": "Pouch of teeth (aberration)"
+    },
+    {
+      "roll": "23",
+      "component": "Bone (aberration)"
+    },
+    {
+      "roll": "24-27",
+      "component": "Horn (beast)"
+    },
+    {
+      "roll": "28-30",
+      "component": "Pouch of teeth (beast)"
+    },
+    {
+      "roll": "31-35",
+      "component": "Bone (beast)"
+    },
+    {
+      "roll": "36",
+      "component": "Horn (celestial/fey/fiend)*"
+    },
+    {
+      "roll": "37",
+      "component": "Bone (celestial/fey/fiend)*"
+    },
+    {
+      "roll": "38-39",
+      "component": "Bone (construct)"
+    },
+    {
+      "roll": "40-41",
+      "component": "Pouch of claws (dragon)"
+    },
+    {
+      "roll": "42-43",
+      "component": "Pouch of teeth (dragon)"
+    },
+    {
+      "roll": "44-45",
+      "component": "Bone (dragon)"
+    },
+    {
+      "roll": "46-47",
+      "component": "Tooth (giant)"
+    },
+    {
+      "roll": "48-49",
+      "component": "Bone (giant)"
+    },
+    {
+      "roll": "50-56",
+      "component": "Pouch of teeth (humanoid)"
+    },
+    {
+      "roll": "57-68",
+      "component": "Bone (humanoid)"
+    },
+    {
+      "roll": "69-73",
+      "component": "Pouch of claws (monstrosity)"
+    },
+    {
+      "roll": "74-78",
+      "component": "Pouch of teeth (monstrosity)"
+    },
+    {
+      "roll": "79-88",
+      "component": "Bone (monstrosity)"
+    },
+    {
+      "roll": "89-92",
+      "component": "Pouch of teeth (undead)"
+    },
+    {
+      "roll": "93-96",
+      "component": "Bone (undead)"
+    },
+    {
+      "roll": "97-99",
+      "component": "Roll twice more on this table"
+    },
+    {
+      "roll": "100",
+      "component": "Roll thrice more on this table"
+    }
+  ]
+}

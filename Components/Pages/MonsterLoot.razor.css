@@ -1,0 +1,2275 @@
+/* Layout switch: local to the Loot tab. Default: Compendium. */
+.loot-appearance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0 0 1rem;
+    padding: 0.45rem 0.2rem;
+    color: #e5d8c7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.loot-appearance-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #c8ad79;
+}
+.loot-appearance-options {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+    padding: 0.22rem;
+    border: 1px solid #704e32;
+    border-radius: 7px;
+    background: #191513;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+}
+.loot-appearance-options button {
+    min-height: 2.35rem;
+    min-width: 6.5rem;
+    padding: 0.46rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: #b9afa7;
+    font: 700 0.86rem/1.2 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.loot-appearance-options button:hover {
+    color: #ffe2a0;
+    background: #3b2821;
+}
+.loot-appearance-options button.is-active {
+    border-color: #a47839;
+    background: linear-gradient(135deg, #68432e, #40271c);
+    color: #fff2d8;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.loot-appearance-options button:focus-visible {
+    outline: 2px solid #ffda74;
+    outline-offset: 3px;
+}
+.loot-view--ledger, .loot-view--compendium { min-width: 0; }
+.loot-loading-note {
+    padding: 1.1rem 1.3rem;
+    border: 1px solid #6f482e;
+    border-left: 3px solid #b99556;
+    border-radius: 5px;
+    background: #251b18;
+    color: #f2dba2;
+}
+@media (max-width: 490px) {
+    .loot-appearance { justify-content: space-between; gap: 0.5rem; }
+    .loot-appearance-options { width: 100%; }
+    .loot-appearance-options button { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .loot-appearance-options button { transition: none; }
+}
+
+/* ===== Ledger: original crimson-and-black tables ===== */
+/* Royal Treasury — Monster / Loot tab
+   A dark bestiary ledger, with wiki-inspired crimson tables and gold accents.
+   Scoped through Blazor CSS isolation: it does not restyle other site pages. */
+
+
+
+.loot-view--ledger .loot-content {
+    --loot-gold: var(--gold, #d3a900);
+    --loot-gold-light: var(--gold-light, #ffd64d);
+    --loot-red: var(--red-bright, #c21b12);
+    --loot-ink: #131011;
+    --loot-paper: #eee8e0;
+    --loot-muted: #c2b5ac;
+
+    display: grid;
+    gap: 1.15rem;
+    min-width: 0;
+    padding: clamp(0.85rem, 2.2vw, 1.55rem);
+    border: 1px solid #4d1716;
+    border-top: 3px solid #8e0d09;
+    border-radius: 5px;
+    background:
+        radial-gradient(ellipse at 14% -7%, rgba(127, 23, 18, 0.17), transparent 42%),
+        linear-gradient(180deg, #1b1516, #110f10 60%, #171214);
+    box-shadow: inset 0 1px 0 rgba(255, 214, 77, 0.055), 0 16px 36px rgba(0, 0, 0, 0.23);
+    color: var(--loot-paper);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.58;
+}
+
+
+
+.loot-view--ledger .loot-content *,
+.loot-view--ledger .loot-content *::before,
+.loot-view--ledger .loot-content *::after {
+    box-sizing: border-box;
+}
+
+
+
+.loot-view--ledger .loot-heading {
+    position: relative;
+    min-width: 0;
+    padding: 0.35rem 0.35rem 1.1rem 0.85rem;
+    border-bottom: 1px solid #8e1715;
+}
+
+
+
+.loot-view--ledger .loot-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0.45rem auto 1.2rem 0;
+    width: 3px;
+    background: linear-gradient(var(--loot-gold-light), var(--loot-gold), #84210e);
+    border-radius: 2px;
+}
+
+
+
+.loot-view--ledger .loot-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: min(14rem, 45%);
+    height: 3px;
+    background: linear-gradient(90deg, var(--loot-gold-light), var(--loot-gold), transparent);
+}
+
+
+
+.loot-view--ledger .loot-heading h2 {
+    margin: 0 0 0.28rem;
+    color: var(--loot-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.75rem, 3vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: 0.005em;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+
+.loot-view--ledger .loot-heading p {
+    max-width: 70rem;
+    margin: 0;
+    color: #cfc2b9;
+    font-size: 0.97rem;
+}
+
+
+
+.loot-view--ledger .loot-content p {
+    margin: 0.72rem 0;
+    line-height: 1.66;
+}
+
+
+
+.loot-view--ledger .loot-content strong {
+    color: #f5e7d6;
+}
+
+
+
+.loot-view--ledger .loot-content em {
+    color: #e9ce97;
+}
+
+
+
+.loot-view--ledger .loot-muted {
+    color: var(--loot-muted);
+}
+
+
+
+/* Sections are independent panels, like the site's monster lore cards. */
+
+
+.loot-view--ledger .loot-card,
+.loot-view--ledger .loot-reference-note {
+    position: relative;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #602422;
+    border-radius: 5px;
+    background:
+        linear-gradient(112deg, rgba(132, 28, 19, 0.075), transparent 55%),
+        linear-gradient(180deg, #221b1b, #191516);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.028), 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+
+
+.loot-view--ledger .loot-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 4rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--loot-gold), transparent);
+    pointer-events: none;
+}
+
+
+
+.loot-view--ledger .loot-card h3 {
+    margin: 0 0 0.9rem;
+    padding: 0 0 0.48rem;
+    border-bottom: 1px solid #82201d;
+    color: var(--loot-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 2.1vw, 1.62rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+
+
+.loot-view--ledger .loot-card h4 {
+    margin: 1.05rem 0 0.5rem;
+    color: #f3d389;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.17rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+
+
+.loot-view--ledger .loot-card h5 {
+    margin: 0.95rem 0 0.45rem;
+    color: #e7c77e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+
+
+.loot-view--ledger .loot-unique-section + .loot-unique-section {
+    margin-top: 1.3rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #62302c;
+}
+
+
+
+.loot-view--ledger .loot-preserve-lines {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+
+/* Reference stats: compact stat-block chips, not a second large table. */
+
+
+.loot-view--ledger .loot-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: 0.65rem;
+    margin: 0.85rem 0 1.05rem;
+}
+
+
+
+.loot-view--ledger .loot-facts > div {
+    min-width: 0;
+    padding: 0.72rem 0.82rem;
+    border: 1px solid #65312b;
+    border-top: 2px solid #956b2f;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #2b2020, #1a1516);
+    box-shadow: inset 0 1px 0 rgba(255, 214, 77, 0.045);
+}
+
+
+
+.loot-view--ledger .loot-facts span {
+    display: block;
+    margin-bottom: 0.23rem;
+    color: #bbaea4;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+
+
+.loot-view--ledger .loot-facts strong {
+    display: block;
+    color: #ffdf9b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+
+
+/* The red-and-black compendium tables match the reference screenshots.
+   Each table scrolls independently on small screens. */
+
+
+.loot-view--ledger .loot-table-scroll {
+    max-width: 100%;
+    min-width: 0;
+    margin: 0.8rem 0 1rem;
+    overflow-x: auto;
+    border: 1px solid #8c211e;
+    border-radius: 4px;
+    background: #151112;
+    scrollbar-width: thin;
+    scrollbar-color: #97411f #1b1617;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+}
+
+
+
+.loot-view--ledger .loot-table-scroll:focus-within {
+    border-color: #bd752c;
+}
+
+
+
+.loot-view--ledger .loot-data-table {
+    width: 100%;
+    min-width: 610px;
+    margin: 0;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    text-align: left;
+    color: #eee8e2;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+
+
+.loot-view--ledger .loot-data-table thead th {
+    padding: 0.72rem 0.75rem;
+    border-right: 1px solid #862724;
+    border-bottom: 3px solid #b41d19;
+    background: linear-gradient(180deg, #6c0e0f, #470a0b);
+    color: #fff0e2;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+
+
+.loot-view--ledger .loot-data-table thead th:last-child {
+    border-right: 0;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody tr {
+    background: #171314;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody tr:nth-child(even) {
+    background: #221b1b;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody tr:hover {
+    background: #30201d;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody td {
+    padding: 0.74rem 0.75rem;
+    border-right: 1px solid rgba(132, 46, 39, 0.4);
+    border-bottom: 1px solid #46302d;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody td:last-child {
+    border-right: 0;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody td:first-child {
+    color: #f2d28c;
+    font-weight: 650;
+}
+
+
+
+.loot-view--ledger .loot-data-table tbody td strong {
+    color: #ffe1ac;
+}
+
+
+
+.loot-view--ledger .loot-data-table small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #bcb0a5;
+    font-size: 0.83em;
+    line-height: 1.43;
+}
+
+
+
+/* Fixed-width utility columns avoid oversized d100, DC and order columns. */
+
+
+.loot-view--ledger .loot-random-table {
+    min-width: 430px;
+}
+
+
+
+.loot-view--ledger .loot-random-table th:first-child,
+.loot-view--ledger .loot-random-table td:first-child {
+    width: 5.2rem;
+    min-width: 5.2rem;
+    max-width: 5.2rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+.loot-view--ledger .loot-unique-table th:nth-child(2),
+.loot-view--ledger .loot-unique-table td:nth-child(2) {
+    width: 6.2rem;
+    white-space: nowrap;
+}
+
+
+
+.loot-view--ledger .loot-unique-table th:nth-child(4),
+.loot-view--ledger .loot-unique-table td:nth-child(4) {
+    width: 4.6rem;
+    white-space: nowrap;
+}
+
+
+
+.loot-view--ledger .loot-unique-table th:last-child,
+.loot-view--ledger .loot-unique-table td:last-child,
+.loot-view--ledger .loot-components-table th:last-child,
+.loot-view--ledger .loot-components-table td:last-child {
+    width: 5.3rem;
+    text-align: center;
+}
+
+
+
+.loot-view--ledger .loot-components-table th:nth-child(2),
+.loot-view--ledger .loot-components-table td:nth-child(2),
+.loot-view--ledger .loot-plan-table th:first-child,
+.loot-view--ledger .loot-plan-table td:first-child {
+    width: 5.5rem;
+    white-space: nowrap;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+.loot-view--ledger .loot-plan-table th:nth-child(3),
+.loot-view--ledger .loot-plan-table td:nth-child(3),
+.loot-view--ledger .loot-plan-table th:nth-child(4),
+.loot-view--ledger .loot-plan-table td:nth-child(4) {
+    width: 6.6rem;
+    white-space: nowrap;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+.loot-view--ledger .loot-plan-table th:last-child,
+.loot-view--ledger .loot-plan-table td:last-child {
+    width: 8.8rem;
+}
+
+
+
+.loot-view--ledger .loot-numeric {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #f5d58e;
+    font-weight: 800;
+}
+
+
+
+.loot-view--ledger .loot-tag {
+    display: inline-block;
+    margin: 0.12rem 0.28rem 0.12rem 0;
+    padding: 0.17rem 0.48rem;
+    border: 1px solid #94733a;
+    border-radius: 3px;
+    background: rgba(107, 78, 28, 0.25);
+    color: #ffe4ac;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+
+
+.loot-view--ledger .loot-tag-danger {
+    border-color: #bd5040;
+    background: rgba(154, 35, 29, 0.22);
+    color: #ffbdac;
+}
+
+
+
+/* Primary harvest actions are crimson, gold-labelled controls. */
+
+
+.loot-view--ledger .loot-small-button,
+.loot-view--ledger .loot-row-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0.31rem 0.68rem;
+    border: 1px solid #b03827;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #731b17, #46100f);
+    color: #ffe2a0;
+    font: 800 0.82rem/1.2 Arial, Helvetica, sans-serif;
+    letter-spacing: 0.018em;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 214, 77, 0.14), 0 2px 5px rgba(0, 0, 0, 0.24);
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+
+
+.loot-view--ledger .loot-small-button:hover:not(:disabled),
+.loot-view--ledger .loot-row-actions button:hover:not(:disabled) {
+    border-color: #e6b657;
+    background: linear-gradient(180deg, #9d211a, #5d1411);
+    color: #fff4d0;
+    transform: translateY(-1px);
+}
+
+
+
+.loot-view--ledger .loot-small-button:focus-visible,
+.loot-view--ledger .loot-row-actions button:focus-visible,
+.loot-view--ledger .loot-select:focus-visible,
+.loot-view--ledger .loot-check-input:focus-visible {
+    outline: 2px solid var(--loot-gold-light);
+    outline-offset: 3px;
+}
+
+
+
+.loot-view--ledger .loot-row-actions {
+    /* This class is on a <td>; preserve table-cell layout. */
+    white-space: nowrap;
+    vertical-align: middle !important;
+}
+
+
+
+.loot-view--ledger .loot-row-actions button {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.23rem 0.4rem;
+    font-size: 1rem;
+    margin-right: 0.24rem;
+}
+
+
+
+.loot-view--ledger .loot-row-actions button:last-child {
+    border-color: #8e3530;
+    background: linear-gradient(#54201e, #2d1515);
+    color: #f7c2b7;
+}
+
+
+
+.loot-view--ledger .loot-small-button:disabled,
+.loot-view--ledger .loot-row-actions button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+.loot-view--ledger .loot-content label {
+    display: block;
+    margin: 0 0 0.45rem;
+    color: #f3d695;
+    font-size: 0.91rem;
+    font-weight: 800;
+}
+
+
+
+.loot-view--ledger .loot-select,
+.loot-view--ledger .loot-check-input {
+    min-height: 2.48rem;
+    max-width: 100%;
+    padding: 0.45rem 0.72rem;
+    border: 1px solid #9c5b35;
+    border-radius: 4px;
+    background: #161214;
+    color: #fff0e0;
+    font: inherit;
+    line-height: 1.35;
+    color-scheme: dark;
+}
+
+
+
+.loot-view--ledger .loot-select {
+    width: min(100%, 31rem);
+}
+
+
+
+.loot-view--ledger .loot-check-input {
+    width: 8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+.loot-view--ledger .loot-plan-footer {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.85rem;
+    margin: 1rem 0 0.8rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid #55302a;
+    border-bottom: 1px solid #55302a;
+}
+
+
+
+.loot-view--ledger .loot-plan-footer label {
+    flex: 1 1 12rem;
+    margin: 0 0 0.2rem;
+}
+
+
+
+.loot-view--ledger .loot-plan-footer .loot-small-button {
+    min-height: 2.45rem;
+}
+
+
+
+.loot-view--ledger .loot-success,
+.loot-view--ledger .loot-failure {
+    display: inline-block;
+    padding: 0.14rem 0.48rem;
+    border: 1px solid;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+
+.loot-view--ledger .loot-success {
+    border-color: #4d8862;
+    background: rgba(32, 98, 58, 0.22);
+    color: #a7e5b7;
+}
+
+
+
+.loot-view--ledger .loot-failure {
+    border-color: #a74b42;
+    background: rgba(124, 33, 30, 0.24);
+    color: #ffb6aa;
+}
+
+
+
+.loot-view--ledger .loot-reference-note {
+    border-left: 3px solid #b38839;
+    background: linear-gradient(135deg, #251c1a, #171516);
+}
+
+
+
+.loot-view--ledger .loot-reference-note p:last-child {
+    margin-bottom: 0;
+}
+
+
+
+/* Error / loading state lives outside the loot-content wrapper. */
+
+
+.loot-view--ledger .loot-reference-note[role="status"] {
+    padding: 1rem 1.2rem;
+    color: #f1d79c;
+    line-height: 1.55;
+}
+
+
+
+@media (max-width: 700px)  {
+
+    
+.loot-view--ledger .loot-content {
+        gap: 0.9rem;
+        padding: 0.7rem;
+    }
+
+
+    
+.loot-view--ledger .loot-card,
+.loot-view--ledger .loot-reference-note {
+        padding: 0.84rem;
+    }
+
+
+    
+.loot-view--ledger .loot-heading {
+        padding-left: 0.72rem;
+    }
+
+
+    
+.loot-view--ledger .loot-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.48rem;
+    }
+
+
+    
+.loot-view--ledger .loot-facts > div {
+        padding: 0.6rem;
+    }
+
+
+    
+.loot-view--ledger .loot-data-table {
+        font-size: 0.86rem;
+    }
+
+
+    
+.loot-view--ledger .loot-data-table thead th,
+.loot-view--ledger .loot-data-table tbody td {
+        padding: 0.56rem 0.58rem;
+    }
+
+
+}
+
+
+
+@media (max-width: 390px)  {
+
+    
+.loot-view--ledger .loot-facts {
+        grid-template-columns: 1fr;
+    }
+
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)  {
+
+    
+.loot-view--ledger .loot-small-button,
+.loot-view--ledger .loot-row-actions button {
+        transition: none;
+    }
+
+
+}
+
+
+
+/* ===== Compendium: spells and classes inspired chapters ===== */
+/* Royal Treasury — Loot field guide.
+   Companion to the Spells browser and Class detail page, not an external wiki skin.
+   All selectors are local to the MonsterLoot Razor component. */
+
+
+
+.loot-view--compendium .loot-content {
+    --loot-bg: var(--background, #171412);
+    --loot-panel: var(--panel, #211d1a);
+    --loot-red: var(--red, #8e0d09);
+    --loot-border: var(--border, #76221a);
+    --loot-gold: var(--gold, #d3a900);
+    --loot-gold-light: var(--gold-light, #ffd64d);
+    --loot-text: var(--text, #f0ece6);
+    --loot-muted: var(--text-muted, #b8aea5);
+
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.7rem, 3vw, 2.5rem);
+    width: 100%;
+    max-width: 1420px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0.7rem 0.25rem 3rem;
+    color: var(--loot-text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.64;
+}
+
+
+
+.loot-view--compendium .loot-content *,
+.loot-view--compendium .loot-content *::before,
+.loot-view--compendium .loot-content *::after { box-sizing: border-box; }
+
+
+
+.loot-view--compendium .loot-content p { margin: 0.55rem 0 1rem; line-height: 1.65; }
+
+
+.loot-view--compendium .loot-content strong { color: #f1e7d8; }
+
+
+.loot-view--compendium .loot-content em { color: #e5c99b; }
+
+
+.loot-view--compendium .loot-muted { color: var(--loot-muted); }
+
+
+.loot-view--compendium .loot-preserve-lines { white-space: pre-line; overflow-wrap: anywhere; }
+
+
+
+/* Header: class-detail hero typography and the spell-browser's simple rule. */
+
+
+.loot-view--compendium .loot-hero {
+    position: relative;
+    min-width: 0;
+    padding: clamp(1.15rem, 2.9vw, 2.35rem) clamp(0.65rem, 2.4vw, 1.65rem) 1.7rem;
+    border-bottom: 2px solid #94171b;
+    background: radial-gradient(ellipse at 78% 35%, rgba(121, 74, 41, 0.13), transparent 57%);
+}
+
+
+.loot-view--compendium .loot-hero::after {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: min(240px, 35%);
+    height: 2px;
+    background: var(--loot-gold-light);
+    content: "";
+}
+
+
+.loot-view--compendium .loot-kicker,
+.loot-view--compendium .loot-section-kicker {
+    display: block;
+    color: var(--loot-gold-light);
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+
+.loot-view--compendium .loot-kicker span { color: #98795e; padding: 0 0.38rem; }
+
+
+.loot-view--compendium .loot-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+
+.loot-view--compendium .loot-hero-copy { min-width: 0; }
+
+
+.loot-view--compendium .loot-hero h2 {
+    margin: 0.35rem 0 0.7rem;
+    color: #f4efe8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.35rem, 4.5vw, 4.65rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+
+
+.loot-view--compendium .loot-hero p { max-width: 50rem; margin: 0; color: #c8bdb3; font-size: 1.02rem; }
+
+
+.loot-view--compendium .loot-hero-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+
+
+.loot-view--compendium .loot-hero-meta > span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.68rem;
+    border: 1px solid #6f4932;
+    border-radius: 5px;
+    background: #31241d;
+    color: #f3d69b;
+    font-size: 0.82rem;
+    font-weight: 750;
+}
+
+
+.loot-view--compendium .loot-hero-mark {
+    display: grid;
+    flex: 0 0 128px;
+    align-content: center;
+    justify-items: center;
+    width: 128px;
+    height: 128px;
+    border: 1px solid rgba(166, 112, 55, 0.4);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(155, 98, 39, 0.11), transparent 74%);
+    color: #e9be61;
+}
+
+
+.loot-view--compendium .loot-hero-mark span { font: normal 3.45rem/1 Georgia, serif; }
+
+
+.loot-view--compendium .loot-hero-mark small { font-size: 0.57rem; font-weight: 850; letter-spacing: 0.2em; }
+
+
+
+/* In-page chapter links borrow the Spells page's horizontal filter controls. */
+
+
+.loot-view--compendium .loot-jump-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+    gap: 0.62rem;
+    min-width: 0;
+}
+
+
+.loot-view--compendium .loot-jump-nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.15rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #704731;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #543a2a, #30231d);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 4px 10px rgba(0,0,0,0.18);
+    color: #f4eee5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+
+.loot-view--compendium .loot-jump-nav button:hover {
+    border-color: var(--loot-gold);
+    background: linear-gradient(145deg, #69442e, #40281f);
+    color: var(--loot-gold-light);
+    transform: translateY(-2px);
+}
+
+
+.loot-view--compendium .loot-jump-nav button:focus-visible { outline: 3px solid var(--loot-gold-light); outline-offset: 2px; }
+
+
+
+/* Chapters are deliberately open rather than nested inside solid red panels. */
+
+
+.loot-view--compendium .loot-card { min-width: 0; padding: 0 0.35rem; scroll-margin-top: 2rem; }
+
+
+.loot-view--compendium .loot-section-heading { position: relative; padding: 0 0 0.78rem; margin-bottom: 1.15rem; border-bottom: 1px solid #7e2420; }
+
+
+.loot-view--compendium .loot-section-kicker { margin: 0 0 0.26rem; color: #cca95d; font-size: 0.69rem; }
+
+
+.loot-view--compendium .loot-section-heading h3 {
+    margin: 0;
+    color: #f5eee4;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.24;
+}
+
+
+.loot-view--compendium .loot-card h4 {
+    margin: 1.25rem 0 0.58rem;
+    color: #e9ce8c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+
+.loot-view--compendium .loot-card h5 {
+    margin: 0.95rem 0 0.6rem;
+    color: #eed4a0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+}
+
+
+.loot-view--compendium .loot-unique-section + .loot-unique-section { margin-top: 1.8rem; padding-top: 0.8rem; border-top: 1px solid #49352b; }
+
+
+
+/* Unique drops behave like the landscape version of a Class landing card. */
+
+
+.loot-view--compendium .loot-reward-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.85rem 0 1.2rem;
+}
+
+
+.loot-view--compendium .loot-reward-card {
+    min-width: 0;
+    padding: 1.15rem 1.25rem 0.95rem;
+    border: 1px solid #6b3929;
+    border-top: 3px solid #a7211a;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #3a2a22, #251d19);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035), 0 7px 16px rgba(0,0,0,0.16);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+
+.loot-view--compendium .loot-reward-card:hover { border-color: #a96a3e; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+
+
+.loot-view--compendium .loot-reward-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+
+
+.loot-view--compendium .loot-reward-top h5 { margin: 0; color: #f5eee5; font-size: 1.25rem; overflow-wrap: anywhere; }
+
+
+.loot-view--compendium .loot-reward-card p { margin: 0.85rem 0; color: #ded4ca; font-size: 0.94rem; }
+
+
+.loot-view--compendium .loot-reward-meta { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; padding-top: 0.7rem; border-top: 1px solid #5e4233; }
+
+
+.loot-view--compendium .loot-reward-meta > span { color: #b8aaa0; font-size: 0.79rem; font-weight: 750; }
+
+
+.loot-view--compendium .loot-reward-meta strong { margin-left: 0.35rem; color: #f1d48d; font-variant-numeric: tabular-nums; }
+
+
+
+/* Stat metadata is a quiet reference strip, as on spell detail pages. */
+
+
+.loot-view--compendium .loot-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: 0.7rem 0 1.2rem;
+    border: 1px solid #52352a;
+    border-radius: 6px;
+    background: #634434;
+}
+
+
+.loot-view--compendium .loot-facts > div { min-width: 0; padding: 0.8rem 1.05rem; background: #241d19; }
+
+
+.loot-view--compendium .loot-facts > div:nth-child(even) { background: #2b211c; }
+
+
+.loot-view--compendium .loot-facts span { display: block; margin-bottom: 0.24rem; color: #baa99b; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+.loot-view--compendium .loot-facts strong { display: block; color: #f0dcaa; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; font-weight: 700; overflow-wrap: anywhere; }
+
+
+.loot-view--compendium .loot-procedure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+
+
+.loot-view--compendium .loot-procedure-item { padding: 0.85rem 1.1rem; border-left: 3px solid #96713b; background: linear-gradient(90deg, rgba(103,65,34,0.19), transparent); }
+
+
+.loot-view--compendium .loot-procedure-item > span { display: block; margin-bottom: 0.25rem; color: #f0d291; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+.loot-view--compendium .loot-procedure-item p { margin: 0.4rem 0; font-size: 0.93rem; }
+
+
+
+/* Tables: smaller headers and thin rules, rather than crimson fill walls. */
+
+
+.loot-view--compendium .loot-table-scroll {
+    max-width: 100%;
+    min-width: 0;
+    margin: 0.95rem 0 1.1rem;
+    overflow-x: auto;
+    border: 1px solid #64402f;
+    border-top: 2px solid #a37b3b;
+    border-radius: 5px;
+    background: #211b17;
+    scrollbar-width: thin;
+    scrollbar-color: #876039 #211b17;
+}
+
+
+.loot-view--compendium .loot-table-scroll:focus-within { border-color: #b88642; }
+
+
+.loot-view--compendium .loot-data-table {
+    width: 100%;
+    min-width: 630px;
+    margin: 0;
+    border: 0;
+    border-spacing: 0;
+    border-collapse: collapse;
+    color: #eae2d9;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+
+.loot-view--compendium .loot-data-table thead th {
+    padding: 0.7rem 0.8rem;
+    border-right: 1px solid #5a3f31;
+    border-bottom: 2px solid #71211b;
+    background: #39291f;
+    color: #eccc86;
+    font-size: 0.73rem;
+    font-weight: 850;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+
+.loot-view--compendium .loot-data-table thead th:last-child { border-right: none; }
+
+
+.loot-view--compendium .loot-data-table tbody tr { background: #211a17; }
+
+
+.loot-view--compendium .loot-data-table tbody tr:nth-child(even) { background: #2a211d; }
+
+
+.loot-view--compendium .loot-data-table tbody tr:hover { background: #35271f; }
+
+
+.loot-view--compendium .loot-data-table tbody td {
+    padding: 0.72rem 0.82rem;
+    border-bottom: 1px solid #49352a;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+
+.loot-view--compendium .loot-data-table tbody tr:last-child td { border-bottom: none; }
+
+
+.loot-view--compendium .loot-data-table tbody td:first-child { color: #f1dfbc; font-weight: 650; }
+
+
+.loot-view--compendium .loot-data-table tbody td strong { color: #f4e1b6; }
+
+
+.loot-view--compendium .loot-data-table small { display: block; margin-top: 0.3rem; color: #b9aca2; font-size: 0.83em; }
+
+
+.loot-view--compendium .loot-data-table th:first-child,
+.loot-view--compendium .loot-data-table td:first-child { padding-left: 1rem; }
+
+
+
+/* Numeric / utility columns stay narrow without reducing descriptions to slivers. */
+
+
+.loot-view--compendium .loot-random-table { min-width: 450px; }
+
+
+.loot-view--compendium .loot-random-table th:first-child,
+.loot-view--compendium .loot-random-table td:first-child { width: 5rem; min-width: 5rem; max-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+
+.loot-view--compendium .loot-components-table th:nth-child(2),
+.loot-view--compendium .loot-components-table td:nth-child(2) { width: 7.5rem; white-space: nowrap; text-align: center; }
+
+
+.loot-view--compendium .loot-components-table th:last-child,
+.loot-view--compendium .loot-components-table td:last-child { width: 6rem; text-align: center; }
+
+
+.loot-view--compendium .loot-plan-table th:first-child,
+.loot-view--compendium .loot-plan-table td:first-child { width: 3.5rem; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+
+
+.loot-view--compendium .loot-plan-table th:nth-child(3),
+.loot-view--compendium .loot-plan-table td:nth-child(3),
+.loot-view--compendium .loot-plan-table th:nth-child(4),
+.loot-view--compendium .loot-plan-table td:nth-child(4) { width: 7.3rem; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+
+.loot-view--compendium .loot-plan-table th:last-child,
+.loot-view--compendium .loot-plan-table td:last-child { width: 8.2rem; text-align: center; }
+
+
+.loot-view--compendium .loot-numeric { color: #f1d899; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+
+
+.loot-view--compendium .loot-tag {
+    display: inline-block;
+    padding: 0.16rem 0.42rem;
+    margin: 0.12rem 0.15rem 0.12rem 0;
+    border: 1px solid #6c5430;
+    border-radius: 4px;
+    background: #3c3021;
+    color: #e6cd9d;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+
+.loot-view--compendium .loot-tag-danger { border-color: #925142; background: #48251f; color: #fac1b0; }
+
+
+
+/* Controls share the site's quiet brown/gold treatment. */
+
+
+.loot-view--compendium .loot-small-button,
+.loot-view--compendium .loot-row-actions button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.15rem;
+    padding: 0.38rem 0.72rem;
+    border: 1px solid #8b6037;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #5c402b, #38281e);
+    color: #ffe5a5;
+    font: 750 0.8rem/1.25 Arial, Helvetica, sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+
+.loot-view--compendium .loot-small-button:hover:not(:disabled),
+.loot-view--compendium .loot-row-actions button:hover:not(:disabled) { border-color: var(--loot-gold-light); background: #6b4931; color: #fff6db; }
+
+
+.loot-view--compendium .loot-small-button:disabled,
+.loot-view--compendium .loot-row-actions button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+
+.loot-view--compendium .loot-small-button:focus-visible,
+.loot-view--compendium .loot-row-actions button:focus-visible,
+.loot-view--compendium .loot-select:focus-visible,
+.loot-view--compendium .loot-check-input:focus-visible { outline: 2px solid var(--loot-gold-light); outline-offset: 3px; }
+
+
+.loot-view--compendium .loot-row-actions { white-space: nowrap; vertical-align: middle !important; }
+
+
+.loot-view--compendium .loot-row-actions button { min-width: 1.95rem; min-height: 1.95rem; padding: 0.2rem 0.4rem; margin: 0 0.1rem; font-size: 1rem; }
+
+
+.loot-view--compendium .loot-row-actions button:last-child { border-color: #8e453b; color: #f2bcb3; }
+
+
+.loot-view--compendium .loot-content label { display: block; margin-bottom: 0.43rem; color: #e8cb8a; font-size: 0.85rem; font-weight: 800; }
+
+
+.loot-view--compendium .loot-select,
+.loot-view--compendium .loot-check-input {
+    min-height: 2.6rem;
+    max-width: 100%;
+    padding: 0.55rem 0.74rem;
+    border: 1px solid #7a5035;
+    border-radius: 5px;
+    background: #251e19;
+    color: #f7eee4;
+    font: inherit;
+    color-scheme: dark;
+}
+
+
+.loot-view--compendium .loot-select { width: min(100%, 34rem); }
+
+
+.loot-view--compendium .loot-check-input { width: 8rem; font-variant-numeric: tabular-nums; }
+
+
+.loot-view--compendium .loot-conditional-section { padding: 1.05rem 1.2rem 1.25rem; border: 1px solid #63462d; border-left: 3px solid #af8c4e; border-radius: 5px; background: rgba(91,63,38,0.12); }
+
+
+.loot-view--compendium .loot-conditional-section .loot-section-heading { margin-bottom: 0.8rem; }
+
+
+
+/* The worksheet is the primary action surface and has a slightly richer frame. */
+
+
+.loot-view--compendium .loot-planner { padding: 1.25rem clamp(0.9rem, 2.5vw, 1.5rem) 1.45rem; border: 1px solid #6a4230; border-top: 3px solid #8e0d09; border-radius: 7px; background: linear-gradient(140deg, #2c211b, #1c1815 75%); }
+
+
+.loot-view--compendium .loot-plan-counter { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.42rem; margin: 0 0 0.45rem; color: #c6b7a7; font-size: 0.85rem; }
+
+
+.loot-view--compendium .loot-plan-counter strong { color: #f3d99b; font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+
+.loot-view--compendium .loot-plan-counter > span { color: #876a52; padding: 0 0.25rem; }
+
+
+.loot-view--compendium .loot-plan-footer { display: flex; gap: 0.7rem 1rem; flex-wrap: wrap; align-items: end; margin: 1rem 0; padding: 1.05rem; border: 1px solid #5a4435; border-radius: 5px; background: #241c18; }
+
+
+.loot-view--compendium .loot-plan-footer label { flex: 1 1 15rem; margin-bottom: 0.35rem; }
+
+
+.loot-view--compendium .loot-plan-footer .loot-small-button { min-height: 2.6rem; }
+
+
+.loot-view--compendium .loot-success,
+.loot-view--compendium .loot-failure { display: inline-block; padding: 0.16rem 0.46rem; border: 1px solid; border-radius: 4px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+
+
+.loot-view--compendium .loot-success { border-color: #507e5c; background: #213d2b; color: #bae5bc; }
+
+
+.loot-view--compendium .loot-failure { border-color: #914a41; background: #422521; color: #f5bdb0; }
+
+
+
+/* Reference notes feel like a chapter endnote, not another primary card. */
+
+
+.loot-view--compendium .loot-reference-note { padding: 1.15rem 1.4rem; border-left: 3px solid #886631; background: linear-gradient(90deg, rgba(95,70,37,0.16), transparent 75%); }
+
+
+.loot-view--compendium .loot-reference-note .loot-section-heading { border-bottom-color: #5e4631; }
+
+
+.loot-view--compendium .loot-reference-note p { color: #c8bdb1; font-size: 0.9rem; }
+
+
+.loot-view--compendium .loot-reference-note p:last-child { margin-bottom: 0; }
+
+
+.loot-view--compendium .loot-reference-note[role="status"] { padding: 1.1rem 1.3rem; border: 1px solid #6f482e; border-left: 3px solid #b99556; color: #f2dba2; }
+
+
+
+@media (max-width: 850px)  {
+
+    
+.loot-view--compendium .loot-reward-grid { grid-template-columns: 1fr; }
+
+    
+.loot-view--compendium .loot-hero-mark { flex-basis: 100px; width: 100px; height: 100px; }
+
+    
+.loot-view--compendium .loot-hero-mark span { font-size: 2.8rem; }
+
+    
+.loot-view--compendium .loot-procedure-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+
+
+}
+
+
+@media (max-width: 640px)  {
+
+    
+.loot-view--compendium .loot-content { gap: 1.55rem; padding: 0.2rem 0 2rem; }
+
+    
+.loot-view--compendium .loot-hero { padding: 1.15rem 0.4rem 1.45rem; }
+
+    
+.loot-view--compendium .loot-hero h2 { font-size: clamp(2rem, 8vw, 2.9rem); }
+
+    
+.loot-view--compendium .loot-hero-mark { display: none; }
+
+    
+.loot-view--compendium .loot-hero p { font-size: 0.94rem; }
+
+    
+.loot-view--compendium .loot-jump-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+
+    
+.loot-view--compendium .loot-jump-nav button { min-height: 2.75rem; padding: 0.55rem 0.45rem; font-size: 0.91rem; }
+
+    
+.loot-view--compendium .loot-card { padding-inline: 0.2rem; }
+
+    
+.loot-view--compendium .loot-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    
+.loot-view--compendium .loot-facts > div { padding: 0.67rem 0.74rem; }
+
+    
+.loot-view--compendium .loot-reward-card { padding: 0.9rem; }
+
+    
+.loot-view--compendium .loot-planner,
+.loot-view--compendium .loot-conditional-section,
+.loot-view--compendium .loot-reference-note { padding: 0.9rem; }
+
+    
+.loot-view--compendium .loot-data-table { min-width: 600px; font-size: 0.84rem; }
+
+    
+.loot-view--compendium .loot-random-table { min-width: 410px; }
+
+    
+.loot-view--compendium .loot-data-table thead th,
+.loot-view--compendium .loot-data-table tbody td { padding: 0.58rem 0.62rem; }
+
+
+}
+
+
+@media (prefers-reduced-motion: reduce)  {
+
+    
+.loot-view--compendium .loot-jump-nav button,
+.loot-view--compendium .loot-reward-card,
+.loot-view--compendium .loot-small-button,
+.loot-view--compendium .loot-row-actions button { transition: none; }
+
+
+}
+
+
+/* In-page controls; button semantics avoid Bestiary router navigation. */
+.loot-view--compendium .loot-jump-nav button { width: 100%; cursor: pointer; }
+.loot-view--compendium .loot-jump-nav button:active { transform: translateY(0); }
+.loot-view--compendium .loot-components-table { min-width: 460px; }
+.loot-view--ledger .loot-components-table { min-width: 460px; }
+
+
+/* Harvesting and Stat Block Unique Loot use the creature-type palette sourced
+   from Components/StatBlock.razor.css, which remains authoritative.
+   Both Loot layouts receive the same variables. */
+.loot-view--ledger,
+.loot-view--compendium {
+    --harvest-accent: #8f1010;
+    --harvest-accent-light: #ad1717;
+    --harvest-accent-dark: #560909;
+    --harvest-accent-rgb: 143, 16, 16;
+    --harvest-accent-ink: #ffffff;
+}
+.loot-view--ledger.rt-type-aberration,
+.loot-view--compendium.rt-type-aberration { --harvest-accent: #6f42c1; --harvest-accent-light: #865bd3; --harvest-accent-dark: #452776; --harvest-accent-rgb: 111, 66, 193; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-beast,
+.loot-view--compendium.rt-type-beast { --harvest-accent: #8b5a2b; --harvest-accent-light: #a86d36; --harvest-accent-dark: #563719; --harvest-accent-rgb: 139, 90, 43; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-celestial,
+.loot-view--compendium.rt-type-celestial { --harvest-accent: #e6e6e1; --harvest-accent-light: #ffffff; --harvest-accent-dark: #a6a7a2; --harvest-accent-rgb: 230, 230, 225; --harvest-accent-ink: #111111; }
+.loot-view--ledger.rt-type-construct,
+.loot-view--compendium.rt-type-construct { --harvest-accent: #d97706; --harvest-accent-light: #f59e0b; --harvest-accent-dark: #8d4a03; --harvest-accent-rgb: 217, 119, 6; --harvest-accent-ink: #111111; }
+.loot-view--ledger.rt-type-dragon,
+.loot-view--compendium.rt-type-dragon { --harvest-accent: #2457d6; --harvest-accent-light: #4f7cff; --harvest-accent-dark: #122c73; --harvest-accent-rgb: 36, 87, 214; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-elemental,
+.loot-view--compendium.rt-type-elemental { --harvest-accent: #315b78; --harvest-accent-light: #467a9f; --harvest-accent-dark: #1d3648; --harvest-accent-rgb: 49, 91, 120; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-fey,
+.loot-view--compendium.rt-type-fey { --harvest-accent: #8fce82; --harvest-accent-light: #aae49e; --harvest-accent-dark: #598550; --harvest-accent-rgb: 143, 206, 130; --harvest-accent-ink: #10200d; }
+.loot-view--ledger.rt-type-fiend,
+.loot-view--compendium.rt-type-fiend { --harvest-accent: #e53935; --harvest-accent-light: #ff5a5a; --harvest-accent-dark: #7f1010; --harvest-accent-rgb: 229, 57, 53; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-giant,
+.loot-view--compendium.rt-type-giant { --harvest-accent: #777777; --harvest-accent-light: #969696; --harvest-accent-dark: #494949; --harvest-accent-rgb: 119, 119, 119; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-humanoid,
+.loot-view--compendium.rt-type-humanoid { --harvest-accent: #d6b51f; --harvest-accent-light: #ebcf49; --harvest-accent-dark: #8c7614; --harvest-accent-rgb: 214, 181, 31; --harvest-accent-ink: #141414; }
+.loot-view--ledger.rt-type-monstrosity,
+.loot-view--compendium.rt-type-monstrosity { --harvest-accent: #8f1010; --harvest-accent-light: #ad1717; --harvest-accent-dark: #560909; --harvest-accent-rgb: 143, 16, 16; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-ooze,
+.loot-view--compendium.rt-type-ooze { --harvest-accent: #168d8d; --harvest-accent-light: #20aaaa; --harvest-accent-dark: #0b5656; --harvest-accent-rgb: 22, 141, 141; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-plant,
+.loot-view--compendium.rt-type-plant { --harvest-accent: #28613b; --harvest-accent-light: #397f50; --harvest-accent-dark: #173922; --harvest-accent-rgb: 40, 97, 59; --harvest-accent-ink: #ffffff; }
+.loot-view--ledger.rt-type-undead,
+.loot-view--compendium.rt-type-undead { --harvest-accent: #111111; --harvest-accent-light: #2c2c2c; --harvest-accent-dark: #3a3a3a; --harvest-accent-rgb: 17, 17, 17; --harvest-accent-ink: #ffffff; }
+
+/* Compendium harvesting area is a black stat-block panel with type accents. */
+.loot-view--compendium #loot-profile,
+.loot-view--compendium #loot-components,
+.loot-view--compendium #loot-plan,
+.loot-view--compendium .loot-conditional-section {
+    background: #050505;
+    border: 1px solid var(--harvest-accent-dark);
+    border-top: 3px solid var(--harvest-accent);
+    border-radius: 5px;
+    padding: clamp(0.9rem, 2vw, 1.45rem);
+}
+.loot-view--compendium #loot-profile .loot-section-heading,
+.loot-view--compendium #loot-components .loot-section-heading,
+.loot-view--compendium #loot-plan .loot-section-heading,
+.loot-view--compendium .loot-conditional-section .loot-section-heading {
+    border-bottom-color: var(--harvest-accent);
+}
+.loot-view--compendium #loot-profile .loot-section-kicker,
+.loot-view--compendium #loot-components .loot-section-kicker,
+.loot-view--compendium #loot-plan .loot-section-kicker { color: #e2b600; }
+.loot-view--compendium #loot-profile .loot-facts {
+    background: var(--harvest-accent-dark);
+    border-color: var(--harvest-accent-dark);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.loot-view--compendium #loot-profile .loot-facts > div { background: #050505; }
+.loot-view--compendium #loot-profile .loot-facts > div:nth-child(even) { background: #171313; }
+.loot-view--compendium #loot-profile .loot-facts strong { color: #f4d33d; }
+.loot-view--compendium #loot-profile .loot-procedure-item {
+    background: rgba(var(--harvest-accent-rgb), .12);
+    border-left-color: var(--harvest-accent);
+}
+.loot-view--compendium #loot-components .loot-table-scroll,
+.loot-view--compendium #loot-plan .loot-table-scroll,
+.loot-view--compendium .loot-conditional-section .loot-table-scroll {
+    background: #050505;
+    border-color: var(--harvest-accent-dark);
+    border-top-color: var(--harvest-accent);
+}
+.loot-view--compendium #loot-components .loot-data-table thead th,
+.loot-view--compendium #loot-plan .loot-data-table thead th,
+.loot-view--compendium .loot-conditional-section .loot-data-table thead th {
+    background: var(--harvest-accent);
+    color: var(--harvest-accent-ink);
+    border-bottom-color: var(--harvest-accent-dark);
+}
+.loot-view--compendium #loot-components .loot-data-table tbody tr,
+.loot-view--compendium #loot-plan .loot-data-table tbody tr { background: #050505; }
+.loot-view--compendium #loot-components .loot-data-table tbody tr:nth-child(even),
+.loot-view--compendium #loot-plan .loot-data-table tbody tr:nth-child(even) { background: #171313; }
+.loot-view--compendium #loot-components .loot-data-table tbody tr:hover,
+.loot-view--compendium #loot-plan .loot-data-table tbody tr:hover { background: rgba(var(--harvest-accent-rgb), .22); }
+.loot-view--compendium #loot-components .loot-data-table tbody td,
+.loot-view--compendium #loot-plan .loot-data-table tbody td { border-bottom-color: var(--harvest-accent-dark); }
+
+/* Switch between the source-style DC catalogue and the existing interactive planner list. */
+.loot-table-mode { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 .15rem; }
+.loot-table-mode > span { color: #d8c49b; font-weight: 750; font-size: .87rem; margin-right: .35rem; }
+.loot-table-mode button { border: 1px solid #78533a; border-radius: 5px; background: #281e18; color: #f3e5d0; cursor: pointer; padding: .46rem .8rem; font: inherit; font-weight: 700; font-size: .85rem; }
+.loot-table-mode button:hover { border-color: #f4d33d; }
+.loot-table-mode button.is-active { background: #765032; color: #fff3d8; border-color: #d8a740; }
+.loot-view--compendium #loot-components .loot-table-mode button.is-active { background: var(--harvest-accent); border-color: var(--harvest-accent-light); color: var(--harvest-accent-ink); }
+.loot-table-mode button:focus-visible { outline: 2px solid #f4d33d; outline-offset: 2px; }
+.loot-reference-table { min-width: 380px !important; }
+.loot-reference-table th:first-child, .loot-reference-table td:first-child { width: 9rem; text-align: center; white-space: nowrap; }
+.loot-reference-component { display: inline; line-height: 1.95; }
+.loot-reference-component:not(:last-child)::after { content: ", "; white-space: pre-wrap; }
+.loot-table-help { font-size: .83rem; }
+@media (max-width: 700px) { .loot-view--compendium #loot-profile .loot-facts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 450px) { .loot-view--compendium #loot-profile .loot-facts { grid-template-columns: 1fr; } }
+
+/* =============================================================
+   STAT-BLOCK VISUAL PARITY — COMPENDIUM HARVESTING
+   Match the .rt-statblock-header and .rt-ability components in
+   Components/StatBlock.razor.css while retaining creature themes.
+   Ledger appearance and harvesting logic remain untouched.
+   ============================================================= */
+
+/* Full-width, stat-block-style chapter headers within their cards. */
+.loot-view--compendium #loot-profile,
+.loot-view--compendium #loot-components {
+    --harvest-card-inset: clamp(0.9rem, 2vw, 1.45rem);
+    padding: var(--harvest-card-inset);
+}
+
+.loot-view--compendium #loot-profile > .loot-section-heading,
+.loot-view--compendium #loot-components > .loot-section-heading {
+    margin: calc(-1 * var(--harvest-card-inset))
+            calc(-1 * var(--harvest-card-inset))
+            1.2rem;
+    padding: 1.1rem 1.3rem 1rem;
+    border-bottom: 2px solid var(--harvest-accent-dark);
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg,
+                rgba(var(--harvest-accent-rgb), 0.40),
+                transparent 55%),
+                #050505;
+}
+
+.loot-view--compendium #loot-profile > .loot-section-heading h3,
+.loot-view--compendium #loot-components > .loot-section-heading h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-variant: small-caps;
+    font-weight: 900;
+    letter-spacing: 0.035em;
+    line-height: 1.1;
+}
+
+.loot-view--compendium #loot-profile > .loot-section-heading .loot-section-kicker,
+.loot-view--compendium #loot-components > .loot-section-heading .loot-section-kicker {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #f4d33d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.73rem;
+    font-weight: 850;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Six individual ability-card-style entries, not a single banded table. */
+.loot-view--compendium #loot-profile .loot-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    overflow: visible;
+    margin: 0.85rem 0 1.2rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.loot-view--compendium #loot-profile .loot-facts > div,
+.loot-view--compendium #loot-profile .loot-facts > div:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 7.25rem;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(var(--harvest-accent-rgb), 0.38);
+    border-radius: 2px;
+    background: #090707;
+    transition: border-color 120ms ease;
+}
+
+/* Mirrors .rt-ability-score span (STR / DEX / CON etc.). */
+.loot-view--compendium #loot-profile .loot-facts > div > span {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 3.2rem;
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    background: linear-gradient(180deg,
+                rgba(var(--harvest-accent-rgb), 0.28),
+                rgba(var(--harvest-accent-rgb), 0.14));
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+/* Mirrors the white check/save modifier values beneath ability headings. */
+.loot-view--compendium #loot-profile .loot-facts > div > strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    background: #090707;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.loot-view--compendium #loot-profile .loot-facts > div:hover {
+    border-color: var(--harvest-accent-light);
+}
+
+@media (max-width: 700px) {
+    .loot-view--compendium #loot-profile .loot-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .loot-view--compendium #loot-profile .loot-facts {
+        grid-template-columns: 1fr;
+    }
+    .loot-view--compendium #loot-profile > .loot-section-heading,
+    .loot-view--compendium #loot-components > .loot-section-heading {
+        padding: 0.95rem 1rem;
+    }
+    .loot-view--compendium #loot-profile > .loot-section-heading h3,
+    .loot-view--compendium #loot-components > .loot-section-heading h3 {
+        font-size: clamp(1.7rem, 8vw, 2.3rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loot-view--compendium #loot-profile .loot-facts > div {
+        transition: none;
+    }
+}
+
+/* Sidebar Index links target these sections in both appearances. */
+.loot-content #loot-overview,
+.loot-content #loot-unique,
+.loot-content #loot-profile,
+.loot-content #loot-components {
+    scroll-margin-top: 5.25rem;
+}
+
+/* The harvesting planner is an inline calculator subsection, not a new chapter. */
+.loot-view--compendium #loot-components .loot-inline-planner {
+    display: block;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border: 0;
+    border-top: 2px solid var(--harvest-accent);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.loot-view--compendium #loot-components .loot-inline-planner .loot-section-heading {
+    padding: 0 0 0.55rem;
+    margin: 0 0 0.9rem;
+    border: 0;
+    border-bottom: 1px solid var(--harvest-accent-dark);
+    border-radius: 0;
+    background: none;
+}
+.loot-view--compendium #loot-components .loot-inline-planner .loot-section-heading h3 {
+    color: #f7f3ed;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-variant: small-caps;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+.loot-view--ledger .loot-inline-planner {
+    margin: 1.25rem 0 0;
+    padding: 1.1rem 0 0;
+    border-top: 1px solid #82201d;
+}
+
+/* GM discretion is a procedure note, like Make the Checks / Observe the Time Limit. */
+.loot-view--compendium #loot-components .loot-gm-note {
+    margin: 1rem 0 0;
+    padding: 0.85rem 1.1rem;
+    border-left: 3px solid var(--harvest-accent);
+    background: rgba(var(--harvest-accent-rgb), 0.12);
+}
+.loot-view--compendium #loot-components .loot-gm-note > span {
+    color: #f0d291;
+}
+.loot-view--compendium #loot-components .loot-gm-note p { margin: 0.4rem 0; }
+.loot-view--ledger .loot-gm-note {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid #a87b3e;
+    background: linear-gradient(90deg, rgba(103,65,34,.19), transparent);
+}
+.loot-view--ledger .loot-gm-note > span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #f0d291;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.loot-view--ledger .loot-gm-note p { margin: 0.4rem 0; }
+
+/* Removing the introductory caption lets the hero align with class details. */
+.loot-view--compendium .loot-hero-meta { margin-top: 0.8rem; }
+
+
+/* Monster Field Guide header — an original, parchment-and-ink nod to
+   Monster Hunter World's illustrated Hunter's Notes. Compendium only. */
+.loot-view--compendium .loot-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.35rem, 2.9vw, 2.3rem) clamp(1.25rem, 3.1vw, 2.8rem) clamp(1.55rem, 3vw, 2.4rem);
+    border: 5px solid #30231b;
+    border-radius: 7px;
+    background:
+        radial-gradient(ellipse at 78% 20%, rgba(246, 226, 181, .56), transparent 55%),
+        radial-gradient(ellipse at 3% 102%, rgba(113, 70, 33, .23), transparent 45%),
+        repeating-linear-gradient(104deg, transparent 0 12px, rgba(82, 54, 32, .017) 12px 13px),
+        linear-gradient(126deg, #d8c39e 0%, #cbb28a 48%, #bca079 100%);
+    box-shadow: 0 0 0 1px #896742, 0 12px 28px rgba(0, 0, 0, .24), inset 0 0 35px rgba(86, 53, 29, .21);
+    color: #362820;
+}
+.loot-view--compendium .loot-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 8px;
+    border: 1px solid rgba(85, 52, 31, .48);
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 3px rgba(255, 244, 211, .10);
+    pointer-events: none;
+}
+/* Bookbinding accent: preserve the creature-specific type colour. */
+.loot-view--compendium .loot-hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    left: clamp(1.25rem, 3.1vw, 2.8rem);
+    width: 8.5rem;
+    height: 5px;
+    background: linear-gradient(90deg, var(--harvest-accent, #92231b) 0%, #8d392b 78%, transparent 100%);
+    box-shadow: none;
+    pointer-events: none;
+}
+.loot-view--compendium .loot-hero-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem 1rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid rgba(95, 64, 35, .41);
+    color: #684b30;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.loot-view--compendium .loot-hero-book-title {
+    font-size: clamp(.87rem, 1.18vw, 1rem);
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.loot-view--compendium .loot-hero-book-title span {
+    margin-right: .35rem;
+    color: #8c3b24;
+    font-size: 1.15em;
+}
+.loot-view--compendium .loot-hero-imprint {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .67rem;
+    font-weight: 750;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.loot-view--compendium .loot-hero-row {
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.3rem);
+    padding-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+.loot-view--compendium .loot-hero-copy { flex: 1 1 0; min-width: 0; }
+.loot-view--compendium .loot-hero h2 {
+    margin: 0;
+    color: #38271c;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: clamp(2.2rem, 4.2vw, 4.35rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.018em;
+    text-shadow: 0 1px 0 rgba(255, 246, 218, .36);
+}
+.loot-view--compendium .loot-hero-rule {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: 43rem;
+    margin: .8rem 0 .8rem;
+    color: #775137;
+    font-size: .86rem;
+    line-height: 1;
+}
+.loot-view--compendium .loot-hero-rule::before,
+.loot-view--compendium .loot-hero-rule::after {
+    content: "";
+    height: 1px;
+    background: linear-gradient(90deg, rgba(101, 65, 37, .8), rgba(101, 65, 37, .18));
+}
+.loot-view--compendium .loot-hero-rule::before { width: 3.2rem; }
+.loot-view--compendium .loot-hero-rule::after { flex: 1; }
+.loot-view--compendium .loot-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 0;
+    margin-top: 0;
+}
+.loot-view--compendium .loot-hero-meta > span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    max-width: 100%;
+    padding: 0 .9rem;
+    border: 0;
+    border-right: 1px solid rgba(90, 59, 34, .40);
+    border-radius: 0;
+    background: transparent;
+    color: #362820;
+    box-shadow: none;
+}
+.loot-view--compendium .loot-hero-meta > span:first-child { padding-left: 0; }
+.loot-view--compendium .loot-hero-meta > span:last-child { border-right: 0; }
+.loot-view--compendium .loot-hero-meta small {
+    color: #77543a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .63rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+.loot-view--compendium .loot-hero-meta strong {
+    color: #36271e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(.93rem, 1.2vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.38;
+    overflow-wrap: anywhere;
+}
+.loot-view--compendium .loot-hero-mark {
+    position: relative;
+    display: flex;
+    flex: 0 0 clamp(120px, 14vw, 164px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    width: clamp(120px, 14vw, 164px);
+    height: clamp(120px, 14vw, 164px);
+    border: 2px double rgba(94, 63, 38, .74);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(249, 232, 192, .52) 0%, rgba(145, 98, 56, .22) 74%, rgba(110, 64, 33, .20) 100%);
+    color: #795132;
+    box-shadow: inset 0 0 0 5px rgba(236, 210, 170, .42), inset 0 0 0 6px rgba(107, 74, 45, .45);
+    transform: rotate(-4deg);
+}
+.loot-view--compendium .loot-hero-mark::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px dotted rgba(103, 65, 38, .54);
+    border-radius: 50%;
+}
+.loot-view--compendium .loot-hero-mark .loot-hero-emblem {
+    font-family: Georgia, serif;
+    font-size: clamp(3.2rem, 5.7vw, 5.1rem);
+    font-weight: 400;
+    line-height: 1;
+    color: #78502f;
+    text-shadow: 0 1px 0 rgba(255, 240, 206, .50);
+}
+.loot-view--compendium .loot-hero-mark small {
+    color: #694a31;
+    font-size: .55rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+}
+@media (max-width: 850px) {
+    .loot-view--compendium .loot-hero-mark {
+        flex-basis: 115px;
+        width: 115px;
+        height: 115px;
+    }
+    .loot-view--compendium .loot-hero-mark .loot-hero-emblem { font-size: 3.1rem; }
+    .loot-view--compendium .loot-hero-meta > span { padding-inline: .65rem; }
+}
+@media (max-width: 640px) {
+    .loot-view--compendium .loot-hero {
+        padding: 1.25rem 1.05rem 1.4rem;
+    }
+    .loot-view--compendium .loot-hero::after { left: 1.05rem; }
+    .loot-view--compendium .loot-hero h2 { font-size: clamp(2rem, 8vw, 2.85rem); }
+    .loot-view--compendium .loot-hero-mark { display: none; }
+    .loot-view--compendium .loot-hero-topline { align-items: flex-start; }
+    .loot-view--compendium .loot-hero-imprint { font-size: .6rem; }
+    .loot-view--compendium .loot-hero-meta { gap: .6rem .75rem; }
+    .loot-view--compendium .loot-hero-meta > span {
+        padding: 0 .65rem 0 0;
+    }
+}
+
+/* Three artwork-forward unique-loot card appearances. This picker deliberately
+   lives inside the unique-loot chapter, separate from Ledger/Compendium. */
+.loot-view--ledger .loot-item-style-picker,
+.loot-view--compendium .loot-item-style-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
+    margin: .7rem 0 .85rem;
+    padding: .53rem .7rem;
+    border: 1px solid rgba(155, 112, 65, .52);
+    border-radius: 6px;
+    background: rgba(20, 16, 13, .55);
+}
+.loot-view--ledger .loot-item-style-picker > span,
+.loot-view--compendium .loot-item-style-picker > span {
+    font: 800 .73rem/1.3 system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #e1c48b;
+}
+.loot-view--ledger .loot-item-style-tabs,
+.loot-view--compendium .loot-item-style-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+}
+.loot-view--ledger .loot-item-style-tabs button,
+.loot-view--compendium .loot-item-style-tabs button {
+    min-height: 2.15rem;
+    padding: .4rem .72rem;
+    border: 1px solid #66503f;
+    border-radius: 4px;
+    color: #e9d9c6;
+    background: #241c18;
+    font: 750 .76rem/1.3 system-ui, sans-serif;
+    cursor: pointer;
+}
+.loot-view--ledger .loot-item-style-tabs button:hover,
+.loot-view--compendium .loot-item-style-tabs button:hover {
+    border-color: #d4b477;
+    color: #fff5dc;
+}
+.loot-view--ledger .loot-item-style-tabs button.is-active,
+.loot-view--compendium .loot-item-style-tabs button.is-active {
+    background: #9a6a36;
+    border-color: #e2bb72;
+    color: #fffaf0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+}
+.loot-view--ledger .loot-item-style-tabs button:focus-visible,
+.loot-view--compendium .loot-item-style-tabs button:focus-visible {
+    outline: 3px solid #ffd64d;
+    outline-offset: 2px;
+}
+.loot-view--ledger .loot-reward-grid,
+.loot-view--compendium .loot-reward-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+    align-items: start;
+    gap: .85rem;
+    margin: .6rem 0 1.15rem;
+}
+@media (max-width: 650px) {
+    .loot-view--ledger .loot-item-style-picker,
+    .loot-view--compendium .loot-item-style-picker { padding: .5rem; }
+    .loot-view--ledger .loot-item-style-tabs,
+    .loot-view--compendium .loot-item-style-tabs { width: 100%; }
+    .loot-view--ledger .loot-item-style-tabs button,
+    .loot-view--compendium .loot-item-style-tabs button { flex: 1; }
+}
+
+
+/* Unique Loot chapter now shares the active reward-card style.
+   Scope every rule to this one section: harvesting panels are unaffected. */
+.loot-view--ledger .loot-card.loot-unique-card,
+.loot-view--compendium .loot-card.loot-unique-card {
+    --unique-accent: #d2a858;
+    --unique-border: #886341;
+    --unique-ink: #f7eee1;
+    --unique-subtle: #c9bbad;
+    border: 1px solid var(--unique-border);
+    border-top: 4px solid var(--unique-accent);
+    border-radius: 8px;
+    padding: clamp(.95rem, 1.8vw, 1.4rem);
+    background: #211b17;
+    color: var(--unique-ink);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .23);
+    transition: border-color .18s ease, background-color .18s ease;
+}
+/* The field guide option is warm and parchment-like, as is its item-card counterpart. */
+.loot-view--ledger .loot-card.loot-unique-card--fieldguide,
+.loot-view--compendium .loot-card.loot-unique-card--fieldguide {
+    --unique-accent: #9b6b38;
+    --unique-border: #856545;
+    --unique-ink: #39291e;
+    --unique-subtle: #65503a;
+    background: linear-gradient(128deg, #f1dfbe, #d7bc91 67%, #c7a577);
+    box-shadow: inset 0 0 0 4px rgba(251, 240, 211, .5), 0 12px 24px rgba(0,0,0,.27);
+}
+/* Hybrid mirrors the warm notebook heading and dark mechanical card body. */
+.loot-view--ledger .loot-card.loot-unique-card--hybrid,
+.loot-view--compendium .loot-card.loot-unique-card--hybrid {
+    --unique-accent: #d6aa57;
+    --unique-border: #7e5030;
+    --unique-ink: #f6eee3;
+    --unique-subtle: #d3c2b1;
+    background: linear-gradient(180deg, #35271e 0, #15100f 8rem, #100d0c 100%);
+}
+/* Unified title: one "Unique loot" heading across both views. */
+.loot-view--ledger .loot-unique-card > h3,
+.loot-view--compendium .loot-unique-card > .loot-section-heading h3 {
+    display: block;
+    margin: 0;
+    padding: .15rem 0 .6rem;
+    border: 0;
+    color: var(--unique-ink);
+    font: 700 clamp(1.6rem, 2.6vw, 2.45rem)/1.15 Georgia, "Times New Roman", serif;
+}
+.loot-view--compendium .loot-unique-card > .loot-section-heading {
+    margin: 0 0 .7rem;
+    padding: 0;
+    border: 0;
+}
+.loot-view--ledger .loot-unique-card > h3,
+.loot-view--compendium .loot-unique-card > .loot-section-heading {
+    border-bottom: 1px solid var(--unique-border);
+    margin-bottom: .75rem;
+}
+.loot-view--ledger .loot-unique-card .loot-unique-section > h4,
+.loot-view--compendium .loot-unique-card .loot-unique-section > h4 {
+    color: var(--unique-ink);
+}
+.loot-view--ledger .loot-unique-card .loot-preserve-lines,
+.loot-view--compendium .loot-unique-card .loot-preserve-lines {
+    color: var(--unique-subtle);
+    margin: .2rem 0 .75rem;
+}
+/* Place the style selector in the same visual language as the chosen chapter. */
+.loot-view--ledger .loot-unique-card .loot-item-style-picker,
+.loot-view--compendium .loot-unique-card .loot-item-style-picker {
+    border-color: var(--unique-border);
+    background: rgba(0,0,0,.10);
+    margin: .6rem 0 .85rem;
+}
+.loot-view--ledger .loot-unique-card .loot-item-style-picker > span,
+.loot-view--compendium .loot-unique-card .loot-item-style-picker > span {
+    color: var(--unique-ink);
+}
+.loot-view--ledger .loot-unique-card--fieldguide .loot-item-style-tabs button,
+.loot-view--compendium .loot-unique-card--fieldguide .loot-item-style-tabs button {
+    background: #e6cc9e;
+    border-color: #a58a62;
+    color: #39291e;
+}
+.loot-view--ledger .loot-unique-card--fieldguide .loot-item-style-tabs button.is-active,
+.loot-view--compendium .loot-unique-card--fieldguide .loot-item-style-tabs button.is-active {
+    background: #875b31;
+    border-color: #68411f;
+    color: #fff5df;
+}
+@media (max-width: 650px) {
+    .loot-view--ledger .loot-card.loot-unique-card,
+    .loot-view--compendium .loot-card.loot-unique-card { padding: .9rem .75rem; }
+}
+
+/* ================================================================
+   STAT BLOCK UNIQUE LOOT — FOLLOW THE MONSTER, NEVER THE REVERSE
+
+   The --harvest-accent* variables above reproduce the canonical palette
+   from Components/StatBlock.razor.css. CreatureThemeClass in
+   MonsterLoot.razor uses the SAME type-matching order as StatBlock.razor.
+   That stat block component and its stylesheet are NOT modified.
+
+   No creature-type colours are defined in this section. The inherited
+   palette controls both the chapter and every nested reward card.
+   ================================================================ */
+.loot-view--ledger .loot-card.loot-unique-card--statblock,
+.loot-view--compendium .loot-card.loot-unique-card--statblock {
+    --unique-accent: var(--harvest-accent-light);
+    --unique-border: var(--harvest-accent-dark);
+    --unique-ink: #f3eee8;
+    --unique-subtle: #b9b0a9;
+    background: #000;
+    border: 2px solid var(--harvest-accent-dark);
+    border-top: 4px solid var(--harvest-accent-light);
+    color: #f3eee8;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+}
+
+/* Same accent-tinted header treatment as .rt-statblock-header. */
+.loot-view--ledger .loot-unique-card--statblock > h3,
+.loot-view--compendium .loot-unique-card--statblock > .loot-section-heading {
+    padding-top: .7rem;
+    padding-bottom: .75rem;
+    border-bottom: 2px solid var(--harvest-accent-dark);
+    background: linear-gradient(90deg,
+        rgba(var(--harvest-accent-rgb), .40), transparent 55%), #050505;
+}
+.loot-view--ledger .loot-unique-card--statblock .loot-item-style-picker,
+.loot-view--compendium .loot-unique-card--statblock .loot-item-style-picker {
+    border-color: var(--harvest-accent-dark);
+    background: #050505;
+}
+.loot-view--ledger .loot-unique-card--statblock .loot-item-style-tabs button,
+.loot-view--compendium .loot-unique-card--statblock .loot-item-style-tabs button {
+    border-color: var(--harvest-accent-dark);
+    background: #171313;
+    color: #f3eee8;
+}
+.loot-view--ledger .loot-unique-card--statblock .loot-item-style-tabs button:hover,
+.loot-view--compendium .loot-unique-card--statblock .loot-item-style-tabs button:hover {
+    border-color: var(--harvest-accent-light);
+}
+.loot-view--ledger .loot-unique-card--statblock .loot-item-style-tabs button.is-active,
+.loot-view--compendium .loot-unique-card--statblock .loot-item-style-tabs button.is-active {
+    border-color: var(--harvest-accent-dark);
+    background: var(--harvest-accent);
+    color: var(--harvest-accent-ink);
+}
+.loot-view--ledger .loot-unique-card--statblock .loot-item-style-tabs button:focus-visible,
+.loot-view--compendium .loot-unique-card--statblock .loot-item-style-tabs button:focus-visible {
+    outline: 3px solid var(--harvest-accent-light);
+    outline-offset: 2px;
+}

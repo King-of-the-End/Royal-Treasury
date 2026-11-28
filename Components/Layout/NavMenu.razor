@@ -60,14 +60,15 @@
         }
     </div>
 
-    @if (IsClassDetailsPage)
+    @if (IsClassDetailsPage || IsMonsterLootPage)
     {
         <div class="side-section">
             <div class="side-heading">Index</div>
 
-            @foreach (var item in ClassIndexItems)
+            @foreach (var item in IsMonsterLootPage ? MonsterLootIndexItems : ClassIndexItems)
             {
                 <a class="side-link index-link"
+                   style="@(IsMonsterLootPage && item.Label == "Unique loot" ? "display:none" : null)"
                    href="@item.Href"
                    @onclick="CollapseMobileNav">
                     @item.Label
@@ -194,6 +195,11 @@
             if (IsClassesPage)
                 return "Classes";
 
+            if (IsMonsterLootPage)
+                return !string.IsNullOrWhiteSpace(activeIndexLabel)
+                    ? $"Monster · {activeIndexLabel}"
+                    : "Monster · Loot";
+
             var currentReference = GetTopLevelReferenceItem();
             if (currentReference is not null)
                 return currentReference.Label;
@@ -245,10 +251,10 @@
             await navModule.InvokeVoidAsync(
                 "disposeSectionTracking");
 
-            if (IsClassDetailsPage)
+            if (IsClassDetailsPage || IsMonsterLootPage)
             {
                 var trackerItems =
-                    ClassIndexItems
+                    (IsMonsterLootPage ? MonsterLootIndexItems : ClassIndexItems)
                         .Select(item =>
                         {
                             var hashIndex =
@@ -301,6 +307,28 @@
 
     private bool IsClassDetailsPage =>
         currentPath.StartsWith("/classes/", StringComparison.OrdinalIgnoreCase);
+
+    // The Monster page exposes its three main tabs using ?tab=lore|monster|loot.
+    // Only the Loot tab needs its own sidebar section index.
+    private bool IsMonsterLootPage =>
+        currentPath.StartsWith("/bestiary/", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ReadQueryValue("tab"), "loot", StringComparison.OrdinalIgnoreCase);
+
+    private IReadOnlyList<NavItem> MonsterLootIndexItems
+    {
+        get
+        {
+            // Keep returnUrl and other query parameters when jumping to anchors.
+            var prefix = currentPath + currentQuery;
+            return new List<NavItem>
+            {
+                new("Overview", $"{prefix}#loot-overview"),
+                new("Unique loot", $"{prefix}#loot-unique"),
+                new("Harvest profile", $"{prefix}#loot-profile"),
+                new("Potential components", $"{prefix}#loot-components")
+            };
+        }
+    }
 
     private string? CurrentClassSlug
     {

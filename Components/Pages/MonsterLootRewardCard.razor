@@ -1,0 +1,391 @@
+@using Website_of_Everything.Models
+@using System.Text
+@using System.Text.RegularExpressions
+
+<article class="rti-card @CardStyleClass">
+    <header class="rti-head">
+        <div class="rti-heading">
+            <span class="rti-eyebrow">@ItemCategory</span>
+            <h5>@Item.Name</h5>
+        </div>
+        @if (CanAdd && int.TryParse(Item.Dc, out var componentDc) && componentDc > 0)
+        {
+            <button class="rti-add" type="button" @onclick="() => OnAdd.InvokeAsync()">Add to plan</button>
+        }
+    </header>
+
+    <div class="rti-content">
+        @if (!string.IsNullOrWhiteSpace(imageUrl))
+        {
+            <figure class="rti-artwork">
+                <a href="@imageUrl" target="_blank" rel="noopener noreferrer" title="Open full-size artwork">
+                    <img src="@imageUrl" alt="@($"{Item.Name} artwork")" loading="lazy" decoding="async" />
+                </a>
+                <figcaption><a href="@imageUrl" target="_blank" rel="noopener noreferrer">View full artwork</a></figcaption>
+            </figure>
+        }
+
+        @if (facts.Count > 0)
+        {
+            <dl class="rti-facts">
+                @foreach (var fact in facts)
+                {
+                    <div><dt>@fact.Label</dt><dd>@fact.Value</dd></div>
+                }
+            </dl>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(introduction))
+        {
+            <p class="rti-intro">@introduction</p>
+        }
+
+        @if (nativeChapters.Count > 0)
+        {
+            <section class="rti-native-abilities" aria-label="Unique item abilities">
+                @foreach (var chapter in nativeChapters)
+                {
+                    <div class="rti-native-ability" @key="chapter.Heading">
+                        <h6>@chapter.Heading</h6>
+                        <div class="rti-native-body">@chapter.Body</div>
+                    </div>
+                }
+            </section>
+        }
+
+        @if (generalChapters.Count > 0)
+        {
+            <details class="rti-general" @key="Item.Name">
+                <summary>
+                    <span class="rti-general-mark" aria-hidden="true">✦</span>
+                    <span class="rti-general-title">@GeneralPropertiesTitle</span>
+                    <span class="rti-general-count">@generalChapters.Count rules</span>
+                    <span class="rti-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="rti-general-content">
+                    @foreach (var chapter in generalChapters)
+                    {
+                        <details class="rti-chapter" @key="chapter.Heading">
+                            <summary>
+                                <span>@chapter.Heading</span>
+                                <span class="rti-chevron" aria-hidden="true"></span>
+                            </summary>
+                            <div class="rti-chapter-text">@chapter.Body</div>
+                            @if (chapter.Heading == "SUMMONING A COSMOGONY" && conjureDc.HasValue)
+                            {
+                                <div class="rti-dc-reference" aria-label="Conjuring saving throw and exhaustion thresholds">
+                                    <div class="rti-dc-reference-head">
+                                        <strong>Charisma saving throw</strong>
+                                        <span>DC @conjureDc.Value</span>
+                                    </div>
+                                    <div class="rti-dc-stages">
+                                        <div class="rti-dc-stage rti-dc-stage--success">
+                                            <span>@conjureDc.Value or higher</span>
+                                            <strong>No exhaustion</strong>
+                                        </div>
+                                        @foreach (var stage in exhaustionStages)
+                                        {
+                                            <div class="rti-dc-stage">
+                                                <span>@stage.Roll</span>
+                                                <strong>@stage.Level @(stage.Level == 1 ? "level" : "levels")</strong>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </details>
+                    }
+                </div>
+            </details>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Item.Quantity) || !string.IsNullOrWhiteSpace(Item.Dc))
+        {
+            <footer class="rti-footer">
+                @if (!string.IsNullOrWhiteSpace(Item.Quantity))
+                {
+                    <span>Quantity <strong>@Item.Quantity</strong></span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Item.Dc))
+                {
+                    <span>Harvest DC <strong>@Item.Dc</strong></span>
+                }
+            </footer>
+        }
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public MonsterLootItem Item { get; set; } = new();
+    [Parameter] public string Style { get; set; } = "Hybrid";
+    [Parameter] public bool CanAdd { get; set; }
+    [Parameter] public EventCallback OnAdd { get; set; }
+
+    private sealed record ItemFact(string Label, string Value);
+    private sealed record ItemChapter(string Heading, string Body);
+    private sealed record ExhaustionStage(string Roll, int Level);
+
+    private readonly List<ItemFact> facts = new();
+    private readonly List<ItemChapter> nativeChapters = new();
+    private readonly List<ItemChapter> generalChapters = new();
+    private readonly List<ExhaustionStage> exhaustionStages = new();
+    private string introduction = string.Empty;
+    private string imageUrl = string.Empty;
+    private int? conjureDc;
+
+    private string CardStyleClass => Style switch
+    {
+        "FieldGuide" => "rti-card--field-guide",
+        "StatBlock" => "rti-card--stat-block",
+        _ => "rti-card--hybrid"
+    };
+
+    private string ItemCategory => Item.Name.Contains("Sepherite", StringComparison.OrdinalIgnoreCase)
+        ? "Eidolic Sepherite"
+        : Item.Name.Contains("Armament", StringComparison.OrdinalIgnoreCase)
+            ? "Eidolic Armament"
+            : "Unique reward";
+
+    private string GeneralPropertiesTitle => Item.Name.Contains("Sepherite", StringComparison.OrdinalIgnoreCase)
+        ? "General Sepherite Properties"
+        : Item.Name.Contains("Armament", StringComparison.OrdinalIgnoreCase)
+            ? "General Eidolic Armament Properties"
+            : "General Item Properties";
+
+    protected override void OnParametersSet()
+    {
+        facts.Clear();
+        nativeChapters.Clear();
+        generalChapters.Clear();
+        exhaustionStages.Clear();
+        conjureDc = null;
+
+        var intro = new StringBuilder();
+        var chapterText = new StringBuilder();
+        string? heading = null;
+        var collectingFacts = true;
+        imageUrl = HttpsUrl(Item.ImageUrl);
+
+        void AddChapter()
+        {
+            if (heading is not null)
+            {
+                // Only the appropriate DC stages are displayed in Summoning a Cosmogony.
+                // The all-types source table is deliberately not rendered on an item card.
+                if (heading != "COSMOGONY SUMMONING DC REFERENCE")
+                {
+                    var chapter = new ItemChapter(heading, chapterText.ToString().Trim());
+                    if (IsUniversalRule(heading)) generalChapters.Add(chapter);
+                    else nativeChapters.Add(chapter);
+                }
+            }
+            chapterText.Clear();
+        }
+
+        foreach (var sourceLine in (Item.Description ?? string.Empty)
+            .Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
+        {
+            var line = sourceLine.Trim();
+            if (line.StartsWith("Reference image:", StringComparison.OrdinalIgnoreCase))
+            {
+                if (imageUrl.Length == 0) imageUrl = HttpsUrl(line["Reference image:".Length..].Trim());
+                continue;
+            }
+            if (IsHeading(line))
+            {
+                AddChapter();
+                heading = line;
+                collectingFacts = false;
+                continue;
+            }
+            // Printed source text gives an ability name and its first sentence on
+            // the same line, e.g. "Freezing Aura. When you hit ...".  Parse that
+            // presentation without modifying the underlying source transcription.
+            if (heading is null || !IsUniversalRule(heading))
+            {
+                if (TryGetInlineAbility(line, out var abilityName, out var abilityText))
+                {
+                    AddChapter();
+                    heading = abilityName;
+                    chapterText.AppendLine(abilityText);
+                    collectingFacts = false;
+                    continue;
+                }
+            }
+            if (heading is null)
+            {
+                if (collectingFacts && TryGetFact(line, out var label, out var value))
+                {
+                    AddFact(label, value);
+                    continue;
+                }
+                if (line.Length != 0) collectingFacts = false;
+                intro.AppendLine(sourceLine);
+            }
+            else chapterText.AppendLine(sourceLine);
+        }
+        AddChapter();
+        introduction = intro.ToString().Trim();
+        PopulateConjureStages();
+    }
+
+    private void PopulateConjureStages()
+    {
+        // The item itself tells us its saving throw and five threshold stages.
+        // Never print the universal table for other Cosmogony types here.
+        var value = facts.FirstOrDefault(f => f.Label == "Conjure DC")?.Value;
+        if (string.IsNullOrWhiteSpace(value)) return;
+        var match = Regex.Match(value, @"^\s*(\d+)\s*\(\s*([^)]*)\)");
+        if (!match.Success || !int.TryParse(match.Groups[1].Value, out var dc)) return;
+        var thresholds = new List<int>();
+        foreach (var part in match.Groups[2].Value.Split(','))
+        {
+            if (!int.TryParse(part.Trim(), out var threshold)) return;
+            thresholds.Add(threshold);
+        }
+        if (thresholds.Count == 0 || thresholds[0] >= dc) return;
+        for (var i = 1; i < thresholds.Count; i++)
+            if (thresholds[i] >= thresholds[i - 1]) return;
+
+        conjureDc = dc;
+        var firstLow = thresholds[0] + 1;
+        if (firstLow <= dc - 1)
+            exhaustionStages.Add(new ExhaustionStage(RollRange(firstLow, dc - 1), 1));
+        for (var i = 0; i < thresholds.Count - 1; i++)
+            exhaustionStages.Add(new ExhaustionStage(RollRange(thresholds[i + 1] + 1, thresholds[i]), i + 2));
+        exhaustionStages.Add(new ExhaustionStage($"{thresholds[^1]} or lower", thresholds.Count + 1));
+    }
+
+    private static string RollRange(int lower, int upper) => lower == upper
+        ? lower.ToString() : $"{lower}–{upper}";
+
+    // Both the original source form and the local fixer's normalised form
+    // produce the same compact, properly labelled fact blocks.
+    private void AddFact(string label, string value)
+    {
+        var original = Regex.Match(label,
+            @"^Cosmogony Damage\s*\(\s*(Resist(?:ance)?|Immun(?:ity|e))\s*\)$",
+            RegexOptions.IgnoreCase);
+        if (!original.Success)
+        {
+            facts.Add(new ItemFact(label, value));
+            return;
+        }
+
+        var kind = original.Groups[1].Value.StartsWith("Resist", StringComparison.OrdinalIgnoreCase)
+            ? "Resistance" : "Immunity";
+        // A die expression means that this is ALSO extra damage; some armaments
+        // say only "Acid", which denotes immunity/resistance, not a damage roll.
+        var roll = Regex.Match(value.Trim(), @"^(?:\d+)?d\d+(?:\s*[+-]\s*\d+)?(?:\s+(.*))?$",
+            RegexOptions.IgnoreCase);
+        if (roll.Success)
+        {
+            facts.Add(new ItemFact("Cosmogony Damage", value));
+            var damageType = roll.Groups[1].Value.Trim();
+            if (damageType.Length > 0)
+                facts.Add(new ItemFact("Cosmogony Damage " + kind, CapitalizeDamageType(damageType)));
+        }
+        else if (!string.IsNullOrWhiteSpace(value))
+        {
+            facts.Add(new ItemFact("Cosmogony Damage " + kind, CapitalizeDamageType(value)));
+        }
+    }
+
+    private static string CapitalizeDamageType(string value)
+    {
+        var trimmed = value.Trim();
+        return trimmed.Length == 0 ? trimmed : char.ToUpperInvariant(trimmed[0]) + trimmed[1..];
+    }
+
+    private static bool TryGetFact(string line, out string label, out string value)
+    {
+        label = string.Empty;
+        value = string.Empty;
+        var valid = new[]
+        {
+            "Gemstone", "Conjure Range", "Conjure DC", "Hit Dice", "Type",
+            "Cosmogony Damage", "Cosmogony Damage Resistance", "Cosmogony Damage Immunity",
+            "Enhancement Bonus", "Favorable Actions", "Unfavorable Actions"
+        };
+        // Handle bracketed source labels FIRST. Otherwise the generic
+        // "Cosmogony Damage" prefix would accidentally absorb "(Resist)".
+        var legacy = Regex.Match(line,
+            @"^(Type|Cosmogony Damage)\s*\(([^)]+)\)\s*:?\s+(.+)$",
+            RegexOptions.IgnoreCase);
+        if (legacy.Success)
+        {
+            label = $"{legacy.Groups[1].Value} ({legacy.Groups[2].Value})";
+            value = legacy.Groups[3].Value.Trim();
+            return true;
+        }
+
+        // Modern JSON files may have colon-separated facts. Original guide
+        // transcriptions have space-separated facts. Match the recognised field
+        // name as a complete prefix, never a guess based on word count.
+        foreach (var field in valid.OrderByDescending(field => field.Length))
+        {
+            if (!line.StartsWith(field, StringComparison.OrdinalIgnoreCase)) continue;
+            var remainder = line[field.Length..];
+            if (remainder.Length == 0 || (remainder[0] != ':' && !char.IsWhiteSpace(remainder[0]))) continue;
+            remainder = remainder.TrimStart().TrimStart(':').Trim();
+            if (remainder.Length == 0) continue;
+            label = field;
+            value = remainder;
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryGetInlineAbility(string line, out string heading, out string body)
+    {
+        heading = string.Empty;
+        body = string.Empty;
+        // Native abilities are title-cased and end in a full stop before their
+        // description. Only a paragraph-opening line may start a new ability.
+        // This recognises original source capitalization and accented names.
+        var match = Regex.Match(line,
+            @"^([\p{Lu}][\p{L}\p{M}’'\-]*(?:\s+(?:[\p{Lu}][\p{L}\p{M}’'\-]*|of|the|a|an)){0,5})\.\s+(.+)$");
+        if (!match.Success) return false;
+        var candidate = match.Groups[1].Value;
+        // Ordinary paragraphs such as "This magical ..." or "You can ..."
+        // must not become ability sections.
+        if (candidate.StartsWith("This ", StringComparison.Ordinal) ||
+            candidate.StartsWith("When ", StringComparison.Ordinal) ||
+            candidate.StartsWith("You ", StringComparison.Ordinal) ||
+            candidate.StartsWith("While ", StringComparison.Ordinal)) return false;
+        heading = candidate + "."; // Keep the original printed punctuation.
+        body = match.Groups[2].Value;
+        return true;
+    }
+
+    private static bool IsHeading(string line)
+    {
+        if (line.Length < 3 || line.Length > 75 || line.Contains("://")) return false;
+        var hasLetter = false;
+        foreach (var character in line)
+        {
+            if (!char.IsLetter(character)) continue;
+            hasLetter = true;
+            if (!char.IsUpper(character)) return false;
+        }
+        return hasLetter;
+    }
+
+    private static bool IsUniversalRule(string heading) => heading is
+        "CHANNELING POWER" or "COMBINED POWER" or "COSMOGONY SUMMONING" or
+        "SUMMONING A COSMOGONY" or "COSMOGONY SUMMONING DC REFERENCE" or
+        "HIT DICE TRANSFERENCE" or "DEATH DURING CONJURING" or
+        "ADDITIONAL SUMMONING CONSIDERATIONS (GM DISCRETION)" or
+        "ATTUNEMENT & BONDING" or "DEGRADING EIDOLIC ARMAMENTS" or
+        "REDUCED TO 0 HIT POINTS" or "BREAKAGE THRESHOLD ADJUSTMENTS" or
+        "DEATH" or "THE ARMAMENT BREAKS";
+
+    private static string HttpsUrl(string? source)
+    {
+        if (string.IsNullOrWhiteSpace(source)) return string.Empty;
+        var trimmed = source.Trim();
+        return Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps
+            ? trimmed : string.Empty;
+    }
+}

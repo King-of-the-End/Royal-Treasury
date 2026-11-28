@@ -1378,6 +1378,9 @@ public sealed class MonsterService
                 return;
             }
 
+            // Honor explicit mythic JSON tags; infer missing tags from the
+            // awakening trait so current monster files need no destructive rewrite.
+            MythicChallengeResolver.ApplyIfMissing(monster);
 
             // =================================
             // TITLE FALLBACK
@@ -1667,6 +1670,15 @@ public sealed class MonsterService
 
 
             // =================================
+            // UNIQUE LOOT (SHEET + STAT-BLOCK VARIANT)
+            // =================================
+
+            monster.LootSections ??= new List<MonsterLootSection>();
+            MonsterLootParser.AddDistinct(monster.LootSections, metadata.LootSections);
+            MonsterLootParser.AddDistinct(monster.LootSections, MonsterLootParser.Parse(element));
+
+
+            // =================================
             // OUTER GROUP / SOURCE
             //
             // These values live outside the
@@ -1785,6 +1797,10 @@ public sealed class MonsterService
                 element);
 
 
+        var lootSections =
+            MonsterLootParser.Parse(element);
+
+
         var groups =
             DistinctValues(
                 ReadStringOrArrayProperty(
@@ -1821,6 +1837,7 @@ public sealed class MonsterService
                 refinement,
                 barding,
                 loreTables,
+                lootSections,
                 groups,
                 sources);
     }
@@ -1927,6 +1944,11 @@ public sealed class MonsterService
                 local.LoreTables);
 
 
+        var lootSections = new List<MonsterLootSection>();
+        MonsterLootParser.AddDistinct(lootSections, inherited.LootSections);
+        MonsterLootParser.AddDistinct(lootSections, local.LootSections);
+
+
         var groups =
             DistinctValues(
                 inherited.Groups
@@ -1955,6 +1977,7 @@ public sealed class MonsterService
                 refinement,
                 barding,
                 loreTables,
+                lootSections,
                 groups,
                 sources);
     }
@@ -3257,6 +3280,7 @@ public sealed class MonsterService
         MonsterRefinementData? Refinement,
         MonsterGroupLoreTable? Barding,
         IReadOnlyList<MonsterLoreTableData> LoreTables,
+        IReadOnlyList<MonsterLootSection> LootSections,
         IReadOnlyList<string> Groups,
         IReadOnlyList<string> Sources)
     {
@@ -3274,6 +3298,7 @@ public sealed class MonsterService
                 null,
                 null,
                 Array.Empty<MonsterLoreTableData>(),
+                Array.Empty<MonsterLootSection>(),
                 Array.Empty<string>(),
                 Array.Empty<string>());
     }

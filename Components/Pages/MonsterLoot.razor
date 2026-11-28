@@ -1,0 +1,846 @@
+@using Website_of_Everything.Models
+@using Website_of_Everything.Services
+@using System.Globalization
+@using System.Text.Json
+@inject HarvestingService HarvestingRules
+@inject NavigationManager Navigation
+
+@if (catalog is null)
+{
+    <div class="loot-reference-note loot-loading-note" role="status">
+        @(loadError ?? "Loading harvesting rules...")
+    </div>
+}
+else
+{
+    <div class="loot-appearance" role="group" aria-label="Loot display style">
+        <span class="loot-appearance-label">Loot appearance</span>
+        <div class="loot-appearance-options">
+            <button type="button"
+                    class="@(lootAppearance == LootAppearance.Ledger ? "is-active" : "")"
+                    aria-pressed="@(lootAppearance == LootAppearance.Ledger)"
+                    @onclick="() => SetAppearance(LootAppearance.Ledger)">Ledger</button>
+            <button type="button"
+                    class="@(lootAppearance == LootAppearance.Compendium ? "is-active" : "")"
+                    aria-pressed="@(lootAppearance == LootAppearance.Compendium)"
+                    @onclick="() => SetAppearance(LootAppearance.Compendium)">Compendium</button>
+        </div>
+    </div>
+    @if (lootAppearance == LootAppearance.Ledger)
+    {
+        <div class="loot-view--ledger @CreatureThemeClass">
+    <div class="loot-content">
+        <header class="loot-heading" id="loot-overview">
+            <h2>@Data.Title</h2>
+        </header>
+
+        @if (HasUniqueLoot)
+        {
+        <section class="loot-card loot-unique-card loot-unique-card--@(itemCardStyle.ToString().ToLowerInvariant())" id="loot-unique">
+            <h3>Unique loot</h3>
+            @foreach (var loot in Data.LootSections)
+                {
+                    <div class="loot-unique-section">
+                        @if (!string.IsNullOrWhiteSpace(loot.Title) &&
+                             !string.Equals(loot.Title.Trim(), "Unique loot", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <h4>@loot.Title</h4>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(loot.Description))
+                        {
+                            <p class="loot-preserve-lines">@loot.Description</p>
+                        }
+                        @if (loot.Items.Count != 0)
+                        {
+                            <div class="loot-item-style-picker" role="group" aria-label="Unique loot card design">
+                                <span>Card design</span>
+                                <div class="loot-item-style-tabs">
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.FieldGuide ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.FieldGuide)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.FieldGuide">Field Guide</button>
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.StatBlock ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.StatBlock)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.StatBlock">Stat Block</button>
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.Hybrid ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.Hybrid)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.Hybrid">Hybrid</button>
+                                </div>
+                            </div>
+                            <div class="loot-reward-grid">
+                                @foreach (var item in loot.Items)
+                                {
+                                    <div class="loot-reward-slot loot-reward-slot--@(itemCardStyle.ToString().ToLowerInvariant())" @key="(item, itemCardStyle)">
+                                        <MonsterLootRewardCard Item="item" Style="@itemCardStyle.ToString()"
+                                                               CanAdd="@(harvestType is not null)"
+                                                               OnAdd="@(() => AddCustomIfEligible(item))" />
+                                    </div>
+                                }
+                            </div>
+                        }
+                        @foreach (var table in loot.Tables)
+                        {
+                            @if (!string.IsNullOrWhiteSpace(table.Title)) { <h5>@table.Title</h5> }
+                            <div class="loot-table-scroll">
+                                <table class="loot-data-table loot-extra-table">
+                                    @if (table.Headers.Count != 0)
+                                    {
+                                        <thead><tr>@foreach (var h in table.Headers) { <th>@h</th> }</tr></thead>
+                                    }
+                                    <tbody>
+                                    @foreach (var row in table.Rows)
+                                    {
+                                        <tr>@foreach (var cell in row) { <td>@cell</td> }</tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                }
+        </section>
+        }
+
+        <section class="loot-card" id="loot-profile">
+            <h3>Harvesting overview</h3>
+            <div class="loot-facts">
+                <div><span>Creature type</span><strong>@CreatureTypeDisplay</strong></div>
+                <div><span>Essence tier</span><strong>@EssenceTierDisplay</strong></div>
+                <div><span>Size</span><strong>@(Data.Creature?.Size ?? "Unknown")</strong></div>
+                <div><span>Time to harvest</span><strong>@(harvestSize?.Time ?? "Not specified")</strong></div>
+                <div><span>Maximum helpers</span><strong>@(harvestSize?.MaxHelpers.ToString() ?? "Not specified")</strong></div>
+                <div><span>Harvesting skill</span><strong>@(harvestType?.Skill ?? "Not specified")</strong></div>
+            </div>
+            @if (harvestType is not null)
+            {
+                <p><strong>Harvesting check:</strong> Intelligence (@harvestType.Skill) assessment + Dexterity (@harvestType.Skill) carving. Add the two results together. A single creature making both checks has disadvantage on both.</p>
+                @if (HarvestingService.AllowsRitualCarving(harvestType.Name))
+                {
+                    <p>For this creature type, a carving harvester with a spellcasting ability can use that ability for the carving check instead of Dexterity.</p>
+                }
+                <p><strong>Time limit:</strong> Begin within 1 minute of death and continue without stopping until the harvest check finishes. <em>Gentle repose</em> does not prevent degradation.</p>
+                <p>Each eligible helper adds proficiency bonus if proficient in @harvestType.Skill, otherwise half proficiency bonus (rounded down), provided they assist for the entire harvest.</p>
+            }
+            else
+            {
+                <p class="loot-muted">This creature’s type does not match one of the 14 creature types in the supplied harvesting rules. Only its explicitly defined unique loot can be displayed.</p>
+            }
+        </section>
+
+        @if (harvestType is not null)
+        {
+            @if (harvestType.Special == "extraplanar")
+            {
+                <section class="loot-card">
+                    <h3>Extraplanar recall</h3>
+                    <label for="harvest-plane-status">Where was the creature slain?</label>
+                    <select id="harvest-plane-status" class="loot-select" value="@planeStatus" @onchange="ChangePlaneStatus">
+                        <option value="unknown">Unknown / not specified</option>
+                        <option value="home">On its home plane or inside a magic circle</option>
+                        <option value="away">Elsewhere (outside a magic circle)</option>
+                    </select>
+                    <p class="loot-muted">If slain elsewhere, the PDF permits only pouches of dust to be harvested. An unknown location keeps all candidates visible, but does not guarantee they are available.</p>
+                </section>
+            }
+
+            <section class="loot-card" id="loot-components">
+                <h3>Potential harvest components</h3>
+                <div class="loot-table-mode" role="group" aria-label="Harvest component table format">
+                    <span>Table format</span>
+                    <button type="button" class="@(componentTableMode == ComponentTableMode.Reference ? "is-active" : "")"
+                            aria-pressed="@(componentTableMode == ComponentTableMode.Reference)"
+                            @onclick="() => componentTableMode = ComponentTableMode.Reference">Reference table</button>
+                    <button type="button" class="@(componentTableMode == ComponentTableMode.Calculator ? "is-active" : "")"
+                            aria-pressed="@(componentTableMode == ComponentTableMode.Calculator)"
+                            @onclick="() => componentTableMode = ComponentTableMode.Calculator">Harvest calculator</button>
+                </div>
+                @if (componentTableMode == ComponentTableMode.Reference)
+                {
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-reference-table">
+                            <thead><tr><th>Component DC</th><th>Components</th></tr></thead>
+                            <tbody>
+                            @foreach (var group in AvailableComponents.GroupBy(c => c.Dc).OrderBy(g => g.Key))
+                            {
+                                <tr>
+                                    <td class="loot-numeric">@group.Key</td>
+                                    <td>
+                                        @foreach (var component in group)
+                                        {
+                                            <span class="loot-reference-component" title="@ComponentSummary(component)">@component.Name</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="loot-procedure-item loot-gm-note">
+                        <span>GM / Component availability</span>
+                        <p>The GM decides which parts the creature actually possesses and how many are intact. These are candidates from the @harvestType.Name table, not automatic drops. Every individual component added to the plan has its own DC.</p>
+                    </div>
+                }
+                else
+                {
+                <div class="loot-table-scroll">
+                    <table class="loot-data-table loot-components-table">
+                        <thead><tr><th>Component</th><th>Component DC</th><th>Properties</th><th></th></tr></thead>
+                        <tbody>
+                        @foreach (var component in AvailableComponents)
+                        {
+                            <tr>
+                                <td><strong>@component.Name</strong>@if (!string.IsNullOrWhiteSpace(component.Note)) { <small>@component.Note</small> }</td>
+                                <td class="loot-numeric">@component.Dc</td>
+                                <td>
+                                    @if (component.Edible) { <span class="loot-tag">Edible</span> }
+                                    @if (component.Crafting) { <span class="loot-tag">Crafting</span> }
+                                    @if (component.Volatile) { <span class="loot-tag loot-tag-danger">Volatile</span> }
+                                    @if (component.MonsterForgedOnly) { <span class="loot-tag">Monster-forged only</span> }
+                                </td>
+                                <td><button class="loot-small-button" type="button" @onclick="() => Add(component)">Add</button></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                }
+                @if (componentTableMode == ComponentTableMode.Calculator)
+                {
+            <section class="loot-planner loot-inline-planner">
+                <h3>Harvest plan &amp; cumulative DCs</h3>
+                @if (plan.Count == 0)
+                {
+                    <p class="loot-muted">No components selected.</p>
+                }
+                else
+                {
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-plan-table">
+                            <thead><tr><th>#</th><th>Chosen component</th><th>Component DC</th><th>Harvest DC</th><th>Result</th><th>Order</th></tr></thead>
+                            <tbody>
+                            @{ var runningDc = 0; }
+                            @for (var index = 0; index < plan.Count; index++)
+                            {
+                                var row = plan[index];
+                                runningDc += row.Component.Dc;
+                                var cumulative = runningDc;
+                                <tr @key="row.Id">
+                                    <td>@(index + 1)</td>
+                                    <td>@row.Component.Name</td>
+                                    <td>@row.Component.Dc</td>
+                                    <td><strong>@cumulative</strong></td>
+                                    <td>
+                                        @if (checkTotal.HasValue)
+                                        {
+                                            <span class="@(checkTotal.Value >= cumulative ? "loot-success" : "loot-failure")">
+                                                @(checkTotal.Value >= cumulative ? "Harvested" : "Not harvested")
+                                            </span>
+                                        }
+                                        else { <span class="loot-muted">—</span> }
+                                    </td>
+                                    <td class="loot-row-actions">
+                                        <button type="button" aria-label="Move up" disabled="@(index == 0)" @onclick="() => Move(row.Id, -1)">↑</button>
+                                        <button type="button" aria-label="Move down" disabled="@(index == plan.Count - 1)" @onclick="() => Move(row.Id, 1)">↓</button>
+                                        <button type="button" aria-label="Remove" @onclick="() => Remove(row.Id)">×</button>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="loot-plan-footer">
+                        <label for="loot-total">Combined harvesting-check result</label>
+                        <input id="loot-total" type="number" min="0" class="loot-check-input" @bind="checkTotal" @bind:event="oninput" />
+                        <button class="loot-small-button" type="button" @onclick="Clear">Clear plan</button>
+                    </div>
+                    <p><strong>Total Harvest DC:</strong> @(plan.Sum(x => x.Component.Dc)).</p>
+                    @if (checkTotal.HasValue)
+                    {
+                        <p><strong>Harvested:</strong> @(plan.Count(x => HasHarvested(x))) of @plan.Count components.</p>
+                        <p><strong>Optional harvesting supplies expended:</strong> @Gold(CostOfStartedComponents()) (sum of the component DCs for all components begun, even if unsuccessful).</p>
+                    }
+                    else
+                    {
+                        <p class="loot-muted">Enter the summed assessment + carving result to identify harvested components and supplies spent. Optional supplies use 1 gp per Component DC begun.</p>
+                    }
+                }
+            </section>
+                }
+            </section>
+
+            @if (harvestType.Special == "ooze")
+            {
+                <section class="loot-card">
+                    <h3>Optional: Ooze's random components (d100)</h3>
+                    <p class="loot-muted">If using the Hard Bits optional rule, roll once on this table. For a result naming another creature type, use that type’s component DC.</p>
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-random-table">
+                            <thead><tr><th>d100</th><th>Result</th></tr></thead>
+                            <tbody>@foreach (var row in catalog!.OozeRandomComponents) { <tr><td>@row.Roll</td><td>@row.Component</td></tr> }</tbody>
+                        </table>
+                    </div>
+                </section>
+            }
+
+
+        }
+        @if (harvestType is null)
+        {
+            <section class="loot-card" id="loot-components">
+                <h3>Potential harvest components</h3>
+                <p class="loot-muted">No universal harvesting component table is available for this creature type.</p>
+            </section>
+        }
+    </div>
+        </div>
+    }
+    else
+    {
+        <div class="loot-view--compendium @CreatureThemeClass">
+    <div class="loot-content">
+        <header class="loot-hero" id="loot-overview">
+            <div class="loot-hero-topline">
+                <span class="loot-hero-book-title"><span aria-hidden="true">✧</span> MONSTER FIELD GUIDE</span>
+                <span class="loot-hero-imprint">ROYAL TREASURY · BESTIARY</span>
+            </div>
+            <div class="loot-hero-row">
+                <div class="loot-hero-copy">
+                    <h2>@Data.Title</h2>
+                    <div class="loot-hero-rule" aria-hidden="true"><span>✦</span></div>
+                    <div class="loot-hero-meta" aria-label="Creature summary">
+                        <span><small>Creature type</small><strong>@CreatureTypeDisplay</strong></span>
+                        <span><small>Challenge rating</small><strong>@(string.IsNullOrWhiteSpace(Data.ChallengeRating) ? "?" : Data.ChallengeRating)</strong></span>
+                        @if (!string.IsNullOrWhiteSpace(Data.MythicChallengeRating))
+                        {
+                            <span><small>Mythic challenge rating</small><strong>@MythicCrDisplay</strong></span>
+                        }
+                    </div>
+                </div>
+                <div class="loot-hero-mark" aria-hidden="true">
+                    <span class="loot-hero-emblem">✥</span>
+                    <small>FIELD NOTES</small>
+                </div>
+            </div>
+        </header>
+
+        @if (HasUniqueLoot)
+        {
+        <section class="loot-card loot-unique-card loot-unique-card--@(itemCardStyle.ToString().ToLowerInvariant())" id="loot-unique">
+            <div class="loot-section-heading">
+                <h3>Unique loot</h3>
+            </div>
+            @foreach (var loot in Data.LootSections)
+                {
+                    <div class="loot-unique-section">
+                        @if (!string.IsNullOrWhiteSpace(loot.Title) &&
+                             !string.Equals(loot.Title.Trim(), "Unique loot", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <h4>@loot.Title</h4>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(loot.Description))
+                        {
+                            <p class="loot-preserve-lines">@loot.Description</p>
+                        }
+                        @if (loot.Items.Count != 0)
+                        {
+                            <div class="loot-item-style-picker" role="group" aria-label="Unique loot card design">
+                                <span>Card design</span>
+                                <div class="loot-item-style-tabs">
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.FieldGuide ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.FieldGuide)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.FieldGuide">Field Guide</button>
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.StatBlock ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.StatBlock)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.StatBlock">Stat Block</button>
+                                    <button type="button" class="@(itemCardStyle == ItemCardStyle.Hybrid ? "is-active" : "")"
+                                            aria-pressed="@(itemCardStyle == ItemCardStyle.Hybrid)"
+                                            @onclick="() => itemCardStyle = ItemCardStyle.Hybrid">Hybrid</button>
+                                </div>
+                            </div>
+                            <div class="loot-reward-grid">
+                                @foreach (var item in loot.Items)
+                                {
+                                    <div class="loot-reward-slot loot-reward-slot--@(itemCardStyle.ToString().ToLowerInvariant())" @key="(item, itemCardStyle)">
+                                        <MonsterLootRewardCard Item="item" Style="@itemCardStyle.ToString()"
+                                                               CanAdd="@(harvestType is not null)"
+                                                               OnAdd="@(() => AddCustomIfEligible(item))" />
+                                    </div>
+                                }
+                            </div>
+                        }
+                        @foreach (var table in loot.Tables)
+                        {
+                            @if (!string.IsNullOrWhiteSpace(table.Title)) { <h5>@table.Title</h5> }
+                            <div class="loot-table-scroll">
+                                <table class="loot-data-table loot-extra-table">
+                                    @if (table.Headers.Count != 0)
+                                    {
+                                        <thead><tr>@foreach (var h in table.Headers) { <th>@h</th> }</tr></thead>
+                                    }
+                                    <tbody>
+                                    @foreach (var row in table.Rows)
+                                    {
+                                        <tr>@foreach (var cell in row) { <td>@cell</td> }</tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                }
+        </section>
+        }
+
+        <section class="loot-card" id="loot-profile">
+            <div class="loot-section-heading">
+                <span class="loot-section-kicker">Universal harvesting rules</span>
+                <h3>Harvest profile</h3>
+            </div>
+            <div class="loot-facts">
+                <div><span>Creature type</span><strong>@CreatureTypeDisplay</strong></div>
+                <div><span>Essence tier</span><strong>@EssenceTierDisplay</strong></div>
+                <div><span>Size</span><strong>@(Data.Creature?.Size ?? "Unknown")</strong></div>
+                <div><span>Time to harvest</span><strong>@(harvestSize?.Time ?? "Not specified")</strong></div>
+                <div><span>Maximum helpers</span><strong>@(harvestSize?.MaxHelpers.ToString() ?? "Not specified")</strong></div>
+                <div><span>Harvesting skill</span><strong>@(harvestType?.Skill ?? "Not specified")</strong></div>
+            </div>
+            @if (harvestType is not null)
+            {
+                <div class="loot-procedure-grid">
+                    <div class="loot-procedure-item">
+                        <span>01 / Make the checks</span>
+                        <p>Intelligence (@harvestType.Skill) assessment + Dexterity (@harvestType.Skill) carving. Add the two results together. A single creature making both checks has disadvantage on both.</p>
+                        @if (HarvestingService.AllowsRitualCarving(harvestType.Name))
+                        {
+                            <p>For this creature type, a carving harvester with a spellcasting ability can use that ability for the carving check instead of Dexterity.</p>
+                        }
+                    </div>
+                    <div class="loot-procedure-item">
+                        <span>02 / Observe the time limit</span>
+                        <p>Begin within 1 minute of death and continue without stopping until the harvest check finishes. <em>Gentle repose</em> does not prevent degradation.</p>
+                        <p>Each eligible helper adds proficiency bonus if proficient in @harvestType.Skill, otherwise half proficiency bonus (rounded down), provided they assist for the entire harvest.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <p class="loot-muted">This creature’s type does not match one of the 14 creature types in the supplied harvesting rules. Only its explicitly defined unique loot can be displayed.</p>
+            }
+        </section>
+
+        @if (harvestType is not null)
+        {
+            @if (harvestType.Special == "extraplanar")
+            {
+                <section class="loot-card loot-conditional-section">
+                    <div class="loot-section-heading">
+                        <span class="loot-section-kicker">Special creature rule</span>
+                        <h3>Extraplanar recall</h3>
+                    </div>
+                    <label for="harvest-plane-status">Where was the creature slain?</label>
+                    <select id="harvest-plane-status" class="loot-select" value="@planeStatus" @onchange="ChangePlaneStatus">
+                        <option value="unknown">Unknown / not specified</option>
+                        <option value="home">On its home plane or inside a magic circle</option>
+                        <option value="away">Elsewhere (outside a magic circle)</option>
+                    </select>
+                    <p class="loot-muted">If slain elsewhere, the PDF permits only pouches of dust to be harvested. An unknown location keeps all candidates visible, but does not guarantee they are available.</p>
+                </section>
+            }
+
+            <section class="loot-card" id="loot-components">
+                <div class="loot-section-heading">
+                    <span class="loot-section-kicker">Reference catalogue</span>
+                    <h3>Potential harvest components</h3>
+                </div>
+                <div class="loot-table-mode" role="group" aria-label="Harvest component table format">
+                    <span>Table format</span>
+                    <button type="button" class="@(componentTableMode == ComponentTableMode.Reference ? "is-active" : "")"
+                            aria-pressed="@(componentTableMode == ComponentTableMode.Reference)"
+                            @onclick="() => componentTableMode = ComponentTableMode.Reference">Reference table</button>
+                    <button type="button" class="@(componentTableMode == ComponentTableMode.Calculator ? "is-active" : "")"
+                            aria-pressed="@(componentTableMode == ComponentTableMode.Calculator)"
+                            @onclick="() => componentTableMode = ComponentTableMode.Calculator">Harvest calculator</button>
+                </div>
+                @if (componentTableMode == ComponentTableMode.Reference)
+                {
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-reference-table">
+                            <thead><tr><th>Component DC</th><th>Components</th></tr></thead>
+                            <tbody>
+                            @foreach (var group in AvailableComponents.GroupBy(c => c.Dc).OrderBy(g => g.Key))
+                            {
+                                <tr>
+                                    <td class="loot-numeric">@group.Key</td>
+                                    <td>
+                                        @foreach (var component in group)
+                                        {
+                                            <span class="loot-reference-component" title="@ComponentSummary(component)">@component.Name</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="loot-procedure-item loot-gm-note">
+                        <span>GM / Component availability</span>
+                        <p>The GM decides which parts the creature actually possesses and how many are intact. These are candidates from the @harvestType.Name table, not automatic drops. Every individual component added to the plan has its own DC.</p>
+                    </div>
+                }
+                else
+                {
+                <div class="loot-table-scroll">
+                    <table class="loot-data-table loot-components-table">
+                        <thead><tr><th>Component</th><th>Component DC</th><th>Properties</th><th></th></tr></thead>
+                        <tbody>
+                        @foreach (var component in AvailableComponents)
+                        {
+                            <tr>
+                                <td><strong>@component.Name</strong>@if (!string.IsNullOrWhiteSpace(component.Note)) { <small>@component.Note</small> }</td>
+                                <td class="loot-numeric">@component.Dc</td>
+                                <td>
+                                    @if (component.Edible) { <span class="loot-tag">Edible</span> }
+                                    @if (component.Crafting) { <span class="loot-tag">Crafting</span> }
+                                    @if (component.Volatile) { <span class="loot-tag loot-tag-danger">Volatile</span> }
+                                    @if (component.MonsterForgedOnly) { <span class="loot-tag">Monster-forged only</span> }
+                                </td>
+                                <td><button class="loot-small-button" type="button" @onclick="() => Add(component)">Add</button></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                }
+                @if (componentTableMode == ComponentTableMode.Calculator)
+                {
+            <section class="loot-planner loot-inline-planner" id="loot-plan">
+                <div class="loot-section-heading">
+                    <span class="loot-section-kicker">Interactive harvesting worksheet</span>
+                    <h3>Harvest plan &amp; cumulative DCs</h3>
+                </div>
+                <div class="loot-plan-counter"><strong>@plan.Count</strong> @((plan.Count == 1) ? "component" : "components") selected <span aria-hidden="true">·</span> Total DC <strong>@plan.Sum(x => x.Component.Dc)</strong></div>
+                @if (plan.Count == 0)
+                {
+                    <p class="loot-muted">No components selected.</p>
+                }
+                else
+                {
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-plan-table">
+                            <thead><tr><th>#</th><th>Chosen component</th><th>Component DC</th><th>Harvest DC</th><th>Result</th><th>Order</th></tr></thead>
+                            <tbody>
+                            @{ var runningDc = 0; }
+                            @for (var index = 0; index < plan.Count; index++)
+                            {
+                                var row = plan[index];
+                                runningDc += row.Component.Dc;
+                                var cumulative = runningDc;
+                                <tr @key="row.Id">
+                                    <td>@(index + 1)</td>
+                                    <td>@row.Component.Name</td>
+                                    <td>@row.Component.Dc</td>
+                                    <td><strong>@cumulative</strong></td>
+                                    <td>
+                                        @if (checkTotal.HasValue)
+                                        {
+                                            <span class="@(checkTotal.Value >= cumulative ? "loot-success" : "loot-failure")">
+                                                @(checkTotal.Value >= cumulative ? "Harvested" : "Not harvested")
+                                            </span>
+                                        }
+                                        else { <span class="loot-muted">—</span> }
+                                    </td>
+                                    <td class="loot-row-actions">
+                                        <button type="button" aria-label="Move up" disabled="@(index == 0)" @onclick="() => Move(row.Id, -1)">↑</button>
+                                        <button type="button" aria-label="Move down" disabled="@(index == plan.Count - 1)" @onclick="() => Move(row.Id, 1)">↓</button>
+                                        <button type="button" aria-label="Remove" @onclick="() => Remove(row.Id)">×</button>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="loot-plan-footer">
+                        <label for="loot-total">Combined harvesting-check result</label>
+                        <input id="loot-total" type="number" min="0" class="loot-check-input" @bind="checkTotal" @bind:event="oninput" />
+                        <button class="loot-small-button" type="button" @onclick="Clear">Clear plan</button>
+                    </div>
+                    <p><strong>Total Harvest DC:</strong> @(plan.Sum(x => x.Component.Dc)).</p>
+                    @if (checkTotal.HasValue)
+                    {
+                        <p><strong>Harvested:</strong> @(plan.Count(x => HasHarvested(x))) of @plan.Count components.</p>
+                        <p><strong>Optional harvesting supplies expended:</strong> @Gold(CostOfStartedComponents()) (sum of the component DCs for all components begun, even if unsuccessful).</p>
+                    }
+                    else
+                    {
+                        <p class="loot-muted">Enter the summed assessment + carving result to identify harvested components and supplies spent. Optional supplies use 1 gp per Component DC begun.</p>
+                    }
+                }
+            </section>
+                }
+            </section>
+
+            @if (harvestType.Special == "ooze")
+            {
+                <section class="loot-card loot-conditional-section">
+                    <div class="loot-section-heading">
+                        <span class="loot-section-kicker">Optional table</span>
+                        <h3>Ooze's random components (d100)</h3>
+                    </div>
+                    <p class="loot-muted">If using the Hard Bits optional rule, roll once on this table. For a result naming another creature type, use that type’s component DC.</p>
+                    <div class="loot-table-scroll">
+                        <table class="loot-data-table loot-random-table">
+                            <thead><tr><th>d100</th><th>Result</th></tr></thead>
+                            <tbody>@foreach (var row in catalog!.OozeRandomComponents) { <tr><td>@row.Roll</td><td>@row.Component</td></tr> }</tbody>
+                        </table>
+                    </div>
+                </section>
+            }
+        }
+        else
+        {
+            <section class="loot-card" id="loot-components">
+                <div class="loot-section-heading">
+                    <span class="loot-section-kicker">Harvesting reference</span>
+                    <h3>Potential harvest components</h3>
+                </div>
+                <p class="loot-muted">No universal harvesting component table is available for this creature type.</p>
+            </section>
+        }
+    </div>
+        </div>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public StatBlockData Data { get; set; } = new();
+
+    private enum LootAppearance { Ledger, Compendium }
+
+    private enum ItemCardStyle { FieldGuide, StatBlock, Hybrid }
+    private ItemCardStyle itemCardStyle = ItemCardStyle.Hybrid;
+
+    private enum ComponentTableMode { Reference, Calculator }
+    private ComponentTableMode componentTableMode = ComponentTableMode.Reference;
+
+    private string CreatureTypeDisplay
+    {
+        get
+        {
+            var raw = string.IsNullOrWhiteSpace(Data.Creature?.Type)
+                ? harvestType?.Name ?? "Unknown" : Data.Creature.Type.Trim();
+            return string.IsNullOrEmpty(raw) ? "Unknown" : char.ToUpperInvariant(raw[0]) + raw[1..];
+        }
+    }
+
+    // Match StatBlock.razor's CreatureTypeClass exactly. The monster's own
+    // stat block type is the authority, not the harvesting lookup result.
+    private string CreatureThemeClass
+    {
+        get
+        {
+            var creatureType = Data.Creature?.Type?.Trim() ?? string.Empty;
+            string[] knownTypes =
+            [
+                "aberration", "beast", "celestial", "construct", "dragon",
+                "elemental", "fey", "fiend", "giant", "humanoid",
+                "monstrosity", "ooze", "plant", "undead"
+            ];
+            var match = knownTypes.FirstOrDefault(type =>
+                creatureType.StartsWith(type, StringComparison.OrdinalIgnoreCase));
+            return match is null ? "rt-type-default" : $"rt-type-{match}";
+        }
+    }
+
+    private string EssenceTierDisplay
+    {
+        get
+        {
+            if (essence is null) return "Not available";
+            var baseCr = cr.HasValue ? HarvestingCrLabel(Data.ChallengeRating) : "?";
+            var mythicCr = HarvestingService.ParseCr(Data.MythicChallengeRating);
+            if (!mythicCr.HasValue) return $"{essence.Name} (CR {baseCr})";
+            var mythicTier = catalog is null ? null : HarvestingService.FindEssence(catalog, mythicCr);
+            if (mythicTier is null) return $"{essence.Name} (CR {baseCr})";
+            var awakenedCr = HarvestingCrLabel(Data.MythicChallengeRating);
+            return string.Equals(essence.Name, mythicTier.Name, StringComparison.OrdinalIgnoreCase)
+                ? $"{essence.Name} (CR {baseCr} / Mythic CR {awakenedCr})"
+                : $"{essence.Name} (CR {baseCr}) / {mythicTier.Name} (Mythic CR {awakenedCr})";
+        }
+    }
+
+    private static string HarvestingCrLabel(string raw) =>
+        HarvestingService.ParseCr(raw) is double parsed ? parsed.ToString("0.##", CultureInfo.InvariantCulture) : "?";
+
+    private static string ComponentSummary(HarvestComponent component)
+    {
+        var properties = new List<string>();
+        if (component.Edible) properties.Add("Edible");
+        if (component.Crafting) properties.Add("Crafting");
+        if (component.Volatile) properties.Add("Volatile");
+        if (component.MonsterForgedOnly) properties.Add("Monster-forged only");
+        if (!string.IsNullOrWhiteSpace(component.Note)) properties.Add(component.Note);
+        return string.Join(" · ", properties);
+    }
+
+
+    private string MythicCrDisplay => Data.MythicChallengeRating.Trim().TrimStart('≈', '~').Trim()
+        + (Data.MythicTotalXp > 0 ? $" ({Data.MythicTotalXp:N0} XP)" : "");
+
+    private bool HasUniqueLoot => Data.LootSections is { Count: > 0 };
+
+    // Component state is shared between layouts; only the view switches.
+    // Do not reset the harvest plan when the appearance changes.
+    private LootAppearance lootAppearance = LootAppearance.Compendium;
+
+    private void SetAppearance(LootAppearance appearance) => lootAppearance = appearance;
+
+    private HarvestingCatalog? catalog;
+    private HarvestType? harvestType;
+    private HarvestSize? harvestSize;
+    private HarvestEssence? essence;
+    private HarvestComponent? essenceComponent;
+    private HarvestComponent? awakenedEssenceComponent;
+    private double? cr;
+    private string? loadError;
+    private string planeStatus = "unknown";
+    private int? checkTotal;
+    private readonly List<HarvestSelection> plan = new();
+    private int nextId;
+    private string lastVariant = "";
+    private sealed record HarvestSelection(int Id, HarvestComponent Component);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var identity = $"{Data.Id}|{Data.Title}|{Data.ChallengeRating}|{Data.Creature?.Type}|{Data.Creature?.Size}";
+        if (lastVariant != identity)
+        {
+            lastVariant = identity;
+            plan.Clear();
+            checkTotal = null;
+            planeStatus = "unknown";
+            componentTableMode = ComponentTableMode.Reference;
+        }
+        try
+        {
+            catalog = await HarvestingRules.GetCatalogAsync();
+            harvestType = HarvestingService.FindType(catalog, Data.Creature?.Type);
+            harvestSize = HarvestingService.FindSize(catalog, Data.Creature?.Size);
+            cr = HarvestingService.ParseCr(Data.ChallengeRating);
+            essence = HarvestingService.FindEssence(catalog, cr);
+            essenceComponent = essence is null ? null : new HarvestComponent
+            {
+                Name = essence.Name, Dc = essence.Dc, Crafting = true
+            };
+            // Mythic XP is an encounter reward; the separately tagged mythic
+            // CR is used only when the awakening actually occurs.
+            // Show another essence only when that tier differs from the base tier.
+            awakenedEssenceComponent = null;
+            var mythicCr = HarvestingService.ParseCr(Data.MythicChallengeRating);
+            var awakenedTier = HarvestingService.FindEssence(catalog, mythicCr);
+            if (awakenedTier is not null && awakenedTier.Name != essence?.Name)
+            {
+                awakenedEssenceComponent = new HarvestComponent
+                {
+                    Name = awakenedTier.Name + " (Post Mythic Awakening)",
+                    Dc = awakenedTier.Dc,
+                    Crafting = true
+                };
+            }
+            loadError = null;
+        }
+        catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
+        {
+            loadError = "Harvesting reference data could not be loaded: " + ex.Message;
+            catalog = null;
+        }
+    }
+
+    private List<HarvestComponent> AvailableComponents
+    {
+        get
+        {
+            if (harvestType is null) return new();
+            IEnumerable<HarvestComponent> components = harvestType.Components;
+            if (harvestType.Special == "extraplanar" && planeStatus == "away")
+                components = components.Where(c => c.Name.Contains("Pouch of dust", StringComparison.OrdinalIgnoreCase));
+            var list = components.ToList();
+            if (!(harvestType.Special == "extraplanar" && planeStatus == "away"))
+            {
+                if (essenceComponent is not null) list.Add(essenceComponent);
+                if (awakenedEssenceComponent is not null) list.Add(awakenedEssenceComponent);
+            }
+            return list;
+        }
+    }
+
+    private void ChangePlaneStatus(ChangeEventArgs args)
+    {
+        planeStatus = args.Value?.ToString() ?? "unknown";
+        // Switching to the dust-only rule invalidates any previously chosen anatomy.
+        plan.Clear();
+        checkTotal = null;
+    }
+
+    private static string Gold(int value) => value.ToString("N0", CultureInfo.InvariantCulture) + " gp";
+    private void Add(HarvestComponent component)
+    {
+        // Normal and post-awakening essence are alternatives, never two drops.
+        if (awakenedEssenceComponent is not null &&
+            (ReferenceEquals(component, essenceComponent) || ReferenceEquals(component, awakenedEssenceComponent)))
+        {
+            plan.RemoveAll(row => ReferenceEquals(row.Component, essenceComponent) ||
+                                  ReferenceEquals(row.Component, awakenedEssenceComponent));
+        }
+        plan.Add(new HarvestSelection(++nextId, component));
+    }
+    private void AddCustomIfEligible(MonsterLootItem item)
+    {
+        if (harvestType is not null && int.TryParse(item.Dc, out var dc) && dc > 0)
+            AddCustom(item, dc);
+    }
+
+    private void AddCustom(MonsterLootItem item, int dc)
+    {
+        Add(new HarvestComponent { Name = item.Name, Dc = dc, Crafting = true, Note = item.Description });
+        componentTableMode = ComponentTableMode.Calculator;
+        // Keep the old "+ Add to plan" behavior: reveal the worksheet and
+        // jump to it, now that the three Loot chapters render continuously.
+        var url = Navigation.Uri.Split('#', 2)[0];
+        Navigation.NavigateTo(url + "#loot-components");
+    }
+    private void Remove(int id) => plan.RemoveAll(x => x.Id == id);
+    private void Clear() { plan.Clear(); checkTotal = null; }
+
+    private void Move(int id, int direction)
+    {
+        var i = plan.FindIndex(x => x.Id == id);
+        var dest = i + direction;
+        if (i < 0 || dest < 0 || dest >= plan.Count) return;
+        (plan[i], plan[dest]) = (plan[dest], plan[i]);
+    }
+
+    private bool HasHarvested(HarvestSelection entry)
+    {
+        if (!checkTotal.HasValue) return false;
+        var cumulative = 0;
+        foreach (var item in plan)
+        {
+            cumulative += item.Component.Dc;
+            if (item.Id == entry.Id) return checkTotal.Value >= cumulative;
+        }
+        return false;
+    }
+
+    private int CostOfStartedComponents()
+    {
+        if (!checkTotal.HasValue) return 0;
+        var cumulative = 0;
+        var cost = 0;
+        for (int i = 0; i < plan.Count; i++)
+        {
+            if (i > 0 && checkTotal.Value <= cumulative) break;
+            cost += plan[i].Component.Dc;
+            cumulative += plan[i].Component.Dc;
+        }
+        return cost;
+    }
+}

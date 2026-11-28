@@ -266,6 +266,13 @@ public sealed class StatBlockData
 
 
     // =====================================
+    // UNIQUE LOOT (FROM OUTER SHEET + SELECTED VARIANT)
+    // =====================================
+
+    [JsonIgnore]
+    public List<MonsterLootSection> LootSections { get; set; } = new();
+
+    // =====================================
     // CREATURE INFORMATION
     // =====================================
 
@@ -441,6 +448,17 @@ public sealed class StatBlockData
     public string ChallengeRating { get; set; } =
         string.Empty;
 
+
+    // Post-awakening XP-equivalent CR (from a monster JSON tag).
+    // A "30+" result means the reward exceeds the published CR 30 XP scale.
+    [JsonPropertyName("mythic_challenge_rating")]
+    public string MythicChallengeRating { get; set; } = string.Empty;
+
+    [JsonPropertyName("mythic_total_xp")]
+    public int MythicTotalXp { get; set; }
+
+    [JsonPropertyName("mythic_xp_basis")]
+    public string MythicXpBasis { get; set; } = string.Empty;
 
     // =====================================
     // PROFICIENCY BONUS
