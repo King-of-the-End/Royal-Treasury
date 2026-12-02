@@ -76,7 +76,7 @@
           "proficiency_bonus": "\u002B2",
           "features": [
             "Martial Ingenuity",
-            "Second Wind"
+            "Nimble Footwork"
           ],
           "techniques_known": "2"
         },
@@ -110,7 +110,8 @@
           "level": "5th",
           "proficiency_bonus": "\u002B3",
           "features": [
-            "Extra Attack"
+            "Extra Attack",
+            "Flourishing Surge (2 uses)"
           ],
           "techniques_known": "4"
         },
@@ -134,7 +135,8 @@
           "level": "8th",
           "proficiency_bonus": "\u002B3",
           "features": [
-            "Ability Score Improvement"
+            "Ability Score Improvement",
+            "Fighting Style Advancement"
           ],
           "techniques_known": "5"
         },
@@ -142,7 +144,7 @@
           "level": "9th",
           "proficiency_bonus": "\u002B4",
           "features": [
-            "Unwavering Resolve"
+            "Evasion"
           ],
           "techniques_known": "6"
         },
@@ -150,7 +152,8 @@
           "level": "10th",
           "proficiency_bonus": "\u002B4",
           "features": [
-            "Imperator Specialization Feature"
+            "Imperator Specialization Feature",
+            "Hypervigilant"
           ],
           "techniques_known": "6"
         },
@@ -158,7 +161,8 @@
           "level": "11th",
           "proficiency_bonus": "\u002B4",
           "features": [
-            "Exemplary Reflexes (2)"
+            "Exemplary Reflexes (2)",
+            "Flourishing Surge (3 uses)"
           ],
           "techniques_known": "7"
         },
@@ -174,7 +178,7 @@
           "level": "13th",
           "proficiency_bonus": "\u002B5",
           "features": [
-            "Hypervigilant"
+            "Extra Attack (2)"
           ],
           "techniques_known": "8"
         },
@@ -190,7 +194,7 @@
           "level": "15th",
           "proficiency_bonus": "\u002B5",
           "features": [
-            "Extra Attack (2)"
+            "Fighting Style Advancement"
           ],
           "techniques_known": "9"
         },
@@ -206,7 +210,7 @@
           "level": "17th",
           "proficiency_bonus": "\u002B6",
           "features": [
-            "Flourishing Surge (2)"
+            "Flourishing Surge (4 uses)"
           ],
           "techniques_known": "10"
         },
@@ -346,16 +350,12 @@
         ]
       },
       {
-        "name": "Second Wind",
+        "name": "Nimble Footwork",
         "level": "1",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "You have a limited well of excess stamina that you can draw on to protect yourself from harm. During your turn, you can use a bonus action to regain hit points equal to 1d10 \u002B your swordsovreign level."
-          },
-          {
-            "type": "paragraph",
-            "text": "Once you use this feature, you must finish a short or long rest before you can use it again."
+            "text": "The rigorous training to begin mastering your Imperator techniques has also made you adept at weaving away and between your enemies on the battlefield. You may take the Dodge and Disengage actions as bonus actions on your turn"
           }
         ]
       },
@@ -371,6 +371,9 @@
             "type": "options",
             "items": [
               {
+                "name": "Art Wielder"
+              },
+              {
                 "name": "Blind Fighting"
               },
               {
@@ -380,16 +383,28 @@
                 "name": "Dueling"
               },
               {
+                "name": "Flexible Fighting"
+              },
+              {
                 "name": "Great Weapon Fighting"
+              },
+              {
+                "name": "Interception"
+              },
+              {
+                "name": "Proficiency(Finesse)"
+              },
+              {
+                "name": "Proficiency(Versatile)"
+              },
+              {
+                "name": "Quickdraw"
               },
               {
                 "name": "Thrown Weapon Fighting"
               },
               {
                 "name": "Two-Weapon Fighting"
-              },
-              {
-                "name": "Unarmed Fighting"
               }
             ]
           }
@@ -405,7 +420,11 @@
           },
           {
             "type": "paragraph",
-            "text": "Once you use this feature, you can\u2019t use it again until you finish a short or long rest. At 17th level, you can use it twice before a rest, but only once in a single turn."
+            "text": "Once you use this feature, you can\u2019t use it again until you finish a short or long rest."
+          },
+          {
+            "type": "paragraph",
+            "text": "This increases to twice a short rest at 5th level, three times at 11th, four times at 17th level, but only once in a single turn."
           }
         ]
       },
@@ -453,7 +472,21 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Starting at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks you can make increases to three when you reach 15th level in this class."
+            "text": "Starting at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+          },
+          {
+            "type": "paragraph",
+            "text": "The number of attacks you can make increases to three when you reach 13th level in this class."
+          }
+        ]
+      },
+      {
+        "name": "Fighting Style Advancement",
+        "level": "8, 15",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Once at 8th level, then again at 15th level, you advance one of your fighting styles. If you have none to advance, you may choose a new one to gain from the 2nd-level fighting style options."
           }
         ]
       },
@@ -476,22 +509,22 @@
         ]
       },
       {
-        "name": "Unwavering Resolve",
+        "name": "Evasion",
         "level": "9",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Beginning at 9th level, you are immune to being frightened."
+            "text": "Beginning at 9th level, you can nimbly dodge out of the way of certain area effects, such as a red dragon\u0027s fiery breath or an ice storm spell. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
           }
         ]
       },
       {
         "name": "Hypervigilant",
-        "level": "13",
+        "level": "10",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Beginning at 13th level, you can make an opportunity attack once each round without using your reaction."
+            "text": "Beginning at 10th level, you can make an opportunity attack once each round without using your reaction."
           }
         ]
       }
