@@ -1,0 +1,148 @@
+{
+  "Name": "Conjure Elemental Avatar",
+  "Spell School": "Conjuration",
+  "Spell Group(s)": [
+    "Elemental Confluence"
+  ],
+  "Casting Time": "1 action",
+  "Range": "60 feet",
+  "Components": "V, S, M (a gemstone worth at least 500 gp)",
+  "Duration": "Concentration, up to 1 hour",
+  "Description": "You summon the echo of an elemental avatar, who manifests in an unoccupied space that you can see within range. The elemental uses the Elemental Avatar stat block, and when you summon it you must choose one of the following options which determines some of its features: air, earth, fire, or water. The elemental vanishes when it is reduced to 0 hit points or the spell ends.\n\nThe elemental type you choose determines the damage type the elemental can deal, as described below:\n• Air – Lightning\n• Earth – Bludgeoning\n• Fire – Fire\n• Water – Cold The elemental avatar is an ally to you and your companions. It shares your initiative count, but takes its turn immediately after yours. It obeys your verbal commands (no action required by you), and if you don't issue any it takes the Dodge action and uses its movement to avoid danger.",
+  "At Higher Levels": "When you cast this spell at 6th level or higher, the statistics of the avatar change as described in its stat block.",
+  "Classes": [],
+  "Sourcebook": "Paraprismatic Tempest",
+  "Tags": [],
+  "Stat Blocks": [
+    {
+      "id": "elemental_avatar_template",
+      "section_type": "Stat Block",
+      "title": "Elemental Avatar Template",
+      "placement": "After Spell",
+      "marker": "{{STAT_BLOCK:elemental_avatar_template}}",
+      "creature": {
+        "size": "Large",
+        "type": "elemental",
+        "alignment": ""
+      },
+      "armor_class": "10 + Dexterity modifier + spell level",
+      "hit_points": "10 × spell level",
+      "speed": {
+        "walk": "50 ft.",
+        "burrow": "50 ft. (earth only)",
+        "fly": "90 ft. (hover, air only)",
+        "swim": "90 ft. (water only)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "check": "+3",
+          "save": "-"
+        },
+        "DEX": {
+          "score": 18,
+          "check": "+4",
+          "save": "-"
+        },
+        "CON": {
+          "score": 16,
+          "check": "+3",
+          "save": "-"
+        },
+        "INT": {
+          "score": 6,
+          "check": "-2",
+          "save": "-"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "-",
+          "save": "-"
+        },
+        "CHA": {
+          "score": 7,
+          "check": "-2",
+          "save": "-"
+        }
+      },
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "immunities": [
+        "acid (earth only)",
+        "cold (water only)",
+        "fire (fire only)",
+        "lightning (air only)",
+        "poison"
+      ],
+      "condition_immunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "blindsight 60 ft. (air or water)",
+        "darkvision 120 ft. (fire)",
+        "tremorsense 60 ft. (earth)",
+        "passive Perception 10"
+      ],
+      "languages": "understands the languages of its conjurer but doesn’t speak",
+      "traits": [
+        {
+          "name": "Burning Form (Fire)",
+          "description": "The elemental can move through a space as narrow as 1 inch wide without squeezing. A creature that touches it or hits it with a melee attack from within 5 feet of it takes fire damage equal to a d10 plus the level of the spell that conjured it. The elemental can enter the space of a hostile creature and stop there. When it enters a creature’s space for the first time on its turn, that creature takes the damage described by this trait as well, and is ignited. Finally, the elemental sheds bright light for 30 feet, and dim light 30 feet beyond that."
+        },
+        {
+          "name": "Earth’s Form (Earth)",
+          "description": "The elemental can burrow through nonmagical, unworked earth and stone. While doing so, the elemental doesn’t disturb the material it moves through. The elemental deals an additional 2d6 of damage on its Tempest Strike attacks, and has a Damage Threshold equal to 5 + the level the spell was cast at."
+        },
+        {
+          "name": "Magic Weapons",
+          "description": "The avatar’s attacks are magical."
+        },
+        {
+          "name": "Size Change",
+          "description": "The avatar is summoned as a Huge creature when summoned by a 7th-level spell slot or higher, and Gargantuan at 9th level. Its attack reach increases by 5 feet at each of these levels."
+        },
+        {
+          "name": "Storm Form (Air)",
+          "description": "The elemental can move through a space as narrow as 1 inch wide without squeezing. A creature that touches it or hits it with a melee attack from within 5 feet of it takes lightning damage equal to a d10 plus the level of the spell that conjured it. The elemental can enter the space of a hostile creature and stop there. When it enters a creature’s space for the first time on its turn, that creature takes the damage described by this trait as well, and attacks made against a creature it completely overlaps have advantage."
+        },
+        {
+          "name": "Water Form (Water)",
+          "description": "The elemental can move through a space as narrow as 1 inch wide without squeezing. A creature that touches it or hits it with a melee attack from within 5 feet of it takes cold damage equal to a d10 plus the level of the spell that conjured it. The elemental can enter the space of a hostile creature and stop there. When it enters a creature’s space for the first time on its turn, that creature takes the damage described by this trait as well, and is deafened while sharing their space with it as long as their space is completely covered."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "description": "The elemental makes a number of attacks equal to half the spell level, then uses its Tempest Burst."
+        },
+        {
+          "name": "Tempest Strike",
+          "description": "Melee Weapon Attack: your spell attack modifier to hit, reach 10 ft., one target. Hit: 2d6 + 4 + the spell’s level of the avatar’s damage type."
+        },
+        {
+          "name": "Tempest Burst",
+          "description": "The elemental unleashes a burst of elemental energy that either affects each creature within its melee reach or within a cone with a length equal to twice its reach, originating from it. Each creature in that space must make a saving throw determined by the avatar’s type—Dexterity for air or fire, or Constitution for earth or water—against your spell save DC, and they take damage on a failed save equal to a d6 × the level this spell was cast at of the elemental’s type."
+        }
+      ]
+    }
+  ],
+  "Special Notes": [
+    {
+      "type": "stat_block",
+      "stat_block_id": "elemental_avatar_template",
+      "placement": "After Spell",
+      "marker": "{{STAT_BLOCK:elemental_avatar_template}}",
+      "section_label": "Stat Block",
+      "instruction": "Render the matching Stat Blocks object as a dedicated Stat Block section after the spell."
+    }
+  ]
+}

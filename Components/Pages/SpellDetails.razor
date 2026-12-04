@@ -152,12 +152,6 @@ else
                     </span>
 
 
-                    @if (HasRitualTag(spell))
-                    {
-                        <span class="spell-ritual-badge">
-                            Ritual
-                        </span>
-                    }
 
                 </dd>
 
@@ -667,16 +661,21 @@ else
     // DISPLAY SPELL GROUPS
     // =====================================
 
-    private string DisplaySpellGroups =>
-        spell is null
-        ||
-        spell.SpellGroups.Count == 0
+    private string DisplaySpellGroups
+    {
+        get
+        {
+            // Ritual belongs in the heading tags (with the glossary
+            // tooltip), not in the summary's Spell Group field.
+            var groups = spell?.SpellGroups
+                .Where(group => !string.Equals(
+                    group, "Ritual", StringComparison.OrdinalIgnoreCase))
+                ?? Enumerable.Empty<string>();
 
-        ? "—"
-
-        : string.Join(
-            ", ",
-            spell.SpellGroups);
+            var visible = string.Join(", ", groups);
+            return string.IsNullOrWhiteSpace(visible) ? "—" : visible;
+        }
+    }
 
 
     // =====================================
@@ -806,14 +805,11 @@ else
     private static bool HasRitualTag(
         SpellData value)
     {
-        return
-            value.Tags.Any(
-                tag =>
-                    string.Equals(
-                        tag,
-                        "Ritual",
-                        StringComparison
-                            .OrdinalIgnoreCase));
+        // Recognize both legacy Tags and the canonical spell group.
+        return value.Tags.Any(tag => string.Equals(
+                    tag, "Ritual", StringComparison.OrdinalIgnoreCase))
+            || value.SpellGroups.Any(group => string.Equals(
+                    group, "Ritual", StringComparison.OrdinalIgnoreCase));
     }
 
 

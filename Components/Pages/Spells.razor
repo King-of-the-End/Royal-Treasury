@@ -1179,14 +1179,15 @@
     private static string DisplayGroups(
         IReadOnlyCollection<string> groups)
     {
-        return
-            groups.Count == 0
+        // Ritual is a searchable/filterable spell group, but it is
+        // intentionally shown as a badge on the spell detail page
+        // instead of appearing in the spell-list group column.
+        var visibleGroups =
+            groups.Where(group => !string.Equals(
+                group, "Ritual", StringComparison.OrdinalIgnoreCase));
 
-            ? "—"
-
-            : string.Join(
-                ", ",
-                groups);
+        var display = string.Join(", ", visibleGroups);
+        return string.IsNullOrWhiteSpace(display) ? "—" : display;
     }
 
 
@@ -1261,10 +1262,17 @@
         SpellData spell,
         string search)
     {
-        return
-            spell.Name.Contains(
+        // Name search remains supported; users can also find spells by
+        // their groups and tags, including the hidden Ritual group.
+        return spell.Name.Contains(
                 search,
-                StringComparison.OrdinalIgnoreCase);
+                StringComparison.OrdinalIgnoreCase)
+            || spell.SpellGroups.Any(group => group.Contains(
+                search,
+                StringComparison.OrdinalIgnoreCase))
+            || spell.Tags.Any(tag => tag.Contains(
+                search,
+                StringComparison.OrdinalIgnoreCase));
     }
 
 

@@ -697,6 +697,8 @@ public sealed class SpellService
             }
 
 
+            NormalizeSpellMetadata(spell);
+
             spell.Level =
                 level;
 
@@ -723,6 +725,55 @@ public sealed class SpellService
         }
     }
 
+
+    // =====================================
+    // SPELL METADATA SANITY CHECKS
+    // =====================================
+
+    private static readonly HashSet<string> ClassNames =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            "Artificer", "Bard", "Bladebearer", "Cleric", "Druid",
+            "Dusksworn", "Favored Soul", "Inscriptor", "Paladin",
+            "Petal Knight", "Ranger", "Sorcerer", "Warlock", "Wizard"
+        };
+
+    private static void NormalizeSpellMetadata(SpellData spell)
+    {
+        spell.Classes ??= new();
+        spell.SpellGroups ??= new();
+        spell.Tags ??= new();
+
+        foreach (var group in spell.SpellGroups.Where(ClassNames.Contains).ToList())
+        {
+            if (!spell.Classes.Contains(group, StringComparer.OrdinalIgnoreCase))
+            {
+                spell.Classes.Add(group);
+            }
+        }
+
+        // Group fields should never contain class names. Preserve the
+        // canonical Ritual group for search/filtering and the title icon.
+        var ritual = spell.SpellGroups.Any(group =>
+                string.Equals(group, "Ritual", StringComparison.OrdinalIgnoreCase))
+            || spell.Tags.Any(tag =>
+                string.Equals(tag, "Ritual", StringComparison.OrdinalIgnoreCase));
+
+        spell.SpellGroups = spell.SpellGroups
+            .Where(group => !ClassNames.Contains(group))
+            .Where(group => !string.Equals(group, "Ritual", StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (ritual)
+        {
+            spell.SpellGroups.Add("Ritual");
+            if (!spell.Tags.Contains("Ritual", StringComparer.OrdinalIgnoreCase))
+            {
+                spell.Tags.Add("Ritual");
+            }
+        }
+    }
 
     // =====================================
     // HELPERS

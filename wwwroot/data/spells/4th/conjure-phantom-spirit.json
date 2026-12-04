@@ -1,0 +1,130 @@
+{
+  "Name": "Conjure Phantom Spirit",
+  "Spell School": "Conjuration",
+  "Spell Group(s)": [
+    "Sealed Words",
+    "Sinful Codex"
+  ],
+  "Casting Time": "1 action",
+  "Range": "30 feet",
+  "Components": "V, S, M (a square foot of cloth woven with golden threads, wrapped around dried ghost pipe flowers, collectively worth 100 gp)",
+  "Duration": "Concentration, up to 1 hour",
+  "Description": "You draw together loose thoughts and feelings from the world around you and join them together into a Medium spirit, which appears in an unoccupied space within the spell’s range. This spirit uses the Phantom Spirit template below, which is adjusted based on the level at which the spell is cast. The spirit disappears when it drops to 0 hit points or when the spell ends.\n\nThe spirit is an ally to you and your companions. In combat, it shares your initiative count, but takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don’t issue any, it will take the Dodge action and use its movement to avoid danger.\n\nWhile the phantom is conjured, you can use an action to project your senses into it and telepathically issue it orders until the start of your next turn. During this time you can see through its senses, but you are blinded and deafened to your own body’s surroundings.",
+  "At Higher Levels": "",
+  "Classes": [],
+  "Sourcebook": "Blade, Bone & Benefit",
+  "Tags": [],
+  "Stat Blocks": [
+    {
+      "id": "phantom_spirit_template",
+      "section_type": "Stat Block",
+      "title": "Phantom Spirit Template",
+      "placement": "After Spell",
+      "marker": "{{STAT_BLOCK:phantom_spirit_template}}",
+      "creature": {
+        "size": "Medium",
+        "type": "spirit",
+        "alignment": ""
+      },
+      "armor_class": "18 (10 + Dexterity modifier + the spell’s level)",
+      "hit_points": "40 (plus 5 for each spell level above 4th)",
+      "speed": {
+        "walk": "30 ft.",
+        "fly": "30 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 7,
+          "check": "-2",
+          "save": "-2*"
+        },
+        "DEX": {
+          "score": 19,
+          "check": "+4",
+          "save": "+4*"
+        },
+        "CON": {
+          "score": 14,
+          "check": "+2",
+          "save": "+2*"
+        },
+        "INT": {
+          "score": 6,
+          "check": "-2",
+          "save": "-2*"
+        },
+        "WIS": {
+          "score": 17,
+          "check": "+3",
+          "save": "+3*"
+        },
+        "CHA": {
+          "score": 16,
+          "check": "+3",
+          "save": "+3*"
+        }
+      },
+      "ability_note": "* The phantom adds your spellcasting ability to all saving throws it makes.",
+      "resistances": [
+        "psychic",
+        "bludgeoning, piercing, and slashing (magical)"
+      ],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "poisoned"
+      ],
+      "senses": [
+        "blindsight 30 ft.",
+        "passive Perception 13"
+      ],
+      "languages": "understands the languages you speak",
+      "proficiency_bonus": "equal to yours",
+      "traits": [
+        {
+          "name": "Ethereal",
+          "description": "The phantom can move through the spaces of other creatures or through solid materials freely, without that movement counting as difficult terrain. If it ends its turn within a solid, inanimate material, it takes 10 damage and is shunted to the nearest unoccupied space."
+        },
+        {
+          "name": "Spirit Traits",
+          "description": "The phantom does not need to eat, drink, or breathe."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiaction",
+          "description": "The phantom uses its Psychic Torment once. It can use it one additional time if the spell is cast at 6th level or higher, or two additional times if it is cast at 8th level or higher. It can only target a given creature with it once per Multiaction."
+        },
+        {
+          "name": "Psychic Torment",
+          "description": "The phantom assaults the mind of one creature it can see within 30 feet, who must make a Charisma saving throw against your spell save DC. On a failure, the target takes psychic damage equal to a d6 × the level this spell was cast at. A creature who fails this saving throw while concentrating has disadvantage on the concentration check resulting from this damage."
+        },
+        {
+          "name": "Hidden Step",
+          "description": "The phantom takes the Hide action even if it is in plain sight, and turns invisible. This invisibility ends if it takes any actions or moves, takes damage, deals damage, or forces another creature to make a saving throw."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Phantom Shimmer",
+          "description": "The phantom teleports to an unoccupied space it can see within 30 feet of itself."
+        }
+      ]
+    }
+  ],
+  "Special Notes": [
+    {
+      "type": "stat_block",
+      "stat_block_id": "phantom_spirit_template",
+      "placement": "After Spell",
+      "marker": "{{STAT_BLOCK:phantom_spirit_template}}",
+      "section_label": "Stat Block",
+      "instruction": "Render the matching Stat Blocks object as a dedicated Stat Block section after the spell."
+    }
+  ]
+}
