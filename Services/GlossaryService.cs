@@ -219,17 +219,22 @@ public sealed class GlossaryService
 
 
         /*
-         * Everything else uses the normal
-         * glossary context system.
-         *
-         * This includes the dedicated
-         * StatBlockQualityTrait context used
-         * by quality-trait glossary entries.
+         * Status and Style are strictly opt-in contexts. They never include
+         * entries with an empty (global) Contexts list: a condition-immunity
+         * row should show only status definitions, and an annotated Fighting
+         * Style should show only a style definition.
          */
-        return
-            IsApplicable(
-                entry,
-                contextName);
+        if (context is GlossaryContext.Status or GlossaryContext.Style)
+        {
+            return entry.Contexts is not null && entry.Contexts.Any(value =>
+                string.Equals(value, contextName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /*
+         * Everything else uses the normal glossary context system, including
+         * StatBlockQualityTrait and the existing class-page restrictions.
+         */
+        return IsApplicable(entry, contextName);
     }
 
 

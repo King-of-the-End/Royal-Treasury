@@ -33,7 +33,7 @@
         ]
       },
       "armor_class": "18 (natural armor)",
-      "hit_points": "243 (18d12 \u002B 126)",
+      "hit_points": "243 (18d12 + 126)",
       "threshold": "15",
       "speed": {
         "walk": "40 ft.",
@@ -48,25 +48,25 @@
       "ability_scores": {
         "STR": {
           "score": 22,
-          "modifier": "\u002B6",
-          "save": "\u002B12"
+          "modifier": "+6",
+          "save": "+12"
         },
         "DEX": {
           "score": 12,
-          "modifier": "\u002B1"
+          "modifier": "+1"
         },
         "CON": {
           "score": 24,
-          "modifier": "\u002B7"
+          "modifier": "+7"
         },
         "INT": {
           "score": 8,
           "modifier": "-1",
-          "save": "\u002B5"
+          "save": "+5"
         },
         "WIS": {
           "score": 18,
-          "modifier": "\u002B4"
+          "modifier": "+4"
         },
         "CHA": {
           "score": 5,
@@ -74,12 +74,12 @@
         }
       },
       "saving_throws": [
-        "Str \u002B12",
-        "Int \u002B5"
+        "Str +12",
+        "Int +5"
       ],
       "skills": [
-        "Athletics \u002B12",
-        "Perception \u002B16"
+        "Athletics +12",
+        "Perception +16"
       ],
       "resistances": [
         "B/P/S (magical)"
@@ -102,10 +102,10 @@
         "passive Perception 26"
       ],
       "languages": [
-        "understands the languages of its creators but doesn\u2019t speak"
+        "understands the languages of its creators but doesn’t speak"
       ],
       "challenge_rating": "17 (18,000 XP)",
-      "proficiency_bonus": "\u002B6",
+      "proficiency_bonus": "+6",
       "traits": [],
       "actions": [
         {
@@ -116,12 +116,12 @@
         {
           "name": "Charge",
           "name_format": "bold_italic",
-          "description": "The construct rushes up to half its movement speed (which is counted against and cannot exceed their remaining movement), moving through the spaces of any creature smaller than it. Creatures it moves through the space of must make a DC 20 Strength saving throw, taking 19 (2d12 \u002B 6) bludgeoning damage and are knocked prone on a failure, or no damage on a success. If a creature the same size as the construct or larger would be in its path, they still make the saving throw but it stops moving before entering their space. Creatures in the construct\u2019s space at the end of this movement are pushed to the nearest available unoccupied space.\n\nThis movement does not provoke opportunity attacks."
+          "description": "The construct rushes up to half its movement speed (which is counted against and cannot exceed their remaining movement), moving through the spaces of any creature smaller than it. Creatures it moves through the space of must make a DC 20 Strength saving throw, taking 19 (2d12 + 6) bludgeoning damage and are knocked [[Status|prone]] on a failure, or no damage on a success. If a creature the same size as the construct or larger would be in its path, they still make the saving throw but it stops moving before entering their space. Creatures in the construct’s space at the end of this movement are pushed to the nearest available unoccupied space.\n\nThis movement does not provoke opportunity attacks."
         },
         {
           "name": "Macro Bolt Spam",
           "name_format": "bold_italic",
-          "description": "Ranged Weapon Attack: \u002B10 to hit, range 60/240 ft., one target. Hit: 21 (3d10 \u002B 4) lightning damage.",
+          "description": "Ranged Weapon Attack: +10 to hit, range 60/240 ft., one target. Hit: 21 (3d10 + 4) lightning damage.",
           "inline_formatting": {
             "Ranged Weapon Attack": "italic",
             "Hit": "italic"
@@ -142,7 +142,7 @@
         {
           "name": "Sensorspike",
           "name_format": "bold_italic",
-          "description": "The construct makes a Wisdom (Perception) check to attempt to locate invisible or hiding creatures. If creatures are invisible within the range of its darkvision but not hiding, they are treated as having a passive Stealth score of 10 \u002B their Stealth modifier. An invisible creature perceived through this action is treated as being visible to the construct until they use the Hide action to hide again."
+          "description": "The construct makes a Wisdom (Perception) check to attempt to locate invisible or hiding creatures. If creatures are [[Status|invisible]] within the range of its darkvision but not hiding, they are treated as having a passive Stealth score of 10 + their Stealth modifier. An [[Status|invisible]] creature perceived through this action is treated as being visible to the construct until they use the Hide action to hide again."
         }
       ],
       "reactions": [],

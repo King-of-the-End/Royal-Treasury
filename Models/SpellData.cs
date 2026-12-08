@@ -106,6 +106,17 @@ public sealed class SpellData
     // GENERATED FROM FILE / FOLDER
     // =====================================
 
+    // Spell browser classifications are generated from the real spell rules
+    // and stored in data/spell-type-index.json, not in authored spell JSON.
+    [JsonIgnore]
+    public List<string> BrowserTypes { get; set; } = new();
+
+    [JsonIgnore]
+    public List<string> BrowserDamageMethods { get; set; } = new();
+
+    [JsonIgnore]
+    public List<string> BrowserStatuses { get; set; } = new();
+
     [JsonIgnore]
     public int Level { get; set; }
 
@@ -193,4 +204,11 @@ public sealed class SpellTable
         Dictionary<string, JsonElement>
     > Rows { get; set; } =
         new();
+}
+// The source JSON spell records are not changed by these annotations.
+public sealed class SpellTypeInfo
+{
+    public List<string> Types { get; set; } = new();
+    public List<string> DamageMethods { get; set; } = new();
+    public List<string> Statuses { get; set; } = new();
 }

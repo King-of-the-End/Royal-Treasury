@@ -20,7 +20,7 @@
         "alignment": ""
       },
       "armor_class": "18 (natural armor)",
-      "hit_points": "175 (10d20 \u002B 70)",
+      "hit_points": "175 (10d20 + 70)",
       "threshold": "10",
       "speed": {
         "walk": "40 ft.",
@@ -34,39 +34,39 @@
       "ability_scores": {
         "STR": {
           "score": 24,
-          "modifier": "\u002B7"
+          "modifier": "+7"
         },
         "DEX": {
           "score": 14,
-          "modifier": "\u002B2",
-          "save": "\u002B7"
+          "modifier": "+2",
+          "save": "+7"
         },
         "CON": {
           "score": 24,
-          "modifier": "\u002B7",
-          "save": "\u002B12"
+          "modifier": "+7",
+          "save": "+12"
         },
         "INT": {
           "score": 7,
           "modifier": "-2",
-          "save": "\u002B3"
+          "save": "+3"
         },
         "WIS": {
           "score": 16,
-          "modifier": "\u002B3"
+          "modifier": "+3"
         },
         "CHA": {
           "score": 15,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         }
       },
       "saving_throws": [
-        "Dex \u002B7",
-        "Con \u002B12",
-        "Int \u002B3"
+        "Dex +7",
+        "Con +12",
+        "Int +3"
       ],
       "skills": [
-        "Perception \u002B13"
+        "Perception +13"
       ],
       "resistances": [
         "B/P/S (adamantine)"
@@ -88,7 +88,7 @@
       ],
       "languages": [],
       "challenge_rating": "14 (11,500 XP)",
-      "proficiency_bonus": "\u002B5",
+      "proficiency_bonus": "+5",
       "formatting": {
         "title": "bold",
         "creature_line": "italic",
@@ -111,7 +111,7 @@
         {
           "name": "Horn",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B12 to hit, reach 10 ft., one target. Hit: 25 (5d6 \u002B 7) bludgeoning damage. If the target is Large or smaller they must succeed a DC 21 Strength saving throw or be knocked prone.",
+          "description": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 25 (5d6 + 7) bludgeoning damage. If the target is Large or smaller they must succeed a DC 21 Strength saving throw or be knocked [[Status|prone]].",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -120,7 +120,7 @@
         {
           "name": "Piercing Appendage",
           "name_format": "bold_italic",
-          "description": "Macro Melee Weapon Attack: \u002B12 to hit, reach 10 ft., one target. Hit: 16 (2d8 \u002B 7) piercing damage. (macro: 23 piercing)",
+          "description": "Macro Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 16 (2d8 + 7) piercing damage. (macro: 23 piercing)",
           "inline_formatting": {
             "Macro Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -146,7 +146,7 @@
           "description": "The lumite makes one Horn attack."
         },
         {
-          "name": "Queen\u2019s Command (Costs 2 Actions)",
+          "name": "Queen’s Command (Costs 2 Actions)",
           "name_format": "bold_italic",
           "description": "The lumite commands up to three other lumites within 60 feet to attack, allowing each to use their reaction to move up to half their movement speed and make a single weapon attack against a target the lumite queen can see."
         }
@@ -159,17 +159,17 @@
           {
             "name": "Infesting Swarm",
             "name_format": "bold_italic",
-            "description": "A swarm of subservient insects swarm around three points the lumite queen chooses within their lair, filling a 10-foot-radius sphere centered on each. A creature who starts their turn within one of these swarms or enters their space for the first time on their turn must make a DC 16 Constitution saving throw, taking 16 (2d10 \u002B 5) necrotic damage on a failure. These swarms also count as difficult terrain for any non-lumite creature. These swarms vanish once the lumite takes another Lair Action."
+            "description": "A swarm of subservient insects swarm around three points the lumite queen chooses within their lair, filling a 10-foot-radius sphere centered on each. A creature who starts their turn within one of these swarms or enters their space for the first time on their turn must make a DC 16 Constitution saving throw, taking 16 (2d10 + 5) necrotic damage on a failure. These swarms also count as difficult terrain for any non-lumite creature. These swarms vanish once the lumite takes another Lair Action."
           },
           {
             "name": "Poison Wind",
             "name_format": "bold_italic",
-            "description": "A wind carrying toxins breezes between two points the lumite queen can see, which can be no further than 60 feet from one another. The line is 15 feet wide, and each creature within it must succeed a DC 16 Constitution saving throw or be poisoned for 1 minute. Each creature poisoned this way may repeat the save at the end of each of their turns, ending the effect on a success."
+            "description": "A wind carrying toxins breezes between two points the lumite queen can see, which can be no further than 60 feet from one another. The line is 15 feet wide, and each creature within it must succeed a DC 16 Constitution saving throw or be [[Status|poisoned]] for 1 minute. Each creature [[Status|poisoned]] this way may repeat the save at the end of each of their turns, ending the effect on a success."
           },
           {
             "name": "Hivemind Shriek",
             "name_format": "bold_italic",
-            "description": "The hivemind bound to the lumite queen exerts a shriek of psychic energy, causing up to four creatures the lumite queen can see to make a DC 16 Intelligence saving throw. On a failure, their minds are overloaded and they become sluggish until initiative count 20 the following round."
+            "description": "The hivemind bound to the lumite queen exerts a shriek of psychic energy, causing up to four creatures the lumite queen can see to make a DC 16 Intelligence saving throw. On a failure, their minds are overloaded and they become [[Status|sluggish]] until initiative count 20 the following round."
           }
         ]
       },

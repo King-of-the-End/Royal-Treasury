@@ -2632,3 +2632,15 @@ html.site-page-is-loading body {
         animation-duration: 3.8s;
     }
 }
+
+/* Spell-type classifications shown beneath spell names when the Type browser
+   is active. The type index is independent of authoring spell JSON. */
+.spell-type-hint {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    color: var(--gold-light);
+    opacity: 0.78;
+}

@@ -214,6 +214,40 @@ public sealed class SpellService
         }
 
 
+        // Load generated type metadata once for the full spell browser.
+        // Missing index entries default to Utility so newly created spells
+        // remain visible even before the index is regenerated.
+        var indexPath = Path.Combine(
+            _environment.WebRootPath, "data", "spell-type-index.json");
+
+        Dictionary<string, SpellTypeInfo> typeIndex = new(
+            StringComparer.OrdinalIgnoreCase);
+        if (File.Exists(indexPath))
+        {
+            var json = await File.ReadAllTextAsync(indexPath);
+            var parsed = JsonSerializer.Deserialize<Dictionary<string, SpellTypeInfo>>(
+                json, _jsonOptions);
+            if (parsed is not null)
+            {
+                typeIndex = new Dictionary<string, SpellTypeInfo>(
+                    parsed, StringComparer.OrdinalIgnoreCase);
+            }
+        }
+        foreach (var spell in results)
+        {
+            var key = $"{spell.LevelFolder}/{spell.Slug}";
+            if (typeIndex.TryGetValue(key, out var info))
+            {
+                spell.BrowserTypes = info.Types ?? new();
+                spell.BrowserDamageMethods = info.DamageMethods ?? new();
+                spell.BrowserStatuses = info.Statuses ?? new();
+            }
+            else
+            {
+                spell.BrowserTypes = new() { "Utility" };
+            }
+        }
+
         return
             results
                 .OrderBy(

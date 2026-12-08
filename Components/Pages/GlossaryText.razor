@@ -410,11 +410,62 @@
                     ClassPage);
 
 
-        segments =
-            BuildSegments(
-                Text,
-                entries,
-                Context);
+        // Tagged JSON occurrences choose a different glossary context without
+        // changing the text displayed to readers. Ordinary text still uses
+        // the page's existing context and normal match rules.
+        if (!GlossaryContextMarkup.HasMarkup(Text))
+        {
+            segments = BuildSegments(Text, entries, Context);
+            return;
+        }
+
+        var parts = GlossaryContextMarkup.Split(Text);
+        var statusEntries = parts.Any(part => part.Context == GlossaryContext.Status)
+            ? await GlossaryService.GetEntriesAsync(GlossaryContext.Status)
+            : Array.Empty<GlossaryEntry>();
+        var styleEntries = parts.Any(part => part.Context == GlossaryContext.Style)
+            ? await GlossaryService.GetEntriesAsync(GlossaryContext.Style)
+            : Array.Empty<GlossaryEntry>();
+
+        var result = new List<GlossarySegment>();
+        foreach (var part in parts)
+        {
+            if (part.Context is null)
+            {
+                result.AddRange(BuildSegments(part.Text, entries, Context));
+                continue;
+            }
+
+            var glossaryContext = part.Context.Value;
+            var contextEntries = glossaryContext == GlossaryContext.Status
+                ? statusEntries
+                : styleEntries;
+
+            // Require an explicitly matching glossary context, rather than
+            // falling back to a similarly named general or class-page term.
+            var entry = contextEntries.FirstOrDefault(candidate =>
+                candidate.Contexts.Any(value =>
+                    string.Equals(value, glossaryContext.ToString(), StringComparison.OrdinalIgnoreCase))
+                && (string.Equals(candidate.Term, part.Text, StringComparison.OrdinalIgnoreCase)
+                    || (candidate.Aliases?.Any(alias =>
+                        string.Equals(alias, part.Text, StringComparison.OrdinalIgnoreCase)) ?? false)
+                    // The Proficiency fighting style takes an explicit weapon
+                    // property (for example, Proficiency (Polearm)). These
+                    // are all annotated Style usages of the same definition.
+                    || (glossaryContext == GlossaryContext.Style
+                        && string.Equals(candidate.Term, "Proficiency (X)", StringComparison.OrdinalIgnoreCase)
+                        && System.Text.RegularExpressions.Regex.IsMatch(
+                            part.Text,
+                            @"^Proficiency\s*(?:\([^)]{1,60}\))?$",
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase))));
+
+            result.Add(new GlossarySegment
+            {
+                Text = part.Text,
+                Entry = entry
+            });
+        }
+        segments = result;
     }
 
 

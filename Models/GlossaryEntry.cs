@@ -8,6 +8,9 @@ namespace Website_of_Everything.Models;
 public enum GlossaryContext
 {
     General,
+    // Only explicitly tagged usages of a condition or fighting style.
+    Status,
+    Style,
     Spell,
     StatBlock,
 

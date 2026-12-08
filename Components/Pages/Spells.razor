@@ -33,8 +33,8 @@
         </h1>
 
         <p>
-            Browse spells by level, class,
-            school, or spell group.
+            Browse spells by level, class, school,
+            spell group, or spell type.
         </p>
 
     </header>
@@ -51,7 +51,8 @@
             class="@FilterButtonClass(
                 !classFilterOpen &&
                 !schoolFilterOpen &&
-                !groupFilterOpen)"
+                !groupFilterOpen &&
+                !typeFilterOpen)"
             @onclick="ClearFilters">
 
             All Spells
@@ -91,6 +92,13 @@
 
         </button>
 
+        <button
+            type="button"
+            class="@FilterButtonClass(typeFilterOpen)"
+            @onclick="ToggleTypeFilter">
+            Spells by Type
+        </button>
+
     </div>
 
 
@@ -116,7 +124,8 @@
     @if (
         classFilterOpen ||
         schoolFilterOpen ||
-        groupFilterOpen)
+        groupFilterOpen ||
+        typeFilterOpen)
     {
         <div class="spell-filter-selects">
 
@@ -211,6 +220,45 @@
                     </select>
 
                 </label>
+            }
+
+            @if (typeFilterOpen)
+            {
+                <label class="spell-filter-field">
+                    <span>Spell Type</span>
+                    <select @bind="selectedType" @bind:after="TypeChanged">
+                        <option value="">All Types</option>
+                        <option value="Damage Dealing">Damage Dealing</option>
+                        <option value="Healing">Healing</option>
+                        <option value="Utility">Utility</option>
+                        <option value="Status Condition">Status Condition</option>
+                    </select>
+                </label>
+
+                @if (selectedType == "Damage Dealing")
+                {
+                    <label class="spell-filter-field">
+                        <span>Damage Method</span>
+                        <select @bind="selectedDamageMethod" @bind:after="SyncUrl">
+                            <option value="">Any Damage Method</option>
+                            <option value="Attack Roll">Attack Roll</option>
+                            <option value="Saving Throw">Saving Throw</option>
+                        </select>
+                    </label>
+                }
+                else if (selectedType == "Status Condition")
+                {
+                    <label class="spell-filter-field">
+                        <span>Status Condition</span>
+                        <select @bind="selectedStatus" @bind:after="SyncUrl">
+                            <option value="">All Statuses</option>
+                            @foreach (var status in StatusOptions)
+                            {
+                                <option value="@status">@status</option>
+                            }
+                        </select>
+                    </label>
+                }
             }
 
         </div>
@@ -362,6 +410,10 @@
                                         @spell.Name
 
                                     </a>
+                                    @if (typeFilterOpen && !string.IsNullOrWhiteSpace(selectedType))
+                                    {
+                                        <span class="spell-type-hint">@TypeSummary(spell)</span>
+                                    }
 
                                 </td>
 
@@ -469,6 +521,8 @@
 
     private bool groupFilterOpen;
 
+    private bool typeFilterOpen;
+
 
     // =====================================
     // SELECTED FILTERS
@@ -484,6 +538,10 @@
 
     private string selectedGroup =
         string.Empty;
+
+    private string selectedType = string.Empty;
+    private string selectedDamageMethod = string.Empty;
+    private string selectedStatus = string.Empty;
 
 
     // =====================================
@@ -564,6 +622,26 @@
                     StringComparer
                         .OrdinalIgnoreCase);
 
+
+    private IEnumerable<string> StatusOptions =>
+        spells.SelectMany(spell => spell.BrowserStatuses)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.OrdinalIgnoreCase);
+
+    private string TypeSummary(SpellData spell)
+    {
+        if (selectedType == "Status Condition")
+        {
+            return string.Join(" · ", spell.BrowserStatuses);
+        }
+        if (selectedType == "Damage Dealing")
+        {
+            return spell.BrowserDamageMethods.Count == 0
+                ? "Direct or automatic damage"
+                : string.Join(" · ", spell.BrowserDamageMethods);
+        }
+        return string.Join(" · ", spell.BrowserTypes);
+    }
 
     // =====================================
     // VISIBLE LEVEL TABS
@@ -706,6 +784,31 @@
             }
 
 
+            // =================================
+            // TYPE FILTER AND SUBTYPES
+            // =================================
+            if (!string.IsNullOrWhiteSpace(selectedType))
+            {
+                result = result.Where(spell => spell.BrowserTypes.Any(
+                    type => string.Equals(type, selectedType,
+                        StringComparison.OrdinalIgnoreCase)));
+
+                if (selectedType == "Damage Dealing" &&
+                    !string.IsNullOrWhiteSpace(selectedDamageMethod))
+                {
+                    result = result.Where(spell => spell.BrowserDamageMethods.Any(
+                        method => string.Equals(method, selectedDamageMethod,
+                            StringComparison.OrdinalIgnoreCase)));
+                }
+                if (selectedType == "Status Condition" &&
+                    !string.IsNullOrWhiteSpace(selectedStatus))
+                {
+                    result = result.Where(spell => spell.BrowserStatuses.Any(
+                        status => string.Equals(status, selectedStatus,
+                            StringComparison.OrdinalIgnoreCase)));
+                }
+            }
+
             return
                 result.OrderBy(
                     spell =>
@@ -823,6 +926,8 @@
                 query,
                 "groupOpen");
 
+        typeFilterOpen = QueryIsTrue(query, "typeOpen");
+
 
         // =================================
         // FILTER VALUES
@@ -845,6 +950,12 @@
                 query,
                 "group");
 
+        selectedType = QueryValue(query, "type");
+        selectedDamageMethod = QueryValue(query, "method");
+        selectedStatus = QueryValue(query, "status");
+        if (selectedType != "Damage Dealing") selectedDamageMethod = string.Empty;
+        if (selectedType != "Status Condition") selectedStatus = string.Empty;
+
 
         // =================================
         // MAKE ACTIVE FILTERS VISIBLE
@@ -863,6 +974,8 @@
         groupFilterOpen |=
             !string.IsNullOrWhiteSpace(
                 selectedGroup);
+
+        typeFilterOpen |= !string.IsNullOrWhiteSpace(selectedType);
     }
 
 
@@ -916,6 +1029,10 @@
         groupFilterOpen =
             false;
 
+        typeFilterOpen = false;
+        selectedType = string.Empty;
+        selectedDamageMethod = string.Empty;
+        selectedStatus = string.Empty;
 
         selectedClass =
             string.Empty;
@@ -1000,6 +1117,25 @@
     }
 
 
+    private void ToggleTypeFilter()
+    {
+        typeFilterOpen = !typeFilterOpen;
+        if (!typeFilterOpen)
+        {
+            selectedType = string.Empty;
+            selectedDamageMethod = string.Empty;
+            selectedStatus = string.Empty;
+        }
+        SyncUrl();
+    }
+
+    private void TypeChanged()
+    {
+        selectedDamageMethod = string.Empty;
+        selectedStatus = string.Empty;
+        SyncUrl();
+    }
+
     // =====================================
     // SYNC CURRENT STATE TO URL
     //
@@ -1075,6 +1211,9 @@
         }
 
 
+        // TYPE FILTER OPEN
+        if (typeFilterOpen) query["typeOpen"] = "1";
+
         // CLASS VALUE
 
         if (
@@ -1107,6 +1246,15 @@
                 selectedGroup;
         }
 
+
+        if (!string.IsNullOrWhiteSpace(selectedType))
+            query["type"] = selectedType;
+        if (selectedType == "Damage Dealing" &&
+            !string.IsNullOrWhiteSpace(selectedDamageMethod))
+            query["method"] = selectedDamageMethod;
+        if (selectedType == "Status Condition" &&
+            !string.IsNullOrWhiteSpace(selectedStatus))
+            query["status"] = selectedStatus;
 
         return
             QueryHelpers.AddQueryString(
