@@ -1,0 +1,208 @@
+@page "/feats/{Slug}"
+@rendermode InteractiveServer
+
+@using System.Text.Json
+@inject IWebHostEnvironment Host
+
+<PageTitle>@(Feat?.Name ?? "Feat") - Royal Treasury</PageTitle>
+
+<section class="spell-detail-page feat-detail-page">
+    <a class="spell-back-link feat-back-link" href="/feats">← Back to Feats</a>
+
+    @if (Feat is null)
+    {
+        <div class="spell-empty-state">@ErrorMessage</div>
+    }
+    else
+    {
+        <article class="feat-entry">
+            <header class="spell-detail-header feat-detail-header">
+                <div class="landing-kicker feat-kicker">Compendium · Feats</div>
+                <h1>@Feat.Name</h1>
+                <div class="feat-header-rule" aria-hidden="true"></div>
+            </header>
+
+            <dl class="spell-detail-summary feat-detail-summary">
+                <div>
+                    <dt>Source</dt>
+                    <dd>@(string.IsNullOrWhiteSpace(Feat.Source) ? "—" : Feat.Source)</dd>
+                </div>
+                <div class="feat-prerequisite-field">
+                    <dt>Prerequisite</dt>
+                    <dd>@(string.IsNullOrWhiteSpace(Feat.Prerequisite) ? "None" : Feat.Prerequisite)</dd>
+                </div>
+                <div class="feat-categories-field">
+                    <dt>Categories</dt>
+                    <dd class="feat-category-tags">
+                        @foreach (var category in Feat.Categories)
+                        {
+                            <span class="feat-category-chip">@category</span>
+                        }
+                    </dd>
+                </div>
+            </dl>
+
+            @* All feat rules, benefits, supplemental explanations and reference tables
+               share one Overview panel, rather than being split into separate cards. *@
+            <section class="feat-readable-content feat-overview-panel" aria-labelledby="feat-overview-title">
+                <div class="feat-overview-heading">
+                    <div class="feat-panel-kicker">Feat Details</div>
+                    <h2 id="feat-overview-title">Overview</h2>
+                </div>
+                <div class="feat-overview-body">
+                    @if (!string.IsNullOrWhiteSpace(Feat.Description))
+                    {
+                        <p class="feat-overview-description">@Feat.Description</p>
+                    }
+
+                    @if (Feat.Benefits.Count > 0)
+                    {
+                        <ul class="feat-overview-benefits">
+                            @foreach (var benefit in Feat.Benefits)
+                            {
+                                <li>@benefit</li>
+                            }
+                        </ul>
+                    }
+
+                    @* Untitled continuation paragraphs belong to the main explanation. *@
+                    @foreach (var section in Feat.Sections.Where(s => s.Heading == "After the Benefits"))
+                    {
+                        @if (!string.IsNullOrWhiteSpace(section.Text))
+                        {
+                            <p class="feat-overview-continuation">@section.Text</p>
+                        }
+                        @if (section.Benefits.Count > 0)
+                        {
+                            <ul class="feat-overview-benefits">
+                                @foreach (var benefit in section.Benefits)
+                                {
+                                    <li>@benefit</li>
+                                }
+                            </ul>
+                        }
+                    }
+
+                    @foreach (var tab in Feat.Tables)
+                    {
+                        <div class="feat-overview-table" aria-label="@tab.Title">
+                            <h3>@tab.Title</h3>
+                            <div class="feat-table-wrap">
+                                <table class="feat-detail-table">
+                                    <thead>
+                                        <tr>
+                                            @foreach (var column in tab.Columns)
+                                            {
+                                                <th scope="col">@column</th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var cells in tab.Rows)
+                                        {
+                                            <tr>
+                                                @foreach (var cell in cells)
+                                                {
+                                                    <td>@cell</td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    @foreach (var section in Feat.Sections.Where(s => s.Heading != "After the Benefits"))
+                    {
+                        <div class="feat-overview-subsection">
+                            @if (!string.IsNullOrWhiteSpace(section.Heading) && !IsLegacyOverviewHeading(section.Heading))
+                            {
+                                <h3>@section.Heading</h3>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(section.Text))
+                            {
+                                <p>@section.Text</p>
+                            }
+                            @if (section.Benefits.Count > 0)
+                            {
+                                <ul class="feat-overview-benefits">
+                                    @foreach (var benefit in section.Benefits)
+                                    {
+                                        <li>@benefit</li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+        </article>
+    }
+</section>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private FeatData? Feat;
+    private string ErrorMessage = "Feat not found.";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Feat = null;
+        if (string.IsNullOrWhiteSpace(Slug) || !Slug.All(c => char.IsAsciiLetterOrDigit(c) || c == '-'))
+        {
+            return;
+        }
+
+        var path = Path.Combine(Host.WebRootPath, "data", "feats", Slug + ".json");
+        if (!File.Exists(path)) return;
+
+        try
+        {
+            await using var stream = File.OpenRead(path);
+            Feat = await JsonSerializer.DeserializeAsync<FeatData>(stream);
+        }
+        catch (Exception)
+        {
+            ErrorMessage = "The feat data could not be read.";
+        }
+    }
+
+    // Legacy data may contain Benefits/Additional Rules as section names.
+    // Their actual paragraphs/lists belong in Overview; do not render extra headings.
+    private static bool IsLegacyOverviewHeading(string? heading)
+    {
+        var normalized = heading?.Trim();
+        return string.Equals(normalized, "Benefits", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(normalized, "Additional Rules", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(normalized, "After the Benefits", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(normalized, "Overview", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private sealed class FeatData
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Source { get; set; } = string.Empty;
+        public List<string> Categories { get; set; } = new();
+        public string Prerequisite { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public List<string> Benefits { get; set; } = new();
+        public List<FeatSection> Sections { get; set; } = new();
+        public List<FeatTable> Tables { get; set; } = new();
+    }
+
+    private sealed class FeatSection
+    {
+        public string Heading { get; set; } = string.Empty;
+        public string Text { get; set; } = string.Empty;
+        public List<string> Benefits { get; set; } = new();
+    }
+
+    private sealed class FeatTable
+    {
+        public string Title { get; set; } = string.Empty;
+        public List<string> Columns { get; set; } = new();
+        public List<List<string>> Rows { get; set; } = new();
+    }
+}

@@ -73,6 +73,28 @@ def mechanics_text(data):
     return '\n'.join(sections)
 
 
+
+# Defensive effects are classified from a spell’s rules, not from its school.
+# This intentionally remains conservative; site-specific exceptions go in
+# spell-type-overrides.json, not the source spell JSON.
+DEFENCE_EFFECTS = (
+    re.compile('\\b(?:you|the\\s+(?:willing\\s+)?(?:target|creature)|a\\s+(?:willing|friendly|targeted)\\s+creature|your\\s+allies|affected\\s+creatures?|it|they)\\s+(?:\\w+\\s+){0,7}?(?:gains?|receives?|has|have|is\\s+granted)\\s+(?:\\w+\\s+){0,8}?(?:bonus\\s+to\\s+(?:its|their|your)?\\s*(?:AC|armou?r\\s+class)|\\+\\d+\\s+(?:bonus\\s+to\\s+)?(?:AC|armou?r\\s+class))\\b|\\b(?:your|the\\s+target.s|the\\s+creature.s|their)\\s+(?:base\\s+)?(?:AC|armou?r\\s+class)\\s+(?:becomes?|increases?|can.t\\s+be\\s+less\\s+than|cannot\\s+be\\s+less\\s+than|is\\s+set\\s+to|equal(?:s)?\\s+to)\\b|\\b(?:bonus\\s+to\\s+(?:your|their|the\\s+target.s|its)\\s+(?:AC|armou?r\\s+class))\\b', re.I | re.S),  # ac_bonus
+    re.compile('\\b(?:add\\s+(?:\\w+\\s+){0,8}?\\bto\\s+(?:your|their|its|the\\s+target.s)\\s+(?:AC|armou?r\\s+class)|\\b(?:your|the\\s+target.s|their|its)\\s+(?:AC|armou?r\\s+class)\\s+(?:\\w+\\s+){0,3}?increases?\\b)', re.I | re.S),  # ac_bonus_2
+    re.compile('\\b(?:gains?|receives?|grants?|provides?|bestows?|gets?|gain|receive|grant|provide|bestow)\\s+(?:\\w+\\s+){0,9}?\\btemporary\\s+hit\\s+points\\b', re.I | re.S),  # temp_hp
+    re.compile('\\b(?:you|they|the\\s+(?:target|creature)|a\\s+(?:willing|friendly)\\s+creature|your\\s+allies|affected\\s+creatures?)\\s+(?:\\w+\\s+){0,5}?(?:have|has|gain|gains|receive|receives|are\\s+granted)\\s+advantage\\s+on\\s+(?:\\w+\\s+){0,9}?saving\\s+throws?\\b|\\b(?:grants?|provides?|gives?)\\s+(?:\\w+\\s+){0,6}?advantage\\s+on\\s+(?:\\w+\\s+){0,7}?saving\\s+throws?\\b|\\b(?:you|they|the target|the creature|allies)\\s+(?:\\w+\\s+){0,7}?(?:gain|gains|receive|receives|have|has)\\s+(?:a\\s+)?(?:\\+\\d+|\\d+d\\d+)\\s+(?:bonus\\s+)?(?:to|on)\\s+(?:\\w+\\s+){0,3}?saving\\s+throws?\\b', re.I | re.S),  # save_boon
+    re.compile('\\b(?:you|they|your\\s+allies|the\\s+(?:target|creature)|allied\\s+creatures?|friendly\\s+creatures?|affected\\s+creatures?)\\s+(?:\\w+\\s+){0,7}?(?:gain|gains|receive|receives|have|has|become|becomes)\\s+(?:\\w+\\s+){0,3}?(?:resistance|immunity)\\s+to\\s+(?:\\w+\\s+){0,7}?(?:damage|bludgeoning|piercing|slashing|fire|cold|force|lightning|thunder|poison|necrotic|radiant|psychic|acid)\\b|\\b(?:you|the\\s+target|the\\s+creature|your\\s+allies)\\s+(?:\\w+\\s+){0,5}?\\b(?:are|is)\\s+(?:resistant|immune)\\s+to\\s+(?:\\w+\\s+){0,6}?(?:damage|bludgeoning|piercing|slashing|fire|cold|force|lightning|thunder|poison|necrotic|radiant|psychic|acid)\\b', re.I | re.S),  # granted_resistance
+    re.compile('\\b(?:damage\\s+(?:you|they|the\\s+target|a\\s+creature|an\\s+ally)\\s+(?:would\\s+)?(?:take|takes|receive|receives)\\s+(?:is\\s+)?(?:reduced|halved|prevented)|(?:reduce|reduces|prevent|prevents)\\s+(?:incoming\\s+)?damage\\s+(?:you|the\\s+target|your\\s+allies|they)\\s+(?:would\\s+)?(?:take|takes|receive|receives))', re.I | re.S),  # damage_shield
+    re.compile('\\b(?:attacks?|attack\\s+rolls?)\\s+(?:\\w+\\s+){0,11}?\\bagainst\\s+(?:you|the\\s+target|the\\s+protected\\s+creature|them|that\\s+creature|it|your\\s+allies)\\s+(?:\\w+\\s+){0,5}?\\bdisadvantage\\b|\\bdisadvantage\\s+on\\s+(?:\\w+\\s+){0,7}?\\b(?:attacks?|attack\\s+rolls?)\\s+against\\s+(?:you|the\\s+target|that\\s+creature|them|it|your\\s+allies)\\b', re.I | re.S),  # attack_mitigation
+    re.compile('\\b(?:provides?|grants?|gains?|has|have)\\s+(?:\\w+\\s+){0,4}?(?:half\\s+cover|three.quarters\\s+cover|total\\s+cover)\\b', re.I | re.S),  # cover_granted
+    re.compile('\\b(?:protects?\\s+(?:you|the\\s+target|a\\s+creature|the\\s+creature|your\\s+allies)\\s+from\\s+(?:attacks?|damage|harm|being\\s+hit)|(?:barrier|wall|shield)\\s+(?:\\w+\\s+){0,12}?(?:blocks?|stops?|prevents?)\\s+(?:\\w+\\s+){0,5}?\\b(?:attacks?|projectiles?|incoming\\s+damage|enemy\\s+spells?)\\b)', re.I | re.S),  # barrier
+    re.compile('\\b(?:cannot|can.t|unable\\s+to)\\s+(?:\\w+\\s+){0,5}?(?:attack|target|hit)\\s+(?:you|the\\s+target|the\\s+protected\\s+creature|your\\s+allies)\\b|\\b(?:attacks?|attack\\s+rolls?)\\s+(?:\\w+\\s+){0,7}?\\b(?:automatically\\s+miss|automatically\\s+fail|miss\\s+you|miss\\s+the\\s+target)\\b', re.I | re.S),  # prevent_targeting
+    re.compile('\\b(?:you|the\\s+(?:target|creature)|your\\s+allies)\\s+(?:\\w+\\s+){0,5}?\\b(?:become|becomes|turn|turns|are|is)\\s+invisible\\b', re.I | re.S),  # invisibility
+    re.compile('\\b(?:spell\\s+fails\\s+and\\s+has\\s+no\\s+effect|spell\\s+is\\s+countered|interrupt\\s+(?:a|the)\\s+creature\\s+in\\s+the\\s+process\\s+of\\s+casting)\\b', re.I | re.S),  # counterspell
+)
+
+def has_defensive_effect(body: str) -> bool:
+    return any(rule.search(body) for rule in DEFENCE_EFFECTS)
+
 def classify(data):
     original = mechanics_text(data)
     body = clean(original)
@@ -129,11 +151,13 @@ def classify(data):
     # Utility includes all non-damaging, non-healing, non-status effects. A
     # multi-purpose spell can be given Utility as a manual override.
     if not types: types.append('Utility')
+    # Defence overlaps with the existing types, including Utility.
+    if has_defensive_effect(body): types.append('Defence')
     return {'types':types, 'damageMethods':methods, 'statuses':sorted(spell_statuses, key=str.casefold)}
 
 
 def validate(record, key):
-    valid_types = {'Damage Dealing','Healing','Utility','Status Condition'}
+    valid_types = {'Damage Dealing','Healing','Utility','Status Condition','Defence'}
     valid_methods = {'Attack Roll','Saving Throw'}
     if not set(record['types']).issubset(valid_types): raise ValueError(f'{key}: unknown type')
     if not record['types']: raise ValueError(f'{key}: no type')
@@ -154,8 +178,15 @@ def main():
             key=f'{level}/{p.stem}'
             record=classify(data)
             for field,value in overrides.get(key,{}).items():
-                if field not in record: raise ValueError(f'{key}: unknown override {field}')
-                record[field]=value
+                if field == 'addTypes':
+                    if not isinstance(value, list): raise ValueError(f'{key}: addTypes must be a list')
+                    record['types'] = list(dict.fromkeys(record['types'] + value))
+                elif field == 'removeTypes':
+                    if not isinstance(value, list): raise ValueError(f'{key}: removeTypes must be a list')
+                    record['types'] = [x for x in record['types'] if x not in value]
+                else:
+                    if field not in record: raise ValueError(f'{key}: unknown override {field}')
+                    record[field]=value
             validate(record,key)
             records[key]=record
     if set(overrides) - set(records):raise ValueError('Unknown override spell keys: '+str(sorted(set(overrides)-set(records))))

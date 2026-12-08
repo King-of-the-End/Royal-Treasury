@@ -6,6 +6,7 @@ public sealed class CompendiumListEntry
     public string Slug { get; set; } = string.Empty;
     public string Source { get; set; } = string.Empty;
     public string Type { get; set; } = string.Empty;
+    public List<string> Categories { get; set; } = new();
     public string Prerequisite { get; set; } = string.Empty;
     public string AbilityScores { get; set; } = string.Empty;
     public string Skills { get; set; } = string.Empty;

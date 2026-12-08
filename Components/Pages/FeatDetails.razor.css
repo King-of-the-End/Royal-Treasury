@@ -1,0 +1,335 @@
+/* Feat details: FGO-style reference panels translated into Royal Treasury's
+   established dark burgundy, bronze and gold spell-page design. Scoped to the
+   dynamic feat page; no global styles or feat data are changed. */
+
+.feat-detail-page {
+    --feat-edge: #694437;
+    --feat-line: #53332b;
+    --feat-bronze: #8b6b3e;
+    --feat-surface: #211b19;
+    --feat-deep: #171413;
+    --feat-muted: #c8b9aa;
+    width: min(1100px, 100%);
+    min-width: 0;
+}
+
+.feat-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: 1.2rem;
+    font-size: .98rem;
+    transition: color 160ms ease;
+}
+
+.feat-entry {
+    min-width: 0;
+}
+
+/* Title plaque: a restrained nod to FGO wiki data-sheet headers. */
+.feat-detail-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 0 1.2rem;
+    padding: clamp(1.35rem, 4vw, 2.25rem);
+    border: 1px solid var(--feat-edge);
+    border-top: 4px solid var(--feat-bronze);
+    border-bottom: 3px solid var(--red);
+    border-radius: 7px 7px 3px 3px;
+    background:
+        radial-gradient(ellipse at top right, rgba(190, 139, 58, .13), transparent 55%),
+        linear-gradient(125deg, #292019 0%, #1c1817 55%, #221919 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 235, 183, .07), 0 8px 22px rgba(0, 0, 0, .22);
+}
+
+.feat-detail-header::after {
+    position: absolute;
+    right: -3.5rem;
+    bottom: -5.8rem;
+    z-index: -1;
+    width: 19rem;
+    height: 19rem;
+    border: 1px solid rgba(213, 178, 110, .075);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgba(213, 178, 110, .025),
+                0 0 0 4.4rem rgba(213, 178, 110, .018);
+    content: "";
+    pointer-events: none;
+}
+
+.feat-kicker {
+    margin-bottom: .75rem;
+    color: var(--gold);
+}
+
+.feat-detail-header h1 {
+    max-width: 100%;
+    margin: 0;
+    color: #fffaf2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.11;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+
+.feat-header-rule {
+    width: min(260px, 58%);
+    height: 3px;
+    margin-top: 1.25rem;
+    background: linear-gradient(90deg, var(--gold), #6c4b2d 63%, transparent);
+}
+
+/* Compact game reference sheet: the two short fields size to their content,
+   while Categories receives all remaining space. No empty Type-sized slot. */
+.feat-detail-page .feat-detail-summary {
+    grid-template-columns: max-content minmax(10rem, max-content) minmax(0, 1fr);
+    margin-bottom: 1.45rem;
+    border: 1px solid #68483b;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #68483b;
+}
+
+.feat-detail-page .feat-detail-summary > div {
+    min-width: 0;
+    padding: 1rem 1.15rem;
+    background: linear-gradient(180deg, #30251f, #211c19);
+}
+
+.feat-detail-page .feat-detail-summary dt {
+    margin-bottom: .45rem;
+    color: var(--gold);
+    font-size: .71rem;
+    letter-spacing: .115em;
+}
+
+.feat-detail-page .feat-detail-summary dd {
+    color: #faf5ee;
+    font-size: 1.03rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Each feat can belong to multiple overlapping browsing categories. */
+.feat-category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.feat-category-chip {
+    display: inline-block;
+    padding: .18rem .5rem;
+    border: 1px solid #745b35;
+    border-radius: 4px;
+    background: rgba(142, 111, 57, .15);
+    color: #f8d995;
+    font-size: .83rem;
+    line-height: 1.35;
+}
+
+/* One cohesive rules card: description, feats' benefits, optional rules and tables. */
+.feat-readable-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.feat-overview-panel {
+    overflow: hidden;
+    border: 1px solid var(--feat-line);
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    background: linear-gradient(125deg, #29211d, #201b19 65%, #1d1917);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, .14);
+}
+
+.feat-overview-heading {
+    padding: 1.05rem 1.5rem .95rem;
+    border-bottom: 2px solid var(--feat-bronze);
+    background: linear-gradient(90deg, rgba(117, 87, 42, .34), transparent 78%), #2b211d;
+}
+
+.feat-panel-kicker {
+    color: var(--gold);
+    font-size: .72rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.feat-overview-heading h2 {
+    margin: .25rem 0 0;
+    color: #fff8eb;
+    font: 700 clamp(1.35rem, 2.4vw, 1.65rem)/1.3 Georgia, "Times New Roman", serif;
+}
+
+.feat-overview-body {
+    padding: 1.3rem 1.5rem 1.6rem;
+    min-width: 0;
+    color: #f0eae0;
+    overflow-wrap: anywhere;
+}
+
+.feat-overview-description,
+.feat-overview-continuation,
+.feat-overview-subsection p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.feat-overview-body > * + * {
+    margin-top: 1.1rem;
+}
+
+.feat-overview-benefits {
+    margin: .85rem 0 0;
+    padding: 0 0 0 1.55rem;
+    list-style: disc outside;
+}
+
+.feat-overview-benefits li {
+    margin: .68rem 0;
+    padding-left: .35rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.feat-overview-benefits li::marker {
+    color: var(--gold);
+}
+
+.feat-overview-subsection {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #67452f;
+}
+
+.feat-overview-subsection h3,
+.feat-overview-table h3 {
+    margin: 0 0 .75rem;
+    color: #fff8eb;
+    font: 700 clamp(1.12rem, 2vw, 1.35rem)/1.35 Georgia, "Times New Roman", serif;
+}
+
+.feat-overview-subsection .feat-overview-benefits {
+    margin-top: .75rem;
+}
+
+.feat-overview-table {
+    min-width: 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid #67452f;
+    padding-top: 1rem;
+}
+
+/* Reference tables stay inside the Overview panel and scroll on small screens. */
+.feat-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    border: 1px solid #5b4031;
+    border-radius: 4px;
+}
+
+.feat-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--text);
+    font-size: .98rem;
+    line-height: 1.48;
+}
+
+.feat-detail-table th {
+    padding: .82rem 1.1rem;
+    border-bottom: 2px solid #b38c44;
+    background: linear-gradient(180deg, #786039, #594428);
+    color: #fff8eb;
+    font-weight: 800;
+    text-align: left;
+}
+
+.feat-detail-table td {
+    padding: .82rem 1.1rem;
+    border-bottom: 1px solid #4d362e;
+    background: #1c1817;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.feat-detail-table tbody tr:nth-child(even) td {
+    background: #25201d;
+}
+
+.feat-detail-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.feat-detail-table th:first-child,
+.feat-detail-table td:first-child {
+    min-width: 6rem;
+    white-space: normal;
+    color: #f1d78c;
+}
+
+/* At tablet widths the categories get a full-width row instead of
+   squeezing into a narrow third column. */
+@media (max-width: 880px) {
+    .feat-detail-page .feat-detail-summary {
+        grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    .feat-detail-page .feat-categories-field {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 540px) {
+    .feat-detail-header {
+        padding: 1.3rem 1.1rem;
+    }
+
+    .feat-detail-page .feat-detail-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feat-detail-page .feat-categories-field {
+        grid-column: auto;
+    }
+
+    .feat-detail-page .feat-detail-summary > div {
+        padding: .8rem 1rem;
+    }
+
+    .feat-readable-content {
+        font-size: .99rem;
+    }
+
+    .feat-overview-heading,
+    .feat-overview-body {
+        padding: 1rem;
+    }
+
+    .feat-overview-benefits {
+        padding-left: 1.25rem;
+    }
+
+    .feat-detail-table th,
+    .feat-detail-table td {
+        padding: .7rem .8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feat-back-link {
+        transition: none;
+    }
+}

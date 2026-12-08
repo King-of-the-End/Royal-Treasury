@@ -34,7 +34,7 @@
 
         <p>
             Browse spells by level, class, school,
-            spell group, or spell type.
+            spell group, spell type, or source.
         </p>
 
     </header>
@@ -52,7 +52,8 @@
                 !classFilterOpen &&
                 !schoolFilterOpen &&
                 !groupFilterOpen &&
-                !typeFilterOpen)"
+                !typeFilterOpen &&
+                !sourceFilterOpen)"
             @onclick="ClearFilters">
 
             All Spells
@@ -99,6 +100,13 @@
             Spells by Type
         </button>
 
+        <button
+            type="button"
+            class="@FilterButtonClass(sourceFilterOpen)"
+            @onclick="ToggleSourceFilter">
+            Spells by Source
+        </button>
+
     </div>
 
 
@@ -125,7 +133,8 @@
         classFilterOpen ||
         schoolFilterOpen ||
         groupFilterOpen ||
-        typeFilterOpen)
+        typeFilterOpen ||
+        sourceFilterOpen)
     {
         <div class="spell-filter-selects">
 
@@ -222,6 +231,20 @@
                 </label>
             }
 
+            @if (sourceFilterOpen)
+            {
+                <label class="spell-filter-field">
+                    <span>Source</span>
+                    <select @bind="selectedSource" @bind:after="SyncUrl">
+                        <option value="">All Sources</option>
+                        @foreach (var source in SourceOptions)
+                        {
+                            <option value="@source">@source</option>
+                        }
+                    </select>
+                </label>
+            }
+
             @if (typeFilterOpen)
             {
                 <label class="spell-filter-field">
@@ -230,6 +253,7 @@
                         <option value="">All Types</option>
                         <option value="Damage Dealing">Damage Dealing</option>
                         <option value="Healing">Healing</option>
+                        <option value="Defence">Defence</option>
                         <option value="Utility">Utility</option>
                         <option value="Status Condition">Status Condition</option>
                     </select>
@@ -523,6 +547,8 @@
 
     private bool typeFilterOpen;
 
+    private bool sourceFilterOpen;
+
 
     // =====================================
     // SELECTED FILTERS
@@ -542,6 +568,8 @@
     private string selectedType = string.Empty;
     private string selectedDamageMethod = string.Empty;
     private string selectedStatus = string.Empty;
+
+    private string selectedSource = string.Empty;
 
 
     // =====================================
@@ -623,6 +651,24 @@
                         .OrdinalIgnoreCase);
 
 
+    // Read the source directly from the JSON extension fields; these
+    // are also shown on spell detail pages and must remain intact.
+    private static string SpellSource(SpellData spell)
+    {
+        if (spell.ExtraFields is not null &&
+            spell.ExtraFields.TryGetValue("Sourcebook", out var source) &&
+            source.ValueKind == System.Text.Json.JsonValueKind.String)
+            return source.GetString()?.Trim() ?? string.Empty;
+
+        return string.Empty;
+    }
+
+    private IEnumerable<string> SourceOptions =>
+        spells.Select(SpellSource)
+            .Where(value => !string.IsNullOrWhiteSpace(value))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.OrdinalIgnoreCase);
+
     private IEnumerable<string> StatusOptions =>
         spells.SelectMany(spell => spell.BrowserStatuses)
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -644,179 +690,83 @@
     }
 
     // =====================================
-    // VISIBLE LEVEL TABS
+    // COMMON SPELL FILTER PREDICATE
     //
-    // Search is the only thing that hides a
-    // level tab. Class/school/group filters
-    // continue to filter the active level's
-    // results without changing the tab bar.
+    // The level tabs and the results table use the exact same
+    // search, class, school, group, type, method and status filters.
     // =====================================
 
-    private IReadOnlyList<int>
-        VisibleSpellLevels
+    private bool HasActiveSpellCriteria =>
+        !string.IsNullOrWhiteSpace(searchQuery) ||
+        !string.IsNullOrWhiteSpace(selectedClass) ||
+        !string.IsNullOrWhiteSpace(selectedSchool) ||
+        !string.IsNullOrWhiteSpace(selectedGroup) ||
+        !string.IsNullOrWhiteSpace(selectedType) ||
+        !string.IsNullOrWhiteSpace(selectedSource);
+
+    private bool SpellMatchesSelectedFilters(SpellData spell)
     {
-        get
+        if (!string.IsNullOrWhiteSpace(searchQuery) &&
+            !SpellMatchesSearch(spell, searchQuery.Trim()))
+            return false;
+
+        if (!string.IsNullOrWhiteSpace(selectedClass) &&
+            !spell.Classes.Any(className => string.Equals(
+                className, selectedClass, StringComparison.OrdinalIgnoreCase)))
+            return false;
+
+        if (!string.IsNullOrWhiteSpace(selectedSchool) &&
+            !string.Equals(spell.SpellSchool, selectedSchool,
+                StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        if (!string.IsNullOrWhiteSpace(selectedGroup) &&
+            !spell.SpellGroups.Any(group => string.Equals(
+                group, selectedGroup, StringComparison.OrdinalIgnoreCase)))
+            return false;
+
+        if (!string.IsNullOrWhiteSpace(selectedSource) &&
+            !string.Equals(SpellSource(spell), selectedSource,
+                StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        if (!string.IsNullOrWhiteSpace(selectedType))
         {
-            if (
-                string.IsNullOrWhiteSpace(
-                    searchQuery))
-            {
-                return
-                    SpellLevels;
-            }
+            if (!spell.BrowserTypes.Any(type => string.Equals(
+                type, selectedType, StringComparison.OrdinalIgnoreCase)))
+                return false;
 
+            if (selectedType == "Damage Dealing" &&
+                !string.IsNullOrWhiteSpace(selectedDamageMethod) &&
+                !spell.BrowserDamageMethods.Any(method => string.Equals(
+                    method, selectedDamageMethod,
+                    StringComparison.OrdinalIgnoreCase)))
+                return false;
 
-            var search =
-                searchQuery.Trim();
-
-
-            return
-                SpellLevels
-                    .Where(
-                        level =>
-                            spells.Any(
-                                spell =>
-                                    spell.Level == level
-                                    &&
-                                    SpellMatchesSearch(
-                                        spell,
-                                        search)))
-                    .ToArray();
+            if (selectedType == "Status Condition" &&
+                !string.IsNullOrWhiteSpace(selectedStatus) &&
+                !spell.BrowserStatuses.Any(status => string.Equals(
+                    status, selectedStatus,
+                    StringComparison.OrdinalIgnoreCase)))
+                return false;
         }
+
+        return true;
     }
 
+    // Show all levels when nothing is selected. Otherwise, show only
+    // levels containing results for the current combination of filters.
+    private IReadOnlyList<int> VisibleSpellLevels =>
+        !HasActiveSpellCriteria
+            ? SpellLevels
+            : SpellLevels.Where(level => spells.Any(spell =>
+                spell.Level == level && SpellMatchesSelectedFilters(spell)))
+                .ToArray();
 
-    // =====================================
-    // FILTERED SPELLS
-    // =====================================
-
-    private IEnumerable<SpellData>
-        FilteredSpells
-    {
-        get
-        {
-            IEnumerable<SpellData> result =
-                spells.Where(
-                    spell =>
-                        spell.Level ==
-                        activeLevel);
-
-
-            // =================================
-            // SEARCH
-            // =================================
-
-            if (
-                !string.IsNullOrWhiteSpace(
-                    searchQuery))
-            {
-                var search =
-                    searchQuery.Trim();
-
-
-                result =
-                    result.Where(
-                        spell =>
-                            SpellMatchesSearch(
-                                spell,
-                                search));
-            }
-
-
-            // =================================
-            // CLASS FILTER
-            // =================================
-
-            if (
-                !string.IsNullOrWhiteSpace(
-                    selectedClass))
-            {
-                result =
-                    result.Where(
-                        spell =>
-                            spell.Classes.Any(
-                                className =>
-                                    string.Equals(
-                                        className,
-                                        selectedClass,
-                                        StringComparison
-                                            .OrdinalIgnoreCase)));
-            }
-
-
-            // =================================
-            // SCHOOL FILTER
-            // =================================
-
-            if (
-                !string.IsNullOrWhiteSpace(
-                    selectedSchool))
-            {
-                result =
-                    result.Where(
-                        spell =>
-                            string.Equals(
-                                spell.SpellSchool,
-                                selectedSchool,
-                                StringComparison
-                                    .OrdinalIgnoreCase));
-            }
-
-
-            // =================================
-            // GROUP FILTER
-            // =================================
-
-            if (
-                !string.IsNullOrWhiteSpace(
-                    selectedGroup))
-            {
-                result =
-                    result.Where(
-                        spell =>
-                            spell.SpellGroups.Any(
-                                group =>
-                                    string.Equals(
-                                        group,
-                                        selectedGroup,
-                                        StringComparison
-                                            .OrdinalIgnoreCase)));
-            }
-
-
-            // =================================
-            // TYPE FILTER AND SUBTYPES
-            // =================================
-            if (!string.IsNullOrWhiteSpace(selectedType))
-            {
-                result = result.Where(spell => spell.BrowserTypes.Any(
-                    type => string.Equals(type, selectedType,
-                        StringComparison.OrdinalIgnoreCase)));
-
-                if (selectedType == "Damage Dealing" &&
-                    !string.IsNullOrWhiteSpace(selectedDamageMethod))
-                {
-                    result = result.Where(spell => spell.BrowserDamageMethods.Any(
-                        method => string.Equals(method, selectedDamageMethod,
-                            StringComparison.OrdinalIgnoreCase)));
-                }
-                if (selectedType == "Status Condition" &&
-                    !string.IsNullOrWhiteSpace(selectedStatus))
-                {
-                    result = result.Where(spell => spell.BrowserStatuses.Any(
-                        status => string.Equals(status, selectedStatus,
-                            StringComparison.OrdinalIgnoreCase)));
-                }
-            }
-
-            return
-                result.OrderBy(
-                    spell =>
-                        spell.Name,
-                    StringComparer
-                        .OrdinalIgnoreCase);
-        }
-    }
+    private IEnumerable<SpellData> FilteredSpells =>
+        spells.Where(spell =>
+                spell.Level == activeLevel && SpellMatchesSelectedFilters(spell))
+            .OrderBy(spell => spell.Name, StringComparer.OrdinalIgnoreCase);
 
 
     // =====================================
@@ -927,6 +877,7 @@
                 "groupOpen");
 
         typeFilterOpen = QueryIsTrue(query, "typeOpen");
+        sourceFilterOpen = QueryIsTrue(query, "sourceOpen");
 
 
         // =================================
@@ -953,6 +904,7 @@
         selectedType = QueryValue(query, "type");
         selectedDamageMethod = QueryValue(query, "method");
         selectedStatus = QueryValue(query, "status");
+        selectedSource = QueryValue(query, "source");
         if (selectedType != "Damage Dealing") selectedDamageMethod = string.Empty;
         if (selectedType != "Status Condition") selectedStatus = string.Empty;
 
@@ -976,6 +928,7 @@
                 selectedGroup);
 
         typeFilterOpen |= !string.IsNullOrWhiteSpace(selectedType);
+        sourceFilterOpen |= !string.IsNullOrWhiteSpace(selectedSource);
     }
 
 
@@ -1030,6 +983,8 @@
             false;
 
         typeFilterOpen = false;
+        sourceFilterOpen = false;
+        selectedSource = string.Empty;
         selectedType = string.Empty;
         selectedDamageMethod = string.Empty;
         selectedStatus = string.Empty;
@@ -1129,6 +1084,14 @@
         SyncUrl();
     }
 
+    private void ToggleSourceFilter()
+    {
+        sourceFilterOpen = !sourceFilterOpen;
+        if (!sourceFilterOpen)
+            selectedSource = string.Empty;
+        SyncUrl();
+    }
+
     private void TypeChanged()
     {
         selectedDamageMethod = string.Empty;
@@ -1153,6 +1116,10 @@
 
     private void SyncUrl()
     {
+        // Switch to the first available level if the selected filters
+        // have removed the level that was previously selected.
+        EnsureActiveSpellLevelVisible();
+
         _ = JS.InvokeVoidAsync(
             "royalTreasuryLoading.replaceUrl",
             BuildListUrl());
@@ -1213,6 +1180,7 @@
 
         // TYPE FILTER OPEN
         if (typeFilterOpen) query["typeOpen"] = "1";
+        if (sourceFilterOpen) query["sourceOpen"] = "1";
 
         // CLASS VALUE
 
@@ -1246,6 +1214,9 @@
                 selectedGroup;
         }
 
+
+        if (!string.IsNullOrWhiteSpace(selectedSource))
+            query["source"] = selectedSource;
 
         if (!string.IsNullOrWhiteSpace(selectedType))
             query["type"] = selectedType;
@@ -1358,21 +1329,14 @@
     // =====================================
     // KEEP ACTIVE LEVEL VISIBLE
     //
-    // If typing removes the current level
-    // from the tab bar, switch to the first
-    // level that still has a search match.
+    // If changing search or any filter removes the active level,
+    // automatically switch to the first available matching level.
     // =====================================
 
     private bool EnsureActiveSpellLevelVisible()
     {
-        if (
-            string.IsNullOrWhiteSpace(
-                searchQuery))
-        {
-            return
-                false;
-        }
-
+        if (!HasActiveSpellCriteria)
+            return false;
 
         var visibleLevels =
             VisibleSpellLevels;

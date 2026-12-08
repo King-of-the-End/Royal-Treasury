@@ -92,6 +92,7 @@ public sealed class CompendiumJsonService
             Slug = slug,
             Source = FirstValue(root, "Source", "Source Book", "Book", "Publication"),
             Type = FirstValue(root, "Type", "Feat Type", "Category", "Feat Category"),
+            Categories = ReadCategories(root),
             Prerequisite = FirstValue(root, "Prerequisite", "Prerequisites", "Requirement", "Requirements"),
             AbilityScores = FirstValue(root, "Ability Scores", "Ability Score", "Ability Score Increases", "Ability Score Increase"),
             Skills = FirstValue(root, "Skill Proficiencies", "Skill Proficiency", "Skills"),
@@ -99,6 +100,28 @@ public sealed class CompendiumJsonService
             Languages = FirstValue(root, "Languages", "Language"),
             Feat = FirstValue(root, "Feat", "Origin Feat", "Background Feat", "Starting Feat")
         };
+    }
+
+    private static List<string> ReadCategories(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object)
+            return new List<string>();
+
+        foreach (var property in root.EnumerateObject())
+        {
+            if (!string.Equals(property.Name, "Categories", StringComparison.OrdinalIgnoreCase)
+                || property.Value.ValueKind != JsonValueKind.Array)
+                continue;
+
+            return property.Value.EnumerateArray()
+                .Where(item => item.ValueKind == JsonValueKind.String)
+                .Select(item => item.GetString()?.Trim() ?? string.Empty)
+                .Where(value => value.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        return new List<string>();
     }
 
     private static string FirstValue(JsonElement root, params string[] propertyNames)
