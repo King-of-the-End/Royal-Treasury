@@ -164,7 +164,84 @@
       ],
       "bonus_actions": [],
       "reactions": [],
-      "legendary_actions": []
+      "legendary_actions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-reality-slam",
+            "name": "Reality Slam",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-reality-scintillation-recharge-5-6",
+            "name": "Reality Scintillation (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-burst-adaptation",
+            "name": "Burst Adaptation",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The elemental makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-reality-slam"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

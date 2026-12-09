@@ -162,7 +162,187 @@
           "description": "If the DGR has no pilot, it can use its bonus action to quickly open and grab one Large or smaller creature within 10 feet of it, and thrust them inside it. If they are willing, it may allow them to act as its pilot. If they are unwilling, they may attempt a DC 15 Strength saving throw to resist being caught, avoiding it on a success. On a failure they are trapped inside it, [[Status|blinded]] and [[Status|restrained]], and can only escape if the DGR is reduced to 0 hit points or if the creature inside deals 20 or more damage to it in a single turn, in which case the DGR must succeed a DC 15 Constitution saving throw or expel the creature into an unoccupied space within 10 feet."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-dgr-kanabo",
+            "name": "DGR Kanabo",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sacred-infusion-recharge-4-6-beloved-spirits",
+            "name": "Sacred Infusion (Recharge 4-6) / Beloved Spirits",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2,
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sacred-infusion-recharge-4-6-burning-wrath",
+            "name": "Sacred Infusion (Recharge 4-6) / Burning Wrath",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2,
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sacred-infusion-recharge-4-6-freezing-shell",
+            "name": "Sacred Infusion (Recharge 4-6) / Freezing Shell",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2,
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sacred-infusion-recharge-4-6-lands-grasp",
+            "name": "Sacred Infusion (Recharge 4-6) / Land’s Grasp",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2,
+              "options",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sacred-infusion-recharge-4-6",
+            "name": "Sacred Infusion (Recharge 4-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-sacred-shelter",
+            "name": "Sacred Shelter",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              },
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-restorative-shrine",
+            "name": "Restorative Shrine",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes two DGR Kanabo attacks, then uses its Sacred Infusion if it is available.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-dgr-kanabo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

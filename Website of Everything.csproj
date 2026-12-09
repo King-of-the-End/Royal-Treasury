@@ -24,11 +24,17 @@
       Program.cs. Excluding the folder from this web project's default items
       prevents that Program.cs from being compiled into Royal Treasury.
     -->
-    <DefaultItemExcludes>
-      $(DefaultItemExcludes);.localdev/**
-    </DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.localdev/**;PoiseTools/**;MechanicsTools/**;MonsterJsonLocalFixer/**</DefaultItemExcludes>
 
   </PropertyGroup>
+
+  <!-- Keep auxiliary executable projects out of the website compilation. -->
+  <ItemGroup>
+    <Compile Remove=".localdev/**/*.cs;PoiseTools/**/*.cs;MechanicsTools/**/*.cs;MonsterJsonLocalFixer/**/*.cs" />
+    <Content Remove=".localdev/**;PoiseTools/**;MechanicsTools/**;MonsterJsonLocalFixer/**" />
+    <EmbeddedResource Remove=".localdev/**;PoiseTools/**;MechanicsTools/**;MonsterJsonLocalFixer/**" />
+    <None Remove=".localdev/**;PoiseTools/**;MechanicsTools/**;MonsterJsonLocalFixer/**" />
+  </ItemGroup>
 
 
   <!--

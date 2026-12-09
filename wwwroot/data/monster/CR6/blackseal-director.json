@@ -136,7 +136,143 @@
           "name_format": "bold_italic",
           "description": "If the director is hit by an attack, or it would take damage from a spell, it can use this reaction to cause a barrier of psychic energy to surround itself, which causes two effects: the director’s AC increases by 3 until the start of its next turn, and it takes half damage from the triggering spell."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-cursed-ink-rapier",
+            "name": "Cursed Ink Rapier",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-exit-stage-recharge-6",
+            "name": "Exit Stage (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-hide-in-many-faces",
+            "name": "Hide in Many Faces",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-decoding-shield",
+            "name": "Decoding Shield",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-directed-dictation",
+            "name": "Directed Dictation",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-static-mind",
+            "name": "Static Mind",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mask-of-personas",
+            "name": "Mask of Personas",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The director makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-cursed-ink-rapier"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -307,6 +307,386 @@
             "description": "The greatwyrm rains down spears of radiant light on all creatures it chooses within 120 feet of itself. All of its targets must succeed a DC 27 Dexterity saving throw or take 13 (2d12) piercing damage plus 13 (2d12) radiant damage."
           }
         ]
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw",
+            "name": "Claw",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-tail",
+            "name": "Tail",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-enrapturing-presence",
+            "name": "Enrapturing Presence",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 27
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-radiant-breath-recharge-5-6",
+            "name": "Radiant Breath (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              5
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 27
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-blinding-flare",
+            "name": "Blinding Flare",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              6
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 27
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-change-shape",
+            "name": "Change Shape",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-detect",
+            "name": "Detect",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-attack",
+            "name": "Attack",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-blinding-gleam",
+            "name": "Blinding Gleam",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 27
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-rain-of-heavenly-spears-costs-2-actions",
+            "name": "Rain of Heavenly Spears (Costs 2 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 27
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "lair-action-radiant-spears",
+            "name": "Radiant Spears",
+            "section": "Lair action",
+            "source_path": [
+              "lair_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "lair-action-planar-void",
+            "name": "Planar Void",
+            "section": "Lair action",
+            "source_path": [
+              "lair_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "lair-action-enfeebling-aura",
+            "name": "Enfeebling Aura",
+            "section": "Lair action",
+            "source_path": [
+              "lair_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-righteous-awakening-mythic-awakening",
+            "name": "Righteous Awakening (Mythic Awakening)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-unusual-nature",
+            "name": "Unusual Nature",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The greatwyrm uses its Enrapturing Presence, then makes three weapon attacks: one with its Bite and two with its Claws.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-enrapturing-presence"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     }
   ]

@@ -137,7 +137,111 @@
           "name_format": "bold_italic",
           "description": "When a creature hits the construct’s charge while within the construct’s movement range, the construct can use its reaction to move into a space adjacent to the attacker or target, and the construct takes the damage in its place. If this damage reduces the construct to 0 hit points, the damage exceeding its remaining hit points carries over to its original target. If it does, another kinsward knight may use this reaction to similarly take that remaining damage."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-redemptive-sword",
+            "name": "Redemptive Sword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-devoted-shield",
+            "name": "Devoted Shield",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-charge-guard",
+            "name": "Charge Guard",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-guardian-to-one",
+            "name": "Guardian to One",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-valorous-retribution",
+            "name": "Valorous Retribution",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The construct makes two Redemptive Sword attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-redemptive-sword"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

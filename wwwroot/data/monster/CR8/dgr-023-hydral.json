@@ -154,7 +154,153 @@
           "name_format": "bold_italic",
           "description": "The DGR’s movement speed increases by 10 feet (its 0-G acceleration increases by 30 feet instead) until the end of the turn, then it takes the Dash or Disengage action."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-slam",
+            "name": "Slam",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-high-range-rail-cannon",
+            "name": "High-Range Rail Cannon",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-sonic-rail-charge",
+            "name": "Sonic Rail Charge",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-reposition",
+            "name": "Reposition",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-blast-collider-recharge-5-6",
+            "name": "Blast Collider (Recharge 5-6)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-lay-in-wait",
+            "name": "Lay in Wait",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sensorsight",
+            "name": "Sensorsight",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes two weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-slam"
+                  },
+                  {
+                    "effect_id": "action-high-range-rail-cannon"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dgr_023_hydral_alt_a",
@@ -296,7 +442,153 @@
           "name_format": "bold_italic",
           "description": "The DGR takes the Dash or Disengage action."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-claw-swipe",
+            "name": "Claw Swipe",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-anti-personnel-rail-gun",
+            "name": "Anti-Personnel Rail Gun",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-explosive-buster-shell",
+            "name": "Explosive Buster Shell",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-assault-rush",
+            "name": "Assault Rush",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-aggressive-reposition",
+            "name": "Aggressive Reposition",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-combat-gunner",
+            "name": "Combat Gunner",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sensorsight",
+            "name": "Sensorsight",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-claw-swipe"
+                  },
+                  {
+                    "effect_id": "action-anti-personnel-rail-gun"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

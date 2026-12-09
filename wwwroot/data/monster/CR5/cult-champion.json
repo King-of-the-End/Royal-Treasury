@@ -125,7 +125,80 @@
           "description": "The cultist regains 27 (6d8) hit points and becomes resistant to all damage until the start of its next turn."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-dark-spear",
+            "name": "Dark Spear",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee",
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-devotions-reward-recharge-6",
+            "name": "Devotion’s Reward (Recharge 6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dread-leather",
+            "name": "Dread Leather",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The cultist makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-dark-spear"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

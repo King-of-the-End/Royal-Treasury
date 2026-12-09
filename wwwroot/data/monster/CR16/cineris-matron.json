@@ -227,6 +227,220 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Reactions (3/Day) per standing formatting rule."
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-dragonbone-whip-2-whip",
+            "name": "Dragonbone Whip (+2 Whip)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shadowflare-dagger",
+            "name": "Shadowflare Dagger",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-dragonbone-whip-ancient-firestrom-recharge-6",
+            "name": "Dragonbone Whip: Ancient Firestrom (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 19
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-blessing-of-cineris-3-day",
+            "name": "Blessing of Cineris (3/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-whip-slide",
+            "name": "Whip Slide",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-attack",
+            "name": "Attack",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-dash",
+            "name": "Dash",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-light-pulse",
+            "name": "Light Pulse",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-endarwool-cloth-armor",
+            "name": "Endarwool Cloth Armor",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The matron makes three attacks, choosing between its Dragonbone Whip and Shadowflare Dagger for each.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-dragonbone-whip-2-whip"
+                  },
+                  {
+                    "effect_id": "action-shadowflare-dagger"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     }
   ]

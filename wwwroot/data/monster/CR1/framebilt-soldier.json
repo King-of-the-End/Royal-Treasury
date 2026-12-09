@@ -120,7 +120,84 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**SOLDIER**\n*Medium humanoid (framebilt), any alignment*\n**AC** 14 (integrated armor)\n**HP** 26 (4d8 + 8)\n**Speed** 30 ft.\n**STR** 17 (+3) | **DEX** 12 (+1) | **CON** 14 (+2) | **INT** 14 (+2) | **WIS** 12 (+1) | **CHA** 7 (-2)\n**Skills** Athletics +5\n**Resistances** poison\n**Condition Immunities** exhaustion, unconscious\n**Senses** blindsight 10 ft., passive Perception 11\n**Languages** Common, one other language\n**CR** 1 (200 XP) **Proficiency Bonus** +2\n\n**QUALITY TRAITS**\n*Pack tactics*\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n**ACTIONS**\n***Multiattack.*** The framebilt makes two weapons attacks.\n\n***Reinforced Strike.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 9 (1d10 + 3) bludgeoning damage.\n\n***Bolt Launcher.*** *Ranged Weapon Attack:* +3 to hit, range 20/60 ft., one target. *Hit:* 6 (1d8 + 1) piercing damage."
+      "raw_text": "**SOLDIER**\n*Medium humanoid (framebilt), any alignment*\n**AC** 14 (integrated armor)\n**HP** 26 (4d8 + 8)\n**Speed** 30 ft.\n**STR** 17 (+3) | **DEX** 12 (+1) | **CON** 14 (+2) | **INT** 14 (+2) | **WIS** 12 (+1) | **CHA** 7 (-2)\n**Skills** Athletics +5\n**Resistances** poison\n**Condition Immunities** exhaustion, unconscious\n**Senses** blindsight 10 ft., passive Perception 11\n**Languages** Common, one other language\n**CR** 1 (200 XP) **Proficiency Bonus** +2\n\n**QUALITY TRAITS**\n*Pack tactics*\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n**ACTIONS**\n***Multiattack.*** The framebilt makes two weapons attacks.\n\n***Reinforced Strike.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 9 (1d10 + 3) bludgeoning damage.\n\n***Bolt Launcher.*** *Ranged Weapon Attack:* +3 to hit, range 20/60 ft., one target. *Hit:* 6 (1d8 + 1) piercing damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-reinforced-strike",
+            "name": "Reinforced Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bolt-launcher",
+            "name": "Bolt Launcher",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-constructed-body",
+            "name": "Constructed Body",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The framebilt makes two weapons attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-reinforced-strike"
+                  },
+                  {
+                    "effect_id": "action-bolt-launcher"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

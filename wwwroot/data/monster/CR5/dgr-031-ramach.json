@@ -166,7 +166,185 @@
           "name_format": "bold_italic",
           "description": "When the frame unit is hit by a weapon attack, it can fire off a series of thunderous bursts that strike its attacker. The triggering creature must make a DC 18 Dexterity saving throw, taking 11 (2d10) thunder damage on a failure. A creature who takes this damage has disadvantage on further attacks against the frame unit until the end of the turn."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-slam-combat-form-only",
+            "name": "Slam (Combat Form Only)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-twinning-wheel-fluctuator-recharge-5-6",
+            "name": "Twinning Wheel Fluctuator (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 18
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mach-boost-mobile-form-only",
+            "name": "Mach Boost (Mobile Form Only)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-transformation-aerial-shift",
+            "name": "Transformation: Aerial Shift",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-deploy-units",
+            "name": "Deploy Units",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-disengage",
+            "name": "Disengage",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-return-fire-mobile-form-only",
+            "name": "Return Fire (Mobile Form Only)",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-deployment-vehicle",
+            "name": "Deployment Vehicle",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-extra-reaction",
+            "name": "Extra Reaction",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-slam-combat-form-only"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

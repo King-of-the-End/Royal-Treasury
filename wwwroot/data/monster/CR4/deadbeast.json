@@ -143,7 +143,142 @@
           "name_format": "bold_italic",
           "description": "When the deadbeast is hit by an attack it can see, it may turn its body momentarily into ash, causing the attack to pass through it harmlessly, and reducing all bludgeoning, piercing, and slashing damage it would have taken to be reduced to 0."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-rake",
+            "name": "Rake",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-death-smoke-pounce",
+            "name": "Death Smoke Pounce",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-death-roar",
+            "name": "Death Roar",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 12
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-body-of-ash",
+            "name": "Body of Ash",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-altered-form",
+            "name": "Altered Form",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The deadbeast makes one Bite attack and one Rake attack.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-rake"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

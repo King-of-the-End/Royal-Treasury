@@ -190,7 +190,164 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**PERITUM**\n*Medium humanoid (framebilt), any alignment*\n**AC** 16 (integrated armor)\n**HP** 60 (8d8 + 24)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 18 (+4) | **WIS** 13 (+1) | **CHA** 10 (-)\n**Saving Throws** Con +6, Int +7\n**Skills** Acrobatics +6, Arcana +7, Insight +4, Perception +7\n**Resistances** poison\n**Condition Immunities** exhaustion\n**Senses** blindsight 20 ft., darkvision 60 ft., passive Perception 17\n**Languages** Common, and two other languages\n**CR** 6 (2,300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n***Innate Spellcasting.*** The framebilt’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** light, thunderwave, true strike\n• ***1/Day each:*** dimension door, expeditious retreat, fireball, mirror image\n• ***2/Day each:*** feather fall, grease, scorching ray, shatter\n\n***Stable Mind.*** The framebilt has advantage on concentration checks, and its Perception checks use its Intelligence modifier.\n\n**ACTIONS**\n***Reinforced Strike.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d10 + 2) bludgeoning damage.\n\n***Rapid Bolt Launcher.*** *Ranged Weapon Attack:* +6 to hit, range 40/120 ft., one target. *Hit:* 10 (2d6 + 3) piercing damage.\n\n***Tactical Genius.*** The framebilt issues tactical commands to its allies. Up to three of its allies within 30 feet that can see or hear it gain one of the following bonuses for 1 minute; a creature cannot benefit from two of these effects at the same time:\n• When they make an attack they roll 1d4 and add the result to the total.\n• When they make a saving throw they roll 1d4 and add the result to the total.\n• The first attack they make each turn has advantage.\n• The first time they take damage each turn, they take 10 fewer points of damage.\n• The creatures are instructed on where enemies are so long as the framebilt can be heard, granting them the effects of blindsight out to 20 feet.\n\nThe framebilt must concentrate on all of its tactical advice as if it was a spell, ending if they fail a concentration check. It can concentrate on this effect and a spell simultaneously.\n\n**BONUS ACTIONS**\n***Consecutive Shots.*** If the framebilt makes an attack with its Rapid Bolt Launcher, it makes two additional attacks with it at the same target.\n\n***Scan Surroundings.*** The framebilt makes an Intelligence (Perception) check in an attempt to locate any hidden creatures or threats within 60 feet of it."
+      "raw_text": "**PERITUM**\n*Medium humanoid (framebilt), any alignment*\n**AC** 16 (integrated armor)\n**HP** 60 (8d8 + 24)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 18 (+4) | **WIS** 13 (+1) | **CHA** 10 (-)\n**Saving Throws** Con +6, Int +7\n**Skills** Acrobatics +6, Arcana +7, Insight +4, Perception +7\n**Resistances** poison\n**Condition Immunities** exhaustion\n**Senses** blindsight 20 ft., darkvision 60 ft., passive Perception 17\n**Languages** Common, and two other languages\n**CR** 6 (2,300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n***Innate Spellcasting.*** The framebilt’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** light, thunderwave, true strike\n• ***1/Day each:*** dimension door, expeditious retreat, fireball, mirror image\n• ***2/Day each:*** feather fall, grease, scorching ray, shatter\n\n***Stable Mind.*** The framebilt has advantage on concentration checks, and its Perception checks use its Intelligence modifier.\n\n**ACTIONS**\n***Reinforced Strike.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d10 + 2) bludgeoning damage.\n\n***Rapid Bolt Launcher.*** *Ranged Weapon Attack:* +6 to hit, range 40/120 ft., one target. *Hit:* 10 (2d6 + 3) piercing damage.\n\n***Tactical Genius.*** The framebilt issues tactical commands to its allies. Up to three of its allies within 30 feet that can see or hear it gain one of the following bonuses for 1 minute; a creature cannot benefit from two of these effects at the same time:\n• When they make an attack they roll 1d4 and add the result to the total.\n• When they make a saving throw they roll 1d4 and add the result to the total.\n• The first attack they make each turn has advantage.\n• The first time they take damage each turn, they take 10 fewer points of damage.\n• The creatures are instructed on where enemies are so long as the framebilt can be heard, granting them the effects of blindsight out to 20 feet.\n\nThe framebilt must concentrate on all of its tactical advice as if it was a spell, ending if they fail a concentration check. It can concentrate on this effect and a spell simultaneously.\n\n**BONUS ACTIONS**\n***Consecutive Shots.*** If the framebilt makes an attack with its Rapid Bolt Launcher, it makes two additional attacks with it at the same target.\n\n***Scan Surroundings.*** The framebilt makes an Intelligence (Perception) check in an attempt to locate any hidden creatures or threats within 60 feet of it.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-reinforced-strike",
+            "name": "Reinforced Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-rapid-bolt-launcher",
+            "name": "Rapid Bolt Launcher",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-tactical-genius",
+            "name": "Tactical Genius",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-consecutive-shots",
+            "name": "Consecutive Shots",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-scan-surroundings",
+            "name": "Scan Surroundings",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-constructed-body",
+            "name": "Constructed Body",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-stable-mind",
+            "name": "Stable Mind",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-reinforced-strike"
+                  },
+                  {
+                    "effect_id": "action-rapid-bolt-launcher"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

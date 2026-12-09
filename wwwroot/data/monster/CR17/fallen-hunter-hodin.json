@@ -174,6 +174,184 @@
             "description": "Hodin produces the effects of the hunter’s mark spell, requiring no spell slot. It can concentrate on multiple instances of this effect against multiple targets simultaneously."
           }
         ]
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-eldritch-maul",
+            "name": "Eldritch Maul",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bloodburst",
+            "name": "Bloodburst",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 21
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-dash",
+            "name": "Dash",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-deadly-opportunity-attack",
+            "name": "Deadly Opportunity Attack",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-frighten",
+            "name": "Frighten",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-hunt-down-costs-2-actions",
+            "name": "Hunt Down (Costs 2 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-deadmark-costs-3-actions",
+            "name": "Deadmark (Costs 3 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-death-throes-cursed-flame",
+            "name": "Death Throes: Cursed Flame",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 21
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "Hodin makes two Eldritch Maul attacks, then uses its Bloodburst.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-eldritch-maul"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bloodburst"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     }
   ]

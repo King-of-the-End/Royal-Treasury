@@ -112,7 +112,119 @@
           "description": "When making an attack with a firearm at long range, the marksman does not suffer from disadvantage, and instead rolls 1d6 and adds it to the attack roll."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-shortsword",
+            "name": "Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-revolver",
+            "name": "Revolver",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-rifle",
+            "name": "Rifle",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-snipers-breath-3-day",
+            "name": "Sniper’s Breath (3/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-point-blank-accuracy",
+            "name": "Point-Blank Accuracy",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The marksman makes two attacks with its Shortsword or Revolver.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-shortsword"
+                  },
+                  {
+                    "effect_id": "action-revolver"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

@@ -24,7 +24,7 @@
         "alignment": "neutral evil"
       },
       "armor_class": "17 (natural armor)",
-      "hit_points": "78 (10d8 \u002B 33)",
+      "hit_points": "78 (10d8 + 33)",
       "threshold": "5",
       "speed": {
         "walk": "40 ft.",
@@ -39,7 +39,7 @@
       "ability_scores": {
         "STR": {
           "score": 17,
-          "modifier": "\u002B3"
+          "modifier": "+3"
         },
         "DEX": {
           "score": 10,
@@ -47,8 +47,8 @@
         },
         "CON": {
           "score": 16,
-          "modifier": "\u002B3",
-          "save": "\u002B6"
+          "modifier": "+3",
+          "save": "+6"
         },
         "INT": {
           "score": 11,
@@ -56,7 +56,7 @@
         },
         "WIS": {
           "score": 16,
-          "modifier": "\u002B3"
+          "modifier": "+3"
         },
         "CHA": {
           "score": 9,
@@ -64,11 +64,11 @@
         }
       },
       "saving_throws": [
-        "Con \u002B6"
+        "Con +6"
       ],
       "skills": [
-        "Perception \u002B9",
-        "Survival \u002B6"
+        "Perception +9",
+        "Survival +6"
       ],
       "resistances": [],
       "vulnerabilities": [],
@@ -84,7 +84,7 @@
         "Common"
       ],
       "challenge_rating": "5 (1,800 XP)",
-      "proficiency_bonus": "\u002B3",
+      "proficiency_bonus": "+3",
       "traits": [
         {
           "name": "Frenzied Assault",
@@ -101,7 +101,7 @@
         {
           "name": "Bite",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 8 (1d8 \u002B 3) piercing damage plus 4 (1d6) acid damage.",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 3) piercing damage plus 4 (1d6) acid damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -110,7 +110,7 @@
         {
           "name": "Claw",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 8 (1d8 \u002B 3) slashing damage.",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 3) slashing damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -129,7 +129,126 @@
           "description": "The exodilla leaps up to 15 feet high over obstacles, landing in an unoccupied space it can see within 30 feet. This movement does not provoke opportunity attacks. When it lands, it immediately makes one Claw attack against a target within range as part of the same bonus action."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw",
+            "name": "Claw",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-corrosive-globula-recharge-5-6",
+            "name": "Corrosive Globula (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 14
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-leap-2-rest",
+            "name": "Leap (2/Rest)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-frenzied-assault",
+            "name": "Frenzied Assault",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The exodilla makes one Bite attack and two Claw attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

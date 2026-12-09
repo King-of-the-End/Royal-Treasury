@@ -104,7 +104,7 @@
         {
           "name": "Multiattack",
           "name_format": "bold_italic",
-          "description": "The yokai either makes two Bite attacks or it uses its Enraging Whispers then Psychic Cover (if it’s available)."
+          "description": "The yokai either makes two Bite attacks or it uses its Enraging Whispers then Psychic Cover."
         },
         {
           "name": "Bite",
@@ -127,7 +127,137 @@
         }
       ],
       "bonus_actions": [],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-enraging-whispers",
+            "name": "Enraging Whispers",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-psychic-cover",
+            "name": "Psychic Cover",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-deferred-nourishment",
+            "name": "Deferred Nourishment",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-passive-presence",
+            "name": "Passive Presence",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The yokai either makes two Bite attacks or it uses its Enraging Whispers then Psychic Cover.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-enraging-whispers"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-psychic-cover"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Psychic Cover always available; repeated Enraging Whispers saves are separate from initial use."
+      }
     }
   ]
 }

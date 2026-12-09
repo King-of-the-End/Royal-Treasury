@@ -172,7 +172,162 @@
         }
       },
       "raw_text": "**DGR-019 - SAGITTA**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 20 (natural armor) **Threshold** 10\n**Hit Points** 170 (20d12 + 40)\n**Speed** 40 ft., fly 60 ft. (hover), 0-G acceleration 180 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 20 (+5) | **DEX** 22 (+6) | **CON** 15 (+2) | **INT** 11 (+0) | **WIS** 18 (+4) | **CHA** 10 (+0)\n**Saving Throws** Dex +10, Wis +9\n**Skills** Acrobatics +10, Perception +8\n**Resistances** B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, deafened, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 18\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 10 (5,900 XP) **Prof Bonus** +4\n\n***Blitz (Recharge 6).*** The DGR takes an extra action, bonus action or reaction.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three melee weapon attacks or two ranged weapon attacks.\n\n***Slam.*** *Melee Weapon Attack:* +10 to hit, reach 5 ft., one target. *Hit:* 17 (2d10 + 6) bludgeoning damage.\n\n***DGR Blade.*** *Melee Weapon Attack:* +9 to hit, reach 10 ft., one target. *Hit:* 22 (3d10 + 5) slashing damage.\n\n***Artillery Greatbow.*** *Ranged Weapon Attack:* +10 to hit, range 150/600 ft., one target. *Hit:* 23 (3d10 + 6) piercing damage.\n\n***Mach Boost.*** The DGR’s movement speed doubles until the start of its next turn and it immediately takes the Dash action.\n\n**BONUS ACTIONS**\n***Enhanced Targeting.*** The DGR cannot take movement for the remainder of its turn, but all ranged weapon attacks it makes up to its weapon’s long range are made without disadvantage.\n\n***Excel Reactor (3/Day).*** The DGR chooses and benefits from one of the following effects:\n• The DGR takes the Dash action.\n• Each time the DGR makes an attack this turn, they roll 1d8 and add it to the result.\n• The DGR gains resistance to all damage until the start of its next turn.",
-      "tag": "Standard"
+      "tag": "Standard",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-slam",
+            "name": "Slam",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-dgr-blade",
+            "name": "DGR Blade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-artillery-greatbow",
+            "name": "Artillery Greatbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mach-boost",
+            "name": "Mach Boost",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-enhanced-targeting",
+            "name": "Enhanced Targeting",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-excel-reactor-3-day",
+            "name": "Excel Reactor (3/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-blitz-recharge-6",
+            "name": "Blitz (Recharge 6)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three melee weapon attacks or two ranged weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-slam"
+                  },
+                  {
+                    "effect_id": "action-dgr-blade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-artillery-greatbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dgr_019_sagitta_alt_s",
@@ -340,7 +495,164 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**DGR-019 - SAGITTA [ALT-S]**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 22 (natural armor, shield) **Threshold** 10\n**Hit Points** 170 (20d12 + 40)\n**Speed** 40 ft., fly (hover) 60 ft., 0-G acceleration 180 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 20 (+5) | **DEX** 22 (+6) | **CON** 15 (+2) | **INT** 11 (+0) | **WIS** 18 (+4) | **CHA** 10 (+0)\n**Saving Throws** Dex +10, Int +4, Wis +8\n**Skills** Athletics +9, Perception +12\n**Immunities** necrotic, poison; B/S/P (magical)\n**Condition Immunities** blinded, deafened, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 22\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 10 (5,900 XP) **Prof Bonus** +4\n\n***Range Deterant.*** Ranged attacks targeting the DGR from further away than 30 feet have disadvantage.\n\n***Reactor Overclock.*** The DGR can spend a use of its Excel Reactor to take an extra reaction, provided its reaction has already been used.\n\n**ACTIONS**\n***Multiattack.*** The DGR uses its Eidoshield Bash and its DGR Lance once each.\n\n***Eidoshield Bash.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 14 (2d8 + 5) bludgeoning damage. A Large or smaller creature hit by this attack must succeed a DC 17 Strength saving throw or be knocked back 10 feet and fall prone.\n\n***DGR Lance.*** *Melee Weapon Attack:* +9 to hit, reach 15 ft., one target. *Hit:* 16 (2d10 + 5) lightning damage and 11 (2d10) force damage.\n\n***Eidomissile Pod (Recharge 6).*** The DGR unleashes a series of small missiles that fire from their shoulder units, targeting up to six creatures the DGR can see within 240 feet of them. Each target must make a DC 18 Dexterity saving throw, taking 20 (3d12) lightning damage and 20 (3d12) fire damage on a failed save, or half as much damage on a successful one.\n\n**BONUS ACTIONS**\n***Excel Reactor (3/Day).*** The DGR chooses and benefits from one of the following effects:\n• The DGR’s armor class increases by 5 until the start of its next turn.\n• The DGR gains resistance to all damage until the start of its next turn.\n• The DGR extends a barrier out to all of its allies within 30 feet of it, reducing all damage they take by 10 until the start of its next turn.\n\n**REACTIONS**\n***Defensive Redirect.*** If an attack is made against a creature while the DGR is within that attack’s reach or range and the initial target is within 30 feet of the DGR, the DGR can move into a space adjacent to the initial target (without provoking opportunity attacks) and change the attack’s target to itself. Until the end of the turn, all attacks made against the same target are also redirected to the DGR."
+      "raw_text": "**DGR-019 - SAGITTA [ALT-S]**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 22 (natural armor, shield) **Threshold** 10\n**Hit Points** 170 (20d12 + 40)\n**Speed** 40 ft., fly (hover) 60 ft., 0-G acceleration 180 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 20 (+5) | **DEX** 22 (+6) | **CON** 15 (+2) | **INT** 11 (+0) | **WIS** 18 (+4) | **CHA** 10 (+0)\n**Saving Throws** Dex +10, Int +4, Wis +8\n**Skills** Athletics +9, Perception +12\n**Immunities** necrotic, poison; B/S/P (magical)\n**Condition Immunities** blinded, deafened, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 22\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 10 (5,900 XP) **Prof Bonus** +4\n\n***Range Deterant.*** Ranged attacks targeting the DGR from further away than 30 feet have disadvantage.\n\n***Reactor Overclock.*** The DGR can spend a use of its Excel Reactor to take an extra reaction, provided its reaction has already been used.\n\n**ACTIONS**\n***Multiattack.*** The DGR uses its Eidoshield Bash and its DGR Lance once each.\n\n***Eidoshield Bash.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 14 (2d8 + 5) bludgeoning damage. A Large or smaller creature hit by this attack must succeed a DC 17 Strength saving throw or be knocked back 10 feet and fall prone.\n\n***DGR Lance.*** *Melee Weapon Attack:* +9 to hit, reach 15 ft., one target. *Hit:* 16 (2d10 + 5) lightning damage and 11 (2d10) force damage.\n\n***Eidomissile Pod (Recharge 6).*** The DGR unleashes a series of small missiles that fire from their shoulder units, targeting up to six creatures the DGR can see within 240 feet of them. Each target must make a DC 18 Dexterity saving throw, taking 20 (3d12) lightning damage and 20 (3d12) fire damage on a failed save, or half as much damage on a successful one.\n\n**BONUS ACTIONS**\n***Excel Reactor (3/Day).*** The DGR chooses and benefits from one of the following effects:\n• The DGR’s armor class increases by 5 until the start of its next turn.\n• The DGR gains resistance to all damage until the start of its next turn.\n• The DGR extends a barrier out to all of its allies within 30 feet of it, reducing all damage they take by 10 until the start of its next turn.\n\n**REACTIONS**\n***Defensive Redirect.*** If an attack is made against a creature while the DGR is within that attack’s reach or range and the initial target is within 30 feet of the DGR, the DGR can move into a space adjacent to the initial target (without provoking opportunity attacks) and change the attack’s target to itself. Until the end of the turn, all attacks made against the same target are also redirected to the DGR.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-eidoshield-bash",
+            "name": "Eidoshield Bash",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-dgr-lance",
+            "name": "DGR Lance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-eidomissile-pod-recharge-6",
+            "name": "Eidomissile Pod (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-excel-reactor-3-day",
+            "name": "Excel Reactor (3/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-defensive-redirect",
+            "name": "Defensive Redirect",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-range-deterant",
+            "name": "Range Deterant",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-reactor-overclock",
+            "name": "Reactor Overclock",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR uses its Eidoshield Bash and its DGR Lance once each.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-eidoshield-bash"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-dgr-lance"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ],
   "Image Variants": [

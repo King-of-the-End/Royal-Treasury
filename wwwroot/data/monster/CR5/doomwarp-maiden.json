@@ -134,7 +134,105 @@
           "description": "The maiden targets up to three creatures cursed by its Astral Bane within 30 feet of it, and causes the curse to deal mental harm to them. Each target must make a DC 16 Charisma saving throw. On a failure, the maiden can choose to either deal 11 (3d6) psychic damage to them, or to roll a d6 on the Astral Bane effect list (rerolling existing effects and 6s) and apply the new result as part of the curse’s effects."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-cosmic-glaive",
+            "name": "Cosmic Glaive",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-astral-bane",
+            "name": "Astral Bane",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-cosmic-phantom",
+            "name": "Cosmic Phantom",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-soul-smite",
+            "name": "Soul Smite",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-cosmic-glaive"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

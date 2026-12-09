@@ -132,7 +132,107 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**BLACK BLOATED HORKER**\n*Large fiend (devil), lawful evil*\n**Armor Class** 13 **Threshold** 8\n**Hit Points** 48 (5d10 + 20)\n**Speed** 20 ft., fly 30 ft.\n**Quality Traits** Magic resist, magical\n**STR** 18 (+4) | **DEX** 13 (+1) | **CON** 18 (+4) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 11 (-)\n**Saving Throws** Con +6, Wis +4\n**Skills** Athletics +4, Survival +4\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** acid, fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 12\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n***Death Burst.*** If the fiend is reduced to 0 hit points by piercing or slashing damage, its body ruptures and explodes. All creatures within 15 feet of the fiend must succeed a DC 14 Dexterity saving throw or take 2d12 acid damage. Medium and smaller creatures who fail the saving throw are knocked prone from the force of the blast.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two Acid Hork attacks.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d12 + 2) piercing damage plus 9 (2d8) acid damage. The target must make a DC 14 Constitution saving throw, and on a failure is poisoned for 1 minute.\n\n***Acid Hork.*** *Ranged Weapon Attack:* +6 to hit, range 30/90 ft., one target. *Hit:* (2d8 + 4) acid damage.\n\n**Bonus Actions**\n***Occluding Shroud (Recharge 5-6).*** The fiend creates a shroud of darkness centered either on itself, or on a point it can see within 100 feet. If centered on itself, the shroud moves with the fiend if they do. The shroud is a sphere of magical darkness with a radius of 20 feet, which suffocates natural light and magical light originating from spells of 3rd level or lower. The fiend must concentrate on this effect as if it were a spell, and cannot recharge this ability while the shroud is present."
+      "raw_text": "**BLACK BLOATED HORKER**\n*Large fiend (devil), lawful evil*\n**Armor Class** 13 **Threshold** 8\n**Hit Points** 48 (5d10 + 20)\n**Speed** 20 ft., fly 30 ft.\n**Quality Traits** Magic resist, magical\n**STR** 18 (+4) | **DEX** 13 (+1) | **CON** 18 (+4) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 11 (-)\n**Saving Throws** Con +6, Wis +4\n**Skills** Athletics +4, Survival +4\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** acid, fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 12\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n***Death Burst.*** If the fiend is reduced to 0 hit points by piercing or slashing damage, its body ruptures and explodes. All creatures within 15 feet of the fiend must succeed a DC 14 Dexterity saving throw or take 2d12 acid damage. Medium and smaller creatures who fail the saving throw are knocked prone from the force of the blast.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two Acid Hork attacks.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d12 + 2) piercing damage plus 9 (2d8) acid damage. The target must make a DC 14 Constitution saving throw, and on a failure is poisoned for 1 minute.\n\n***Acid Hork.*** *Ranged Weapon Attack:* +6 to hit, range 30/90 ft., one target. *Hit:* (2d8 + 4) acid damage.\n\n**Bonus Actions**\n***Occluding Shroud (Recharge 5-6).*** The fiend creates a shroud of darkness centered either on itself, or on a point it can see within 100 feet. If centered on itself, the shroud moves with the fiend if they do. The shroud is a sphere of magical darkness with a radius of 20 feet, which suffocates natural light and magical light originating from spells of 3rd level or lower. The fiend must concentrate on this effect as if it were a spell, and cannot recharge this ability while the shroud is present.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-acid-hork",
+            "name": "Acid Hork",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-occluding-shroud-recharge-5-6",
+            "name": "Occluding Shroud (Recharge 5-6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-death-burst",
+            "name": "Death Burst",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fiend makes two Acid Hork attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-acid-hork"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

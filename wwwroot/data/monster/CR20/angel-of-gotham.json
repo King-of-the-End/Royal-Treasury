@@ -247,6 +247,288 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (2/Day) per standing formatting rule."
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-negative-energy-blade",
+            "name": "Negative Energy Blade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee",
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-death-painting-recharge-5-6",
+            "name": "Death Painting (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 21
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mythic-action-standing-necrosis-recharge-5-6",
+            "name": "Mythic Action: Standing Necrosis (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 21
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-mythic-action-coagulant-summons-1-day",
+            "name": "Mythic Action: Coagulant Summons (1/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-mythic-action-zero-out",
+            "name": "Mythic Action: Zero Out",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 21
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-strike",
+            "name": "Strike",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-dark-flight",
+            "name": "Dark Flight",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-swirling-darkness-costs-2-actions",
+            "name": "Swirling Darkness (Costs 2 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-bridal-puppeteer",
+            "name": "Bridal Puppeteer",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 21
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-death-strikes-costs-2-actions",
+            "name": "Death Strikes (Costs 2 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-deathly-virtues-costs-3-actions",
+            "name": "Deathly Virtues (Costs 3 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 21
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-ascension-plane-boon",
+            "name": "Ascension Plane Boon",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-plane-of-ascension-mythic-awakening",
+            "name": "Plane of Ascension (Mythic Awakening)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The angel makes two Negative Energy Blade attacks, using either its Death Painting or Standing Necrosis.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-negative-energy-blade"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
       }
     }
   ]

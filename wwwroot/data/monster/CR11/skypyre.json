@@ -112,7 +112,91 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**SKYPYRE**\n*Huge giant, lawful evil*\n**AC** 18 (plate)\n**HP** 163 (13d12 + 78)\n**Speed** 30 ft.\n**STR** 25 (+7) | **DEX** 11 (-) | **CON** 23 (+6) | **INT** 10 (-) | **WIS** 16 (+3) | **CHA** 11 (-)\n**Saving Throws** Dex +4, Con +10, Cha +4\n**Skills** Athletics +11, Perception +7\n**Immunities** fire\n**Senses** passive Perception 17\n**Languages** Giant\n**CR** 11 (7,200 XP) **Proficiency Bonus** +4\n\n**QUALITY TRAITS**\n*Siege*\n\n**ACTIONS**\n***Multiattack.*** The Fire Giant makes two weapon attacks.\n\n***Longsword.*** *Melee Weapon Attack:* +11 to hit, reach 10 ft., one target. *Hit:* 21 (3d8 + 7) slashing damage plus 7 (2d6) fire damage or 24 (3d10 + 7) slashing damage plus 7 (2d6) fire damage if wielded with two hands.\n\n***Inferno Greatbow.*** *Ranged Weapon Attack:* +11 to hit, range 150/600 ft., one target. *Hit:* 29 (4d10 + 7) piercing damage or 29 (4d10 + 7) fire damage.\n\n***Meteor Arrow (Recharge 6).*** The giant fires a single arrow of twisting flame at a target within 150 feet as *Ranged Weapon Attack:* +11 to hit, or at a space within that range. This arrow leaves a 15-foot-wide line behind it until it reaches its target. Each creature within that area must succeed on a DC 19 Dexterity saving throw. The primary target (if hit) and any creatures that fail their save take 55 (10d8 + 10) fire damage."
+      "raw_text": "**SKYPYRE**\n*Huge giant, lawful evil*\n**AC** 18 (plate)\n**HP** 163 (13d12 + 78)\n**Speed** 30 ft.\n**STR** 25 (+7) | **DEX** 11 (-) | **CON** 23 (+6) | **INT** 10 (-) | **WIS** 16 (+3) | **CHA** 11 (-)\n**Saving Throws** Dex +4, Con +10, Cha +4\n**Skills** Athletics +11, Perception +7\n**Immunities** fire\n**Senses** passive Perception 17\n**Languages** Giant\n**CR** 11 (7,200 XP) **Proficiency Bonus** +4\n\n**QUALITY TRAITS**\n*Siege*\n\n**ACTIONS**\n***Multiattack.*** The Fire Giant makes two weapon attacks.\n\n***Longsword.*** *Melee Weapon Attack:* +11 to hit, reach 10 ft., one target. *Hit:* 21 (3d8 + 7) slashing damage plus 7 (2d6) fire damage or 24 (3d10 + 7) slashing damage plus 7 (2d6) fire damage if wielded with two hands.\n\n***Inferno Greatbow.*** *Ranged Weapon Attack:* +11 to hit, range 150/600 ft., one target. *Hit:* 29 (4d10 + 7) piercing damage or 29 (4d10 + 7) fire damage.\n\n***Meteor Arrow (Recharge 6).*** The giant fires a single arrow of twisting flame at a target within 150 feet as *Ranged Weapon Attack:* +11 to hit, or at a space within that range. This arrow leaves a 15-foot-wide line behind it until it reaches its target. Each creature within that area must succeed on a DC 19 Dexterity saving throw. The primary target (if hit) and any creatures that fail their save take 55 (10d8 + 10) fire damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-longsword",
+            "name": "Longsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-inferno-greatbow",
+            "name": "Inferno Greatbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-meteor-arrow-recharge-6",
+            "name": "Meteor Arrow (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 19
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Fire Giant makes two weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-longsword"
+                  },
+                  {
+                    "effect_id": "action-inferno-greatbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

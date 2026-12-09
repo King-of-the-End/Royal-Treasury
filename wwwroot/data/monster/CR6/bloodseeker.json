@@ -136,7 +136,141 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**BLOODSEEKER**\n*Medium humanoid (usually elf or goliath), lawful neutral*\n**Armor Class** 18 (scale mail, shield)\n**Hit Points** 105 (14d8 + 42)\n**Speed** 30 ft.\n**Quality Traits** Evasion\n**STR** 18 (+4) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 13 (+1) | **WIS** 20 (+5) | **CHA** 15 (+2)\n**Saving Throws** Str +7, Wis +8\n**Skills** Intimidation +5, Investigation +4, Perception +8, Riding +8\n**Resistances** poison\n**Condition Immunities** frightened\n**Senses** blindsight 30 ft., passive Perception 18\n**Languages** Common, Elvish, Giant\n**Challenge Rating** 6 (2300 XP) **Prof Bonus** +3\n\n***Determined Sentinel.*** The bloodseeker can take opportunity attacks against creatures who are both leaving or entering their attack range, and do so with advantage. They can make opportunity attacks against creatures who take the Disengage action, but do so without advantage. If a bloodseeker hits a creature with an opportunity attack, the creature’s movement speed is reduced to half until the end of the turn.\n\n***Mounted Expert.*** While the bloodseeker is mounted, their weapon attacks and saving throws have advantage.\n\n**ACTIONS**\n***Multiattack.*** The bloodseeker makes three Drake Lance attacks or two Lance Force Burst attacks.\n\n***Drake Lance.*** *Melee Weapon Attack:* +7 to hit, reach 10 ft., one target. *Hit:* 11 (1d12 + 4) piercing damage plus 4 (1d6) force damage.\n\n***Lance Force Burst.*** *Ranged Spell Attack:* +7 to hit, range 60 ft., one target. *Hit:* 15 (2d10 + 4) force damage.\n\n**Bonus Actions**\n***Chase.*** The bloodseeker commands its mount to take the Dash action, which they can do using their reaction. If they do, opportunity attacks made against their mount this turn have disadvantage.\n\n**Reactions**\n***Zealous Rushdown.*** When the bloodseeker’s mount takes the Dash action on the mount’s turn, the bloodseeker can make a single Drake Lance attack against a creature that comes within their range before the end of the turn. If it hits, the target takes the attack’s damage and is knocked prone."
+      "raw_text": "**BLOODSEEKER**\n*Medium humanoid (usually elf or goliath), lawful neutral*\n**Armor Class** 18 (scale mail, shield)\n**Hit Points** 105 (14d8 + 42)\n**Speed** 30 ft.\n**Quality Traits** Evasion\n**STR** 18 (+4) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 13 (+1) | **WIS** 20 (+5) | **CHA** 15 (+2)\n**Saving Throws** Str +7, Wis +8\n**Skills** Intimidation +5, Investigation +4, Perception +8, Riding +8\n**Resistances** poison\n**Condition Immunities** frightened\n**Senses** blindsight 30 ft., passive Perception 18\n**Languages** Common, Elvish, Giant\n**Challenge Rating** 6 (2300 XP) **Prof Bonus** +3\n\n***Determined Sentinel.*** The bloodseeker can take opportunity attacks against creatures who are both leaving or entering their attack range, and do so with advantage. They can make opportunity attacks against creatures who take the Disengage action, but do so without advantage. If a bloodseeker hits a creature with an opportunity attack, the creature’s movement speed is reduced to half until the end of the turn.\n\n***Mounted Expert.*** While the bloodseeker is mounted, their weapon attacks and saving throws have advantage.\n\n**ACTIONS**\n***Multiattack.*** The bloodseeker makes three Drake Lance attacks or two Lance Force Burst attacks.\n\n***Drake Lance.*** *Melee Weapon Attack:* +7 to hit, reach 10 ft., one target. *Hit:* 11 (1d12 + 4) piercing damage plus 4 (1d6) force damage.\n\n***Lance Force Burst.*** *Ranged Spell Attack:* +7 to hit, range 60 ft., one target. *Hit:* 15 (2d10 + 4) force damage.\n\n**Bonus Actions**\n***Chase.*** The bloodseeker commands its mount to take the Dash action, which they can do using their reaction. If they do, opportunity attacks made against their mount this turn have disadvantage.\n\n**Reactions**\n***Zealous Rushdown.*** When the bloodseeker’s mount takes the Dash action on the mount’s turn, the bloodseeker can make a single Drake Lance attack against a creature that comes within their range before the end of the turn. If it hits, the target takes the attack’s damage and is knocked prone.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-drake-lance",
+            "name": "Drake Lance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-lance-force-burst",
+            "name": "Lance Force Burst",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-chase",
+            "name": "Chase",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-zealous-rushdown",
+            "name": "Zealous Rushdown",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-determined-sentinel",
+            "name": "Determined Sentinel",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mounted-expert",
+            "name": "Mounted Expert",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The bloodseeker makes three Drake Lance attacks or two Lance Force Burst attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-drake-lance"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-lance-force-burst"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

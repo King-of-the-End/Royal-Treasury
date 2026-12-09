@@ -133,7 +133,127 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**GREEN FURY SEEKER**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 105 (14d8 + 42)\n**Speed** 30 ft., fly 40 ft.\n**Quality Traits** Magic resist, magical\n**STR** 20 (+5) | **DEX** 13 (+1) | **CON** 16 (+3) | **INT** 17 (+3) | **WIS** 12 (+1) | **CHA** 19 (+4)\n**Saving Throws** Str +8, Int +6\n**Skills** Athletics +8, Intimidation +7, Perception +4\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 14\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 8 (3,900 XP) **Prof Bonus** +3\n\n***Brutal Critical.*** When the fiend scores a critical hit, it deals an additional 2d10 damage to its target.\n\n***Reckless Attacker.*** When the fiend misses with a melee attack on its turn, it can roll an additional d20 and use it in place of the d20 result of their attack. Until the end of their turn their remaining melee attacks have advantage, and until the start of their next turn all attacks made against them have advantage.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two Greathammer attacks and one Bite attack. It can replace its Bite with its Poison Sweep.\n\n***Greathammer.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one target. *Hit:* 18 (2d12 + 5) bludgeoning damage.\n\n***Bite.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one target. *Hit:* 16 (2d10 + 5) piercing damage plus 14 (4d6) poison damage.\n\n***Poison Sweep (Recharge 5-6).*** The fiend releases poison spores from its body and spreads them using its wings, forcing all creatures within a 15 foot radius to make a DC 14 Constitution saving throw. Creatures who fail are poisoned for 1 minute, and may reattempt the saving throw at the end of each of their turns, ending the effect on a success."
+      "raw_text": "**GREEN FURY SEEKER**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 105 (14d8 + 42)\n**Speed** 30 ft., fly 40 ft.\n**Quality Traits** Magic resist, magical\n**STR** 20 (+5) | **DEX** 13 (+1) | **CON** 16 (+3) | **INT** 17 (+3) | **WIS** 12 (+1) | **CHA** 19 (+4)\n**Saving Throws** Str +8, Int +6\n**Skills** Athletics +8, Intimidation +7, Perception +4\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 14\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 8 (3,900 XP) **Prof Bonus** +3\n\n***Brutal Critical.*** When the fiend scores a critical hit, it deals an additional 2d10 damage to its target.\n\n***Reckless Attacker.*** When the fiend misses with a melee attack on its turn, it can roll an additional d20 and use it in place of the d20 result of their attack. Until the end of their turn their remaining melee attacks have advantage, and until the start of their next turn all attacks made against them have advantage.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two Greathammer attacks and one Bite attack. It can replace its Bite with its Poison Sweep.\n\n***Greathammer.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one target. *Hit:* 18 (2d12 + 5) bludgeoning damage.\n\n***Bite.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one target. *Hit:* 16 (2d10 + 5) piercing damage plus 14 (4d6) poison damage.\n\n***Poison Sweep (Recharge 5-6).*** The fiend releases poison spores from its body and spreads them using its wings, forcing all creatures within a 15 foot radius to make a DC 14 Constitution saving throw. Creatures who fail are poisoned for 1 minute, and may reattempt the saving throw at the end of each of their turns, ending the effect on a success.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-greathammer",
+            "name": "Greathammer",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-poison-sweep-recharge-5-6",
+            "name": "Poison Sweep (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-brutal-critical",
+            "name": "Brutal Critical",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-reckless-attacker",
+            "name": "Reckless Attacker",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fiend makes two Greathammer attacks and one Bite attack. It can replace its Bite with its Poison Sweep.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-greathammer"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

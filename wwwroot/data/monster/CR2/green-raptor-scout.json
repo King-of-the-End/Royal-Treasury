@@ -132,7 +132,111 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**GREEN RAPTOR SCOUT**\n*Small fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** 40 ft., fly 60 ft.\n**Quality Traits** Magic resist, magical, small stature\n**STR** 10 (-) | **DEX** 19 (+4) | **CON** 14 (+2) | **INT** 17 (+3) | **WIS** 14 (+2) | **CHA** 18 (+4)\n**Saving Throws** Dex +6, Int +5\n**Skills** Deception +6, Insight +4, Stealth +8\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 12\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Mobile.*** When the fiend hits a creature with a weapon attack, it does not provoke opportunity attacks from that creature for the rest of that turn.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes one attack each with its Toxic Bite and its Stinger.\n\n***Toxic Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (2d4 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Stinger.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) piercing damage. If the target is a creature, it must succeed a DC 12 Constitution saving throw or take 11 (3d6) poison damage and be poisoned for 1 minute. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on a success.\n\n**Bonus Actions**\n***Cunning Action.*** The fiend takes the Dash, Disengage or Hide action."
+      "raw_text": "**GREEN RAPTOR SCOUT**\n*Small fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** 40 ft., fly 60 ft.\n**Quality Traits** Magic resist, magical, small stature\n**STR** 10 (-) | **DEX** 19 (+4) | **CON** 14 (+2) | **INT** 17 (+3) | **WIS** 14 (+2) | **CHA** 18 (+4)\n**Saving Throws** Dex +6, Int +5\n**Skills** Deception +6, Insight +4, Stealth +8\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 12\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Mobile.*** When the fiend hits a creature with a weapon attack, it does not provoke opportunity attacks from that creature for the rest of that turn.\n\n**ACTIONS**\n***Multiattack.*** The fiend makes one attack each with its Toxic Bite and its Stinger.\n\n***Toxic Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (2d4 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Stinger.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) piercing damage. If the target is a creature, it must succeed a DC 12 Constitution saving throw or take 11 (3d6) poison damage and be poisoned for 1 minute. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on a success.\n\n**Bonus Actions**\n***Cunning Action.*** The fiend takes the Dash, Disengage or Hide action.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-toxic-bite",
+            "name": "Toxic Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-stinger",
+            "name": "Stinger",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 12
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-cunning-action",
+            "name": "Cunning Action",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mobile",
+            "name": "Mobile",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fiend makes one attack each with its Toxic Bite and its Stinger.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-toxic-bite"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-stinger"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

@@ -120,7 +120,130 @@
           "name_format": "bold_italic",
           "description": "In reaction to being reduced to 0 hit points while within 120 feet of a Tree of Loathsome Nightmares or an Avatar of Rott, the ghoul takes one of the following actions before dying:\n\n• It makes a claw attack with advantage against a creature within reach, with a DC 15 Constitution saving throw instead of DC 10.\n• It explodes in a sickening mist, forcing all non-undead creatures within 10 feet of it to make a DC 12 Constitution saving throw, taking 10 (1d10 + 4) poison damage on a failed save.\n• The ghoul makes a grapple check with advantage against one creature within reach. If successful, it latches onto them and that creature is [[Status|restrained]] until they use their action to attempt a DC 12 Strength check, pushing the dead/dying ghoul off and ending the effect on a success."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claws",
+            "name": "Claws",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 10
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-servant-of-rott",
+            "name": "Servant of Rott",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              },
+              {
+                "ability": "CON",
+                "dc": 12
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-feral-regression",
+            "name": "Feral Regression",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-illusory-appearance",
+            "name": "Illusory Appearance",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  },
+                  {
+                    "effect_id": "action-claws"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

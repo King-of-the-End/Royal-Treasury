@@ -133,7 +133,129 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**FROST HELLBAT**\n*Medium fiend (demon), chaotic evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 52 (8d8 + 16)\n**Speed** 20 ft., fly 40 ft.\n**Quality Traits** Fly-by, magic resist, magical\n**STR** 16 (+3) | **DEX** 17 (+3) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 12 (+1) | **CHA** 8 (-1)\n**Saving Throws** Dex +5\n**Skills** Perception +5\n**Resistances** necrotic\n**Vulnerabilities** thunder\n**Immunities** cold\n**Condition Immunities** blinded\n**Senses** blindsight 60 ft., darkvision 120 ft., passive Perception 16\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n***Bloody Detonation.*** If the demon starts its turn with fewer than half its hit points, roll 1d20. On a result of 11 or higher it moves up to its speed into a space adjacent to a hostile creature, uses its Multiattack, then swells with energy and explodes. Each creature within 15 feet of the demon must make a DC 12 Constitution saving throw, taking 17 (5d6) cold damage on a failed save, or half as much damage on a success.\n\n***Echolocation.*** If deafened, the demon is blinded and loses its blindsight (despite its immunities).\n\n**ACTIONS**\n***Multiattack.*** The demon attacks once with its Bite and once with its Talons. If both hit the same target, it can use its Hooked Ice Tail to attack the same target as a bonus action.\n\n***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) cold damage.\n\n***Talons.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 11 (3d4 + 3) slashing damage.\n\n***Hooked Ice Tail.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 12 (2d8 + 3) piercing damage plus 5 (1d8) cold damage, and if the target is Medium or smaller they are grappled (escape DC 16). The demon can move creatures grappled this way without penalty to its movement speed, transferring them into any space adjacent to them when it finishes moving. While it has a creature grappled this way, the demon can only make its Hooked Ice Tail attacks against that target, but the attack has advantage when made."
+      "raw_text": "**FROST HELLBAT**\n*Medium fiend (demon), chaotic evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 52 (8d8 + 16)\n**Speed** 20 ft., fly 40 ft.\n**Quality Traits** Fly-by, magic resist, magical\n**STR** 16 (+3) | **DEX** 17 (+3) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 12 (+1) | **CHA** 8 (-1)\n**Saving Throws** Dex +5\n**Skills** Perception +5\n**Resistances** necrotic\n**Vulnerabilities** thunder\n**Immunities** cold\n**Condition Immunities** blinded\n**Senses** blindsight 60 ft., darkvision 120 ft., passive Perception 16\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n***Bloody Detonation.*** If the demon starts its turn with fewer than half its hit points, roll 1d20. On a result of 11 or higher it moves up to its speed into a space adjacent to a hostile creature, uses its Multiattack, then swells with energy and explodes. Each creature within 15 feet of the demon must make a DC 12 Constitution saving throw, taking 17 (5d6) cold damage on a failed save, or half as much damage on a success.\n\n***Echolocation.*** If deafened, the demon is blinded and loses its blindsight (despite its immunities).\n\n**ACTIONS**\n***Multiattack.*** The demon attacks once with its Bite and once with its Talons. If both hit the same target, it can use its Hooked Ice Tail to attack the same target as a bonus action.\n\n***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) cold damage.\n\n***Talons.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 11 (3d4 + 3) slashing damage.\n\n***Hooked Ice Tail.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 12 (2d8 + 3) piercing damage plus 5 (1d8) cold damage, and if the target is Medium or smaller they are grappled (escape DC 16). The demon can move creatures grappled this way without penalty to its movement speed, transferring them into any space adjacent to them when it finishes moving. While it has a creature grappled this way, the demon can only make its Hooked Ice Tail attacks against that target, but the attack has advantage when made.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-talons",
+            "name": "Talons",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-hooked-ice-tail",
+            "name": "Hooked Ice Tail",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-bloody-detonation",
+            "name": "Bloody Detonation",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 12
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-echolocation",
+            "name": "Echolocation",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The demon attacks once with its Bite and once with its Talons. If both hit the same target, it can use its Hooked Ice Tail to attack the same target as a bonus action.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-talons"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ],
   "Image Variants": [

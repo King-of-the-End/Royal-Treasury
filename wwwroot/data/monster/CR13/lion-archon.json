@@ -165,7 +165,126 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**LION ARCHON**\n*Large celestial (archon), lawful good*\n**Armor Class** 20 (breastplate, greatshield) **Threshold** 15\n**Hit Points** 150 (20d10 + 40)\n**Speed** 30 ft., fly 40 ft. (hover), teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 20 (+5) | **DEX** 13 (+1) | **CON** 18 (+4) | **INT** 13 (+1) | **WIS** 14 (+2) | **CHA** 18 (+4)\n**Saving Throws** Con +9, Wis +7\n**Skills** Athletics +10, Intimidation +9, Perception +7\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** charmed, exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 17\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 13 (10,000 XP) **Prof Bonus** +5\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 17 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 13 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** fear, sunbeam, wall of fire, wall of radiance\n• ***2/Day each:*** daylight, shield\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Golden Greathammer attacks.\n\n***Golden Greathammer.*** *Melee Weapon Attack:* +10 to hit, reach 5 ft., one target. *Hit:* 14 (2d8 + 5) bludgeoning damage plus 11 (2d10) radiant damage.\n\n***Earthquake (Recharge 5-6).*** The archon slams their hammer into the ground, causing a shockwave that spreads out in a 20-foot-radius sphere centered on them. Each creature in that space must succeed on a DC 18 Strength saving throw, taking 26 (4d12) force damage on a failed save, and if they are standing on the ground they are knocked prone.\n\n**Reactions**\n***Blinding Rebuke.*** When a creature attacks the archon with a melee attack from within 5 feet, the archon can cause their shield to flash brightly, forcing the attacker to make a DC 17 Constitution saving throw. On a failure, the attacker is blinded until the start of their next turn."
+      "raw_text": "**LION ARCHON**\n*Large celestial (archon), lawful good*\n**Armor Class** 20 (breastplate, greatshield) **Threshold** 15\n**Hit Points** 150 (20d10 + 40)\n**Speed** 30 ft., fly 40 ft. (hover), teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 20 (+5) | **DEX** 13 (+1) | **CON** 18 (+4) | **INT** 13 (+1) | **WIS** 14 (+2) | **CHA** 18 (+4)\n**Saving Throws** Con +9, Wis +7\n**Skills** Athletics +10, Intimidation +9, Perception +7\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** charmed, exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 17\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 13 (10,000 XP) **Prof Bonus** +5\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 17 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 13 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** fear, sunbeam, wall of fire, wall of radiance\n• ***2/Day each:*** daylight, shield\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Golden Greathammer attacks.\n\n***Golden Greathammer.*** *Melee Weapon Attack:* +10 to hit, reach 5 ft., one target. *Hit:* 14 (2d8 + 5) bludgeoning damage plus 11 (2d10) radiant damage.\n\n***Earthquake (Recharge 5-6).*** The archon slams their hammer into the ground, causing a shockwave that spreads out in a 20-foot-radius sphere centered on them. Each creature in that space must succeed on a DC 18 Strength saving throw, taking 26 (4d12) force damage on a failed save, and if they are standing on the ground they are knocked prone.\n\n**Reactions**\n***Blinding Rebuke.*** When a creature attacks the archon with a melee attack from within 5 feet, the archon can cause their shield to flash brightly, forcing the attacker to make a DC 17 Constitution saving throw. On a failure, the attacker is blinded until the start of their next turn.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-golden-greathammer",
+            "name": "Golden Greathammer",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-earthquake-recharge-5-6",
+            "name": "Earthquake (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 18
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-blinding-rebuke",
+            "name": "Blinding Rebuke",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The archon makes two Golden Greathammer attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-golden-greathammer"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

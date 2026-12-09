@@ -85,7 +85,84 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**CAPYBARA**\n*Small beast, unaligned*\n**Armor Class** 9\n**Hit Points** 11 (3d4 + 3)\n**Speed** 30 ft., swim 30 ft.\n**STR** 13 (+1) | **DEX** 8 (-1) | **CON** 15 (+2) | **INT** 5 (-3) | **WIS** 14 (+2) | **CHA** 12 (+1)\n**Skills** Survival +1\n**Senses** passive Perception 12\n**Challenge Rating** 1/2 (100 XP) **Prof Bonus** +2\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional five minutes, for a total of 7 minutes.\n\n**ACTIONS**\n***Bite.*** *Melee Weapon Attack:* +3 to hit, one target. *Hit:* 5 (1d6 + 1) piercing damage.\n\n***Barrel Charge.*** The capybara barrels into a creature within 5 feet of it, forcing that creature to make a DC 11 Strength saving throw. On a failure, the target takes 9 (2d6 + 2) bludgeoning damage and is knocked prone."
+      "raw_text": "**CAPYBARA**\n*Small beast, unaligned*\n**Armor Class** 9\n**Hit Points** 11 (3d4 + 3)\n**Speed** 30 ft., swim 30 ft.\n**STR** 13 (+1) | **DEX** 8 (-1) | **CON** 15 (+2) | **INT** 5 (-3) | **WIS** 14 (+2) | **CHA** 12 (+1)\n**Skills** Survival +1\n**Senses** passive Perception 12\n**Challenge Rating** 1/2 (100 XP) **Prof Bonus** +2\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional five minutes, for a total of 7 minutes.\n\n**ACTIONS**\n***Bite.*** *Melee Weapon Attack:* +3 to hit, one target. *Hit:* 5 (1d6 + 1) piercing damage.\n\n***Barrel Charge.*** The capybara barrels into a creature within 5 feet of it, forcing that creature to make a DC 11 Strength saving throw. On a failure, the target takes 9 (2d6 + 2) bludgeoning damage and is knocked prone.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-barrel-charge",
+            "name": "Barrel Charge",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 11
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-strong-lung-capacity",
+            "name": "Strong Lung Capacity",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

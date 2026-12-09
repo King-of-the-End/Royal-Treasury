@@ -218,6 +218,310 @@
             "description": "The false Eidolon conjures a glaive of twisting necrotic and radiant energy, then plunges it into a space they can see within 100 feet. The energy erupts from the ground, filling a 60-foot-radius sphere centered there. This area is difficult terrain for all creatures apart from the false Eidolon until the start of its next turn, and during that time, when another creature enters a space within the radius or ends their turn within it, they take 5 (1d8) radiant damage and 5 (1d8) necrotic damage.\n\nWhen this effect ends, each creature within the radius (except the false Eidolon) must succeed a DC 20 Dexterity saving throw or take 11 (2d10) radiant damage plus 11 (2d10) necrotic damage."
           }
         ]
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-solopsist-halberd",
+            "name": "Solopsist Halberd",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-necroflash-javelin",
+            "name": "Necroflash Javelin",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mythic-action-bite",
+            "name": "Mythic Action: Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mythic-action-claw",
+            "name": "Mythic Action: Claw",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mythic-action-reverse-spiral-vortex-recharge-6",
+            "name": "Mythic Action: Reverse Spiral Vortex (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              5
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 24
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-strike",
+            "name": "Strike",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-dark-rally-costs-2-actions",
+            "name": "Dark Rally (Costs 2 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "entries",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-force-vanquish-costs-3-actions",
+            "name": "Force Vanquish (Costs 3 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "entries",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 20
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-meteorfall-costs-2-actions",
+            "name": "Meteorfall (Costs 2 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 22
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-radiating-death-wave-costs-3-actions",
+            "name": "Radiating Death Wave (Costs 3 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "entries",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 20
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mantle-of-the-false-sun-mythic-awakening",
+            "name": "Mantle of the False Sun (Mythic Awakening)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-siphon-the-devout",
+            "name": "Siphon the Devout",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The false Eidolon chooses one of two options when attacking:\n• It makes four weapon attacks, choosing between its Solopsist Halberd and Necroflash Javelin.\n• It makes one Bite Attack and two Claw attacks.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 4,
+                "choices": [
+                  {
+                    "effect_id": "action-solopsist-halberd"
+                  },
+                  {
+                    "effect_id": "action-necroflash-javelin"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-mythic-action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-mythic-action-claw"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
       }
     }
   ]

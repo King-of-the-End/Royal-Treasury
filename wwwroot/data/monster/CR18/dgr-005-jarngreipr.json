@@ -160,7 +160,159 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**DGR-005 - JÁRNGREIPR**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 20 (natural armor) **Threshold** 15\n**Hit Points** 230 (20d12 + 100)\n**Speed** 40 ft., fly 60 ft. (hover), 0-G acceleration 180 ft.\n**Quality Traits** Critical 19, immutable, magical, siege, unique\n**STR** 24 (+7) | **DEX** 18 (+4) | **CON** 20 (+5) | **INT** 14 (+2) | **WIS** 18 (+4) | **CHA** 10 (+0)\n**Saving Throws** Dex +10, Wis +10\n**Skills** Athletics +13, Perception +10\n**Resistances** lightning; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 20\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 18 (20,000 XP) **Proficiency Bonus** +6\n\n**LEGENDARY REACTIONS (2 USES)**\nTBA.\n\n***Thesite Alloy Plating.*** The DGR is resistant to all damage originating from Medium and smaller creatures.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks.\n\n***Buster Arm.*** *Melee Weapon Attack:* +13 to hit, reach 5 ft., one target. *Hit:* 24 (3d10 + 7) piercing damage. The first time a target is hit by the DGR’s Buster Arm each turn they must succeed a DC 21 Strength saving throw or be knocked prone.\n\n***Missile Pod.*** The DGR fires a series of missiles at up to 6 creatures it chooses within 60 feet. Each target must succeed a DC 18 Dexterity saving throw or take 26 (4d12) fire damage.\n\n***Eidomantic Arrow Rail (Recharge 6).*** The DGR charges a burst of eidomantic energy and fires it at a point it can see within 120 feet. The burst explodes in a 20-foot-radius sphere, forcing all targets within it to make a DC 19 Dexterity saving throw, dealing 65 (10d10 + 10) eidolic lightning damage on a failed save, or half as much on a successful one.\n\n***Mach Boost.*** The DGR’s movement speed doubles until the start of its next turn and it immediately takes the Dash action.\n\n**BONUS ACTIONS**\n***Buster Anchor.*** The DGR fires one of its arms at a target within 60 feet, which magically connects back to the DGR by an eidomantic tether. The DGR makes an attack against that target using its Buster Arm attack bonus. If it hits, the target is dragged up to 40 feet toward the DGR, including being pulled into the air if the DGR is above them. If they are pulled into a space adjacent to the DGR, the creature is grappled. This does not affect targets the DGR cannot grapple."
+      "raw_text": "**DGR-005 - JÁRNGREIPR**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 20 (natural armor) **Threshold** 15\n**Hit Points** 230 (20d12 + 100)\n**Speed** 40 ft., fly 60 ft. (hover), 0-G acceleration 180 ft.\n**Quality Traits** Critical 19, immutable, magical, siege, unique\n**STR** 24 (+7) | **DEX** 18 (+4) | **CON** 20 (+5) | **INT** 14 (+2) | **WIS** 18 (+4) | **CHA** 10 (+0)\n**Saving Throws** Dex +10, Wis +10\n**Skills** Athletics +13, Perception +10\n**Resistances** lightning; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 20\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 18 (20,000 XP) **Proficiency Bonus** +6\n\n**LEGENDARY REACTIONS (2 USES)**\nTBA.\n\n***Thesite Alloy Plating.*** The DGR is resistant to all damage originating from Medium and smaller creatures.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks.\n\n***Buster Arm.*** *Melee Weapon Attack:* +13 to hit, reach 5 ft., one target. *Hit:* 24 (3d10 + 7) piercing damage. The first time a target is hit by the DGR’s Buster Arm each turn they must succeed a DC 21 Strength saving throw or be knocked prone.\n\n***Missile Pod.*** The DGR fires a series of missiles at up to 6 creatures it chooses within 60 feet. Each target must succeed a DC 18 Dexterity saving throw or take 26 (4d12) fire damage.\n\n***Eidomantic Arrow Rail (Recharge 6).*** The DGR charges a burst of eidomantic energy and fires it at a point it can see within 120 feet. The burst explodes in a 20-foot-radius sphere, forcing all targets within it to make a DC 19 Dexterity saving throw, dealing 65 (10d10 + 10) eidolic lightning damage on a failed save, or half as much on a successful one.\n\n***Mach Boost.*** The DGR’s movement speed doubles until the start of its next turn and it immediately takes the Dash action.\n\n**BONUS ACTIONS**\n***Buster Anchor.*** The DGR fires one of its arms at a target within 60 feet, which magically connects back to the DGR by an eidomantic tether. The DGR makes an attack against that target using its Buster Arm attack bonus. If it hits, the target is dragged up to 40 feet toward the DGR, including being pulled into the air if the DGR is above them. If they are pulled into a space adjacent to the DGR, the creature is grappled. This does not affect targets the DGR cannot grapple.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-buster-arm",
+            "name": "Buster Arm",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 21
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-missile-pod",
+            "name": "Missile Pod",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-eidomantic-arrow-rail-recharge-6",
+            "name": "Eidomantic Arrow Rail (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 19
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mach-boost",
+            "name": "Mach Boost",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-buster-anchor",
+            "name": "Buster Anchor",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-thesite-alloy-plating",
+            "name": "Thesite Alloy Plating",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-buster-arm"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

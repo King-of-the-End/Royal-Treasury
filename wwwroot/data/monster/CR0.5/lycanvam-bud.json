@@ -113,7 +113,74 @@
       ],
       "bonus_actions": [],
       "reactions": [],
-      "legendary_actions": []
+      "legendary_actions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-stunning-needle",
+            "name": "Stunning Needle",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee",
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 11
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-latch-strike",
+            "name": "Latch Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-stunning-needle"
+                  },
+                  {
+                    "effect_id": "action-latch-strike"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

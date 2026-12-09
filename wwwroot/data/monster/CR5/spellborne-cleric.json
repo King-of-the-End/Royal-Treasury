@@ -182,7 +182,112 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**SPELLBORNE CLERIC**\n*Medium humanoid (any), lawful evil*\n**Armor Class** 15 (breastplate)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft.\n**STR** 16 (+3) | **DEX** 12 (+1) | **CON** 14 (+2) | **INT** 14 (+2) | **WIS** 17 (+3) | **CHA** 18 (+4)\n**Saving Throws** Wis +6, Cha +7\n**Skills** Arcana +5, Deception +7, Religion +5\n**Senses** darkvision 60 ft., passive Perception 13\n**Languages** Common, Infernal, one other language\n**Challenge Rating** 5 (1800 XP) **Proficiency Bonus** +3\n\n***Divine Charge.*** The cleric’s weapon attacks deal an additional 1d8 lightning damage (included in this stat block).\n\n***Divine Sorcery.*** When the cleric casts a spell they can choose to invoke one of the following effects:\n• If the spell requires a saving throw, one of the spell’s targets has disadvantage on their first saving throw against it on this turn.\n• The spell’s attack rolls cannot suffer from disadvantage and its targets cannot gain advantage against it - this spell ignores the effects of Magic Resistance and Limited Magic Immunity traits/effects.\n• If the spell requires one or more attack rolls, the cleric adds their Charisma modified to each attack roll made as part of the spell this turn.\n• If the spell could only target one creature (including further effects produced by the spell), the cleric can choose to target one additional creature within range with it.\n• The cleric can cast the spell as if it was cast one level higher than the spell slot they use to cast it (though they cannot raise it above the highest level of spell slots they have access to).\n\n***Spellcasting.*** The cleric is an 8th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** guidance, true strike\n• ***1st level (4 slots):*** charm person, command\n• ***2nd level (3 slots):*** scorching ray, hold person, locate object\n• ***3rd level (3 slots):*** deadly target, fear, fly, lightning bolt\n• ***4th level (2 slots):*** dimension door, greater invisibility\n\n**ACTIONS**\n***Multiattack.*** The cleric makes one weapon attack, then either casts a spell with a casting time of 1 action/1 bonus action, or makes a second weapon attack.\n\n***Quarterstaff.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) bludgeoning damage plus 5 (1d8) lightning damage, or 8 (1d8 + 3) bludgeoning damage plus 5 (1d8) lightning damage if wielded with two hands.\n\n**Bonus Actions**\n***Discharge Magic (Recharge 5-6).*** The cleric invokes the effects of the *dispel magic* spell, using Charisma as their spellcasting ability. This does not count as a spell."
+      "raw_text": "**SPELLBORNE CLERIC**\n*Medium humanoid (any), lawful evil*\n**Armor Class** 15 (breastplate)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft.\n**STR** 16 (+3) | **DEX** 12 (+1) | **CON** 14 (+2) | **INT** 14 (+2) | **WIS** 17 (+3) | **CHA** 18 (+4)\n**Saving Throws** Wis +6, Cha +7\n**Skills** Arcana +5, Deception +7, Religion +5\n**Senses** darkvision 60 ft., passive Perception 13\n**Languages** Common, Infernal, one other language\n**Challenge Rating** 5 (1800 XP) **Proficiency Bonus** +3\n\n***Divine Charge.*** The cleric’s weapon attacks deal an additional 1d8 lightning damage (included in this stat block).\n\n***Divine Sorcery.*** When the cleric casts a spell they can choose to invoke one of the following effects:\n• If the spell requires a saving throw, one of the spell’s targets has disadvantage on their first saving throw against it on this turn.\n• The spell’s attack rolls cannot suffer from disadvantage and its targets cannot gain advantage against it - this spell ignores the effects of Magic Resistance and Limited Magic Immunity traits/effects.\n• If the spell requires one or more attack rolls, the cleric adds their Charisma modified to each attack roll made as part of the spell this turn.\n• If the spell could only target one creature (including further effects produced by the spell), the cleric can choose to target one additional creature within range with it.\n• The cleric can cast the spell as if it was cast one level higher than the spell slot they use to cast it (though they cannot raise it above the highest level of spell slots they have access to).\n\n***Spellcasting.*** The cleric is an 8th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** guidance, true strike\n• ***1st level (4 slots):*** charm person, command\n• ***2nd level (3 slots):*** scorching ray, hold person, locate object\n• ***3rd level (3 slots):*** deadly target, fear, fly, lightning bolt\n• ***4th level (2 slots):*** dimension door, greater invisibility\n\n**ACTIONS**\n***Multiattack.*** The cleric makes one weapon attack, then either casts a spell with a casting time of 1 action/1 bonus action, or makes a second weapon attack.\n\n***Quarterstaff.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) bludgeoning damage plus 5 (1d8) lightning damage, or 8 (1d8 + 3) bludgeoning damage plus 5 (1d8) lightning damage if wielded with two hands.\n\n**Bonus Actions**\n***Discharge Magic (Recharge 5-6).*** The cleric invokes the effects of the *dispel magic* spell, using Charisma as their spellcasting ability. This does not count as a spell.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-quarterstaff",
+            "name": "Quarterstaff",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-discharge-magic-recharge-5-6",
+            "name": "Discharge Magic (Recharge 5-6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-divine-charge",
+            "name": "Divine Charge",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-divine-sorcery",
+            "name": "Divine Sorcery",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The cleric makes one weapon attack, then either casts a spell with a casting time of 1 action/1 bonus action, or makes a second weapon attack.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-quarterstaff"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

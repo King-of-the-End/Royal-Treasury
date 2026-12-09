@@ -148,7 +148,174 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**WALL BUSTER**\n*Large humanoid (framebilt), any alignment*\n**AC** 15 (integrated armor)\n**HP** 147 (14d10 + 70)\n**Speed** 30 ft., climb 30 ft.\n**STR** 23 (+6) | **DEX** 13 (+1) | **CON** 20 (+5) | **INT** 7 (-2) | **WIS** 17 (+3) | **CHA** 9 (-1)\n**Saving Throws** Dex +5, Int +2, Cha +3\n**Skills** Athletics +10, Intimidation +3, Survival +7\n**Resistances** poison; B/P/S (magical)\n**Condition Immunities** exhaustion, unconscious\n**Senses** blindsight 20 ft., darkvision 60 ft., passive Perception 13\n**Languages** Common, and one other language\n**CR** 10 (5,900 XP) **Proficiency Bonus** +4\n\n**QUALITY TRAITS**\n*Siege*\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n***Multipurpose Tools.*** The Hooked Greathammer, Greater Siege Garland, and other tools worn by the framebilt are also suited to mining, climbing, excavating and demolition. It can add its proficiency bonus to any check that might involve the tool’s use for these purposes (unless it is already being added).\n\n***Solid Plating.*** When the framebilt takes piercing, slashing, or bludgeoning damage it takes 10 fewer points of that damage.\n\n**ACTIONS**\n***Multiattack.*** The framebilt makes three weapon attacks, one of which can be replaced with its Anchoring Hammer.\n\n***Greathammer.*** *Melee Weapon Attack:* +10 to hit, reach 5 ft., one target. *Hit:* 26 (3d12 + 6) bludgeoning damage.\n\n***Anchoring Hammer.*** The framebilt hurls its hammer, to which it is connected by a large chain, toward a Medium or larger creature within 30 feet and attempts to hook them with its reverse end. The target must succeed a DC 18 Dexterity saving throw or be pulled by the hammer into a space adjacent to the framebilt and knocked prone. Regardless of the outcome, the hammer then returns to the framebilt’s hand.\n\n***Greater Siege Garland (Recharge 5-6).*** The framebilt fires an explosive round at a point it can see within 80 feet, where it explodes in a 30-foot-radius sphere of sound and flame. Each target in that sphere must make a DC 17 Dexterity saving throw, taking 36 (5d8) fire damage and 36 (5d8) thunder damage on a failure, or half as much on a success.\n\n**BONUS ACTIONS**\n***Emergency Reserve (1/Day).*** The framebilt gains 45 (10d8) temporary hit points that disappear after 1 minute, and while they have them, all attacks it makes have advantage. For 1 minute after using its Emergency Reserve, all attacks made against the framebilt have advantage."
+      "raw_text": "**WALL BUSTER**\n*Large humanoid (framebilt), any alignment*\n**AC** 15 (integrated armor)\n**HP** 147 (14d10 + 70)\n**Speed** 30 ft., climb 30 ft.\n**STR** 23 (+6) | **DEX** 13 (+1) | **CON** 20 (+5) | **INT** 7 (-2) | **WIS** 17 (+3) | **CHA** 9 (-1)\n**Saving Throws** Dex +5, Int +2, Cha +3\n**Skills** Athletics +10, Intimidation +3, Survival +7\n**Resistances** poison; B/P/S (magical)\n**Condition Immunities** exhaustion, unconscious\n**Senses** blindsight 20 ft., darkvision 60 ft., passive Perception 13\n**Languages** Common, and one other language\n**CR** 10 (5,900 XP) **Proficiency Bonus** +4\n\n**QUALITY TRAITS**\n*Siege*\n\n**TRAITS**\n***Constructed Body.*** The framebilt is immune to disease, can’t be put to sleep against its will, and has advantage on saving throws against being poisoned.\n\n***Multipurpose Tools.*** The Hooked Greathammer, Greater Siege Garland, and other tools worn by the framebilt are also suited to mining, climbing, excavating and demolition. It can add its proficiency bonus to any check that might involve the tool’s use for these purposes (unless it is already being added).\n\n***Solid Plating.*** When the framebilt takes piercing, slashing, or bludgeoning damage it takes 10 fewer points of that damage.\n\n**ACTIONS**\n***Multiattack.*** The framebilt makes three weapon attacks, one of which can be replaced with its Anchoring Hammer.\n\n***Greathammer.*** *Melee Weapon Attack:* +10 to hit, reach 5 ft., one target. *Hit:* 26 (3d12 + 6) bludgeoning damage.\n\n***Anchoring Hammer.*** The framebilt hurls its hammer, to which it is connected by a large chain, toward a Medium or larger creature within 30 feet and attempts to hook them with its reverse end. The target must succeed a DC 18 Dexterity saving throw or be pulled by the hammer into a space adjacent to the framebilt and knocked prone. Regardless of the outcome, the hammer then returns to the framebilt’s hand.\n\n***Greater Siege Garland (Recharge 5-6).*** The framebilt fires an explosive round at a point it can see within 80 feet, where it explodes in a 30-foot-radius sphere of sound and flame. Each target in that sphere must make a DC 17 Dexterity saving throw, taking 36 (5d8) fire damage and 36 (5d8) thunder damage on a failure, or half as much on a success.\n\n**BONUS ACTIONS**\n***Emergency Reserve (1/Day).*** The framebilt gains 45 (10d8) temporary hit points that disappear after 1 minute, and while they have them, all attacks it makes have advantage. For 1 minute after using its Emergency Reserve, all attacks made against the framebilt have advantage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-greathammer",
+            "name": "Greathammer",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-anchoring-hammer",
+            "name": "Anchoring Hammer",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-greater-siege-garland-recharge-5-6",
+            "name": "Greater Siege Garland (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 17
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-emergency-reserve-1-day",
+            "name": "Emergency Reserve (1/Day)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-constructed-body",
+            "name": "Constructed Body",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-multipurpose-tools",
+            "name": "Multipurpose Tools",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-solid-plating",
+            "name": "Solid Plating",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The framebilt makes three weapon attacks, one of which can be replaced with its Anchoring Hammer.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-greathammer"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-greathammer"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-anchoring-hammer"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

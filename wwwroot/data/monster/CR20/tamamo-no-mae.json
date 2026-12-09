@@ -305,7 +305,441 @@
       },
       "mythic_challenge_rating": "23",
       "mythic_total_xp": 50000,
-      "mythic_xp_basis": "estimated"
+      "mythic_xp_basis": "estimated",
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-arcane-blade",
+            "name": "Arcane Blade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mythic-tragic-arrowfall",
+            "name": "Mythic: Tragic Arrowfall",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null,
+            "availability": "mythic",
+            "attack_roll_patterns": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                2,
+                1
+              ],
+              [
+                3,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "default_roll_pattern": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "bonus-action-change-guise",
+            "name": "Change Guise",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-wave-slash",
+            "name": "Wave Slash",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-betrayal",
+            "name": "Betrayal",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-dark-magic-costs-2-actions",
+            "name": "Dark Magic (Costs 2 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-teleport",
+            "name": "Teleport",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "mythic-action-thread-pluck-costs-2-actions",
+            "name": "Thread Pluck (Costs 2 Actions)",
+            "section": "Mythic action",
+            "source_path": [
+              "mythic_actions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-its-all-mine-mythic-awakening",
+            "name": "It’s All Mine (Mythic Awakening)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 21
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null,
+            "routine_spellcasting": true
+          },
+          {
+            "id": "trait-mythic-counter-master-1-turn",
+            "name": "Mythic: Counter Master (1/Turn)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mythic-spell-reflection",
+            "name": "Mythic: Spell Reflection",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "Tamamo no Mae makes two weapon attacks, either of which it can replace with using Tragic Arrowfall or casting a spell with a casting time of 1 action using their Spellcasting trait. They can only replace an attack with each once per Multiattack.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-arcane-blade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-arcane-blade"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "trait-spellcasting"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-arcane-blade"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-mythic-tragic-arrowfall"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-mythic-tragic-arrowfall"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "trait-spellcasting"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "One replacement of each type per Multiattack; Tragic Arrowfall is Mythic-only. Select projectile grouping and Poise trigger basis in the modifier."
+      }
     }
   ]
 }

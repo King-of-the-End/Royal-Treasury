@@ -138,7 +138,145 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**FAMILY GUNNER**\n*Medium humanoid (any), lawful evil*\n**AC** 16 (studded leather)\n**HP** 88 (12d8 + 34)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 18 (+4) | **CON** 14 (+2) | **INT** 16 (+3) | **WIS** 15 (+2) | **CHA** 13 (+1)\n**Saving Throws** Con +5, Wis +5\n**Skills** Perception +8, Stealth +6\n**Senses** passive Perception 18\n**Languages** Common, one other language\n**CR** 6 (2300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n*Critical 19*\n\n***Hawkeye.*** The gunner’s ranged attacks ignore half and two-thirds cover.\n\n**ACTIONS**\n***Multiattack.*** The gunner makes two attacks, either making two with its scoped rifle, or making one each with their revolver and shortsword.\n\n***Revolver.*** *Ranged Weapon Attack:* +7 to hit, range 20/60 ft., one target. *Hit:* 11 (2d6 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Shortsword.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Scoped Rifle.*** *Ranged Weapon Attack:* +9 to hit, range 60/180, one target. *Hit:* 17 (2d10 + 6) piercing damage. If the gunner is prone when making this attack they have advantage, and don’t suffer disadvantage when firing up to their long range or at prone targets.\n\n**BONUS ACTIONS**\n***Trick Shot (Recharge 5-6).*** When the gunner hits a creature with a firearm attack, it can choose one of the following effects, and the target must succeed a DC 15 Dexterity saving throw or be subjected to it:\n• Their movement speed is reduced to 0 until the end of their next turn.\n• They take an additional 18 (4d8) piercing damage.\n• The target has disadvantage on attack rolls until the end of their next turn.\n• If the target is concentrating on a spell or effect, they must make a DC 15 Constitution saving throw instead, and if they fail they lose concentration."
+      "raw_text": "**FAMILY GUNNER**\n*Medium humanoid (any), lawful evil*\n**AC** 16 (studded leather)\n**HP** 88 (12d8 + 34)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 18 (+4) | **CON** 14 (+2) | **INT** 16 (+3) | **WIS** 15 (+2) | **CHA** 13 (+1)\n**Saving Throws** Con +5, Wis +5\n**Skills** Perception +8, Stealth +6\n**Senses** passive Perception 18\n**Languages** Common, one other language\n**CR** 6 (2300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n*Critical 19*\n\n***Hawkeye.*** The gunner’s ranged attacks ignore half and two-thirds cover.\n\n**ACTIONS**\n***Multiattack.*** The gunner makes two attacks, either making two with its scoped rifle, or making one each with their revolver and shortsword.\n\n***Revolver.*** *Ranged Weapon Attack:* +7 to hit, range 20/60 ft., one target. *Hit:* 11 (2d6 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Shortsword.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 7 (2d6) poison damage.\n\n***Scoped Rifle.*** *Ranged Weapon Attack:* +9 to hit, range 60/180, one target. *Hit:* 17 (2d10 + 6) piercing damage. If the gunner is prone when making this attack they have advantage, and don’t suffer disadvantage when firing up to their long range or at prone targets.\n\n**BONUS ACTIONS**\n***Trick Shot (Recharge 5-6).*** When the gunner hits a creature with a firearm attack, it can choose one of the following effects, and the target must succeed a DC 15 Dexterity saving throw or be subjected to it:\n• Their movement speed is reduced to 0 until the end of their next turn.\n• They take an additional 18 (4d8) piercing damage.\n• The target has disadvantage on attack rolls until the end of their next turn.\n• If the target is concentrating on a spell or effect, they must make a DC 15 Constitution saving throw instead, and if they fail they lose concentration.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-revolver",
+            "name": "Revolver",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shortsword",
+            "name": "Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-scoped-rifle",
+            "name": "Scoped Rifle",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-trick-shot-recharge-5-6",
+            "name": "Trick Shot (Recharge 5-6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 15
+              },
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-hawkeye",
+            "name": "Hawkeye",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The gunner makes two attacks, either making two with its scoped rifle, or making one each with their revolver and shortsword.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-scoped-rifle"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-revolver"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-shortsword"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

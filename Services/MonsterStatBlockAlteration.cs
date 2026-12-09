@@ -65,6 +65,8 @@ public static class MonsterStatBlockAlteration
         var hitDelta = Round(to.Hit - from.Hit);
         var dcDelta = Round(to.Dc - from.Dc);
         var clone = original.CopyForAlteration();
+        // Scaling changes attack counts, DCs and damage; do not expose stale original annotations.
+        clone.Mechanics = null;
         clone.ArmorClass = Regex.Replace(original.ArmorClass ?? "", @"^\s*\d+", m => Math.Max(1, int.Parse(m.Value.Trim(), CultureInfo.InvariantCulture) + acDelta).ToString(CultureInfo.InvariantCulture));
         // Keep the source proficiency offset, then derive checks and saves from the new scores.
         var pb = original.ProficiencyBonus.ValueKind switch
@@ -523,6 +525,8 @@ public static class MonsterStatBlockAlteration
         if (attacks.Select(a => a.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != attacks.Count)
         { notes.Add("Several attacks share a name; their existing action structure is preserved."); return plan; }
         var multi = original.Actions.FirstOrDefault(IsMulti);
+        if (multi is null && original.Actions.Any(e => MonsterPoiseCatalog.IsMulti(e.Name)))
+        { notes.Add("Multiaction retained; special action routines are not rewritten."); return plan; }
         Dictionary<Attack, int> routine;
         var added = new Dictionary<Attack, int>();
         bool alternatives = false;
@@ -538,6 +542,28 @@ public static class MonsterStatBlockAlteration
             var branches = choosing ? new[] { multi.Description } : Regex.Split(multi.Description, @"\bor\b|\balternatively\b", Rx).Where(s => !string.IsNullOrWhiteSpace(s)).ToArray();
             alternatives = branches.Length > 1 || choosing;
             var parsed = branches.Select(s => ParseRoutine(s, attacks)).ToArray();
+            // Reuse explicit fixed attack combinations when every slot maps to a safe
+            // repeatable action. Flexible or special routines retain existing safeguards.
+            var mechanics = MonsterMechanicsEngine.Read(original);
+            if (mechanics is not null && MonsterMechanicsEngine.CanPlan(original, mechanics) &&
+                mechanics.Routines.All(r => r?.Slots is { Count: > 0 } && r.Slots.All(s => s is not null && s.Count is > 0 and <= 20 && s.Choices is { Count: 1 } && s.Choices[0] is not null && s.Choices[0].MaxUses is null)))
+            {
+                var indexed = mechanics.Effects.ToDictionary(e => e.Id, StringComparer.Ordinal);
+                var mapped = new List<Dictionary<Attack, int>>();
+                foreach (var r in mechanics.Routines)
+                {
+                    var counts = new Dictionary<Attack, int>();
+                    foreach (var slot in r.Slots)
+                    {
+                        if (string.IsNullOrWhiteSpace(slot.Choices[0].EffectId) || !indexed.TryGetValue(slot.Choices[0].EffectId, out var effect) || !effect.AttackRoll || effect.MaxUsesPerTurn is not null || effect.Availability is not null || effect.AttackRollPatterns.Count > 0) { counts.Clear(); break; }
+                        var attack = attacks.FirstOrDefault(a => string.Equals(a.Entry.Name.Trim(), effect.Name, StringComparison.OrdinalIgnoreCase));
+                        if (attack is null) { counts.Clear(); break; }
+                        counts[attack] = counts.GetValueOrDefault(attack) + slot.Count;
+                    }
+                    if (counts.Count > 0) mapped.Add(counts);
+                }
+                if (mapped.Count == mechanics.Routines.Count) { parsed = mapped.ToArray(); alternatives = mapped.Count > 1; }
+            }
             if (parsed.Length == 0 || parsed.Any(r => r is null))
             { notes.Add("Multiattack could not be fully interpreted; its wording is preserved."); return plan; }
             originalRoutines = parsed.Select(r => r!).ToArray();

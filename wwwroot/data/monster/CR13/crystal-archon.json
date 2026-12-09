@@ -233,7 +233,148 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**CRYSTAL ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 117 (18d8 + 36)\n**Speed** 30 ft., fly 60 ft. (hover), teleport 60 ft.\n**Quality Traits** Anchored, magic immunity 5th\n**STR** 13 (+1) | **DEX** 16 (+3) | **CON** 14 (+2) | **INT** 21 (+5) | **WIS** 12 (+1) | **CHA** 16 (+3)\n**Saving Throws** Int +10, Wis +6, Cha +8\n**Skills** Arcana +10, Insight +5, History +10\n**Resistances** piercing, slashing, bludgeoning\n**Immunities** lightning, radiant, poison, necrotic; B/S/P (magical)\n**Condition Immunities** blinded, charmed, exhaustion, paralyzed, petrified, poisoned\n**Senses** truesight 30 ft., blindsight 60 ft., passive Perception 11\n**Languages** all, telepathy 120 ft.\n**Challenge Rating** 13 (10,000 XP) **Prof Bonus** +5\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 16 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 13 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n\n• ***At will:*** detect magic, dispel magic, continual flame, protection from evil and good, sacred flame\n\n***Spellcasting.*** The archon is a 15th-level spellcaster. Their spellcasting ability is Intelligence. They have the following spells prepared:\n\n• ***Cantrips (at will):*** dancing lights, toll the dead\n• ***1st level (4 slots):*** absorb energy, disguise self, magic missile\n• ***2nd level (3 slots):*** detect thoughts, hold person, mental tether\n• ***3rd level (3 slots):*** hypnotic pattern, major image\n• ***4th level (3 slots):*** eidomantic feedback, psychic lance\n• ***5th level (2 slots):*** mislead, modify memory, power word forget, synaptic static\n• ***6th level (1 slots):*** arcane gate, nightmare cell\n• ***7th level (1 slot):*** reverse gravity, sequester\n• ***8th level (1 slot):*** maze, power word truth\n\n**ACTIONS**\n***Multiattack.*** The archon uses its Spiral Contortion twice, then its Gravity Well once.\n\n***Spiral Contortion.*** A creature within 60 feet is subjected to a blast of arcane energy, and must succeed on a DC 18 Dexterity saving throw against this magic effect, taking 33 (5d12) fire, cold, lightning or radiant damage on a failure (the archon chooses which).\n\n***Gravity Well.*** The archon increases the force of gravity around one creature within 60 feet, which must succeed a DC 18 Strength saving throw. On a failure their movement speed is reduced to 0 until the start of the archon’s next turn.\n\n**Reactions**\n***Counterspell.*** The archon casts counterspell, requiring no spell slot or components. It uses Intelligence as its spellcasting ability."
+      "raw_text": "**CRYSTAL ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 117 (18d8 + 36)\n**Speed** 30 ft., fly 60 ft. (hover), teleport 60 ft.\n**Quality Traits** Anchored, magic immunity 5th\n**STR** 13 (+1) | **DEX** 16 (+3) | **CON** 14 (+2) | **INT** 21 (+5) | **WIS** 12 (+1) | **CHA** 16 (+3)\n**Saving Throws** Int +10, Wis +6, Cha +8\n**Skills** Arcana +10, Insight +5, History +10\n**Resistances** piercing, slashing, bludgeoning\n**Immunities** lightning, radiant, poison, necrotic; B/S/P (magical)\n**Condition Immunities** blinded, charmed, exhaustion, paralyzed, petrified, poisoned\n**Senses** truesight 30 ft., blindsight 60 ft., passive Perception 11\n**Languages** all, telepathy 120 ft.\n**Challenge Rating** 13 (10,000 XP) **Prof Bonus** +5\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 16 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 13 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n\n• ***At will:*** detect magic, dispel magic, continual flame, protection from evil and good, sacred flame\n\n***Spellcasting.*** The archon is a 15th-level spellcaster. Their spellcasting ability is Intelligence. They have the following spells prepared:\n\n• ***Cantrips (at will):*** dancing lights, toll the dead\n• ***1st level (4 slots):*** absorb energy, disguise self, magic missile\n• ***2nd level (3 slots):*** detect thoughts, hold person, mental tether\n• ***3rd level (3 slots):*** hypnotic pattern, major image\n• ***4th level (3 slots):*** eidomantic feedback, psychic lance\n• ***5th level (2 slots):*** mislead, modify memory, power word forget, synaptic static\n• ***6th level (1 slots):*** arcane gate, nightmare cell\n• ***7th level (1 slot):*** reverse gravity, sequester\n• ***8th level (1 slot):*** maze, power word truth\n\n**ACTIONS**\n***Multiattack.*** The archon uses its Spiral Contortion twice, then its Gravity Well once.\n\n***Spiral Contortion.*** A creature within 60 feet is subjected to a blast of arcane energy, and must succeed on a DC 18 Dexterity saving throw against this magic effect, taking 33 (5d12) fire, cold, lightning or radiant damage on a failure (the archon chooses which).\n\n***Gravity Well.*** The archon increases the force of gravity around one creature within 60 feet, which must succeed a DC 18 Strength saving throw. On a failure their movement speed is reduced to 0 until the start of the archon’s next turn.\n\n**Reactions**\n***Counterspell.*** The archon casts counterspell, requiring no spell slot or components. It uses Intelligence as its spellcasting ability.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-spiral-contortion",
+            "name": "Spiral Contortion",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-gravity-well",
+            "name": "Gravity Well",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-counterspell",
+            "name": "Counterspell",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The archon uses its Spiral Contortion twice, then its Gravity Well once.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-spiral-contortion"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-gravity-well"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

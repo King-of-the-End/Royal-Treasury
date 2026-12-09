@@ -150,7 +150,111 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**DGR-032 SVALINN**\n*Medium construct (DGR), unaligned [footprint 1]*\n**Armor Class** 17 (natural armor, shield) **Threshold** 10\n**Hit Points** 60 (8d8 + 24)\n**Speed** 30 ft., fly (hover) 40 ft., 0-G acceleration 120 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 18 (+4) | **DEX** 12 (+1) | **CON** 16 (+3) | **INT** 12 (+1) | **WIS** 20 (+5) | **CHA** 10 (+0)\n**Saving Throws** Str +6, Wis +7\n**Skills** Insight +7, Perception +7\n**Resistances** cold, fire; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, deafened, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 30 ft., passive Perception 17\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 4 (1,100 XP) **Proficiency Bonus** +2\n\n***Final Guardian.*** When the DGR would be reduced to 0 hit points by damage, it rolls 1d100 and subtracts the damage that reduced it to 0 hit points (the full damage, not just what exceeded its hit points). If the result is 71 or higher, it either takes no damage or the DGR is reduced to 10 hit points instead (whichever result would leave it with fewer hit points).\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three Shield Edge attacks.\n\n***Shield Edge.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) bludgeoning damage.\n\n***Arm of Broken Fiends.*** The DGR propels itself up to 30 feet using thrusters attached to its shield, moving into a space it can see within 30 feet without provoking opportunity attacks. It can then make one Shield Edge attack against a creature within reach, and that attack deals an additional 11 (2d10) fire damage or 11 (2d10) cold damage (the DGR chooses) if it hits.\n\n***Shield Unit Deployment (2/Rest).*** The DGR launches a shield unit that has 15 AC, 30 hit points, and orbits around one creature the DGR chooses within 30 feet. While the unit orbits them, it projects arcane shields that have three purposes: they raise the armor class of the target creature by 3, the target’s saving throws gain a +1 bonus, and they grant the target resistance to all damage. Each time the target is damaged, the damage they take is instead received by the shield unit. After 1 hour the shield unit automatically deactivates if it is still standing.\n\n**REACTIONS**\n***Shield Parry.*** The DGR’s armor class increases by 5 against a single weapon attack made against it that it can see. If this causes the attack to miss and the attacker is within reach, the DGR can immediately make a Shield Edge attack against them."
+      "raw_text": "**DGR-032 SVALINN**\n*Medium construct (DGR), unaligned [footprint 1]*\n**Armor Class** 17 (natural armor, shield) **Threshold** 10\n**Hit Points** 60 (8d8 + 24)\n**Speed** 30 ft., fly (hover) 40 ft., 0-G acceleration 120 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 18 (+4) | **DEX** 12 (+1) | **CON** 16 (+3) | **INT** 12 (+1) | **WIS** 20 (+5) | **CHA** 10 (+0)\n**Saving Throws** Str +6, Wis +7\n**Skills** Insight +7, Perception +7\n**Resistances** cold, fire; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, deafened, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 30 ft., passive Perception 17\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 4 (1,100 XP) **Proficiency Bonus** +2\n\n***Final Guardian.*** When the DGR would be reduced to 0 hit points by damage, it rolls 1d100 and subtracts the damage that reduced it to 0 hit points (the full damage, not just what exceeded its hit points). If the result is 71 or higher, it either takes no damage or the DGR is reduced to 10 hit points instead (whichever result would leave it with fewer hit points).\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three Shield Edge attacks.\n\n***Shield Edge.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) bludgeoning damage.\n\n***Arm of Broken Fiends.*** The DGR propels itself up to 30 feet using thrusters attached to its shield, moving into a space it can see within 30 feet without provoking opportunity attacks. It can then make one Shield Edge attack against a creature within reach, and that attack deals an additional 11 (2d10) fire damage or 11 (2d10) cold damage (the DGR chooses) if it hits.\n\n***Shield Unit Deployment (2/Rest).*** The DGR launches a shield unit that has 15 AC, 30 hit points, and orbits around one creature the DGR chooses within 30 feet. While the unit orbits them, it projects arcane shields that have three purposes: they raise the armor class of the target creature by 3, the target’s saving throws gain a +1 bonus, and they grant the target resistance to all damage. Each time the target is damaged, the damage they take is instead received by the shield unit. After 1 hour the shield unit automatically deactivates if it is still standing.\n\n**REACTIONS**\n***Shield Parry.*** The DGR’s armor class increases by 5 against a single weapon attack made against it that it can see. If this causes the attack to miss and the attacker is within reach, the DGR can immediately make a Shield Edge attack against them.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-shield-edge",
+            "name": "Shield Edge",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-arm-of-broken-fiends",
+            "name": "Arm of Broken Fiends",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shield-unit-deployment-2-rest",
+            "name": "Shield Unit Deployment (2/Rest)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-shield-parry",
+            "name": "Shield Parry",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-final-guardian",
+            "name": "Final Guardian",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three Shield Edge attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-shield-edge"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

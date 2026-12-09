@@ -16,6 +16,18 @@
     </div>
 }
 
+@if (poisePreview is not null)
+{
+    <div class="rt-alteration-tools">
+        <div class="rt-alteration-banner" role="status">
+            <div><strong>Temporary Poise modifier (BETA)</strong>
+                <span>CR @PoiseBase.ChallengeRating → @poisePreview.Data.ChallengeRating · estimated change @poisePreview.Estimate.DeltaCr.ToString("+0.000;-0.000;0.000", CultureInfo.InvariantCulture). Friendly DPR +@poisePreview.Estimate.FriendlyDpr.ToString("0.00", CultureInfo.InvariantCulture); effective HP loss @poisePreview.Estimate.EnemyHpLoss.ToString("0.00", CultureInfo.InvariantCulture). Original stats are unchanged.</span>
+            </div>
+            <button type="button" class="rt-alteration-secondary" @onclick="RemovePoise">Remove Poise</button>
+        </div>
+    </div>
+}
+
 @if (preview is not null)
 {
     var before = MonsterScalingCurves.At(preview.OriginalCr, preview.Style);
@@ -87,7 +99,7 @@
                 <h2 id="rt-alteration-title">Stat Block Alteration</h2>
                 <button type="button" class="rt-alteration-close" aria-label="Close stat block alteration" @onclick="CloseAlteration">×</button>
             </header>
-            @if (!showSimple)
+            @if (!showSimple && !showStatuses && !showPoise)
             {
                 <div class="rt-alteration-body">
                     <p>Choose how you want to alter this creature's stat block.</p>
@@ -95,6 +107,32 @@
                         <strong>Simple CR Alteration (BETA)</strong>
                         <span>Increase or decrease challenge rating using N19 or DnD scaling.</span>
                     </button>
+                    <button type="button" class="rt-alteration-option" @onclick="SelectStatuses">
+                        <strong>Undertomes Status</strong>
+                        <span>Add or edit Undertomes status effects and estimate their CR impact.</span>
+                    </button>
+                </div>
+            }
+            else if (showPoise)
+            {
+                <div class="rt-alteration-body">
+                    <button type="button" class="rt-alteration-back" @onclick="SelectStatuses" @ref="initialFocus">← General Statuses</button>
+                    <p class="rt-alteration-help">Undertomes Status / General Statuses</p>
+                    <PoiseModifier Data="@PoiseBase" Initial="@(poisePreview?.Settings)" OnApply="ApplyPoise" />
+                </div>
+            }
+            else if (showStatuses)
+            {
+                <div class="rt-alteration-body">
+                    <button type="button" class="rt-alteration-back" @onclick="BackToOptions" @ref="initialFocus">← Alteration options</button>
+                    <h3>Undertomes Status</h3>
+                    <section aria-labelledby="general-statuses-title" class="rt-status-group">
+                        <h4 id="general-statuses-title">General Statuses</h4>
+                        <button type="button" class="rt-alteration-option" @onclick="SelectPoise">
+                            <strong>@(poisePreview is null ? "Add Poise" : "Edit Poise") (BETA)</strong>
+                            <span>Choose generation triggers, attacks, saving throws and area; calculate the resulting CR.</span>
+                        </button>
+                    </section>
                 </div>
             }
             else
@@ -102,7 +140,7 @@
                 <div class="rt-alteration-body">
                     <button type="button" class="rt-alteration-back" @onclick="BackToOptions">← Alteration options</button>
                     <h3>Simple CR Alteration (BETA)</h3>
-                    <p>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong>. Each alteration starts from the original stat block.</p>
+                    <p>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong>. Each alteration starts from the original stat block and removes any applied Poise modifier.</p>
                     <label for="rt-alteration-cr">Target Challenge Rating</label>
                     <select id="rt-alteration-cr" @bind="TargetCrValue" @ref="initialFocus">
                         @foreach (var rating in MonsterScalingCurves.Ratings)
@@ -146,9 +184,11 @@
     [Parameter, EditorRequired] public StatBlockData Data { get; set; } = new();
     private StatBlockData? original;
     private MonsterStatBlockAlteration.Result? preview;
-    private StatBlockData DisplayedData => preview?.Data ?? Data;
+    private MonsterPoise.Application? poisePreview;
+    private StatBlockData PoiseBase => preview?.Data ?? Data;
+    private StatBlockData DisplayedData => poisePreview?.Data ?? PoiseBase;
     private bool CanAlter => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out _);
-    private bool isOpen, showSimple, focusDialog, focusLaunch;
+    private bool isOpen, showSimple, showStatuses, showPoise, focusDialog, focusLaunch;
     private ElementReference initialFocus, launchButton;
     private double sourceCr, targetCr;
     private string TargetCrValue
@@ -164,8 +204,11 @@
         if (ReferenceEquals(original, Data)) return;
         original = Data;
         preview = null;
+        poisePreview = null;
         isOpen = false;
         showSimple = false;
+        showStatuses = false;
+        showPoise = false;
         error = null;
         MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out sourceCr);
         targetCr = sourceCr;
@@ -232,15 +275,21 @@
         if (!CanAlter) return;
         isOpen = true;
         showSimple = false;
+        showStatuses = false;
+        showPoise = false;
         targetCr = preview?.TargetCr ?? sourceCr;
         style = preview?.Style ?? style;
         error = null;
         focusDialog = true;
     }
-    private void SelectSimple() { showSimple = true; focusDialog = true; }
-    private void BackToOptions() { showSimple = false; error = null; focusDialog = true; }
+    private void SelectSimple() { showSimple = true; showStatuses = false; showPoise = false; focusDialog = true; }
+    private void SelectStatuses() { showSimple = false; showStatuses = true; showPoise = false; focusDialog = true; }
+    private void SelectPoise() { showSimple = false; showStatuses = false; showPoise = true; focusDialog = true; }
+    private void ApplyPoise(MonsterPoise.Application value) { poisePreview = value; CloseAlteration(); }
+    private void RemovePoise() { poisePreview = null; focusLaunch = true; }
+    private void BackToOptions() { showSimple = false; showStatuses = false; showPoise = false; error = null; focusDialog = true; }
     private void CloseAlteration() { isOpen = false; error = null; focusLaunch = true; }
-    private void ResetPreview() { preview = null; targetCr = sourceCr; focusLaunch = true; }
+    private void ResetPreview() { preview = null; poisePreview = null; targetCr = sourceCr; focusLaunch = true; }
     private void OnDialogKey(KeyboardEventArgs args) { if (args.Key == "Escape") CloseAlteration(); }
     private void Apply()
     {
@@ -248,6 +297,7 @@
         {
             if (targetCr == sourceCr) return;
             preview = MonsterStatBlockAlteration.Alter(Data, targetCr, style);
+            poisePreview = null;
             CloseAlteration();
         }
         catch (Exception)

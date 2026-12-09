@@ -150,7 +150,175 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**DELICATE PANDRESS**\n*Medium humanoid (any), lawful neutral*\n**Armor Class** 17 (leather, robes)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft.\n**Quality Traits** Magic resist\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 14 (+2) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 16 (+3)\n**Saving Throws** Con +5, Wis +5\n**Skills** Athletics +8, Insight +6, Perception +5, Persuasion +9\n**Senses** passive Perception 15\n**Languages** Common and one other language\n**Challenge Rating** 5 (1,800 XP) **Prof Bonus** +3\n\n***Caretaker of the Celestial Brothel.*** The panderess has Expertise in the Athletics and Persuasion skills.\n\n***Pack Protector.*** When a creature within 5 feet of the panderess makes an attack against one of their allies or targets them with an effect, that ally is treated as having half cover against that attack or effect.\n\n***Mistress’s Gifts.*** The panderess has advantage on saving throws made against being charmed or enraged.\n\n***Robes of Binding Love.*** The panderess wears robes enchanted by Lussuria, which allows them to add their Charisma modifier to their armor class.\n\n**ACTIONS**\n***Multiattack.*** The panderess makes two attacks, choosing between their Hemlock Shortsword and Psychic Severance. A target hit with one of these attacks twice or more in one turn must make the save associated with that attack.\n\n***Hemlock Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 5 (2d4) poison damage. On two or more hits, the target must succeed a DC 13 Constitution saving throw, taking 14 (4d6) poison damage on a failure, and no damage on a success.\n\n***Psychic Severance.*** *Ranged Spell Attack:* +6 to hit, range 20/60 ft., one target. *Hit:* 12 (2d8 + 3) psychic damage. On two or more hits, the target must succeed a DC 14 Wisdom saving throw or become sluggish for 1 minute. While sluggish they repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n***Lussuria’s Gift of Stamina (Recharge 5-6).*** Channeling Lussuria’s protective energies, the panderess can restore the bodies of any creatures they choose within 10 feet of them (including themselves). Each target is subjected to one of the following effects; the panderess must select the same effect for all targets:\n• Each target regains 20 (3d12) hit points.\n• Each target is cured of any effect that *lesser restoration* could remove.\n• All Combat Fatigue and 1d4+1 levels of exhaustion are removed from them.\n\n**Bonus Actions**\n***Fey Step.*** The panderess gains a teleport speed equal to their movement speed until the start of their next turn."
+      "raw_text": "**DELICATE PANDRESS**\n*Medium humanoid (any), lawful neutral*\n**Armor Class** 17 (leather, robes)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft.\n**Quality Traits** Magic resist\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 14 (+2) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 16 (+3)\n**Saving Throws** Con +5, Wis +5\n**Skills** Athletics +8, Insight +6, Perception +5, Persuasion +9\n**Senses** passive Perception 15\n**Languages** Common and one other language\n**Challenge Rating** 5 (1,800 XP) **Prof Bonus** +3\n\n***Caretaker of the Celestial Brothel.*** The panderess has Expertise in the Athletics and Persuasion skills.\n\n***Pack Protector.*** When a creature within 5 feet of the panderess makes an attack against one of their allies or targets them with an effect, that ally is treated as having half cover against that attack or effect.\n\n***Mistress’s Gifts.*** The panderess has advantage on saving throws made against being charmed or enraged.\n\n***Robes of Binding Love.*** The panderess wears robes enchanted by Lussuria, which allows them to add their Charisma modifier to their armor class.\n\n**ACTIONS**\n***Multiattack.*** The panderess makes two attacks, choosing between their Hemlock Shortsword and Psychic Severance. A target hit with one of these attacks twice or more in one turn must make the save associated with that attack.\n\n***Hemlock Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 5 (2d4) poison damage. On two or more hits, the target must succeed a DC 13 Constitution saving throw, taking 14 (4d6) poison damage on a failure, and no damage on a success.\n\n***Psychic Severance.*** *Ranged Spell Attack:* +6 to hit, range 20/60 ft., one target. *Hit:* 12 (2d8 + 3) psychic damage. On two or more hits, the target must succeed a DC 14 Wisdom saving throw or become sluggish for 1 minute. While sluggish they repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n***Lussuria’s Gift of Stamina (Recharge 5-6).*** Channeling Lussuria’s protective energies, the panderess can restore the bodies of any creatures they choose within 10 feet of them (including themselves). Each target is subjected to one of the following effects; the panderess must select the same effect for all targets:\n• Each target regains 20 (3d12) hit points.\n• Each target is cured of any effect that *lesser restoration* could remove.\n• All Combat Fatigue and 1d4+1 levels of exhaustion are removed from them.\n\n**Bonus Actions**\n***Fey Step.*** The panderess gains a teleport speed equal to their movement speed until the start of their next turn.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-hemlock-shortsword",
+            "name": "Hemlock Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-psychic-severance",
+            "name": "Psychic Severance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-lussurias-gift-of-stamina-recharge-5-6",
+            "name": "Lussuria’s Gift of Stamina (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-fey-step",
+            "name": "Fey Step",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-caretaker-of-the-celestial-brothel",
+            "name": "Caretaker of the Celestial Brothel",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-pack-protector",
+            "name": "Pack Protector",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-mistresss-gifts",
+            "name": "Mistress’s Gifts",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-robes-of-binding-love",
+            "name": "Robes of Binding Love",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The panderess makes two attacks, choosing between their Hemlock Shortsword and Psychic Severance. A target hit with one of these attacks twice or more in one turn must make the save associated with that attack.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-hemlock-shortsword"
+                  },
+                  {
+                    "effect_id": "action-psychic-severance"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

@@ -134,7 +134,154 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**AMNIATIC MUTANT**\n*Large humanoid (any), unaligned*\n**Armor Class** 14 (natural armor)\n**Hit Points** 128 (15d10 + 45)\n**Speed** 30 ft., climb 30 ft.\n**Quality Traits** Regen 10 (radiant, eidolic)\n**STR** 19 (+4) | **DEX** 13 (+1) | **CON** 16 (+3) | **INT** 8 (-1) | **WIS** 3 (-4) | **CHA** 7 (-2)\n**Saving Throws** Dex +4, Int +2, Cha +1\n**Skills** Perception -1\n**Resistances** B/S/P (magical)\n**Immunities** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 9\n**Languages** understands the languages they spoke in life, but doesn’t speak coherently\n**Challenge Rating** 6 (2300 XP) **Prof Bonus** +3\n\n***Amniatic Miasma.*** When a creature starts their turn within 5 feet of the mutant or deals slashing damage to it for the first time on a turn, that creature must succeed a DC 14 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Blood Frenzy.*** When the mutant either reduces a creature to 0 hit points or scores a critical hit for the first time on its turn, it gains 10 temporary hit points, and as long as it is not incapacitated can immediately Dash and use its Multiattack (even if it already did this turn).\n\n***Regeneration.*** The mutant dies only if it starts its turn with 0 hit points and doesn’t regenerate.\n\n**ACTIONS**\n***Multiattack.*** The mutant makes two Rake attacks, then uses its Miasma Hurl if it is available.\n\n***Rake.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 13 (2d8 + 4) slashing damage plus 4 (1d6) psychic damage.\n\n***Miasma Hurl (Recharge 5-6).*** The mutant throws a condensed ball of freezing mist at a point it can see within 30 feet, which expands out into a sphere with a 10-foot-radius. Each creature in that space must make a DC 14 Constitution saving throw, taking 3d10 cold damage and 3d10 psychic damage on a failed save, or half as much on a successful one. Any creature that fails by 5 points or more is afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**Bonus Actions**\n***Leap.*** The mutant uses its remaining movement to hurl itself through the air, landing in an unoccupied space within the amount of movement it spent. It can leap up to 15 feet into the air, provoking no opportunity attacks when doing so. It does not suffer falling damage for any fall taken within its leaping range.\n\n***Sprint.*** The mutant takes the Dash action and has advantage on the next attack it makes this turn."
+      "raw_text": "**AMNIATIC MUTANT**\n*Large humanoid (any), unaligned*\n**Armor Class** 14 (natural armor)\n**Hit Points** 128 (15d10 + 45)\n**Speed** 30 ft., climb 30 ft.\n**Quality Traits** Regen 10 (radiant, eidolic)\n**STR** 19 (+4) | **DEX** 13 (+1) | **CON** 16 (+3) | **INT** 8 (-1) | **WIS** 3 (-4) | **CHA** 7 (-2)\n**Saving Throws** Dex +4, Int +2, Cha +1\n**Skills** Perception -1\n**Resistances** B/S/P (magical)\n**Immunities** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 9\n**Languages** understands the languages they spoke in life, but doesn’t speak coherently\n**Challenge Rating** 6 (2300 XP) **Prof Bonus** +3\n\n***Amniatic Miasma.*** When a creature starts their turn within 5 feet of the mutant or deals slashing damage to it for the first time on a turn, that creature must succeed a DC 14 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Blood Frenzy.*** When the mutant either reduces a creature to 0 hit points or scores a critical hit for the first time on its turn, it gains 10 temporary hit points, and as long as it is not incapacitated can immediately Dash and use its Multiattack (even if it already did this turn).\n\n***Regeneration.*** The mutant dies only if it starts its turn with 0 hit points and doesn’t regenerate.\n\n**ACTIONS**\n***Multiattack.*** The mutant makes two Rake attacks, then uses its Miasma Hurl if it is available.\n\n***Rake.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 13 (2d8 + 4) slashing damage plus 4 (1d6) psychic damage.\n\n***Miasma Hurl (Recharge 5-6).*** The mutant throws a condensed ball of freezing mist at a point it can see within 30 feet, which expands out into a sphere with a 10-foot-radius. Each creature in that space must make a DC 14 Constitution saving throw, taking 3d10 cold damage and 3d10 psychic damage on a failed save, or half as much on a successful one. Any creature that fails by 5 points or more is afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**Bonus Actions**\n***Leap.*** The mutant uses its remaining movement to hurl itself through the air, landing in an unoccupied space within the amount of movement it spent. It can leap up to 15 feet into the air, provoking no opportunity attacks when doing so. It does not suffer falling damage for any fall taken within its leaping range.\n\n***Sprint.*** The mutant takes the Dash action and has advantage on the next attack it makes this turn.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-rake",
+            "name": "Rake",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-miasma-hurl-recharge-5-6",
+            "name": "Miasma Hurl (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-leap",
+            "name": "Leap",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-sprint",
+            "name": "Sprint",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-amniatic-miasma",
+            "name": "Amniatic Miasma",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-blood-frenzy",
+            "name": "Blood Frenzy",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-regeneration",
+            "name": "Regeneration",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The mutant makes two Rake attacks, then uses its Miasma Hurl if it is available.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-rake"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

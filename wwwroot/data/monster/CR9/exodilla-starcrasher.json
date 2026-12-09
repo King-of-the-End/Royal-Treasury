@@ -34,7 +34,7 @@
         "alignment": null
       },
       "armor_class": "19 (natural armor)",
-      "hit_points": "125 (10d12 \u002B 60)",
+      "hit_points": "125 (10d12 + 60)",
       "threshold": "10",
       "speed": {
         "walk": "30 ft.",
@@ -51,17 +51,17 @@
       "ability_scores": {
         "STR": {
           "score": 23,
-          "modifier": "\u002B6",
-          "save": "\u002B10"
+          "modifier": "+6",
+          "save": "+10"
         },
         "DEX": {
           "score": 13,
-          "modifier": "\u002B1",
-          "save": "\u002B5"
+          "modifier": "+1",
+          "save": "+5"
         },
         "CON": {
           "score": 22,
-          "modifier": "\u002B6"
+          "modifier": "+6"
         },
         "INT": {
           "score": 6,
@@ -69,19 +69,19 @@
         },
         "WIS": {
           "score": 14,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         },
         "CHA": {
           "score": 15,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         }
       },
       "saving_throws": [
-        "Str \u002B10",
-        "Dex \u002B5"
+        "Str +10",
+        "Dex +5"
       ],
       "skills": [
-        "Perception \u002B6"
+        "Perception +6"
       ],
       "resistances": [
         "P/S (magical)",
@@ -98,10 +98,10 @@
         "passive Perception 16"
       ],
       "languages": [
-        "understands Common but doesn\u2019t speak"
+        "understands Common but doesn’t speak"
       ],
       "challenge_rating": "9 (5,000 XP)",
-      "proficiency_bonus": "\u002B4",
+      "proficiency_bonus": "+4",
       "traits": [],
       "actions": [
         {
@@ -112,7 +112,7 @@
         {
           "name": "Bite",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B10 to hit, reach 5 ft., one target. Hit: 17 (2d10 \u002B 6) piercing damage plus 5 (1d8) acid damage.",
+          "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 5 (1d8) acid damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -121,7 +121,7 @@
         {
           "name": "Tail",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B10 to hit, reach 10 ft., one target. Hit: 23 (3d10 \u002B 6) bludgeoning damage.",
+          "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 23 (3d10 + 6) bludgeoning damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -140,7 +140,110 @@
           "description": "The exodilla curls into a ball and rolls 30 feet in a straight line (or 60 feet in a zero-gravity environment), aiming to end their movement in an unoccupied space it can see. Creatures riding it are safely contained inside the ball with it, harmlessly moving with it. Each Large or smaller creature the exodilla passes through is subjected to a Tail attack by the exodilla. If it collides with a Huge or larger creature, the exodilla stops moving."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-tail",
+            "name": "Tail",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-acid-wave-recharge-5-6",
+            "name": "Acid Wave (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 18
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-spine-dash-2-rest",
+            "name": "Spine Dash (2/Rest)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The exodilla makes one Bite attack and one Tail attack.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-tail"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

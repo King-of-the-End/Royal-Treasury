@@ -129,7 +129,142 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**AMNIATIC FIGHTER**\n*Medium humanoid (any), unaligned*\n**Armor Class** 16 (chain shirt)\n**Hit Points** 119 (14d8 + 56)\n**Speed** 30 ft.\n**STR** 19 (+4) | **DEX** 15 (+2) | **CON** 18 (+4) | **INT** 12 (+1) | **WIS** 3 (-4) | **CHA** 11 (-)\n**Saving Throws** Dex +5, Int +4\n**Skills** Athletics +7, Perception +2\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** passive Perception 12\n**Languages** understands Common and Draconic but doesn’t speak coherently\n**Challenge Rating** 5 (1,100 XP) **Prof Bonus** +3\n\n***Contagious Blood.*** When the fighter hits a single creature with two of its weapon attacks in the same turn, or a creature within 5 feet of it deals it slashing damage for the first time on a turn, that creature must succeed on a DC 15 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Reckless Attacker.*** When the fighter takes the first attack on their turn, they can choose to gain advantage on all attacks they make until the start of their next turn, but during this time all attacks made against them also have advantage.\n\n**ACTIONS**\n***Multiattack.*** The fighter makes two weapon attacks.\n\n***Longsword.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) slashing damage plus 4 (1d6) psychic damage, or 10 (1d10 + 4) slashing damage plus 4 (1d6) psychic damage if wielded with two hands.\n\n***Shortspear.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 2) piercing damage plus 4 (1d6) psychic damage.\n\n***Shortspear (Thrown).*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., one target. *Hit:* 6 (1d6 + 2) piercing damage plus 4 (1d6) psychic damage.\n\n**Bonus Actions**\n***Second Wind (Recharge 6).*** The fighter regains 16 (1d10 + 10) hit points."
+      "raw_text": "**AMNIATIC FIGHTER**\n*Medium humanoid (any), unaligned*\n**Armor Class** 16 (chain shirt)\n**Hit Points** 119 (14d8 + 56)\n**Speed** 30 ft.\n**STR** 19 (+4) | **DEX** 15 (+2) | **CON** 18 (+4) | **INT** 12 (+1) | **WIS** 3 (-4) | **CHA** 11 (-)\n**Saving Throws** Dex +5, Int +4\n**Skills** Athletics +7, Perception +2\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** passive Perception 12\n**Languages** understands Common and Draconic but doesn’t speak coherently\n**Challenge Rating** 5 (1,100 XP) **Prof Bonus** +3\n\n***Contagious Blood.*** When the fighter hits a single creature with two of its weapon attacks in the same turn, or a creature within 5 feet of it deals it slashing damage for the first time on a turn, that creature must succeed on a DC 15 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Reckless Attacker.*** When the fighter takes the first attack on their turn, they can choose to gain advantage on all attacks they make until the start of their next turn, but during this time all attacks made against them also have advantage.\n\n**ACTIONS**\n***Multiattack.*** The fighter makes two weapon attacks.\n\n***Longsword.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) slashing damage plus 4 (1d6) psychic damage, or 10 (1d10 + 4) slashing damage plus 4 (1d6) psychic damage if wielded with two hands.\n\n***Shortspear.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 2) piercing damage plus 4 (1d6) psychic damage.\n\n***Shortspear (Thrown).*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., one target. *Hit:* 6 (1d6 + 2) piercing damage plus 4 (1d6) psychic damage.\n\n**Bonus Actions**\n***Second Wind (Recharge 6).*** The fighter regains 16 (1d10 + 10) hit points.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-longsword",
+            "name": "Longsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shortspear",
+            "name": "Shortspear",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shortspear-thrown",
+            "name": "Shortspear (Thrown)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-second-wind-recharge-6",
+            "name": "Second Wind (Recharge 6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-contagious-blood",
+            "name": "Contagious Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-reckless-attacker",
+            "name": "Reckless Attacker",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fighter makes two weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-longsword"
+                  },
+                  {
+                    "effect_id": "action-shortspear"
+                  },
+                  {
+                    "effect_id": "action-shortspear-thrown"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

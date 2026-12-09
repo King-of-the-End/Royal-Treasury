@@ -148,7 +148,122 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**DGR-025 - LAEVATEINN**\n*Large construct (DGR), unaligned [footprint 2]*\n**Armor Class** 18 (natural armor) **Threshold** 10\n**Hit Points** 90 (12d10 + 24)\n**Speed** 40 ft., teleport 10 ft., fly (hover) 30 ft., 0-G acceleration 90 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 15 (+2) | **DEX** 18 (+4) | **CON** 14 (+2) | **INT** 17 (+3) | **WIS** 20 (+5) | **CHA** 12 (+1)\n**Saving Throws** Dex +7, Int +6\n**Skills** Acrobatics +7, Survival +8\n**Resistances** B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** darkvision 120 ft., passive Perception 15\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 7 (2,900 XP) **Proficiency Bonus** +3\n\n***Echo Broadcaster.*** When the DGR moves or its pilot speaks through it, the sounds seem to originate from random locations in the environment around them. Due to this, Wisdom (Perception) checks made to locate them through hearing or sound have disadvantage.\n\n***Weak Point Exploit (1/Turn).*** When the DGR has advantage on an attack roll and it hits with the attack, it deals an additional 18 (4d8) damage.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes two Blindwave Blade attacks. If both miss, they can use Shock Charge.\n\n***Blindwave Blade.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 13 (2d8 + 4) slashing damage. If this attack hits the same creature twice in a single turn, they must succeed a DC 13 Constitution saving throw. On a failure they are blinded for 1 hour, and repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n***Shock Charge.*** One creature the DGR can see is blasted with an arc of lightning, and must make a DC 14 Dexterity saving throw. If the DGR is invisible, the target has disadvantage on this saving throw. On a failure, the target takes 26 (2d12 + 6) lightning damage and cannot make opportunity attacks until the start of their next turn.\n\n**BONUS ACTIONS**\n***Shimmer.*** The DGR becomes invisible for 1 minute, during which time it cannot be detected by the blindsight of other DGR units. This invisibility ends at the end of any turn where the DGR has made an attack roll, taken damage, or forced another creature to make a saving throw to avoid taking damage."
+      "raw_text": "**DGR-025 - LAEVATEINN**\n*Large construct (DGR), unaligned [footprint 2]*\n**Armor Class** 18 (natural armor) **Threshold** 10\n**Hit Points** 90 (12d10 + 24)\n**Speed** 40 ft., teleport 10 ft., fly (hover) 30 ft., 0-G acceleration 90 ft.\n**Quality Traits** Immutable, magical, unique\n**STR** 15 (+2) | **DEX** 18 (+4) | **CON** 14 (+2) | **INT** 17 (+3) | **WIS** 20 (+5) | **CHA** 12 (+1)\n**Saving Throws** Dex +7, Int +6\n**Skills** Acrobatics +7, Survival +8\n**Resistances** B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** darkvision 120 ft., passive Perception 15\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 7 (2,900 XP) **Proficiency Bonus** +3\n\n***Echo Broadcaster.*** When the DGR moves or its pilot speaks through it, the sounds seem to originate from random locations in the environment around them. Due to this, Wisdom (Perception) checks made to locate them through hearing or sound have disadvantage.\n\n***Weak Point Exploit (1/Turn).*** When the DGR has advantage on an attack roll and it hits with the attack, it deals an additional 18 (4d8) damage.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes two Blindwave Blade attacks. If both miss, they can use Shock Charge.\n\n***Blindwave Blade.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 13 (2d8 + 4) slashing damage. If this attack hits the same creature twice in a single turn, they must succeed a DC 13 Constitution saving throw. On a failure they are blinded for 1 hour, and repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n***Shock Charge.*** One creature the DGR can see is blasted with an arc of lightning, and must make a DC 14 Dexterity saving throw. If the DGR is invisible, the target has disadvantage on this saving throw. On a failure, the target takes 26 (2d12 + 6) lightning damage and cannot make opportunity attacks until the start of their next turn.\n\n**BONUS ACTIONS**\n***Shimmer.*** The DGR becomes invisible for 1 minute, during which time it cannot be detected by the blindsight of other DGR units. This invisibility ends at the end of any turn where the DGR has made an attack roll, taken damage, or forced another creature to make a saving throw to avoid taking damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-blindwave-blade",
+            "name": "Blindwave Blade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shock-charge",
+            "name": "Shock Charge",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-shimmer",
+            "name": "Shimmer",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-echo-broadcaster",
+            "name": "Echo Broadcaster",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-weak-point-exploit-1-turn",
+            "name": "Weak Point Exploit (1/Turn)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes two Blindwave Blade attacks. If both miss, they can use Shock Charge.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-blindwave-blade"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

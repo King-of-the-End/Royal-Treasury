@@ -173,7 +173,154 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**HADOSCRAMBLER**\n*Large beast, unaligned*\n**Armor Class** 19 (half-plate, natural armor)\n**Hit Points** 85 (10d10 + 30)\n**Speed** 50 ft., swim 50 ft., climb 30 ft.\n**STR** 16 (+3) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 7 (-2) | **WIS** 16 (+3) | **CHA** 13 (+1)\n**Saving Throws** Dex +5, Wis +6\n**Skills** Athletics +6, Perception +6\n**Senses** darkvision 60 ft., passive Perception 16\n**Challenge Rating** 6 (2,300 XP) **Prof Bonus** +3\n\n***Secure Barding.*** The plate barding of the capybara latches its rider to it, provided they took 1 minute to secure themselves. The latches and straps can be easily undone as an action, but while in place the rider cannot fall from the capybara, even if one of them is knocked prone. A creature can attempt to break the straps by aiming an attack at them (using the rider’s AC) and taking 10 piercing or slashing damage, only half of which is dealt to the rider.\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional 10 minutes, for a total of 14 minutes.\n\n**ACTIONS**\n***Multiattack.*** The capybara makes three attacks: one with its Bite, and two Claw Strikes.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 14 (2d10 + 3) piercing damage.\n\n***Claw Strikes.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 8 (1d8 + 3) slashing damage.\n\n***Leap.*** The capybara leaps up to half its movement speed, landing in an unoccupied space within range. This movement does not provoke opportunity attacks. The capybara can leap up to 10 feet in the air to avoid creatures and obstacles.\n\n**Bonus Actions**\n***Hurry Up.*** The capybara takes the Dash action.\n\n**Reactions**\n***Redirect.*** When an attack targets the capybara’s rider but not itself, it can redirect that attack to target it instead. If its rider wishes to, they can at any time use their own reaction to do the reverse, and redirect an attack from the capybara to itself."
+      "raw_text": "**HADOSCRAMBLER**\n*Large beast, unaligned*\n**Armor Class** 19 (half-plate, natural armor)\n**Hit Points** 85 (10d10 + 30)\n**Speed** 50 ft., swim 50 ft., climb 30 ft.\n**STR** 16 (+3) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 7 (-2) | **WIS** 16 (+3) | **CHA** 13 (+1)\n**Saving Throws** Dex +5, Wis +6\n**Skills** Athletics +6, Perception +6\n**Senses** darkvision 60 ft., passive Perception 16\n**Challenge Rating** 6 (2,300 XP) **Prof Bonus** +3\n\n***Secure Barding.*** The plate barding of the capybara latches its rider to it, provided they took 1 minute to secure themselves. The latches and straps can be easily undone as an action, but while in place the rider cannot fall from the capybara, even if one of them is knocked prone. A creature can attempt to break the straps by aiming an attack at them (using the rider’s AC) and taking 10 piercing or slashing damage, only half of which is dealt to the rider.\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional 10 minutes, for a total of 14 minutes.\n\n**ACTIONS**\n***Multiattack.*** The capybara makes three attacks: one with its Bite, and two Claw Strikes.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 14 (2d10 + 3) piercing damage.\n\n***Claw Strikes.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 8 (1d8 + 3) slashing damage.\n\n***Leap.*** The capybara leaps up to half its movement speed, landing in an unoccupied space within range. This movement does not provoke opportunity attacks. The capybara can leap up to 10 feet in the air to avoid creatures and obstacles.\n\n**Bonus Actions**\n***Hurry Up.*** The capybara takes the Dash action.\n\n**Reactions**\n***Redirect.*** When an attack targets the capybara’s rider but not itself, it can redirect that attack to target it instead. If its rider wishes to, they can at any time use their own reaction to do the reverse, and redirect an attack from the capybara to itself.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw-strikes",
+            "name": "Claw Strikes",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-leap",
+            "name": "Leap",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-hurry-up",
+            "name": "Hurry Up",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-redirect",
+            "name": "Redirect",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-secure-barding",
+            "name": "Secure Barding",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-strong-lung-capacity",
+            "name": "Strong Lung Capacity",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The capybara makes three attacks: one with its Bite, and two Claw Strikes.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw-strikes"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

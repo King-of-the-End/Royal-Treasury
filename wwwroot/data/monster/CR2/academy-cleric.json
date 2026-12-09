@@ -154,7 +154,116 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**ACADEMY CLERIC**\n*Medium humanoid (any, usually human), lawful neutral*\n**Armor Class** 15 (studded leather)\n**Hit Points** 52 (8d8 + 16)\n**Speed** 30 ft.\n**Quality Traits** Magic Resist\n**STR** 16 (+4) | **DEX** 16 (+4) | **CON** 14 (+2) | **INT** 15 (+2) | **WIS** 16 (+3) | **CHA** 14 (+2)\n**Saving Throws** Wis +5, Cha +4\n**Skills** Athletics +5, Arcana +4, History +4, Investigation +4\n**Senses** passive Perception 14\n**Languages** Common, Dwarvish, Elvish\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Disruption Aura.*** If the agent hits a creature within 30 feet of them with a weapon attack while they are concentrating on a spell or benefiting from a magical effect, their attack deals an additional d8 of force damage to them. Furthermore, they have disadvantage on their resulting concentration check.\n\n***Innate Spellcasting.*** The agent’s spellcasting ability is Wisdom. They can cast the following spells, requiring no material components:\n\n• ***At will:*** detect magic\n• ***1/Day each:*** hold attacker, hold person\n• ***2/Day each:*** dispel magic, counterspell, cure wounds\n\nAll of the agent’s spells are cast at 2nd level unless their base level is higher.\n\n**ACTIONS**\n***Multiattack.*** The agent makes two weapon attacks, choosing between their Shortsword and Revolver.\n\n***Shortsword.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage.\n\n***Revolver.*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., reload 6, one target. *Hit:* 10 (2d6 + 3) piercing damage.\n\n**Bonus Actions**\n***Counter Magic.*** The agent casts *dispel magic* or *hold person* using their Innate Spellcasting."
+      "raw_text": "**ACADEMY CLERIC**\n*Medium humanoid (any, usually human), lawful neutral*\n**Armor Class** 15 (studded leather)\n**Hit Points** 52 (8d8 + 16)\n**Speed** 30 ft.\n**Quality Traits** Magic Resist\n**STR** 16 (+4) | **DEX** 16 (+4) | **CON** 14 (+2) | **INT** 15 (+2) | **WIS** 16 (+3) | **CHA** 14 (+2)\n**Saving Throws** Wis +5, Cha +4\n**Skills** Athletics +5, Arcana +4, History +4, Investigation +4\n**Senses** passive Perception 14\n**Languages** Common, Dwarvish, Elvish\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Disruption Aura.*** If the agent hits a creature within 30 feet of them with a weapon attack while they are concentrating on a spell or benefiting from a magical effect, their attack deals an additional d8 of force damage to them. Furthermore, they have disadvantage on their resulting concentration check.\n\n***Innate Spellcasting.*** The agent’s spellcasting ability is Wisdom. They can cast the following spells, requiring no material components:\n\n• ***At will:*** detect magic\n• ***1/Day each:*** hold attacker, hold person\n• ***2/Day each:*** dispel magic, counterspell, cure wounds\n\nAll of the agent’s spells are cast at 2nd level unless their base level is higher.\n\n**ACTIONS**\n***Multiattack.*** The agent makes two weapon attacks, choosing between their Shortsword and Revolver.\n\n***Shortsword.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage.\n\n***Revolver.*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., reload 6, one target. *Hit:* 10 (2d6 + 3) piercing damage.\n\n**Bonus Actions**\n***Counter Magic.*** The agent casts *dispel magic* or *hold person* using their Innate Spellcasting.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-shortsword",
+            "name": "Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-revolver",
+            "name": "Revolver",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-counter-magic",
+            "name": "Counter Magic",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-disruption-aura",
+            "name": "Disruption Aura",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The agent makes two weapon attacks, choosing between their Shortsword and Revolver.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-shortsword"
+                  },
+                  {
+                    "effect_id": "action-revolver"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

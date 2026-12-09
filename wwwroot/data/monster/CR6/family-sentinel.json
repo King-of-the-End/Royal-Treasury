@@ -133,7 +133,145 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**FAMILY SENTINEL**\n*Medium humanoid (any), neutral evil*\n**AC** 18 (breastplate, shield)\n**HP** 105 (14d8 + 42)\n**Speed** 30 ft.\n**STR** 18 (+4) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 14 (+2)\n**Saving Throws** Dex +5, Wis +5\n**Skills** Athletics +7, Deception +5, Perception +8\n**Resistances** poison\n**Senses** passive Perception 18\n**Languages** Common, one other language\n**CR** 6 (2300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Sentinel Strike.*** The sentinel can make opportunity attacks against creatures that leave their attack range even if they don’t provoke them (such as those who use the Disengage action), and if they hit a creature with an opportunity attack that creature’s speed is reduced to 0 feet until the end of their next turn.\n\n**ACTIONS**\n***Multiattack.*** The sentinel makes three attacks: two with its Gunblade and one Shield Bash.\n\n***Gunblade.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 7 (1d8 + 3) slashing damage plus 9 (2d8) poison damage, or 9 (1d10 + 3) slashing damage plus 9 (2d8) poison damage if wielded two-handed.\n\n***Gunblade (Trigger).*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., one target. *Hit:* 11 (2d8 + 2) piercing damage plus 9 (2d8) poison damage.\n\n***Shield Bash.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) bludgeoning damage, and if the target is a Medium or smaller creature it is knocked prone.\n\n**BONUS ACTIONS**\n***Challenge.*** The sentinel challenges one creature within 30 feet who can see or hear it, who must succeed a DC 14 Charisma saving throw. On a failure, the target is challenged until the end of their next turn, during which time they have disadvantage on all attacks except those made against the sentinel.\n\n**REACTIONS**\n***Full Defense.*** When the sentinel is targeted by a weapon attack and carrying a shield, they can focus on deflecting attacks to gain a +3 bonus to their AC until the end of the turn."
+      "raw_text": "**FAMILY SENTINEL**\n*Medium humanoid (any), neutral evil*\n**AC** 18 (breastplate, shield)\n**HP** 105 (14d8 + 42)\n**Speed** 30 ft.\n**STR** 18 (+4) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 14 (+2)\n**Saving Throws** Dex +5, Wis +5\n**Skills** Athletics +7, Deception +5, Perception +8\n**Resistances** poison\n**Senses** passive Perception 18\n**Languages** Common, one other language\n**CR** 6 (2300 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Sentinel Strike.*** The sentinel can make opportunity attacks against creatures that leave their attack range even if they don’t provoke them (such as those who use the Disengage action), and if they hit a creature with an opportunity attack that creature’s speed is reduced to 0 feet until the end of their next turn.\n\n**ACTIONS**\n***Multiattack.*** The sentinel makes three attacks: two with its Gunblade and one Shield Bash.\n\n***Gunblade.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 7 (1d8 + 3) slashing damage plus 9 (2d8) poison damage, or 9 (1d10 + 3) slashing damage plus 9 (2d8) poison damage if wielded two-handed.\n\n***Gunblade (Trigger).*** *Ranged Weapon Attack:* +5 to hit, range 20/60 ft., one target. *Hit:* 11 (2d8 + 2) piercing damage plus 9 (2d8) poison damage.\n\n***Shield Bash.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) bludgeoning damage, and if the target is a Medium or smaller creature it is knocked prone.\n\n**BONUS ACTIONS**\n***Challenge.*** The sentinel challenges one creature within 30 feet who can see or hear it, who must succeed a DC 14 Charisma saving throw. On a failure, the target is challenged until the end of their next turn, during which time they have disadvantage on all attacks except those made against the sentinel.\n\n**REACTIONS**\n***Full Defense.*** When the sentinel is targeted by a weapon attack and carrying a shield, they can focus on deflecting attacks to gain a +3 bonus to their AC until the end of the turn.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-gunblade",
+            "name": "Gunblade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-gunblade-trigger",
+            "name": "Gunblade (Trigger)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shield-bash",
+            "name": "Shield Bash",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-challenge",
+            "name": "Challenge",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-full-defense",
+            "name": "Full Defense",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sentinel-strike",
+            "name": "Sentinel Strike",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The sentinel makes three attacks: two with its Gunblade and one Shield Bash.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-gunblade"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-shield-bash"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ],
   "Images": [

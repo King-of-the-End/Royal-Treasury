@@ -147,7 +147,110 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**LANTERN ARCHON**\n*Small celestial (archon), lawful good*\n**Armor Class** 13 (natural armor)\n**Hit Points** 28 (8d6)\n**Speed** 5 ft., fly 40 ft. (hover), teleport 30 ft.\n**Quality Traits** Anchored\n**STR** 7 (-2) | **DEX** 12 (+1) | **CON** 10 (-) | **INT** 6 (-2) | **WIS** 8 (-1) | **CHA** 16 (+3)\n**Skills** Insight +3\n**Resistances**\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** blinded, charmed, paralyzed, petrified, poisoned, prone\n**Senses** blindsight 60 ft., passive Perception 9\n**Languages** all, telepathy 30 ft.\n**Challenge Rating** 1 (200 XP) **Proficiency Bonus** +2\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 1 or lower for 24 hours.\n\n***Illuminated Body.*** The archon’s body magically gives off 20 feet of bright light around it, with another 20 feet of dim light extending beyond that. This light cannot be suppressed by magical darkness of 4th level or lower.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** calm emotions, sacred flame, true strike\n• ***1/Day each:*** dimension door, protection from good and evil\n• ***2/Day each:*** healing word\n\n**ACTIONS**\n***Radiant Rays.*** Two creatures the archon chooses within 30 feet of itself are assailed by radiant light and must succeed on a DC 13 Dexterity saving throw, taking 11 (2d10) radiant damage on a failure. If a lawful good creature fails this saving throw they take half as much damage.\n\n**Bonus Actions**\n***Gentle Inspiration.*** The archon chooses one creature within 30 feet of it that is not evil, and grants them a temporary blessing for 1 minute. While they have this blessing, any time they make an attack roll, saving throw, or ability check they can spend it to roll 1d6 and add it to the result. A creature can only benefit from or carry one of these blessings at a time."
+      "raw_text": "**LANTERN ARCHON**\n*Small celestial (archon), lawful good*\n**Armor Class** 13 (natural armor)\n**Hit Points** 28 (8d6)\n**Speed** 5 ft., fly 40 ft. (hover), teleport 30 ft.\n**Quality Traits** Anchored\n**STR** 7 (-2) | **DEX** 12 (+1) | **CON** 10 (-) | **INT** 6 (-2) | **WIS** 8 (-1) | **CHA** 16 (+3)\n**Skills** Insight +3\n**Resistances**\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** blinded, charmed, paralyzed, petrified, poisoned, prone\n**Senses** blindsight 60 ft., passive Perception 9\n**Languages** all, telepathy 30 ft.\n**Challenge Rating** 1 (200 XP) **Proficiency Bonus** +2\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 1 or lower for 24 hours.\n\n***Illuminated Body.*** The archon’s body magically gives off 20 feet of bright light around it, with another 20 feet of dim light extending beyond that. This light cannot be suppressed by magical darkness of 4th level or lower.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** calm emotions, sacred flame, true strike\n• ***1/Day each:*** dimension door, protection from good and evil\n• ***2/Day each:*** healing word\n\n**ACTIONS**\n***Radiant Rays.*** Two creatures the archon chooses within 30 feet of itself are assailed by radiant light and must succeed on a DC 13 Dexterity saving throw, taking 11 (2d10) radiant damage on a failure. If a lawful good creature fails this saving throw they take half as much damage.\n\n**Bonus Actions**\n***Gentle Inspiration.*** The archon chooses one creature within 30 feet of it that is not evil, and grants them a temporary blessing for 1 minute. While they have this blessing, any time they make an attack roll, saving throw, or ability check they can spend it to roll 1d6 and add it to the result. A creature can only benefit from or carry one of these blessings at a time.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-radiant-rays",
+            "name": "Radiant Rays",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-gentle-inspiration",
+            "name": "Gentle Inspiration",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-illuminated-body",
+            "name": "Illuminated Body",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": []
+          }
+        ]
+      }
     }
   ]
 }

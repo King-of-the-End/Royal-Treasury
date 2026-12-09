@@ -1,0 +1,255 @@
+.poise-editor {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.poise-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-bottom: .2rem;
+    border-bottom: 1px solid rgba(155, 116, 38, .35);
+}
+
+.poise-editor h3,
+.poise-editor h4 {
+    margin: 0;
+    color: var(--gold-light, #ffd64d);
+}
+
+.poise-basecr {
+    font-size: .92rem;
+    color: var(--text-muted, #c9beb3);
+}
+
+.poise-basecr strong {
+    color: #fff3d4;
+}
+
+.poise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: .65rem;
+}
+
+.poise-top-grid {
+    gap: .55rem .65rem;
+}
+
+.poise-editor label {
+    display: flex;
+    flex-direction: column;
+    gap: .28rem;
+    font-size: .86rem;
+    color: var(--gold-light, #f4c84e);
+    font-weight: 650;
+}
+
+.poise-editor input:not([type=checkbox]),
+.poise-editor select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 2.35rem;
+    padding: .45rem .55rem;
+    border: 1px solid #704431;
+    border-radius: 8px;
+    background: #211d1a;
+    color: #f0ece6;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.poise-section {
+    border: 1px solid rgba(155, 116, 38, .45);
+    border-radius: 10px;
+    padding: .7rem .8rem;
+    background: rgba(48, 33, 27, .18);
+}
+
+.poise-editor summary {
+    cursor: pointer;
+    color: var(--gold-light, #ffd64d);
+    font-weight: 750;
+    font-size: 1rem;
+    list-style-position: outside;
+}
+
+.poise-editor details > :not(summary) {
+    margin-top: .65rem;
+}
+
+
+.poise-attack,
+.poise-save {
+    display: grid;
+    gap: .6rem;
+    padding: .65rem;
+    border: 1px solid rgba(112, 68, 49, .75);
+    border-radius: 8px;
+    background: rgba(33, 29, 26, .72);
+}
+
+.poise-attack {
+    grid-template-columns: minmax(12rem, 1fr) auto auto;
+    align-items: end;
+}
+
+.poise-save {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.poise-editor .poise-check {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 2.35rem;
+    padding: 0 .7rem;
+    border: 1px solid #704431;
+    border-radius: 999px;
+    background: rgba(61, 42, 34, .8);
+    color: #ffd64d;
+    white-space: nowrap;
+}
+
+.poise-editor .poise-check input {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+}
+
+.poise-button {
+    padding: .65rem .9rem;
+    color: #ffd64d;
+    background: #30211b;
+    border: 1px solid #9b7426;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.poise-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.poise-primary {
+    background: linear-gradient(#a32218, #64110d);
+    color: #fff8e9;
+    font-weight: 700;
+}
+
+.poise-metrics > div {
+    border: 1px solid rgba(112, 68, 49, .85);
+    padding: .7rem .75rem;
+    border-radius: 8px;
+    background: #211d1a;
+    font-size: .88rem;
+}
+
+.poise-metrics strong,
+.poise-metrics small {
+    display: block;
+    margin-top: .2rem;
+}
+
+.poise-metrics strong {
+    font-size: 1.18rem;
+    color: #fff3d4;
+}
+
+.poise-metrics small {
+    color: #b8aea5;
+}
+
+
+
+
+
+.poise-trait {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.poise-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.poise-warning {
+    margin: 0;
+    color: #ffc5bb;
+}
+
+.poise-editor :is(input, select, button, summary):focus-visible {
+    outline: 2px solid #ffd64d;
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    .poise-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .poise-attack {
+        grid-template-columns: 1fr;
+    }
+
+    .poise-editor .poise-check {
+        justify-content: flex-start;
+    }
+}
+
+/* Named stat-block effects, with compact count controls. */
+.poise-count { display:flex; flex-direction:column; justify-content:end; gap:.28rem; font-size:.86rem; color:var(--gold-light,#ffd64d); }
+.poise-count strong { min-height:2.35rem; display:flex; align-items:center; color:#fff3d4; }
+.poise-attack { grid-template-columns:minmax(0,1fr) 5rem auto auto; align-items:center; }
+.poise-save { grid-template-columns:minmax(0,1fr) 5rem; align-items:center; }
+.poise-save:has(>label:nth-of-type(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.poise-effect-name { min-width:0; overflow-wrap:anywhere; }
+.poise-effect-name strong { display:block; font-size:.92rem; color:#fff3d4; }
+.poise-effect-name small { display:block; color:#b8aea5; font-size:.75rem; margin-top:.15rem; }
+.poise-editor .poise-attack label, .poise-editor .poise-save label { margin:0; }
+.poise-empty { color:#b8aea5; font-size:.85rem; }
+@media(max-width:650px) {
+    .poise-attack { grid-template-columns:minmax(0,1fr) 5rem; }
+    .poise-attack .poise-check { justify-content:center; }
+    .poise-save:has(>label:nth-of-type(2)) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+}
+
+.poise-auto-count { display:flex; flex-direction:column; gap:.2rem; align-items:center; font-variant-numeric:tabular-nums; }
+.poise-auto-count small { color:#b8aea5; font-size:.75rem; white-space:nowrap; }
+.poise-auto-count strong { color:#fff3d4; font-size:1rem; }
+
+/* Legal routine availability is separate from the selected CR schedule. */
+.poise-routines { padding:.55rem .7rem; border-left:2px solid #9b7426; background:rgba(33,29,26,.65); font-size:.85rem; color:#f0ece6; }
+.poise-routines > strong { color:var(--gold-light,#ffd64d); }
+.poise-routines ul { margin:.35rem 0; padding-left:1.2rem; }
+.poise-routines li { margin:.2rem 0; overflow-wrap:anywhere; }
+.poise-routines small { color:#b8aea5; line-height:1.35; }
+.poise-attack { grid-template-columns:minmax(0,1fr) 7rem auto auto; }
+.poise-auto-count { gap:.12rem; }
+@media(max-width:650px) { .poise-attack { grid-template-columns:minmax(0,1fr) 7rem; } }
+
+/* Each named attack owns its two generation amounts. */
+.poise-attack { grid-template-columns:minmax(0,1fr) 7rem minmax(5.5rem,7rem) minmax(5.5rem,7rem); }
+.poise-editor .poise-attack-gain { min-width:0; }
+.poise-editor .poise-attack-gain select { font-variant-numeric:tabular-nums; }
+@media(max-width:650px) {
+    .poise-attack { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .poise-auto-count { align-items:flex-end; }
+}
+
+.poise-scenario { display:flex; gap:.6rem; flex-wrap:wrap; }
+.poise-roll-config { grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:.55rem; padding-top:.5rem; border-top:1px solid rgba(112,68,49,.55); }
+
+.poise-alterations { display: grid; gap: .65rem; }
+.poise-alteration { min-width: 0; padding: .55rem .65rem; border-left: 2px solid rgba(155, 116, 38, .55); }
+.poise-alteration strong { color: #fff3d4; }
+.poise-alteration small { margin-left: .5rem; color: var(--text-muted, #b8aea5); }
+.poise-alteration p { margin: .25rem 0 0; line-height: 1.45; }

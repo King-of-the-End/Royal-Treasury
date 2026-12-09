@@ -113,7 +113,124 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**BLOODWOOD DRAKE**\n*Large dragon, unaligned*\n**Armor Class** 15 (natural armor)\n**Hit Points** 136 (16d10 + 48)\n**Speed** 30 ft., fly 80 ft.\n**Quality Traits** Critical 19\n**STR** 22 (+6) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 5 (-3) | **WIS** 12 (+1) | **CHA** 6 (-2)\n**Skills** Perception +4\n**Resistances** poison\n**Senses** darkvision 60 ft., passive Perception 14\n**Languages** - (if domesticated, understands Common but doesn’t speak)\n**Challenge Rating** 8 (3,900 XP) **Proficiency Bonus** +3\n\n***Advanced Mount.*** If the drake allows itself to be mounted, it gains a bonus to its attack rolls, damage rolls, saving throws and armor class equal to the difference between its proficiency bonus and its rider’s. This only occurs if its rider’s bonus would be higher.\n\n***Fury Rush.*** When the drake makes an attack for the first time on its turn, it can choose to fly into a rage; until the start of its next turn, all of its attacks have advantage, as do all attacks made against it.\n\n**ACTIONS**\n***Multiattack.*** The drake uses its Wingbeat, then makes two Bite attacks.\n\n***Bite.*** *Melee Weapon Attack:* +9 to hit, reach 10 ft., one target. *Hit:* 20 (3d8 + 6) piercing damage.\n\n***Wingbeat.*** Each creature within 5 feet of the drake (except its rider) must succeed a DC 17 Strength saving throw or be knocked prone.\n\n**Bonus Actions**\n***Grasping Talons.*** If the drake hits a creature with its Bite, it can immediately make a grapple attempt against them. If the drake grapples a Medium or smaller creature it is restrained while grappled, and the drake suffers no penalty to moving while carrying them."
+      "raw_text": "**BLOODWOOD DRAKE**\n*Large dragon, unaligned*\n**Armor Class** 15 (natural armor)\n**Hit Points** 136 (16d10 + 48)\n**Speed** 30 ft., fly 80 ft.\n**Quality Traits** Critical 19\n**STR** 22 (+6) | **DEX** 14 (+2) | **CON** 16 (+3) | **INT** 5 (-3) | **WIS** 12 (+1) | **CHA** 6 (-2)\n**Skills** Perception +4\n**Resistances** poison\n**Senses** darkvision 60 ft., passive Perception 14\n**Languages** - (if domesticated, understands Common but doesn’t speak)\n**Challenge Rating** 8 (3,900 XP) **Proficiency Bonus** +3\n\n***Advanced Mount.*** If the drake allows itself to be mounted, it gains a bonus to its attack rolls, damage rolls, saving throws and armor class equal to the difference between its proficiency bonus and its rider’s. This only occurs if its rider’s bonus would be higher.\n\n***Fury Rush.*** When the drake makes an attack for the first time on its turn, it can choose to fly into a rage; until the start of its next turn, all of its attacks have advantage, as do all attacks made against it.\n\n**ACTIONS**\n***Multiattack.*** The drake uses its Wingbeat, then makes two Bite attacks.\n\n***Bite.*** *Melee Weapon Attack:* +9 to hit, reach 10 ft., one target. *Hit:* 20 (3d8 + 6) piercing damage.\n\n***Wingbeat.*** Each creature within 5 feet of the drake (except its rider) must succeed a DC 17 Strength saving throw or be knocked prone.\n\n**Bonus Actions**\n***Grasping Talons.*** If the drake hits a creature with its Bite, it can immediately make a grapple attempt against them. If the drake grapples a Medium or smaller creature it is restrained while grappled, and the drake suffers no penalty to moving while carrying them.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-wingbeat",
+            "name": "Wingbeat",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-grasping-talons",
+            "name": "Grasping Talons",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-advanced-mount",
+            "name": "Advanced Mount",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-fury-rush",
+            "name": "Fury Rush",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The drake uses its Wingbeat, then makes two Bite attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-wingbeat"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

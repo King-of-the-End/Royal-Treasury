@@ -30,7 +30,7 @@
         "alignment": "neutral evil"
       },
       "armor_class": "15 (natural armor)",
-      "hit_points": "30 (4d8 \u002B 12)",
+      "hit_points": "30 (4d8 + 12)",
       "threshold": "5",
       "speed": {
         "walk": "30 ft.",
@@ -44,15 +44,15 @@
       "ability_scores": {
         "STR": {
           "score": 15,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         },
         "DEX": {
           "score": 14,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         },
         "CON": {
           "score": 16,
-          "modifier": "\u002B3"
+          "modifier": "+3"
         },
         "INT": {
           "score": 9,
@@ -60,7 +60,7 @@
         },
         "WIS": {
           "score": 12,
-          "modifier": "\u002B1"
+          "modifier": "+1"
         },
         "CHA": {
           "score": 8,
@@ -69,7 +69,7 @@
       },
       "saving_throws": [],
       "skills": [
-        "Perception \u002B3"
+        "Perception +3"
       ],
       "resistances": [],
       "vulnerabilities": [],
@@ -85,7 +85,7 @@
         "Common"
       ],
       "challenge_rating": "1 (200 XP)",
-      "proficiency_bonus": "\u002B2",
+      "proficiency_bonus": "+2",
       "traits": [],
       "actions": [
         {
@@ -96,7 +96,7 @@
         {
           "name": "Bite",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B4 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 2) piercing damage.",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 2) piercing damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -105,7 +105,7 @@
         {
           "name": "Meteorite Spear",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B4 to hit, reach 5 ft., one target, or Ranged Weapon Attack: \u002B4 to hit, range 20/60 ft., one target. Hit: 6 (1d6 \u002B 2) piercing damage.",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target, or Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 6 (1d6 + 2) piercing damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Ranged Weapon Attack": "italic",
@@ -125,7 +125,111 @@
           "description": "The exodilla regains 13 (2d12) hit points, and if it uses its Multiattack on the same turn it can make one additional Bite attack or use its Corrosive Spit as part of it."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-meteorite-spear",
+            "name": "Meteorite Spear",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee",
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-corrosive-spit",
+            "name": "Corrosive Spit",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-flash-regeneration-1-rest",
+            "name": "Flash Regeneration (1/Rest)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The exodilla attacks twice: once with its Bite, and once with its Meteorite Spear.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-meteorite-spear"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -110,7 +110,127 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**GIANT CAPYBARA**\n*Large beast, unaligned*\n**Armor Class** 13 (natural armor)\n**Hit Points** 85 (10d10 + 30)\n**Speed** 50 ft., swim 50 ft.\n**Quality Traits**\n**STR** 16 (+3) | **DEX** 12 (+1) | **CON** 16 (+3) | **INT** 7 (-2) | **WIS** 16 (+3) | **CHA** 12 (+1)\n**Saving Throws** Con +6\n**Skills** Athletics +6, Survival +1\n**Senses** darkvision 60 ft., passive Perception 13\n**Challenge Rating** 5 (1,800 XP) **Prof Bonus** +3\n\n***Herd Bravery.*** If the capybara has an ally within 10 feet of it, it has advantage on saving throws against being frightened or charmed.\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional 10 minutes, for a total of 14 minutes.\n\n**ACTIONS**\n***Multiattack.*** The capybara makes three attacks: one with its Bite, and two Claw Strikes.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 14 (2d10 + 3) piercing damage.\n\n***Claw Strike.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 8 (1d8 + 3) slashing damage.\n\n***Hefty Barrel Charge.*** The capybara moves up to its movement speed toward a creature, and once it reaches them slams into them, forcing them to make a DC 14 Strength saving throw. On a failure, the creature takes 36 (6d10 + 3) bludgeoning damage and is knocked prone."
+      "raw_text": "**GIANT CAPYBARA**\n*Large beast, unaligned*\n**Armor Class** 13 (natural armor)\n**Hit Points** 85 (10d10 + 30)\n**Speed** 50 ft., swim 50 ft.\n**Quality Traits**\n**STR** 16 (+3) | **DEX** 12 (+1) | **CON** 16 (+3) | **INT** 7 (-2) | **WIS** 16 (+3) | **CHA** 12 (+1)\n**Saving Throws** Con +6\n**Skills** Athletics +6, Survival +1\n**Senses** darkvision 60 ft., passive Perception 13\n**Challenge Rating** 5 (1,800 XP) **Prof Bonus** +3\n\n***Herd Bravery.*** If the capybara has an ally within 10 feet of it, it has advantage on saving throws against being frightened or charmed.\n\n***Strong Lung Capacity.*** The capybara can hold its breath for an additional 10 minutes, for a total of 14 minutes.\n\n**ACTIONS**\n***Multiattack.*** The capybara makes three attacks: one with its Bite, and two Claw Strikes.\n\n***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 14 (2d10 + 3) piercing damage.\n\n***Claw Strike.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., 1 target. *Hit:* 8 (1d8 + 3) slashing damage.\n\n***Hefty Barrel Charge.*** The capybara moves up to its movement speed toward a creature, and once it reaches them slams into them, forcing them to make a DC 14 Strength saving throw. On a failure, the creature takes 36 (6d10 + 3) bludgeoning damage and is knocked prone.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw-strike",
+            "name": "Claw Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-hefty-barrel-charge",
+            "name": "Hefty Barrel Charge",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-herd-bravery",
+            "name": "Herd Bravery",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-strong-lung-capacity",
+            "name": "Strong Lung Capacity",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The capybara makes three attacks: one with its Bite, and two Claw Strikes.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw-strike"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

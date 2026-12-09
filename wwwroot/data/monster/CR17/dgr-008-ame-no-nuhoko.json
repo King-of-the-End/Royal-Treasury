@@ -169,7 +169,165 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**DGR-008 - AME-NO-NUHOKO**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 22 (natural armor) **Threshold** 15\n**Hit Points** 190 (20d12 + 60)\n**Speed** 40 ft., fly 80 ft. (hover), 0-G acceleration 220 ft.\n**Quality Traits** Magical, immutable, unique\n**STR** 20 (+5) | **DEX** 22 (+6) | **CON** 17 (+3) | **INT** 18 (+4) | **WIS** 20 (+5) | **CHA** 10 (+0)\n**Saving Throws** Dex +12, Int +9\n**Skills** Acrobatics +12, Perception +15\n**Resistances** thunder, lightning, cold, fire; piercing, slashing and bludgeoning from nonmagical weapons\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 25\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 17 (18,000 XP) **Prof Bonus** +6\n\n**LEGENDARY REACTIONS (2 USES)**\nTBA.\n\n***Thesite Alloy Plating.*** The DGR is resistant to all damage originating from Medium and smaller creatures.\n\n***Thoughtless Advance.*** The DGR has advantage on initiative checks.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks.\n\n***Heavenly Naginata.*** *Melee Weapon Attack:* +12 to hit, reach 10 ft., one target. *Hit:* 13 (1d12 + 6) slashing damage. Each time the DGR hits with this weapon they can choose a damage type between thunder, lightning, cold and fire - that attack deals an additional 13 (2d12) damage of that type.\n\n***Severance of Land and Heaven (Recharge 6).*** The DGR charges its Heavenly Naginata with a vortex of energy and hurls it at a target it can see within 480 feet. That target must succeed a DC 20 Dexterity saving throw or take 20 (3d12) piercing damage plus 17 (3d10) fire damage plus 17 (3d10) lightning damage plus 17 (3d10) thunder damage plus 17 (3d10) cold damage. If the target fails by 5 points or more their movement speed is reduced to 0 until the end of their next turn. This damage is eidolic.\n\n***Localized Phase Shift.*** The DGR teleports to an unoccupied space it can see within 120 feet.\n\n**BONUS ACTIONS**\n***Mach Thrust.*** The DGR’s movement speed doubles until the start of its next turn.\n\n**REACTIONS**\n***Deflect.*** When the DGR is hit with a weapon attack it is aware of, it can increase its armor class by half its proficiency bonus (rounded down) until the end of this turn, including against the triggering attack."
+      "raw_text": "**DGR-008 - AME-NO-NUHOKO**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 22 (natural armor) **Threshold** 15\n**Hit Points** 190 (20d12 + 60)\n**Speed** 40 ft., fly 80 ft. (hover), 0-G acceleration 220 ft.\n**Quality Traits** Magical, immutable, unique\n**STR** 20 (+5) | **DEX** 22 (+6) | **CON** 17 (+3) | **INT** 18 (+4) | **WIS** 20 (+5) | **CHA** 10 (+0)\n**Saving Throws** Dex +12, Int +9\n**Skills** Acrobatics +12, Perception +15\n**Resistances** thunder, lightning, cold, fire; piercing, slashing and bludgeoning from nonmagical weapons\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 120 ft., passive Perception 25\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 17 (18,000 XP) **Prof Bonus** +6\n\n**LEGENDARY REACTIONS (2 USES)**\nTBA.\n\n***Thesite Alloy Plating.*** The DGR is resistant to all damage originating from Medium and smaller creatures.\n\n***Thoughtless Advance.*** The DGR has advantage on initiative checks.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks.\n\n***Heavenly Naginata.*** *Melee Weapon Attack:* +12 to hit, reach 10 ft., one target. *Hit:* 13 (1d12 + 6) slashing damage. Each time the DGR hits with this weapon they can choose a damage type between thunder, lightning, cold and fire - that attack deals an additional 13 (2d12) damage of that type.\n\n***Severance of Land and Heaven (Recharge 6).*** The DGR charges its Heavenly Naginata with a vortex of energy and hurls it at a target it can see within 480 feet. That target must succeed a DC 20 Dexterity saving throw or take 20 (3d12) piercing damage plus 17 (3d10) fire damage plus 17 (3d10) lightning damage plus 17 (3d10) thunder damage plus 17 (3d10) cold damage. If the target fails by 5 points or more their movement speed is reduced to 0 until the end of their next turn. This damage is eidolic.\n\n***Localized Phase Shift.*** The DGR teleports to an unoccupied space it can see within 120 feet.\n\n**BONUS ACTIONS**\n***Mach Thrust.*** The DGR’s movement speed doubles until the start of its next turn.\n\n**REACTIONS**\n***Deflect.*** When the DGR is hit with a weapon attack it is aware of, it can increase its armor class by half its proficiency bonus (rounded down) until the end of this turn, including against the triggering attack.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-heavenly-naginata",
+            "name": "Heavenly Naginata",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-severance-of-land-and-heaven-recharge-6",
+            "name": "Severance of Land and Heaven (Recharge 6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 20
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-localized-phase-shift",
+            "name": "Localized Phase Shift",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-mach-thrust",
+            "name": "Mach Thrust",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-deflect",
+            "name": "Deflect",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-tba",
+            "name": "TBA",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "entries",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-thesite-alloy-plating",
+            "name": "Thesite Alloy Plating",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-thoughtless-advance",
+            "name": "Thoughtless Advance",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-heavenly-naginata"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -123,7 +123,7 @@
         {
           "name": "Revolver",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +5 to hit, range 20/60 ft., reload 6, one target. Hit: 10 (2d6 + 3) piercing damage plus 6 (1d10) radiant damage.",
+          "description": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., reload 6, one target. Hit: 10 (2d6 + 3) piercing damage plus 6 (1d10) radiant damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -137,7 +137,179 @@
           "name_format": "bold_italic",
           "description": "When the knight would fail a saving throw they can roll a d20 and use it in place of their failing d20 result."
         }
-      ]
+      ],
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-broadsword",
+            "name": "Broadsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-revolver",
+            "name": "Revolver",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-single-use-blessed-charm-1-day",
+            "name": "Single-Use Blessed Charm (1/Day)",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-boon-of-faith",
+            "name": "Boon of Faith",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-greater-thrust-recharge-4-6",
+            "name": "Greater Thrust (Recharge 4-6)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 14
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-medium-endarwool-armor",
+            "name": "Medium Endarwool Armor",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-rush-attack",
+            "name": "Rush Attack",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sanctified-weapons",
+            "name": "Sanctified Weapons",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The knight makes two melee weapon attacks or one ranged weapon attack.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-broadsword"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-revolver"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Revolver corrected to Ranged Weapon Attack."
+      }
     }
   ]
 }

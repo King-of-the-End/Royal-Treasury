@@ -159,7 +159,134 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**DAWNWATCHER**\n*Medium humanoid (any), lawful good*\n**Armor Class** 19 (half plate, shield)\n**Hit Points** 90 (12d8 + 36)\n**Speed** 30 ft.\n**STR** 17 (+3) | **DEX** 14 (+2) | **CON** 17 (+3) | **INT** 14 (+2) | **WIS** 16 (+3) | **CHA** 14 (+2)\n**Saving Throws** Int +4, Wis +5\n**Skills** Insight +5, Persuasion +4, Religion +4\n**Senses** passive Perception 13\n**Languages** any one language (usually Common)\n**Challenge Rating** 4 (1,100 XP) **Prof Bonus** +2\n\n***Audacious Stand.*** The cleric has advantage on saving throws made against being frightened, and cannot be forced to take actions against their will by hostile effects.\n\n***Spellcasting.*** The cleric is a 6th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** light, sacred flame\n• ***1st level (4 slots):*** inflict wounds, sanctuary, shield of faith\n• ***2nd level (3 slots):*** hold person, spiritual weapon\n• ***3rd level (3 slots):*** daylight, spirit guardians\n\n***Sunborn Strikes.*** The cleric’s melee attacks deal an additional 1d6 of radiant damage (already factored into this stat block).\n\n**ACTIONS**\n***Multiattack.*** The cleric makes three weapon attacks.\n\n***Sanctified Broadsword.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 4 (1d6) radiant damage.\n\n***Longbow.*** *Ranged Weapon Attack:* +4 to hit, range 150/600 ft., one target. *Hit:* 7 (1d8 + 2) piercing damage.\n\n***Dawncrest Radial (Recharge 4-6).*** The cleric chooses a point they can see within 60 feet, from which a 20-foot-radius sphere of sunlight shines. Any ally of the cleric who starts their turn within that sphere or is within it when it appears gains 2d8 + 3 temporary hit points, and allied creatures who make death saving throws within it have advantage on them. The sphere remains for 1 minute, at any time during which the cleric can use a bonus action to gather the light into three spears of radiant power and hurl them each at any two separate creatures they choose within 60 feet of the sphere as a *Ranged Spell Attack:* +5 to hit. On a hit, a target takes 27 (6d8) radiant damage and is blinded until the end of the cleric’s next turn. The sphere of light is consumed in doing so.\n\nThis feature does not roll to recharge until its effects have ended."
+      "raw_text": "**DAWNWATCHER**\n*Medium humanoid (any), lawful good*\n**Armor Class** 19 (half plate, shield)\n**Hit Points** 90 (12d8 + 36)\n**Speed** 30 ft.\n**STR** 17 (+3) | **DEX** 14 (+2) | **CON** 17 (+3) | **INT** 14 (+2) | **WIS** 16 (+3) | **CHA** 14 (+2)\n**Saving Throws** Int +4, Wis +5\n**Skills** Insight +5, Persuasion +4, Religion +4\n**Senses** passive Perception 13\n**Languages** any one language (usually Common)\n**Challenge Rating** 4 (1,100 XP) **Prof Bonus** +2\n\n***Audacious Stand.*** The cleric has advantage on saving throws made against being frightened, and cannot be forced to take actions against their will by hostile effects.\n\n***Spellcasting.*** The cleric is a 6th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** light, sacred flame\n• ***1st level (4 slots):*** inflict wounds, sanctuary, shield of faith\n• ***2nd level (3 slots):*** hold person, spiritual weapon\n• ***3rd level (3 slots):*** daylight, spirit guardians\n\n***Sunborn Strikes.*** The cleric’s melee attacks deal an additional 1d6 of radiant damage (already factored into this stat block).\n\n**ACTIONS**\n***Multiattack.*** The cleric makes three weapon attacks.\n\n***Sanctified Broadsword.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 4 (1d6) radiant damage.\n\n***Longbow.*** *Ranged Weapon Attack:* +4 to hit, range 150/600 ft., one target. *Hit:* 7 (1d8 + 2) piercing damage.\n\n***Dawncrest Radial (Recharge 4-6).*** The cleric chooses a point they can see within 60 feet, from which a 20-foot-radius sphere of sunlight shines. Any ally of the cleric who starts their turn within that sphere or is within it when it appears gains 2d8 + 3 temporary hit points, and allied creatures who make death saving throws within it have advantage on them. The sphere remains for 1 minute, at any time during which the cleric can use a bonus action to gather the light into three spears of radiant power and hurl them each at any two separate creatures they choose within 60 feet of the sphere as a *Ranged Spell Attack:* +5 to hit. On a hit, a target takes 27 (6d8) radiant damage and is blinded until the end of the cleric’s next turn. The sphere of light is consumed in doing so.\n\nThis feature does not roll to recharge until its effects have ended.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-sanctified-broadsword",
+            "name": "Sanctified Broadsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-longbow",
+            "name": "Longbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-dawncrest-radial-recharge-4-6",
+            "name": "Dawncrest Radial (Recharge 4-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "spell",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-audacious-stand",
+            "name": "Audacious Stand",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sunborn-strikes",
+            "name": "Sunborn Strikes",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The cleric makes three weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-sanctified-broadsword"
+                  },
+                  {
+                    "effect_id": "action-longbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -160,7 +160,134 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**FAMILY CROWDMASK**\n*Medium humanoid (any), neutral evil*\n**AC** 16 (studded leather)\n**HP** 52 (8d8 + 16)\n**Speed** 30 ft.\n**STR** 16 (+3) | **DEX** 17 (+3) | **CON** 14 (+2) | **INT** 16 (+3) | **WIS** 12 (+1) | **CHA** 14 (+2)\n**Saving Throws** Int +6, Wis +4\n**Skills** Deception +5, Persuasion +5, Stealth +9\n**Resistances** poison\n**Senses** passive Perception 11\n**Languages** Common, Elvish, Dwarvish, plus two others\n**CR** 5 (1800 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Innate Spellcasting.*** The crowdmask’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** alter self, disguise self, minor illusion\n• ***1/Day each:*** comprehend languages, greater invisibility, hold person, misty step, silence\n• ***2/Day each:*** command, suggestion\n\n***Quick Study.*** If the crowdmask spends at least a minute watching the habits, ticks, vocal patterns and duties of an individual, they are capable of mimicking or blending in with them expertly - well enough to fool any casual observer.\n\n***Sneak Attack.*** The crowdmask deals an extra 10 (3d6) damage when it hits with a weapon attack using a finesse or ranged weapon, as long as it has advantage on the attack roll or one of its allies is within 5 feet of its target and not incapacitated. It cannot benefit from this feature if it has disadvantage on the attack roll.\n\n**ACTIONS**\n***Multiattack.*** The crowdmask makes two weapon attacks. If both are Twinblade attacks and both hit, the crowdmask can make one additional Twinblade attack.\n\n***Twinblade.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 7 (2d6) poison damage.\n\n***Dagger.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) poison damage, or thrown as a *Ranged Weapon Attack:* +6 to hit, range 20/60 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) poison damage.\n\n**BONUS ACTIONS**\n***Reposition.*** The crowdmask takes the Hide or Disengage action."
+      "raw_text": "**FAMILY CROWDMASK**\n*Medium humanoid (any), neutral evil*\n**AC** 16 (studded leather)\n**HP** 52 (8d8 + 16)\n**Speed** 30 ft.\n**STR** 16 (+3) | **DEX** 17 (+3) | **CON** 14 (+2) | **INT** 16 (+3) | **WIS** 12 (+1) | **CHA** 14 (+2)\n**Saving Throws** Int +6, Wis +4\n**Skills** Deception +5, Persuasion +5, Stealth +9\n**Resistances** poison\n**Senses** passive Perception 11\n**Languages** Common, Elvish, Dwarvish, plus two others\n**CR** 5 (1800 XP) **Proficiency Bonus** +3\n\n**TRAITS**\n***Innate Spellcasting.*** The crowdmask’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** alter self, disguise self, minor illusion\n• ***1/Day each:*** comprehend languages, greater invisibility, hold person, misty step, silence\n• ***2/Day each:*** command, suggestion\n\n***Quick Study.*** If the crowdmask spends at least a minute watching the habits, ticks, vocal patterns and duties of an individual, they are capable of mimicking or blending in with them expertly - well enough to fool any casual observer.\n\n***Sneak Attack.*** The crowdmask deals an extra 10 (3d6) damage when it hits with a weapon attack using a finesse or ranged weapon, as long as it has advantage on the attack roll or one of its allies is within 5 feet of its target and not incapacitated. It cannot benefit from this feature if it has disadvantage on the attack roll.\n\n**ACTIONS**\n***Multiattack.*** The crowdmask makes two weapon attacks. If both are Twinblade attacks and both hit, the crowdmask can make one additional Twinblade attack.\n\n***Twinblade.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 7 (2d6) poison damage.\n\n***Dagger.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) poison damage, or thrown as a *Ranged Weapon Attack:* +6 to hit, range 20/60 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage plus 4 (1d6) poison damage.\n\n**BONUS ACTIONS**\n***Reposition.*** The crowdmask takes the Hide or Disengage action.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-twinblade",
+            "name": "Twinblade",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-dagger",
+            "name": "Dagger",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee",
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-reposition",
+            "name": "Reposition",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-quick-study",
+            "name": "Quick Study",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sneak-attack",
+            "name": "Sneak Attack",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The crowdmask makes two weapon attacks. If both are Twinblade attacks and both hit, the crowdmask can make one additional Twinblade attack.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-twinblade"
+                  },
+                  {
+                    "effect_id": "action-dagger"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

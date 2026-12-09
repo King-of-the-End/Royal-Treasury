@@ -132,7 +132,125 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**RED IGNATOS**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 38 (4d8 + 12)\n**Speed** 30 ft., fly 50 ft.\n**Quality Traits** Magic resist, magical\n**STR** 20 (+5) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 14 (+2) | **WIS** 17 (+3) | **CHA** 15 (+2)\n**Saving Throws** Str +6, Con +5\n**Skills** Perception +5\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 15\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n**ACTIONS**\n***Multiattack.*** The fiend attacks once each with its Morningstar and its Claws, or makes two attacks with its Burning Shortbow.\n\n***Morningstar.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 10 (1d8 + 5) piercing damage.\n\n***Claw.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 16 (2d10 + 5) slashing damage.\n\n***Burning Shortbow.*** *Ranged Weapon Attack:* +5 to hit, range 60/180 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage and 5 (1d8) fire damage. If a creature is hit by this attack twice in the same turn, they must make a DC 13 Dexterity saving throw. On a failure they are ignited.\n\n**Bonus Actions**\n***Hellish Restoration (Recharge 5-6).*** The fiend ignites its body with magical energy, seals its wounds and regains 13 (2d8 + 4) hit points and gains 5 (1d8) temporary hit points."
+      "raw_text": "**RED IGNATOS**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 16 (natural armor)\n**Hit Points** 38 (4d8 + 12)\n**Speed** 30 ft., fly 50 ft.\n**Quality Traits** Magic resist, magical\n**STR** 20 (+5) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 14 (+2) | **WIS** 17 (+3) | **CHA** 15 (+2)\n**Saving Throws** Str +6, Con +5\n**Skills** Perception +5\n**Resistances** cold; B/S/P (magical or silvered)\n**Immunities** fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 15\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 3 (700 XP) **Proficiency Bonus** +2\n\n**ACTIONS**\n***Multiattack.*** The fiend attacks once each with its Morningstar and its Claws, or makes two attacks with its Burning Shortbow.\n\n***Morningstar.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 10 (1d8 + 5) piercing damage.\n\n***Claw.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 16 (2d10 + 5) slashing damage.\n\n***Burning Shortbow.*** *Ranged Weapon Attack:* +5 to hit, range 60/180 ft., one target. *Hit:* 7 (1d6 + 3) piercing damage and 5 (1d8) fire damage. If a creature is hit by this attack twice in the same turn, they must make a DC 13 Dexterity saving throw. On a failure they are ignited.\n\n**Bonus Actions**\n***Hellish Restoration (Recharge 5-6).*** The fiend ignites its body with magical energy, seals its wounds and regains 13 (2d8 + 4) hit points and gains 5 (1d8) temporary hit points.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-morningstar",
+            "name": "Morningstar",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw",
+            "name": "Claw",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-burning-shortbow",
+            "name": "Burning Shortbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-hellish-restoration-recharge-5-6",
+            "name": "Hellish Restoration (Recharge 5-6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fiend attacks once each with its Morningstar and its Claws, or makes two attacks with its Burning Shortbow.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-morningstar"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-claw"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-burning-shortbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

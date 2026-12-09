@@ -169,7 +169,137 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**JUSTICE ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 18 (plate)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft., fly 60 ft., teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 18 (+4) | **DEX** 12 (+1) | **CON** 15 (+2) | **INT** 13 (+1) | **WIS** 15 (+2) | **CHA** 15 (+2)\n**Saving Throws** Dex +5, Cha +5\n**Skills** Intimidation +5\n**Immunities** lightning, radiant, poison; B/S/P (magical)\n**Condition Immunities** exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 12\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 6 (2300 XP) **Proficiency Bonus** +3\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 6 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** banishing smite, blinding smite, harm\n• ***2/Day each:*** searing smite, thunderous smite\n\n***Zealous Rage (3/Day).*** When the archon makes its first attack on its turn, it can choose to ignite its weapon with radiant power and swing wildly. Until the end of its turn, its attacks have advantage and deal an extra 1d10 radiant damage on a successful hit.\n\n**ACTIONS**\n***Multiattack.*** The archon makes two weapon attacks.\n\n***Glaive.*** *Melee Weapon Attack:* +7 to hit, reach 10 ft., one target. *Hit:* 15 (2d10 + 4) piercing damage.\n\n***Radiant Spear.*** *Ranged Weapon Attack:* +7 to hit, range 120 ft., one target. *Hit:* 13 (2d8 + 4) radiant damage.\n\n**Reactions**\n***Reflective Armament.*** If the archon is dealt damage of a type apart from piercing, slashing or bludgeoning, it can enchant its own weapon with that element, causing that weapon to deal 2d6 extra damage of that type (and change the radiant damage from Zealous Rage to that type as well, should they wish). This effect ends after 1 minute, or when this feature is used again."
+      "raw_text": "**JUSTICE ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 18 (plate)\n**Hit Points** 65 (10d8 + 20)\n**Speed** 30 ft., fly 60 ft., teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 18 (+4) | **DEX** 12 (+1) | **CON** 15 (+2) | **INT** 13 (+1) | **WIS** 15 (+2) | **CHA** 15 (+2)\n**Saving Throws** Dex +5, Cha +5\n**Skills** Intimidation +5\n**Immunities** lightning, radiant, poison; B/S/P (magical)\n**Condition Immunities** exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 12\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 6 (2300 XP) **Proficiency Bonus** +3\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 6 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** banishing smite, blinding smite, harm\n• ***2/Day each:*** searing smite, thunderous smite\n\n***Zealous Rage (3/Day).*** When the archon makes its first attack on its turn, it can choose to ignite its weapon with radiant power and swing wildly. Until the end of its turn, its attacks have advantage and deal an extra 1d10 radiant damage on a successful hit.\n\n**ACTIONS**\n***Multiattack.*** The archon makes two weapon attacks.\n\n***Glaive.*** *Melee Weapon Attack:* +7 to hit, reach 10 ft., one target. *Hit:* 15 (2d10 + 4) piercing damage.\n\n***Radiant Spear.*** *Ranged Weapon Attack:* +7 to hit, range 120 ft., one target. *Hit:* 13 (2d8 + 4) radiant damage.\n\n**Reactions**\n***Reflective Armament.*** If the archon is dealt damage of a type apart from piercing, slashing or bludgeoning, it can enchant its own weapon with that element, causing that weapon to deal 2d6 extra damage of that type (and change the radiant damage from Zealous Rage to that type as well, should they wish). This effect ends after 1 minute, or when this feature is used again.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-glaive",
+            "name": "Glaive",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-radiant-spear",
+            "name": "Radiant Spear",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-reflective-armament",
+            "name": "Reflective Armament",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-zealous-rage-3-day",
+            "name": "Zealous Rage (3/Day)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The archon makes two weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-glaive"
+                  },
+                  {
+                    "effect_id": "action-radiant-spear"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

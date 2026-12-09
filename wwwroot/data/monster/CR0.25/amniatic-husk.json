@@ -91,7 +91,84 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**AMNIATIC HUSK**\n*Medium humanoid (any), unaligned*\n**Armor Class** 8\n**Hit Points** 14 (3d8)\n**Speed** 20 ft.\n**STR** 12 (+) | **DEX** 7 (+) | **CON** 10 (+) | **INT** 7 (+) | **WIS** 3 (+) | **CHA** 7 (+)\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 30 ft., passive Perception 6\n**Languages** understands the languages they spoke in life, but does not speak coherently\n**Challenge Rating** 1/4 (100 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the husk scores a critical hit against a creature or is dealt slashing damage by a creature within 5 feet for the first time on their turn, that creature must make a DC 10 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Desperate Pursuit.*** When the husk makes an opportunity attack, it does so with advantage.\n\n**ACTIONS**\n***Rake.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6) slashing damage plus 4 (1d6) psychic damage."
+      "raw_text": "**AMNIATIC HUSK**\n*Medium humanoid (any), unaligned*\n**Armor Class** 8\n**Hit Points** 14 (3d8)\n**Speed** 20 ft.\n**STR** 12 (+) | **DEX** 7 (+) | **CON** 10 (+) | **INT** 7 (+) | **WIS** 3 (+) | **CHA** 7 (+)\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 30 ft., passive Perception 6\n**Languages** understands the languages they spoke in life, but does not speak coherently\n**Challenge Rating** 1/4 (100 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the husk scores a critical hit against a creature or is dealt slashing damage by a creature within 5 feet for the first time on their turn, that creature must make a DC 10 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n***Desperate Pursuit.*** When the husk makes an opportunity attack, it does so with advantage.\n\n**ACTIONS**\n***Rake.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6) slashing damage plus 4 (1d6) psychic damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-rake",
+            "name": "Rake",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-contagious-blood",
+            "name": "Contagious Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 10
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-desperate-pursuit",
+            "name": "Desperate Pursuit",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-rake"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

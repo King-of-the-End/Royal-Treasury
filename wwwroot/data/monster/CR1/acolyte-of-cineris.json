@@ -139,7 +139,109 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**ACOLYTE OF CINERIS**\n*Medium humanoid (elf), neutral evil*\n**Armor Class** 16 (chain shirt)\n**Hit Points** 27 (6d8)\n**Speed** 30 ft.\n**Quality Traits** Fey ancestry\n**STR** 12 (+1) | **DEX** 18 (+4) | **CON** 10 (-) | **INT** 11 (-) | **WIS** 15 (+2) | **CHA** 11 (-)\n**Saving Throws** Con +2, Cha +2\n**Skills** Perception +4, Stealth +5\n**Senses** darkvision 120 ft., passive Perception 14\n**Languages** Elvish, Undercommon\n**Challenge Rating** 1 (200 XP) **Prof Bonus** +2\n\n***Ash Bolt (2/Day).*** As part of a Hand Crossbow attack, the elf fires a bolt coated in explosive ash. If it hits its target, the bolt digs into them, and at the start of the elf’s next turn it explodes, forcing the target to take 11 (3d6) fire damage. A creature that notices the bolt can remove it as an action or in place of a weapon attack.\n\n***Innate Spellcasting.*** The elf’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** ash coat, dancing lights\n• ***1/Day each:*** hellish rebuke, faerie fire, scorching ray\n• ***2/Day each:*** blood of cineris\n\n**ACTIONS**\n***Multiattack.*** The elf makes two Shortsword attacks or one Hand Crossbow attack.\n\n***Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 5 (1d8) poison damage.\n\n***Hand Crossbow.*** *Ranged Weapon Attack:* +6 to hit, range 30/120 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 5 (1d8) poison damage."
+      "raw_text": "**ACOLYTE OF CINERIS**\n*Medium humanoid (elf), neutral evil*\n**Armor Class** 16 (chain shirt)\n**Hit Points** 27 (6d8)\n**Speed** 30 ft.\n**Quality Traits** Fey ancestry\n**STR** 12 (+1) | **DEX** 18 (+4) | **CON** 10 (-) | **INT** 11 (-) | **WIS** 15 (+2) | **CHA** 11 (-)\n**Saving Throws** Con +2, Cha +2\n**Skills** Perception +4, Stealth +5\n**Senses** darkvision 120 ft., passive Perception 14\n**Languages** Elvish, Undercommon\n**Challenge Rating** 1 (200 XP) **Prof Bonus** +2\n\n***Ash Bolt (2/Day).*** As part of a Hand Crossbow attack, the elf fires a bolt coated in explosive ash. If it hits its target, the bolt digs into them, and at the start of the elf’s next turn it explodes, forcing the target to take 11 (3d6) fire damage. A creature that notices the bolt can remove it as an action or in place of a weapon attack.\n\n***Innate Spellcasting.*** The elf’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** ash coat, dancing lights\n• ***1/Day each:*** hellish rebuke, faerie fire, scorching ray\n• ***2/Day each:*** blood of cineris\n\n**ACTIONS**\n***Multiattack.*** The elf makes two Shortsword attacks or one Hand Crossbow attack.\n\n***Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 5 (1d8) poison damage.\n\n***Hand Crossbow.*** *Ranged Weapon Attack:* +6 to hit, range 30/120 ft., one target. *Hit:* 8 (1d6 + 4) piercing damage plus 5 (1d8) poison damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-shortsword",
+            "name": "Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-hand-crossbow",
+            "name": "Hand Crossbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-ash-bolt-2-day",
+            "name": "Ash Bolt (2/Day)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The elf makes two Shortsword attacks or one Hand Crossbow attack.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-shortsword"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-hand-crossbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

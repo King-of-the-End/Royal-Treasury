@@ -173,7 +173,163 @@
           "description": "The frame unit chooses any number of creatures it can see within 60 feet, or one target up to 240 feet away. Its targets witness a multitude of judgmental, disorienting eyes opening in space around them, and must make a DC 20 Wisdom saving throw. On a failure they are [[Status|frightened]] of the frame unit for 1 minute, during which they can reattempt the save at the end of each of their turns, ending the effect on a success. Creatures [[Status|frightened]] this way take 11 (1d10 + 5) psychic damage at the start of each of their turns as long as they are conscious."
         }
       ],
-      "legendary_action_count": 2
+      "legendary_action_count": 2,
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-penitent-burst",
+            "name": "Penitent Burst",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-savior-tendril-spear",
+            "name": "Savior Tendril Spear",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-grand-phobiaphelle",
+            "name": "Grand Phobiaphelle",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "INT",
+                "dc": 19
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-element-shift",
+            "name": "Element Shift",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-move",
+            "name": "Move",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-tendril-rake",
+            "name": "Tendril Rake",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-action-eye-of-oppression-costs-2-actions",
+            "name": "Eye of Oppression (Costs 2 Actions)",
+            "section": "Legendary action",
+            "source_path": [
+              "legendary_actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "WIS",
+                "dc": 20
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The frame unit uses its Penitent Burst, then makes two Savior Tendril Spear attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-penitent-burst"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-savior-tendril-spear"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

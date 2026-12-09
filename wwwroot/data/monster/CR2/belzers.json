@@ -118,7 +118,105 @@
           "description": "When the construct is reduced to 0 hit points, it immediately moves up to half its movement speed and explodes. Each creature within 20 feet when it explodes must attempt a DC 15 Dexterity saving throw, taking 11 (3d6) thunder damage and 11 (3d6) fire damage on a failure, or half as much damage on a success. If the construct takes any damage while moving this way, it detonates in the space it was damaged instead."
         }
       ],
-      "raw_text": "**AMBUSH BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Targeting Aid.*** When a DGR ally of this construct attacks a creature that is within 20 feet of this construct, they make that attack with advantage. This trait does not function if this construct is incapacitated.\n\n**ACTIONS**\n\n***Burst.*** The construct forces all creatures within 15 feet of it that don’t have a 0-G acceleration speed to make a DC 15 Strength saving throw. On a failure they take 2d8 thunder damage and are knocked prone.\n\n***Slam.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 19 (3d8 + 5) bludgeoning damage.\n\n**Reactions**\n\n***Self-Destruct.*** When the construct is reduced to 0 hit points, it immediately moves up to half its movement speed and explodes. Each creature within 20 feet when it explodes must attempt a DC 15 Dexterity saving throw, taking 11 (3d6) thunder damage and 11 (3d6) fire damage on a failure, or half as much damage on a success. If the construct takes any damage while moving this way, it detonates in the space it was damaged instead."
+      "raw_text": "**AMBUSH BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Targeting Aid.*** When a DGR ally of this construct attacks a creature that is within 20 feet of this construct, they make that attack with advantage. This trait does not function if this construct is incapacitated.\n\n**ACTIONS**\n\n***Burst.*** The construct forces all creatures within 15 feet of it that don’t have a 0-G acceleration speed to make a DC 15 Strength saving throw. On a failure they take 2d8 thunder damage and are knocked prone.\n\n***Slam.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 19 (3d8 + 5) bludgeoning damage.\n\n**Reactions**\n\n***Self-Destruct.*** When the construct is reduced to 0 hit points, it immediately moves up to half its movement speed and explodes. Each creature within 20 feet when it explodes must attempt a DC 15 Dexterity saving throw, taking 11 (3d6) thunder damage and 11 (3d6) fire damage on a failure, or half as much damage on a success. If the construct takes any damage while moving this way, it detonates in the space it was damaged instead.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-burst",
+            "name": "Burst",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-slam",
+            "name": "Slam",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-self-destruct",
+            "name": "Self-Destruct",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dgr-targeting-aid",
+            "name": "DGR Targeting Aid",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-slam"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "section_type": "Stat Block",
@@ -230,7 +328,84 @@
           "description": "When a DGR unit would take damage within 30 feet of the construct, it can take the damage in its place. If the damage was the result of an effect that designated a target, the belzer becomes the new target of the effect.\n\nAlternatively, if a DGR in range is targeted by an effect the construct is aware of, the construct may use its reaction to become the effect’s target instead."
         }
       ],
-      "raw_text": "**DEFENSE BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Shielding Aid.*** Any non-hostile DGR unit that is within 15 feet of the construct is treated as if it has half cover, as long as the construct is not incapacitated.\n\n**ACTIONS**\n\n***System Reload.*** The construct regains 2d10 + 10 hit points.\n\n***System Swap.*** The construct chooses an effect that is targeting a DGR unit within 10 feet of it. This effect must be one that is not affecting everything in a set area or environment. The construct becomes the new target of the effect, and/or removes the effect from the DGR and places it on itself instead. The construct is then affected as though it was the DGR.\n\n**Reactions**\n\n***Cross Guard.*** When a DGR unit would take damage within 30 feet of the construct, it can take the damage in its place. If the damage was the result of an effect that designated a target, the belzer becomes the new target of the effect.\n\nAlternatively, if a DGR in range is targeted by an effect the construct is aware of, the construct may use its reaction to become the effect’s target instead."
+      "raw_text": "**DEFENSE BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Shielding Aid.*** Any non-hostile DGR unit that is within 15 feet of the construct is treated as if it has half cover, as long as the construct is not incapacitated.\n\n**ACTIONS**\n\n***System Reload.*** The construct regains 2d10 + 10 hit points.\n\n***System Swap.*** The construct chooses an effect that is targeting a DGR unit within 10 feet of it. This effect must be one that is not affecting everything in a set area or environment. The construct becomes the new target of the effect, and/or removes the effect from the DGR and places it on itself instead. The construct is then affected as though it was the DGR.\n\n**Reactions**\n\n***Cross Guard.*** When a DGR unit would take damage within 30 feet of the construct, it can take the damage in its place. If the damage was the result of an effect that designated a target, the belzer becomes the new target of the effect.\n\nAlternatively, if a DGR in range is targeted by an effect the construct is aware of, the construct may use its reaction to become the effect’s target instead.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-system-reload",
+            "name": "System Reload",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-system-swap",
+            "name": "System Swap",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-cross-guard",
+            "name": "Cross Guard",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dgr-shielding-aid",
+            "name": "DGR Shielding Aid",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": []
+          }
+        ]
+      }
     },
     {
       "section_type": "Stat Block",
@@ -342,7 +517,84 @@
           "description": "When a DGR unit is reduced to 0 hit points while within the construct’s DGR Barrier Aura, the construct can immediately destroy itself and perform slapdash repairs to the DGR by magnetizing its own wreckage to the DGR, causing the damage the DGR takes to be reduced by the construct’s remaining hit points instead."
         }
       ],
-      "raw_text": "**SHIELDING BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Barrier Aura.*** Any non-hostile DGR unit that is within 15 feet of the construct gains a +2 bonus to their armor class. If multiple shielding belzers have their DGR Barrier Aura overlapping the same DGR, their armor class increases by +1 for each shielding belzer accounted for after the first. This feature cannot increase a DGR’s armor class by an amount greater than the DGR’s proficiency bonus. This trait does not function if the construct is incapacitated.\n\n**ACTIONS**\n\n***Barrier Pulse.*** One construct or DGR of the construct’s choice who is within its DGR Barrier Aura gains 2d10 + 10 temporary hit points.\n\n***Tracking Indicator.*** The construct chooses one non-hostile DGR unit within 15 feet of it. Until the start of its next turn, each time the DGR moves, the construct moves with it and remains the same distance away, even if this movement would exceed its own movement speed. It cannot move this way if it is incapacitated or its movement speed is reduced to 0. If the target DGR uses a teleportation speed or teleports through any effect, the construct moves with them as though it has the same teleportation speed or is under the same effect.\n\n**Reactions**\n\n***Emergency Repairs.*** When a DGR unit is reduced to 0 hit points while within the construct’s DGR Barrier Aura, the construct can immediately destroy itself and perform slapdash repairs to the DGR by magnetizing its own wreckage to the DGR, causing the damage the DGR takes to be reduced by the construct’s remaining hit points instead."
+      "raw_text": "**SHIELDING BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Barrier Aura.*** Any non-hostile DGR unit that is within 15 feet of the construct gains a +2 bonus to their armor class. If multiple shielding belzers have their DGR Barrier Aura overlapping the same DGR, their armor class increases by +1 for each shielding belzer accounted for after the first. This feature cannot increase a DGR’s armor class by an amount greater than the DGR’s proficiency bonus. This trait does not function if the construct is incapacitated.\n\n**ACTIONS**\n\n***Barrier Pulse.*** One construct or DGR of the construct’s choice who is within its DGR Barrier Aura gains 2d10 + 10 temporary hit points.\n\n***Tracking Indicator.*** The construct chooses one non-hostile DGR unit within 15 feet of it. Until the start of its next turn, each time the DGR moves, the construct moves with it and remains the same distance away, even if this movement would exceed its own movement speed. It cannot move this way if it is incapacitated or its movement speed is reduced to 0. If the target DGR uses a teleportation speed or teleports through any effect, the construct moves with them as though it has the same teleportation speed or is under the same effect.\n\n**Reactions**\n\n***Emergency Repairs.*** When a DGR unit is reduced to 0 hit points while within the construct’s DGR Barrier Aura, the construct can immediately destroy itself and perform slapdash repairs to the DGR by magnetizing its own wreckage to the DGR, causing the damage the DGR takes to be reduced by the construct’s remaining hit points instead.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-barrier-pulse",
+            "name": "Barrier Pulse",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-tracking-indicator",
+            "name": "Tracking Indicator",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-emergency-repairs",
+            "name": "Emergency Repairs",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dgr-barrier-aura",
+            "name": "DGR Barrier Aura",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": []
+          }
+        ]
+      }
     },
     {
       "section_type": "Stat Block",
@@ -449,7 +701,68 @@
           "description": "The construct and one DGR it chooses within 30 feet become [[Status|invisible]] until the start of the construct’s next turn. If other belzers are within 30 feet of the targeted DGR, they can use their reactions to do so as well (which counts as using their Visibility Shroud feature if they are shift belzers, causing them to have to recharge)."
         }
       ],
-      "raw_text": "**SHIFT BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Anti-Teleportation Sphere.*** Except for non-hostile DGR and non-hostile constructs, any creature that attempts to teleport into a space within 30 feet of the construct is instead shunted to the nearest unoccupied space outside that range. When a DGR or construct teleports into this range the belzer automatically becomes aware of them and can decide if they are hostile or not. This trait does not function if the construct is incapacitated, or if the creature teleporting into this range is doing so from another plane.\n\n**ACTIONS**\n\n***Phase Chain.*** The construct causes itself and one willing DGR unit within 15 feet of it to teleport to two unoccupied spaces that the construct can see within 60 feet of it. Both must be within 30 feet of one another when they appear. If there are other belzers within 15 feet of the target DGR, they are also teleported in this way using the same mechanics.\n\n**Bonus Actions**\n\n***Visibility Shroud (Recharge 5-6).*** The construct and one DGR it chooses within 30 feet become invisible until the start of the construct’s next turn. If other belzers are within 30 feet of the targeted DGR, they can use their reactions to do so as well (which counts as using their Visibility Shroud feature if they are shift belzers, causing them to have to recharge)."
+      "raw_text": "**SHIFT BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Anti-Teleportation Sphere.*** Except for non-hostile DGR and non-hostile constructs, any creature that attempts to teleport into a space within 30 feet of the construct is instead shunted to the nearest unoccupied space outside that range. When a DGR or construct teleports into this range the belzer automatically becomes aware of them and can decide if they are hostile or not. This trait does not function if the construct is incapacitated, or if the creature teleporting into this range is doing so from another plane.\n\n**ACTIONS**\n\n***Phase Chain.*** The construct causes itself and one willing DGR unit within 15 feet of it to teleport to two unoccupied spaces that the construct can see within 60 feet of it. Both must be within 30 feet of one another when they appear. If there are other belzers within 15 feet of the target DGR, they are also teleported in this way using the same mechanics.\n\n**Bonus Actions**\n\n***Visibility Shroud (Recharge 5-6).*** The construct and one DGR it chooses within 30 feet become invisible until the start of the construct’s next turn. If other belzers are within 30 feet of the targeted DGR, they can use their reactions to do so as well (which counts as using their Visibility Shroud feature if they are shift belzers, causing them to have to recharge).",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-phase-chain",
+            "name": "Phase Chain",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-visibility-shroud-recharge-5-6",
+            "name": "Visibility Shroud (Recharge 5-6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-anti-teleportation-sphere",
+            "name": "Anti-Teleportation Sphere",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": []
+          }
+        ]
+      }
     },
     {
       "section_type": "Stat Block",
@@ -556,7 +869,73 @@
           "description": "When a construct within 20 feet of the belzer makes a ranged weapon attack that would have disadvantage due to firing at their long range, the belzer can use its reaction to prevent them from having disadvantage for this reason. This effect then persists for that target construct’s remaining attacks until the end of their turn."
         }
       ],
-      "raw_text": "**TARGETING BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Targeting Enhancements.*** Any non-hostile DGR unit that is within 15 feet of the construct ignores any cover that isn’t total cover when making ranged attacks. Furthermore, when they make a ranged attack against any creature who is not protected by any kind of cover, the DGR gains a +2 bonus to their attack roll. If the DGR is within the range of multiple DGR Targeting Enhancements radiuses, they gain a +1 bonus for each accounted for after the first. This cannot give them a bonus higher than the DGR’s proficiency bonus. This feature does not function if the construct is incapacitated.\n\n**ACTIONS**\n\n***Scan Pulse.*** The DGR unleashes a pulse that spreads out in a 60-foot-radius sphere centered on itself. It makes a Perception check to detect hidden creatures, and if any are detected then that information and their location are passed on to any DGRs within range of its DGR Targeting Enhancements. Furthermore, any creatures that are invisible must attempt a DC 12 Dexterity saving throw. On a failure they are highlighted and their invisible form gains a glowing outline, causing them to be treated as though they weren’t invisible until the start of the construct’s next turn.\n\n**Reactions**\n\n***Firing Aid.*** When a construct within 20 feet of the belzer makes a ranged weapon attack that would have disadvantage due to firing at their long range, the belzer can use its reaction to prevent them from having disadvantage for this reason. This effect then persists for that target construct’s remaining attacks until the end of their turn."
+      "raw_text": "**TARGETING BELZER**\n\n*Medium construct, unaligned*\n**Armor Class** 19 (natural armor)\n**Hit Points** 44 (8d6 + 16)\n**Speed** fly 50 ft., 0-G acceleration 150 ft.\n**Quality Traits** Avoidance, resist B/S/P (magical)\n**STR** 12 (+1) | **DEX** 20 (+5) | **CON** 14 (+2) | **INT** 6 (-2) | **WIS** 10 (-) | **CHA** 6 (-2)\n**Saving Throws**\n**Skills** Perception +2\n**Resistances** necrotic\n**Immunities** poison\n**Condition Immunities** blinded, charmed, deafened, poisoned, prone, unconscious\n**Senses** blindsight 120 ft., passive Perception 12\n**Languages** understands all but doesn’t speak, telepathy 240 ft. (DGRs only)\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***DGR Targeting Enhancements.*** Any non-hostile DGR unit that is within 15 feet of the construct ignores any cover that isn’t total cover when making ranged attacks. Furthermore, when they make a ranged attack against any creature who is not protected by any kind of cover, the DGR gains a +2 bonus to their attack roll. If the DGR is within the range of multiple DGR Targeting Enhancements radiuses, they gain a +1 bonus for each accounted for after the first. This cannot give them a bonus higher than the DGR’s proficiency bonus. This feature does not function if the construct is incapacitated.\n\n**ACTIONS**\n\n***Scan Pulse.*** The DGR unleashes a pulse that spreads out in a 60-foot-radius sphere centered on itself. It makes a Perception check to detect hidden creatures, and if any are detected then that information and their location are passed on to any DGRs within range of its DGR Targeting Enhancements. Furthermore, any creatures that are invisible must attempt a DC 12 Dexterity saving throw. On a failure they are highlighted and their invisible form gains a glowing outline, causing them to be treated as though they weren’t invisible until the start of the construct’s next turn.\n\n**Reactions**\n\n***Firing Aid.*** When a construct within 20 feet of the belzer makes a ranged weapon attack that would have disadvantage due to firing at their long range, the belzer can use its reaction to prevent them from having disadvantage for this reason. This effect then persists for that target construct’s remaining attacks until the end of their turn.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-scan-pulse",
+            "name": "Scan Pulse",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 12
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-firing-aid",
+            "name": "Firing Aid",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dgr-targeting-enhancements",
+            "name": "DGR Targeting Enhancements",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": []
+          }
+        ]
+      }
     }
   ]
 }

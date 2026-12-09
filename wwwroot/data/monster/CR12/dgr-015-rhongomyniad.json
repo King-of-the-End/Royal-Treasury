@@ -158,7 +158,153 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**DGR-015 - RHONGOMYNIAD**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 18 (natural armor) **Threshold** 10\n**Hit Points** 143 (15d12 + 45)\n**Speed** 30 ft., fly (hover) 60 ft., 0-G acceleration 180 ft.\n**Quality Traits** Avoidance, immutable, magical, unique\n**STR** 22 (+6) | **DEX** 19 (+4) | **CON** 16 (+3) | **INT** 15 (+2) | **WIS** 20 (+5) | **CHA** 14 (+2)\n**Saving Throws** Str +10, Con +7\n**Skills** Athletics +10, Insight +9, Perception +9\n**Resistances** radiant; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 60 ft., passive Perception 19\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 12 (8,400 XP) **Prof Bonus** +4\n\n***Reinforced Alloy Plating.*** The DGR is resistant to damage from Medium or smaller creatures.\n\n***Sentinel Strike.*** When the DGR hits a creature with an opportunity attack, that target’s speed is reduced to 0 until the end of the turn.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks, choosing between its Divine Eidolance and Lance Beam.\n\n***Divine Eidolance.*** *Melee Weapon Attack:* +10 to hit, reach 15 ft., one target. *Hit:* 26 (3d12 + 6) radiant damage.\n\n***Lance Beam.*** *Ranged Weapon Attack:* +10 to hit, range 30/120 ft., one target. The first time this attack hits a creature each turn, each creature in a 15-foot-radius sphere centered on its target must succeed a DC 16 Dexterity saving throw or be hit by the attack as well. *Hit:* 20 (3d12) radiant damage.\n\n***Guardian’s Ward (1/Rest).*** The DGR creates a link between itself and another construct it can see within 60 feet. This link remains for 1 minute, until the DGR or its target are on different planes for more than one round, or the two move further than 1200 feet from one another. While the link is active, if the DGR’s target takes damage, the damage is reduced by half and the DGR takes the same (reduced) amount of damage. If the target has a damage threshold, the resulting halved damage must be reapplied against it and may be reduced to 0. However, the half of the damage the DGR takes ignores its damage threshold entirely. The DGR’s Reinforced Alloy Plating is not considered against this damage. Also, while the link is active, the DGR’s target deals an additional weapon die of radiant damage on their weapon attacks (using the highest damage die they have). The DGR must concentrate on this effect as though it was a spell.\n\n**BONUS ACTIONS**\n***Gallant Charge.*** If the DGR moves at least 30 feet in a straight line toward a target, the next attack it makes on this turn has advantage.\n\n**REACTIONS**\n***Lance Defender.*** The DGR can make an opportunity attack against any creature who enters the reach of its Divine Eidolance."
+      "raw_text": "**DGR-015 - RHONGOMYNIAD**\n*Huge construct (DGR), unaligned [footprint 3]*\n**Armor Class** 18 (natural armor) **Threshold** 10\n**Hit Points** 143 (15d12 + 45)\n**Speed** 30 ft., fly (hover) 60 ft., 0-G acceleration 180 ft.\n**Quality Traits** Avoidance, immutable, magical, unique\n**STR** 22 (+6) | **DEX** 19 (+4) | **CON** 16 (+3) | **INT** 15 (+2) | **WIS** 20 (+5) | **CHA** 14 (+2)\n**Saving Throws** Str +10, Con +7\n**Skills** Athletics +10, Insight +9, Perception +9\n**Resistances** radiant; B/S/P (magical)\n**Immunities** necrotic, poison\n**Condition Immunities** blinded, charmed, exhaustion, frightened, poisoned, unconscious\n**Senses** blindsight 60 ft., passive Perception 19\n**Languages** understands all, but doesn’t speak\n**Challenge Rating** 12 (8,400 XP) **Prof Bonus** +4\n\n***Reinforced Alloy Plating.*** The DGR is resistant to damage from Medium or smaller creatures.\n\n***Sentinel Strike.*** When the DGR hits a creature with an opportunity attack, that target’s speed is reduced to 0 until the end of the turn.\n\n**ACTIONS**\n***Multiattack.*** The DGR makes three weapon attacks, choosing between its Divine Eidolance and Lance Beam.\n\n***Divine Eidolance.*** *Melee Weapon Attack:* +10 to hit, reach 15 ft., one target. *Hit:* 26 (3d12 + 6) radiant damage.\n\n***Lance Beam.*** *Ranged Weapon Attack:* +10 to hit, range 30/120 ft., one target. The first time this attack hits a creature each turn, each creature in a 15-foot-radius sphere centered on its target must succeed a DC 16 Dexterity saving throw or be hit by the attack as well. *Hit:* 20 (3d12) radiant damage.\n\n***Guardian’s Ward (1/Rest).*** The DGR creates a link between itself and another construct it can see within 60 feet. This link remains for 1 minute, until the DGR or its target are on different planes for more than one round, or the two move further than 1200 feet from one another. While the link is active, if the DGR’s target takes damage, the damage is reduced by half and the DGR takes the same (reduced) amount of damage. If the target has a damage threshold, the resulting halved damage must be reapplied against it and may be reduced to 0. However, the half of the damage the DGR takes ignores its damage threshold entirely. The DGR’s Reinforced Alloy Plating is not considered against this damage. Also, while the link is active, the DGR’s target deals an additional weapon die of radiant damage on their weapon attacks (using the highest damage die they have). The DGR must concentrate on this effect as though it was a spell.\n\n**BONUS ACTIONS**\n***Gallant Charge.*** If the DGR moves at least 30 feet in a straight line toward a target, the next attack it makes on this turn has advantage.\n\n**REACTIONS**\n***Lance Defender.*** The DGR can make an opportunity attack against any creature who enters the reach of its Divine Eidolance.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-divine-eidolance",
+            "name": "Divine Eidolance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-lance-beam",
+            "name": "Lance Beam",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 16
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-guardians-ward-1-rest",
+            "name": "Guardian’s Ward (1/Rest)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-gallant-charge",
+            "name": "Gallant Charge",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-lance-defender",
+            "name": "Lance Defender",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-reinforced-alloy-plating",
+            "name": "Reinforced Alloy Plating",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sentinel-strike",
+            "name": "Sentinel Strike",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The DGR makes three weapon attacks, choosing between its Divine Eidolance and Lance Beam.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-divine-eidolance"
+                  },
+                  {
+                    "effect_id": "action-lance-beam"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

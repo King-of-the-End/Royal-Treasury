@@ -167,7 +167,147 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**WARDEN ARCHON**\n*Large celestial (archon), lawful good*\n**Armor Class** 18 (plate)\n**Hit Points** 114 (12d10 + 48)\n**Speed** 30 ft., climb 30 ft., teleport 30 ft.\n**Quality Traits** Anchored\n**STR** 22 (+6) | **DEX** 11 (-) | **CON** 19 (+4) | **INT** 19 (+4) | **WIS** 14 (+2) | **CHA** 14 (+2)\n**Saving Throws** Con +7, Wis +5, Cha +5\n**Skills** Athletics +9, Insight +10, Perception +5\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** paralyzed, petrified, poisoned\n**Senses** darkvision 120 ft., passive Perception 15 (20 w/scent or hearing)\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 8 (3900 XP) **Prof Bonus** +3\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 8 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** clairvoyance, continual flame, protection from evil and good, sacred flame, sending\n• ***1/Day each:*** banishment, scrying\n• ***2/Day each:*** guiding bolt\n\n***Keen Awareness.*** The archon has advantage on Wisdom (Perception) and Intelligence (Investigation) checks that rely on hearing or scent. Furthermore they are always aware of their surroundings, and cannot be surprised. If unconscious when initiative is rolled they awaken immediately, even if their slumber is magically induced.\n\n***Unbroken Gaze.*** When an archon casts any divination spell, it always acts as if it has first-hand knowledge of its target, the most optimal conditions for detecting them, and its spells cannot be deterred by spells or effects that interfere with divination or alter a creature’s nature.\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Claw attacks and one Bite attack.\n\n***Claw.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) slashing damage.\n\n***Bite.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 17 (2d10 + 6) piercing damage. If the target is Medium or smaller they must succeed on a DC 17 Dexterity saving throw or be restrained and grappled (escape DC 19). At the start of the archon’s turn, if it is grappling a creature this way, that creature takes 11 (2d10) bludgeoning damage from the archon’s crushing grip."
+      "raw_text": "**WARDEN ARCHON**\n*Large celestial (archon), lawful good*\n**Armor Class** 18 (plate)\n**Hit Points** 114 (12d10 + 48)\n**Speed** 30 ft., climb 30 ft., teleport 30 ft.\n**Quality Traits** Anchored\n**STR** 22 (+6) | **DEX** 11 (-) | **CON** 19 (+4) | **INT** 19 (+4) | **WIS** 14 (+2) | **CHA** 14 (+2)\n**Saving Throws** Con +7, Wis +5, Cha +5\n**Skills** Athletics +9, Insight +10, Perception +5\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** paralyzed, petrified, poisoned\n**Senses** darkvision 120 ft., passive Perception 15 (20 w/scent or hearing)\n**Languages** all, telepathy 60 ft.\n**Challenge Rating** 8 (3900 XP) **Prof Bonus** +3\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 8 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** clairvoyance, continual flame, protection from evil and good, sacred flame, sending\n• ***1/Day each:*** banishment, scrying\n• ***2/Day each:*** guiding bolt\n\n***Keen Awareness.*** The archon has advantage on Wisdom (Perception) and Intelligence (Investigation) checks that rely on hearing or scent. Furthermore they are always aware of their surroundings, and cannot be surprised. If unconscious when initiative is rolled they awaken immediately, even if their slumber is magically induced.\n\n***Unbroken Gaze.*** When an archon casts any divination spell, it always acts as if it has first-hand knowledge of its target, the most optimal conditions for detecting them, and its spells cannot be deterred by spells or effects that interfere with divination or alter a creature’s nature.\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Claw attacks and one Bite attack.\n\n***Claw.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) slashing damage.\n\n***Bite.*** *Melee Weapon Attack:* +9 to hit, reach 5 ft., one target. *Hit:* 17 (2d10 + 6) piercing damage. If the target is Medium or smaller they must succeed on a DC 17 Dexterity saving throw or be restrained and grappled (escape DC 19). At the start of the archon’s turn, if it is grappling a creature this way, that creature takes 11 (2d10) bludgeoning damage from the archon’s crushing grip.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-claw",
+            "name": "Claw",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-keen-awareness",
+            "name": "Keen Awareness",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-unbroken-gaze",
+            "name": "Unbroken Gaze",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The archon makes two Claw attacks and one Bite attack.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -91,7 +91,68 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**AMNIATIC DRUDGE**\n*Medium humanoid (any), unaligned*\n**Armor Class** 13 (natural armor)\n**Hit Points** 17 (3d8 + 3)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 12 (+1) | **CON** 12 (+1) | **INT** 13 (+1) | **WIS** 3 (-4) | **CHA** 10 (-)\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 6\n**Languages** understands the languages they spoke in life, but does not speak coherently\n**Challenge Rating** 1 (200 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the drudge hits a single creature with both of its Rake attacks on the same turn or a creature deals it slashing damage for the first time on a turn from within 5 feet of the drudge, that creature must succeed on a DC 11 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**ACTIONS**\n***Multiattack.*** The drudge makes two Rake attacks.\n\n***Rake.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 2) slashing damage plus 4 (1d6) psychic damage."
+      "raw_text": "**AMNIATIC DRUDGE**\n*Medium humanoid (any), unaligned*\n**Armor Class** 13 (natural armor)\n**Hit Points** 17 (3d8 + 3)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 12 (+1) | **CON** 12 (+1) | **INT** 13 (+1) | **WIS** 3 (-4) | **CHA** 10 (-)\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 6\n**Languages** understands the languages they spoke in life, but does not speak coherently\n**Challenge Rating** 1 (200 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the drudge hits a single creature with both of its Rake attacks on the same turn or a creature deals it slashing damage for the first time on a turn from within 5 feet of the drudge, that creature must succeed on a DC 11 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**ACTIONS**\n***Multiattack.*** The drudge makes two Rake attacks.\n\n***Rake.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 2) slashing damage plus 4 (1d6) psychic damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-rake",
+            "name": "Rake",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-contagious-blood",
+            "name": "Contagious Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 11
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The drudge makes two Rake attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-rake"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

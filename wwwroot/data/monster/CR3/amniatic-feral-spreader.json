@@ -111,7 +111,113 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**AMNIATIC FERAL SPREADER**\n*Medium humanoid (any), unaligned*\n**Armor Class** 15 (natural armor)\n**Hit Points** 45 (6d8 + 18)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 9 (-1) | **WIS** 3 (-4) | **CHA** 8 (-1)\n**Saving Throws** Dex +5\n**Skills** Perception +0, Survival +2\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 10\n**Languages** understands Common and Draconic but doesn’t speak coherently\n**Challenge Rating** 3 (700 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the spreader hits a single creature with its Rake attack or a creature within 5 feet of it deals slashing damage to it for the first time on their turn, that creature must succeed on a DC 13 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**ACTIONS**\n***Multiattack.*** The spreader uses its Leap, then makes two Rake attacks.\n\n***Rake.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 4 (1d6) psychic damage.\n\n***Leap.*** The spreader leaps at a Medium or smaller creature within 10 feet of it, forcing them to succeed on a DC 13 Strength saving throw or be grappled and knocked prone (escape DC 13). The spreader ends its movement adjacent to the creature if it fails, or moves into its target’s space until the grapple is broken if it succeeds.\n\n**Bonus Actions**\n***Pursuit.*** The feral spreader takes the Dash action, and if it moves at least 20 feet in a straight line toward a creature it can make an extra Rake attack against them with advantage."
+      "raw_text": "**AMNIATIC FERAL SPREADER**\n*Medium humanoid (any), unaligned*\n**Armor Class** 15 (natural armor)\n**Hit Points** 45 (6d8 + 18)\n**Speed** 30 ft.\n**STR** 14 (+2) | **DEX** 16 (+3) | **CON** 17 (+3) | **INT** 9 (-1) | **WIS** 3 (-4) | **CHA** 8 (-1)\n**Saving Throws** Dex +5\n**Skills** Perception +0, Survival +2\n**Resistances** psychic\n**Condition Immunities** charmed, frightened\n**Senses** darkvision 60 ft., passive Perception 10\n**Languages** understands Common and Draconic but doesn’t speak coherently\n**Challenge Rating** 3 (700 XP) **Prof Bonus** +2\n\n***Contagious Blood.*** When the spreader hits a single creature with its Rake attack or a creature within 5 feet of it deals slashing damage to it for the first time on their turn, that creature must succeed on a DC 13 Constitution saving throw or be afflicted with weak amniasis, immediately reducing their Wisdom score by 1.\n\n**ACTIONS**\n***Multiattack.*** The spreader uses its Leap, then makes two Rake attacks.\n\n***Rake.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 3) slashing damage plus 4 (1d6) psychic damage.\n\n***Leap.*** The spreader leaps at a Medium or smaller creature within 10 feet of it, forcing them to succeed on a DC 13 Strength saving throw or be grappled and knocked prone (escape DC 13). The spreader ends its movement adjacent to the creature if it fails, or moves into its target’s space until the grapple is broken if it succeeds.\n\n**Bonus Actions**\n***Pursuit.*** The feral spreader takes the Dash action, and if it moves at least 20 feet in a straight line toward a creature it can make an extra Rake attack against them with advantage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-rake",
+            "name": "Rake",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-leap",
+            "name": "Leap",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-pursuit",
+            "name": "Pursuit",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-contagious-blood",
+            "name": "Contagious Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The spreader uses its Leap, then makes two Rake attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-leap"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-rake"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

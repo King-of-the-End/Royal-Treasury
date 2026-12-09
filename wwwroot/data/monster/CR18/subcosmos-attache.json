@@ -171,7 +171,163 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**SUBCOSMOS ATTACHÉ**\n*Medium celestial, lawful good*\n**Armor Class** 20 (natural armor)\n**Hit Points** 213 (25d8 + 100)\n**Speed** 30 ft., fly 90 ft. (hover), teleport 60 ft.\n**Quality Traits** Anchored, angelic (4d8), magic immunity 5th\n**STR** 16 (+3) | **DEX** 22 (+6) | **CON** 18 (+4) | **INT** 18 (+4) | **WIS** 18 (+4) | **CHA** 22 (+6)\n**Saving Throws** Int +10, Wis +10, Cha +12\n**Skills** Arcana +10, Insight +10, Perception +10\n**Resistances** damage from spells; radiant\n**Immunities** psychic; B/S/P (magical)\n**Condition Immunities** charmed, exhaustion, frightened\n**Senses** blindsight 120 ft., passive Perception 20\n**Languages** all, telepathy 240 ft.\n**Challenge Rating** 18 (20,000 XP) **Prof Bonus** +6\n\n***Innate Spellcasting.*** The deva’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** commune, detect magic, detect thoughts, gate, sacred flame\n• ***1/Day each:*** banishment (7th level), imprisonment, luciel’s grandbolt, mass command, time stop\n\n***Unbindable.*** The deva is immune to any spell or effect that would restrain or paralyze it, or would trap its body or soul in a suspended state against its will.\n\n**ACTIONS**\n***Multiattack.*** The deva makes three weapon attacks, one of which it can replace with casting a spell using its Innate Spellcasting, Gravitation Blast, or Vanquish Magic.\n\n***Bladestaff of Disruption.*** *Melee Weapon Attack:* +12 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) slashing damage plus 18 (4d8) radiant damage. A creature hit by this attack has disadvantage on concentration checks resulting from its damage.\n\n***Gravitation Blast.*** *Ranged Weapon Attack:* +12 to hit, range 120 ft., one target. *Hit:* 35 (10d6) psychic damage. The target must succeed a DC 20 Strength saving throw or have their movement speed reduced and be unable to exceed 10 feet until the end of their next turn.\n\n***Vanquish Magic (Recharge 4-6).*** The deva chooses one creature it can see within 60 feet and makes a Charisma check. Any magical effects on the target that result from a spell of a level equal to the deva’s check minus 10 immediately end.\n\n**REACTIONS**\n***Refractive Counterspell.*** The deva casts *counterspell*, requiring no spell slot or components. It uses Charisma as its spellcasting ability. If it successfully prevents a spell from being cast, the deva can use its bonus action on its next turn to cast the same spell, at the same spell level, requiring no components or spell slots. When it does so it uses its own spellcasting ability to determine the attack roll and/or DC (+12 to hit/DC 20)."
+      "raw_text": "**SUBCOSMOS ATTACHÉ**\n*Medium celestial, lawful good*\n**Armor Class** 20 (natural armor)\n**Hit Points** 213 (25d8 + 100)\n**Speed** 30 ft., fly 90 ft. (hover), teleport 60 ft.\n**Quality Traits** Anchored, angelic (4d8), magic immunity 5th\n**STR** 16 (+3) | **DEX** 22 (+6) | **CON** 18 (+4) | **INT** 18 (+4) | **WIS** 18 (+4) | **CHA** 22 (+6)\n**Saving Throws** Int +10, Wis +10, Cha +12\n**Skills** Arcana +10, Insight +10, Perception +10\n**Resistances** damage from spells; radiant\n**Immunities** psychic; B/S/P (magical)\n**Condition Immunities** charmed, exhaustion, frightened\n**Senses** blindsight 120 ft., passive Perception 20\n**Languages** all, telepathy 240 ft.\n**Challenge Rating** 18 (20,000 XP) **Prof Bonus** +6\n\n***Innate Spellcasting.*** The deva’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** commune, detect magic, detect thoughts, gate, sacred flame\n• ***1/Day each:*** banishment (7th level), imprisonment, luciel’s grandbolt, mass command, time stop\n\n***Unbindable.*** The deva is immune to any spell or effect that would restrain or paralyze it, or would trap its body or soul in a suspended state against its will.\n\n**ACTIONS**\n***Multiattack.*** The deva makes three weapon attacks, one of which it can replace with casting a spell using its Innate Spellcasting, Gravitation Blast, or Vanquish Magic.\n\n***Bladestaff of Disruption.*** *Melee Weapon Attack:* +12 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) slashing damage plus 18 (4d8) radiant damage. A creature hit by this attack has disadvantage on concentration checks resulting from its damage.\n\n***Gravitation Blast.*** *Ranged Weapon Attack:* +12 to hit, range 120 ft., one target. *Hit:* 35 (10d6) psychic damage. The target must succeed a DC 20 Strength saving throw or have their movement speed reduced and be unable to exceed 10 feet until the end of their next turn.\n\n***Vanquish Magic (Recharge 4-6).*** The deva chooses one creature it can see within 60 feet and makes a Charisma check. Any magical effects on the target that result from a spell of a level equal to the deva’s check minus 10 immediately end.\n\n**REACTIONS**\n***Refractive Counterspell.*** The deva casts *counterspell*, requiring no spell slot or components. It uses Charisma as its spellcasting ability. If it successfully prevents a spell from being cast, the deva can use its bonus action on its next turn to cast the same spell, at the same spell level, requiring no components or spell slots. When it does so it uses its own spellcasting ability to determine the attack roll and/or DC (+12 to hit/DC 20).",
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-bladestaff-of-disruption",
+            "name": "Bladestaff of Disruption",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-gravitation-blast",
+            "name": "Gravitation Blast",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 20
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-vanquish-magic-recharge-4-6",
+            "name": "Vanquish Magic (Recharge 4-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null,
+            "availability": "recharge"
+          },
+          {
+            "id": "reaction-refractive-counterspell",
+            "name": "Refractive Counterspell",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null,
+            "routine_spellcasting": true
+          },
+          {
+            "id": "trait-unbindable",
+            "name": "Unbindable",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The deva makes three weapon attacks, one of which it can replace with casting a spell using its Innate Spellcasting, Gravitation Blast, or Vanquish Magic.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-bladestaff-of-disruption"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-bladestaff-of-disruption"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-gravitation-blast"
+                  },
+                  {
+                    "effect_id": "trait-innate-spellcasting"
+                  },
+                  {
+                    "effect_id": "action-vanquish-magic-recharge-4-6"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "At most one replacement; Gravitation Blast is not a standard weapon choice. Vanquish Magic requires recharge."
+      }
     }
   ]
 }

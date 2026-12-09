@@ -13,6 +13,12 @@ public sealed class StatBlockData
     // Used only for transient CR previews. The alteration service replaces every collection it edits.
     internal StatBlockData CopyForAlteration() => (StatBlockData)MemberwiseClone();
 
+    // Mechanical metadata is deliberately not used by the visible stat block renderer.
+    [JsonPropertyName("mechanics")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MonsterMechanics? Mechanics { get; set; }
+
+
     // =====================================
     // ID
     // =====================================

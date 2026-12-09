@@ -126,7 +126,121 @@
           "description": "Once per each of the oil’s listed, the envidite can choose one of the following effects and apply it to their Agonizing Greataxe; if one is applied while a previous one is still active, the new effect ends the previous one:\n\n• Bloodrot Oil. This corrosive substance causes the axe’s next hit to deal an additional 3d8 acid damage.\n• Lightning Oil. The next time the axe hits a creature, it ignites with magical lightning. That hit, and each the axe takes for the next minute, deals an additional d10 of lightning damage. Each time this extra damage is dealt, roll a d100: on a result of 25 or lower, the effect ends.\n• Paralysis Oil. The next creature the axe hits must succeed a DC 15 Constitution saving throw. On a failure, they are [[Status|paralyzed]] for 1 minute, during which time they repeat the save at the end of each of their turns. The effect ends early on a success.\n• Slowing Oil. The next creature the axe hits is coated in a binding agent, and has its movement speeds reduced by 15 feet (the reduction is reduced by 5 feet for each size category above Large they are). The creature can use their action to clear the extract from their body, ending the effect."
         }
       ],
-      "reactions": []
+      "reactions": [],
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-agonizing-greataxe",
+            "name": "Agonizing Greataxe",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-revolver",
+            "name": "Revolver",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-flash-advance-recharge-6",
+            "name": "Flash Advance (Recharge 6)",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-slayers-oils",
+            "name": "Slayer’s Oils",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-laughing-critical",
+            "name": "Laughing Critical",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The envidite makes two weapons attacks, choosing between its Agonizing Greataxe and Revolver for both.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-agonizing-greataxe"
+                  },
+                  {
+                    "effect_id": "action-revolver"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

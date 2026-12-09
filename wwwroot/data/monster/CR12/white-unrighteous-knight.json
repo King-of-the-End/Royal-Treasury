@@ -176,7 +176,143 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**WHITE UNRIGHTEOUS KNIGHT**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 15 (natural armor)\n**Hit Points** 170 (20d8 + 80)\n**Speed** 30 ft., fly 40 ft.\n**Quality Traits** Magic resist, magical\n**STR** 16 (+3) | **DEX** 11 (-) | **CON** 18 (+4) | **INT** 11 (-) | **WIS** 12 (+1) | **CHA** 20 (+5)\n**Saving Throws** Str +7, Wis +5\n**Skills** Religion +4\n**Resistances** B/S/P (magical or silvered)\n**Immunities** cold, fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 11\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 12 (8,400 XP) **Prof Bonus** +3\n\n***Divine Weapon.*** The fiend adds its Charisma modifier to the damage result of weapon attacks (included already in the damage rolls of this stat block).\n\n***Spellcasting.*** The fiend is a 10th-level spellcaster. Their spellcasting ability is Charisma. They have the following spells prepared:\n• ***1st level (4 slots):*** command, cure wounds, shield of faith, wrathful smite\n• ***2nd level (3 slots):*** aid, boomerang weapon\n• ***3rd level (2 slots):*** corrosive smite, dispel magic\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two War Pick attacks and one Bite attack. It can replace its Bite with casting a spell through its Spellcasting feature.\n\n***Bite.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 14 (1d10 + 3 + 5) piercing damage plus 14 (4d6) cold damage.\n\n***War Pick.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 17 (2d8 + 3 + 5) piercing damage.\n\n***Channel Divinity: Queen’s Glory (1/Rest).*** The fiend invokes the divine power of the queen of dragons, bathing everything within 30 feet of it in chromatic light. Each creature the fiend chooses in that range must do one of the following (the fiend chooses):\n\n• Regain 3d10 hit points and gain 2d10 temporary hit points. Until the start of the fiend’s next turn, all attacks against these targets have disadvantage.\n• The creature must succeed a DC 17 Dexterity saving throw, and on a failure must take 9 (2d8) points of damage for each of fire, cold, acid, lightning and poison (for a total of 10d8 damage), or half as much damage on a successful save.\n\n**Reactions**\n***Aura Burst.*** When the fiend or one of its allies within 30 feet makes a saving throw, they can add the fiend’s Charisma modifier to the result of their roll."
+      "raw_text": "**WHITE UNRIGHTEOUS KNIGHT**\n*Medium fiend (devil), lawful evil*\n**Armor Class** 15 (natural armor)\n**Hit Points** 170 (20d8 + 80)\n**Speed** 30 ft., fly 40 ft.\n**Quality Traits** Magic resist, magical\n**STR** 16 (+3) | **DEX** 11 (-) | **CON** 18 (+4) | **INT** 11 (-) | **WIS** 12 (+1) | **CHA** 20 (+5)\n**Saving Throws** Str +7, Wis +5\n**Skills** Religion +4\n**Resistances** B/S/P (magical or silvered)\n**Immunities** cold, fire, poison\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., devilsight 60 ft., passive Perception 11\n**Languages** Draconic, Infernal, telepathy 120 ft.\n**Challenge Rating** 12 (8,400 XP) **Prof Bonus** +3\n\n***Divine Weapon.*** The fiend adds its Charisma modifier to the damage result of weapon attacks (included already in the damage rolls of this stat block).\n\n***Spellcasting.*** The fiend is a 10th-level spellcaster. Their spellcasting ability is Charisma. They have the following spells prepared:\n• ***1st level (4 slots):*** command, cure wounds, shield of faith, wrathful smite\n• ***2nd level (3 slots):*** aid, boomerang weapon\n• ***3rd level (2 slots):*** corrosive smite, dispel magic\n\n**ACTIONS**\n***Multiattack.*** The fiend makes two War Pick attacks and one Bite attack. It can replace its Bite with casting a spell through its Spellcasting feature.\n\n***Bite.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 14 (1d10 + 3 + 5) piercing damage plus 14 (4d6) cold damage.\n\n***War Pick.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 17 (2d8 + 3 + 5) piercing damage.\n\n***Channel Divinity: Queen’s Glory (1/Rest).*** The fiend invokes the divine power of the queen of dragons, bathing everything within 30 feet of it in chromatic light. Each creature the fiend chooses in that range must do one of the following (the fiend chooses):\n\n• Regain 3d10 hit points and gain 2d10 temporary hit points. Until the start of the fiend’s next turn, all attacks against these targets have disadvantage.\n• The creature must succeed a DC 17 Dexterity saving throw, and on a failure must take 9 (2d8) points of damage for each of fire, cold, acid, lightning and poison (for a total of 10d8 damage), or half as much damage on a successful save.\n\n**Reactions**\n***Aura Burst.*** When the fiend or one of its allies within 30 feet makes a saving throw, they can add the fiend’s Charisma modifier to the result of their roll.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-bite",
+            "name": "Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-war-pick",
+            "name": "War Pick",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-channel-divinity-queens-glory-1-rest",
+            "name": "Channel Divinity: Queen’s Glory (1/Rest)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 17
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-aura-burst",
+            "name": "Aura Burst",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-divine-weapon",
+            "name": "Divine Weapon",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The fiend makes two War Pick attacks and one Bite attack. It can replace its Bite with casting a spell through its Spellcasting feature.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-war-pick"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

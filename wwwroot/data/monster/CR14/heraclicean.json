@@ -171,7 +171,158 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**HERACLICEAN**\n*Medium celestial, lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 171 (18d8 + 90)\n**Speed** 30 ft., fly 120 ft.\n**Quality Traits** Anchored, angelic (4d8), magic resist\n**STR** 22 (+6) | **DEX** 14 (+2) | **CON** 20 (+5) | **INT** 16 (+3) | **WIS** 22 (+6) | **CHA** 18 (+4)\n**Saving Throws** Str +11, Wis +11, Cha +9\n**Skills** Athletics +11, Intimidation +9, Perception +11\n**Immunities** radiant; B/S/P (magical or adamantine)\n**Condition Immunities** charmed, exhaustion, frightened\n**Senses** darkvision 120 ft., passive Perception 21\n**Languages** all, telepathy 120 ft.\n**Challenge Rating** 14 (11,500 XP) **Prof Bonus** +5\n\n***Innate Spellcasting.*** The deva’s spellcasting ability is Charisma. They can cast the following spells, requiring no material components:\n• ***At will:*** commune, enlarge/reduce\n• ***1/Day each:*** conjure major steed, fear, gate, sunbeam\n• ***2/Day each:*** thunderous leap\n• ***3/Day each:*** healing word (6th level), shield, weapon of domination\n\n***Strength of the Gods.*** The deva has advantage on strength checks and saving throws.\n\n**ACTIONS**\n***Multiattack.*** The deva makes two weapon attacks, one of which it can replace with its Fist of Judgement.\n\n***Diamond Gauntlets.*** *Melee Weapon Attack:* +11 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) piercing damage plus 18 (4d8) radiant damage.\n\n***First of Judgement.*** The deva summons a massive fist of golden energy that strikes a creature it can see within 60 feet. The target must succeed on a DC 17 Dexterity saving throw, taking 44 (8d10) radiant damage and is knocked prone on a failure.\n\n***Blinding Sunstorm (Recharge 5-6).*** A swirling vortex of radiant flames arcs upward around the deva, forming into a sun above it and detonating. Each creature the deva chooses within 20 feet of it must make a DC 18 Constitution saving throw, taking 36 (8d8) radiant damage and is blinded until the end of their next turn on a failed save, or takes half as much damage and isn’t blinded on a successful one.\n\n**BONUS ACTIONS**\n***Dash.*** The deva takes the Dash action."
+      "raw_text": "**HERACLICEAN**\n*Medium celestial, lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 171 (18d8 + 90)\n**Speed** 30 ft., fly 120 ft.\n**Quality Traits** Anchored, angelic (4d8), magic resist\n**STR** 22 (+6) | **DEX** 14 (+2) | **CON** 20 (+5) | **INT** 16 (+3) | **WIS** 22 (+6) | **CHA** 18 (+4)\n**Saving Throws** Str +11, Wis +11, Cha +9\n**Skills** Athletics +11, Intimidation +9, Perception +11\n**Immunities** radiant; B/S/P (magical or adamantine)\n**Condition Immunities** charmed, exhaustion, frightened\n**Senses** darkvision 120 ft., passive Perception 21\n**Languages** all, telepathy 120 ft.\n**Challenge Rating** 14 (11,500 XP) **Prof Bonus** +5\n\n***Innate Spellcasting.*** The deva’s spellcasting ability is Charisma. They can cast the following spells, requiring no material components:\n• ***At will:*** commune, enlarge/reduce\n• ***1/Day each:*** conjure major steed, fear, gate, sunbeam\n• ***2/Day each:*** thunderous leap\n• ***3/Day each:*** healing word (6th level), shield, weapon of domination\n\n***Strength of the Gods.*** The deva has advantage on strength checks and saving throws.\n\n**ACTIONS**\n***Multiattack.*** The deva makes two weapon attacks, one of which it can replace with its Fist of Judgement.\n\n***Diamond Gauntlets.*** *Melee Weapon Attack:* +11 to hit, reach 5 ft., one target. *Hit:* 15 (2d8 + 6) piercing damage plus 18 (4d8) radiant damage.\n\n***First of Judgement.*** The deva summons a massive fist of golden energy that strikes a creature it can see within 60 feet. The target must succeed on a DC 17 Dexterity saving throw, taking 44 (8d10) radiant damage and is knocked prone on a failure.\n\n***Blinding Sunstorm (Recharge 5-6).*** A swirling vortex of radiant flames arcs upward around the deva, forming into a sun above it and detonating. Each creature the deva chooses within 20 feet of it must make a DC 18 Constitution saving throw, taking 36 (8d8) radiant damage and is blinded until the end of their next turn on a failed save, or takes half as much damage and isn’t blinded on a successful one.\n\n**BONUS ACTIONS**\n***Dash.*** The deva takes the Dash action.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-diamond-gauntlets",
+            "name": "Diamond Gauntlets",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-first-of-judgement",
+            "name": "First of Judgement",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 17
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-blinding-sunstorm-recharge-5-6",
+            "name": "Blinding Sunstorm (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 18
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-dash",
+            "name": "Dash",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-strength-of-the-gods",
+            "name": "Strength of the Gods",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The deva makes two weapon attacks, one of which it can replace with its Fist of Judgement.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-diamond-gauntlets"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-diamond-gauntlets"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-first-of-judgement"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ]
 }

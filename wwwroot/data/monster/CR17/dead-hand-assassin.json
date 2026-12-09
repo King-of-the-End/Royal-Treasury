@@ -178,7 +178,168 @@
           "Reactions": "bold"
         }
       },
-      "raw_text": "**DEAD HAND ASSASSIN**\n*Medium humanoid (any), lawful evil*\n**AC** 19 (studded leather)\n**HP** 150 (20d8 + 60)\n**Speed** 40 ft.\n**STR** 20 (+5) | **DEX** 24 (+7) | **CON** 16 (+3) | **INT** 17 (+3) | **WIS** 17 (+3) | **CHA** 16 (+3)\n**Saving Throws** Int +9, Wis +9, Cha +9\n**Skills** Acrobatics +11, Deception +9, Stealth +13, Perception +9\n**Immunities** poison, necrotic\n**Condition Immunities** frightened, poisoned\n**Senses** blindsight 30 ft., passive Perception 19\n**Languages** Common, plus four others\n**CR** 17 (18,000 XP) **Proficiency Bonus** +6\n\n**TRAITS**\n*Critical 18, evasion*\n\n***Innate Spellcasting.*** The assassin’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** alter self, disguise self\n• ***1/Day each:*** dimension door, circle of death, cursed talon, finger of death, modify memory, power word suffer\n\n***Sneak Attack (1/Turn).*** The assassin deals an extra 28 (8d6) damage when it hits with a weapon attack using a finesse or ranged weapon (including their Dead Hand), as long as it has advantage on the attack roll or one of its allies is within 5 feet of its target and not incapacitated. It cannot benefit from this feature if it has disadvantage on the attack roll.\n\n**ACTIONS**\n***Multiattack.*** The assassin makes three attacks with its Gunlance. It can replace one of those attacks with either its Dead Hand or with casting one spell using Innate Spellcasting.\n\n***Dead Hand.*** *Melee Weapon Attack:* +13 to hit, reach 5 ft., one target. *Hit:* 30 (4d12 + 7) necrotic damage, and the target’s maximum hit points are reduced by half the necrotic damage dealt. This reduction lasts until restored by a spell or effect such as *greater restoration*.\n\n***Gunlance.*** *Melee Weapon Attack:* +11 to hit, reach 10 ft., one target. *Hit:* 11 (1d10 + 5) piercing damage plus 13 (2d12) necrotic damage.\n\n***Gunlance (Trigger).*** *Ranged Weapon Attack:* +13 to hit, range 15/45 ft., one target. *Hit:* 18 (2d10 + 7) piercing damage plus 11 (2d10) poison damage.\n\n**BONUS ACTIONS**\n***Cunning Action.*** The assassin takes the Hide, Disengage or Dash action.\n\n**REACTIONS**\n***Perfect Dodge.*** The assassin causes an attack against it that it is aware of to automatically miss. If the attack was an automatic hit for any reason, including due to a critical hit, it hits but is treated as a normal hit instead."
+      "raw_text": "**DEAD HAND ASSASSIN**\n*Medium humanoid (any), lawful evil*\n**AC** 19 (studded leather)\n**HP** 150 (20d8 + 60)\n**Speed** 40 ft.\n**STR** 20 (+5) | **DEX** 24 (+7) | **CON** 16 (+3) | **INT** 17 (+3) | **WIS** 17 (+3) | **CHA** 16 (+3)\n**Saving Throws** Int +9, Wis +9, Cha +9\n**Skills** Acrobatics +11, Deception +9, Stealth +13, Perception +9\n**Immunities** poison, necrotic\n**Condition Immunities** frightened, poisoned\n**Senses** blindsight 30 ft., passive Perception 19\n**Languages** Common, plus four others\n**CR** 17 (18,000 XP) **Proficiency Bonus** +6\n\n**TRAITS**\n*Critical 18, evasion*\n\n***Innate Spellcasting.*** The assassin’s spellcasting ability is Intelligence. They can cast the following spells, requiring no components:\n• ***At will:*** alter self, disguise self\n• ***1/Day each:*** dimension door, circle of death, cursed talon, finger of death, modify memory, power word suffer\n\n***Sneak Attack (1/Turn).*** The assassin deals an extra 28 (8d6) damage when it hits with a weapon attack using a finesse or ranged weapon (including their Dead Hand), as long as it has advantage on the attack roll or one of its allies is within 5 feet of its target and not incapacitated. It cannot benefit from this feature if it has disadvantage on the attack roll.\n\n**ACTIONS**\n***Multiattack.*** The assassin makes three attacks with its Gunlance. It can replace one of those attacks with either its Dead Hand or with casting one spell using Innate Spellcasting.\n\n***Dead Hand.*** *Melee Weapon Attack:* +13 to hit, reach 5 ft., one target. *Hit:* 30 (4d12 + 7) necrotic damage, and the target’s maximum hit points are reduced by half the necrotic damage dealt. This reduction lasts until restored by a spell or effect such as *greater restoration*.\n\n***Gunlance.*** *Melee Weapon Attack:* +11 to hit, reach 10 ft., one target. *Hit:* 11 (1d10 + 5) piercing damage plus 13 (2d12) necrotic damage.\n\n***Gunlance (Trigger).*** *Ranged Weapon Attack:* +13 to hit, range 15/45 ft., one target. *Hit:* 18 (2d10 + 7) piercing damage plus 11 (2d10) poison damage.\n\n**BONUS ACTIONS**\n***Cunning Action.*** The assassin takes the Hide, Disengage or Dash action.\n\n**REACTIONS**\n***Perfect Dodge.*** The assassin causes an attack against it that it is aware of to automatically miss. If the attack was an automatic hit for any reason, including due to a critical hit, it hits but is treated as a normal hit instead.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-dead-hand",
+            "name": "Dead Hand",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-gunlance",
+            "name": "Gunlance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-gunlance-trigger",
+            "name": "Gunlance (Trigger)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-cunning-action",
+            "name": "Cunning Action",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-perfect-dodge",
+            "name": "Perfect Dodge",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sneak-attack-1-turn",
+            "name": "Sneak Attack (1/Turn)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The assassin makes three attacks with its Gunlance. It can replace one of those attacks with either its Dead Hand or with casting one spell using Innate Spellcasting.",
+        "routine_status": "reviewed_baseline",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-gunlance"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-gunlance"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-dead-hand"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
+      }
     }
   ],
   "Images": [

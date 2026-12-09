@@ -153,7 +153,121 @@
           "Actions": "bold"
         }
       },
-      "raw_text": "**IDOL CHOIR CLERIC**\n*Medium humanoid (any), neutral good*\n**Armor Class** 15 (studded leather)\n**Hit Points** 44 (8d8 + 8)\n**Speed** 30 ft.\n**STR** 15 (+2) | **DEX** 18 (+4) | **CON** 12 (+1) | **INT** 10 (-) | **WIS** 16 (+3) | **CHA** 16 (+3)\n**Saving Throws** Cha +5\n**Skills** Insight +5, Performance +5, Religion +2\n**Senses** passive Perception 13\n**Languages** any one language, usually Common or Elvish\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Beloved Inspiration (2/Day).*** When the acolyte fails a weapon attack, ability check, or saving throw, they can roll 1d6 and add it to the result, possibly changing the result.\n\n***Spellcasting.*** The acolyte is a 5th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** minor illusion, true strike, vicious mockery\n• ***1st level (4 slots):*** cure wounds, dissonant whispers, shield of faith\n• ***2nd level (3 slots):*** acceleration, shatter, throw image\n• ***3rd level (2 slots):*** spirit guardians, twin talent, vortex quiver\n\n***Sound of Silence (1/Rest).*** The acolyte strikes their shortswords together and produces a deafening ringing sound, which can only be heard by up to four creatures of their choice within 30 feet. Each target must succeed on a DC 13 Constitution saving throw, taking 18 (4d8) thunder damage and are deafened for 1 minute on a failed save, or half as much damage and are not deafened on a success. Creatures deafened this way have disadvantage on concentration checks, and can repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n**ACTIONS**\n***Multiattack.*** The acolyte makes two weapon attacks.\n\n***Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 4) piercing damage plus 4 (1d6) thunder damage.\n\n***Longbow.*** *Ranged Weapon Attack:* +6 to hit, range 150/600 ft., one target. *Hit:* 10 (1d10 + 4) piercing damage."
+      "raw_text": "**IDOL CHOIR CLERIC**\n*Medium humanoid (any), neutral good*\n**Armor Class** 15 (studded leather)\n**Hit Points** 44 (8d8 + 8)\n**Speed** 30 ft.\n**STR** 15 (+2) | **DEX** 18 (+4) | **CON** 12 (+1) | **INT** 10 (-) | **WIS** 16 (+3) | **CHA** 16 (+3)\n**Saving Throws** Cha +5\n**Skills** Insight +5, Performance +5, Religion +2\n**Senses** passive Perception 13\n**Languages** any one language, usually Common or Elvish\n**Challenge Rating** 2 (450 XP) **Prof Bonus** +2\n\n***Beloved Inspiration (2/Day).*** When the acolyte fails a weapon attack, ability check, or saving throw, they can roll 1d6 and add it to the result, possibly changing the result.\n\n***Spellcasting.*** The acolyte is a 5th-level spellcaster. Their spellcasting ability is Wisdom. They have the following spells prepared:\n• ***Cantrips (at will):*** minor illusion, true strike, vicious mockery\n• ***1st level (4 slots):*** cure wounds, dissonant whispers, shield of faith\n• ***2nd level (3 slots):*** acceleration, shatter, throw image\n• ***3rd level (2 slots):*** spirit guardians, twin talent, vortex quiver\n\n***Sound of Silence (1/Rest).*** The acolyte strikes their shortswords together and produces a deafening ringing sound, which can only be heard by up to four creatures of their choice within 30 feet. Each target must succeed on a DC 13 Constitution saving throw, taking 18 (4d8) thunder damage and are deafened for 1 minute on a failed save, or half as much damage and are not deafened on a success. Creatures deafened this way have disadvantage on concentration checks, and can repeat the saving throw at the end of each of their turns, ending the effect on a success.\n\n**ACTIONS**\n***Multiattack.*** The acolyte makes two weapon attacks.\n\n***Shortsword.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 4) piercing damage plus 4 (1d6) thunder damage.\n\n***Longbow.*** *Ranged Weapon Attack:* +6 to hit, range 150/600 ft., one target. *Hit:* 10 (1d10 + 4) piercing damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-shortsword",
+            "name": "Shortsword",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-longbow",
+            "name": "Longbow",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "ranged"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-beloved-inspiration-2-day",
+            "name": "Beloved Inspiration (2/Day)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-spellcasting",
+            "name": "Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sound-of-silence-1-rest",
+            "name": "Sound of Silence (1/Rest)",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 13
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The acolyte makes two weapon attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-shortsword"
+                  },
+                  {
+                    "effect_id": "action-longbow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

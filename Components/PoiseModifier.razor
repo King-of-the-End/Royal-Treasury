@@ -1,0 +1,349 @@
+@using Website_of_Everything.Models
+@using Website_of_Everything.Services
+@using System.Globalization
+
+@{
+    SyncSchedule();
+    var estimate = MonsterPoise.Evaluate(settings, SourceCr);
+    var alterations = MonsterPoise.DescribeAlterations(Data, settings);
+}
+<div class="poise-editor">
+    <div class="poise-header">
+        <h3>Add Poise (BETA)</h3>
+        <div class="poise-basecr">Base CR: <strong>@MonsterScalingCurves.Label(SourceCr)</strong></div>
+    </div>
+    <div class="poise-grid poise-top-grid">
+        @foreach (var method in new[] { 0, 3, 4, 5 })
+        {
+            var index = method;
+            <label>@MonsterPoise.Methods[index]
+                <select value="@settings.Get(index)" @onchange="e => SetGain(index, e)">
+                    @for (var value = 0; value <= 12; value++) { <option value="@value">@value</option> }
+                </select>
+            </label>
+        }
+        <label>CR balancing style
+            <select @bind="settings.Style"><option value="DnD">DnD (2014)</option><option value="N19">N19 curves</option></select>
+        </label>
+        <label>Monster critical range
+            <select @bind="settings.CriticalMinimum"><option value="20">20</option><option value="19">19–20</option></select>
+        </label>
+        <div class="poise-count">Modelled attack rolls / round <strong>@settings.Attacks.Count</strong></div>
+    </div>
+    @if (HasAvailability("mythic") || HasAvailability("recharge"))
+    {
+        <div class="poise-scenario">
+            @if (HasAvailability("mythic")) { <label class="poise-check"><input type="checkbox" @bind="settings.MythicActive" /> Mythic Awakening active</label> }
+            @if (HasAvailability("recharge")) { <label class="poise-check"><input type="checkbox" @bind="settings.RechargeAvailable" /> Recharge abilities available</label> }
+        </div>
+    }
+    <details open class="poise-section">
+        <summary>Attacks (@settings.Attacks.Count modelled / round)</summary>
+        @if (routineLabels.Count > 0)
+        {
+            <div class="poise-routines">
+                <strong>Available action routines</strong>
+                <ul>
+                    @foreach (var routine in routineLabels)
+                    {
+                        <li>@routine</li>
+                    }
+                </ul>
+                @if (routineLabels.Count > 1 || hasFlexibleRoutine)
+                {
+                    <small>CR uses the legal routine with the highest expected Poise gain; ties favour more attack rolls.</small>
+                }
+            </div>
+        }
+        @if (attackChoices.Count == 0) { <p class="poise-empty">No attack-roll actions found.</p> }
+        @foreach (var attack in attackChoices)
+        {
+            <div class="poise-attack" @key="attack">
+                <div class="poise-effect-name"><strong>@attack.Effect.Name</strong><small>@attack.Effect.Section</small></div>
+                <div class="poise-auto-count">
+                    @if (attack.MaxRoutineUses is int max)
+                    {
+                        <small>Max uses: @max</small>
+                    }
+                    else if (routineLabels.Count > 0 && !attack.Effect.Primary)
+                    {
+                        <small>Outside routine</small>
+                    }
+                    <small>Modelled rolls</small><strong>@attack.Count</strong>
+                </div>
+                <label class="poise-attack-gain">On attack
+                    <select @bind="attack.AttackGain" aria-label="@($"Poise on attack: {attack.Effect.Name}")">
+                        @for (var value = 0; value <= 12; value++) { <option value="@value">@value</option> }
+                    </select>
+                </label>
+                <label class="poise-attack-gain">On hit
+                    <select @bind="attack.HitGain" aria-label="@($"Poise on hit: {attack.Effect.Name}")">
+                        @for (var value = 0; value <= 12; value++) { <option value="@value">@value</option> }
+                    </select>
+                </label>
+                @if (attack.Effect.RollPatterns.Count > 0)
+                {
+                    <div class="poise-roll-config">
+                        <label>Projectiles per attack roll
+                            <select @bind="attack.PatternIndex">
+                                @for (var i = 0; i < attack.Effect.RollPatterns.Count; i++)
+                                {
+                                    var pattern = attack.Effect.RollPatterns[i];
+                                    <option value="@i">@($"{string.Join(" + ", pattern)} ({pattern.Count} rolls, {pattern.Sum()} projectiles)")</option>
+                                }
+                            </select>
+                        </label>
+                        <label>Poise trigger basis
+                            <select @bind="attack.PerProjectile">
+                                <option value="false">Per attack roll</option>
+                                <option value="true">Per projectile</option>
+                            </select>
+                        </label>
+                    </div>
+                }
+            </div>
+        }
+        @if (attackPlanNotice is not null) { <p class="poise-warning">@attackPlanNotice</p> }
+
+    </details>
+    <details open="@(settings.Save > 0)" class="poise-section">
+        <summary>Saving throw effects (@settings.Saves.Count / round)</summary>
+        @if (saveChoices.Count == 0) { <p class="poise-empty">No saving throw effects found.</p> }
+        @foreach (var choice in saveChoices)
+        {
+            var save = choice.Save;
+            <div class="poise-save" @key="choice">
+                <div class="poise-effect-name"><strong>@choice.Effect.Name</strong><small>@choice.Effect.Section</small></div>
+                <label>Per round
+                    <select @bind="choice.Count">
+                        @for (var i = 0; i <= Math.Min(10, 20 - saveChoices.Where(c => c != choice).Sum(c => c.Count)); i++) { <option value="@i">@i</option> }
+                    </select>
+                </label>
+                @if (choice.Count > 0)
+                {
+                    <label>Trigger
+                        <select @bind="save.Kind">
+                            <option value="@PoiseSaveKind.ForcesSave">Forces a save</option>
+                            <option value="@PoiseSaveKind.TargetSucceeds">Target succeeds</option>
+                            <option value="@PoiseSaveKind.TargetFails">Target fails</option>
+                        </select>
+                    </label>
+                    <label>Timing
+                        <select @bind="save.AfterAttack">
+                            <option value="0">Before first attack</option>
+                            @for (var i = 1; i <= settings.Attacks.Count; i++) { <option value="@i">After attack @i</option> }
+                        </select>
+                    </label>
+                    @if (save.Kind is PoiseSaveKind.TargetSucceeds or PoiseSaveKind.TargetFails)
+                    {
+                        <label>Save success (%)<input type="number" min="0" max="100" @bind="save.SuccessPercent" /></label>
+                    }
+                }
+            </div>
+        }
+        @if (settings.Save > 0 && settings.Saves.Count == 0) { <p class="poise-warning">Select at least one saving throw effect.</p> }
+    </details>
+    <details open class="poise-section">
+        <summary>Generation area and encounter composition</summary>
+        <div class="poise-grid">
+            <label>Radius (ft.)<input type="number" min="0" max="10000" step="5" value="@settings.Radius" @onchange="SetRadius" /></label>
+            <label>Max allies<select @bind="settings.AllyCount">@for (var i = 0; i <= 10; i++) { <option value="@i">@i</option> }</select></label>
+            <label>Max enemies<select @bind="settings.EnemyCount">@for (var i = 0; i <= 10; i++) { <option value="@i">@i</option> }</select></label>
+        </div>
+    </details>
+    <h4>Estimated Poise impact</h4>
+    <div class="poise-grid poise-metrics">
+        <div>Monster DPR <strong>+@F(estimate.SelfDpr)</strong></div>
+        <div>Allied DPR <strong>+@F(estimate.AllyDpr)</strong></div>
+        <div>Total friendly DPR <strong>+@F(estimate.FriendlyDpr)</strong></div>
+        <div>Effective HP loss <strong>−@F(estimate.EnemyHpLoss)</strong></div>
+        <div>Offensive CR change <strong>@Signed(estimate.OffensiveCr)</strong></div>
+        <div>Defensive CR change <strong>@Signed(estimate.DefensiveCr)</strong></div>
+        <div>Combined CR change <strong>@Signed(estimate.DeltaCr)</strong></div>
+        <div>Estimated CR <strong>@F(estimate.TargetCr) → @MonsterScalingCurves.Label(estimate.RoundedCr)</strong></div>
+    </div>
+    @if (alterations.HasChanges)
+    {
+        <details class="poise-section">
+            <summary>Generated stat block alterations</summary>
+            <div class="poise-alterations">
+                @if (!string.IsNullOrWhiteSpace(alterations.Trait))
+                {
+                    <div class="poise-alteration"><strong>Poise Generation</strong><small>Trait</small><p>@alterations.Trait</p></div>
+                }
+                @foreach (var change in alterations.Entries)
+                {
+                    <div class="poise-alteration"><strong>@change.Name</strong><small>@change.Section</small><p>@change.Text</p></div>
+                }
+            </div>
+        </details>
+    }
+    @if (alterations.Unmatched.Count > 0)
+    {
+        <p role="alert" class="poise-warning">Unable to match Poise triggers: @(string.Join(", ", alterations.Unmatched))</p>
+    }
+    <div class="poise-footer"><button type="button" class="poise-button" @onclick="Reset">Reset</button><button type="button" class="poise-button poise-primary" disabled="@(!alterations.HasChanges || alterations.Unmatched.Count > 0)" @onclick="Apply">Apply Poise</button></div>
+    @if (error is not null) { <p role="alert" class="poise-warning">@error</p> }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public StatBlockData Data { get; set; } = new();
+    [Parameter] public PoiseSettings? Initial { get; set; }
+    [Parameter] public EventCallback<MonsterPoise.Application> OnApply { get; set; }
+    private PoiseSettings settings = new();
+    private string? error;
+    private string? attackPlanNotice;
+    private List<string> routineLabels = new();
+    private bool hasFlexibleRoutine;
+    private IReadOnlyList<MonsterPoiseCatalog.Effect> catalog = Array.Empty<MonsterPoiseCatalog.Effect>();
+    private double SourceCr => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out var cr) ? cr : 0;
+    private sealed class AttackChoice(MonsterPoiseCatalog.Effect effect)
+    {
+        public MonsterPoiseCatalog.Effect Effect { get; } = effect;
+        public int Count { get; set; }
+        public int? MaxRoutineUses { get; set; }
+        public int PatternIndex { get; set; } = Math.Max(0, effect.RollPatterns.ToList().FindIndex(p => p.SequenceEqual(effect.DefaultRollPattern)));
+        public bool PerProjectile { get; set; }
+        public IReadOnlyList<int> Pattern => Effect.RollPatterns.Count == 0 ? new[] { 1 } : Effect.RollPatterns[Math.Clamp(PatternIndex, 0, Effect.RollPatterns.Count - 1)];
+        private int attackGain;
+        private int hitGain;
+        public int AttackGain { get => attackGain; set => attackGain = Math.Clamp(value, 0, 12); }
+        public int HitGain { get => hitGain; set => hitGain = Math.Clamp(value, 0, 12); }
+    }
+    private sealed class SaveChoice(MonsterPoiseCatalog.Effect effect)
+    {
+        public MonsterPoiseCatalog.Effect Effect { get; } = effect;
+        public int Count { get; set; }
+        public PoiseSaveSlot Save { get; set; } = new() { Name = effect.Name, Section = effect.Section, Kind = PoiseSaveKind.ForcesSave };
+    }
+    private List<AttackChoice> attackChoices = new();
+    private List<SaveChoice> saveChoices = new();
+    protected override void OnInitialized() => Initialize(Initial);
+    private void Initialize(PoiseSettings? initial)
+    {
+        settings = initial?.Copy() ?? new PoiseSettings();
+        settings.AllyAttacks = 4;
+        settings.EnemyAttacks = 2;
+        catalog = MonsterPoiseCatalog.Find(Data);
+        var effects = catalog;
+        attackChoices = effects.Where(e => e.Attack).Select(e => new AttackChoice(e)).ToList();
+        ReadRoutineDisplay();
+        if (initial is not null)
+        {
+            var previous = initial.AttackSelections.Count > 0 ? initial.AttackSelections : initial.Attacks;
+            foreach (var choice in attackChoices)
+            {
+                var slots = previous.Where(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (slots.Count > 0)
+                {
+                    choice.AttackGain = slots.Max(a => a.EffectiveAttackGain(initial.Attack));
+                    choice.HitGain = slots.Max(a => a.EffectiveHitGain(initial.Hit));
+                    if (slots[0].RollPatternIndex >= 0 && slots[0].RollPatternIndex < choice.Effect.RollPatterns.Count)
+                        choice.PatternIndex = slots[0].RollPatternIndex;
+                    choice.PerProjectile = slots[0].PerProjectile;
+                }
+                else if (initial.AttackSelections.Count == 0 && !previous.Any(a => !string.IsNullOrWhiteSpace(a.Name)))
+                {
+                    // Older settings could have a single unnamed attack with global amounts.
+                    choice.AttackGain = previous.Count == 0 ? 0 : previous.Max(a => a.EffectiveAttackGain(initial.Attack));
+                    choice.HitGain = previous.Count == 0 ? 0 : previous.Max(a => a.EffectiveHitGain(initial.Hit));
+                }
+            }
+        }
+        // Legacy global amounts are imported above; the editor now stores explicit per-attack values.
+        settings.Attack = 0;
+        settings.Hit = 0;
+        SyncAttacks();
+        saveChoices = effects.Where(e => e.Save).Select(e => new SaveChoice(e)).ToList();
+        foreach (var choice in saveChoices)
+        {
+            var saved = initial?.Saves.Where(s => s.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase) && (s.Kind is PoiseSaveKind.ForcesSave or PoiseSaveKind.TargetSucceeds or PoiseSaveKind.TargetFails)).ToList();
+            if (saved is { Count: > 0 }) { choice.Count = Math.Min(10, saved.Count); choice.Save = saved[0].Copy(); choice.Save.Section = choice.Effect.Section; }
+            else choice.Save.AfterAttack = attackChoices.Sum(a => a.Count);
+        }
+        var saveBudget = 20;
+        foreach (var choice in saveChoices) { choice.Count = Math.Clamp(choice.Count, 0, Math.Min(10, saveBudget)); saveBudget -= choice.Count; }
+        SyncSchedule();
+    }
+    private bool HasAvailability(string kind) => Data.Mechanics?.Effects.Any(e => e.Availability == kind) == true;
+    private bool Available(MonsterMechanicalEffect e) => e.Availability switch
+    {
+        "mythic" => settings.MythicActive,
+        "recharge" => settings.RechargeAvailable,
+        null or "" => true,
+        _ => false
+    };
+    private void ReadRoutineDisplay()
+    {
+        routineLabels.Clear();
+        hasFlexibleRoutine = false;
+        foreach (var attack in attackChoices) attack.MaxRoutineUses = null;
+        var metadata = MonsterMechanicsEngine.Read(Data);
+        if (metadata is null || !MonsterMechanicsEngine.CanPlan(Data, metadata) ||
+            MonsterMechanicsEngine.Select(Data, _ => 0) is null) return;
+        var byId = metadata.Effects.ToDictionary(e => e.Id, StringComparer.Ordinal);
+        // Only describe routines validated by the same engine that selects the simulation.
+        var primaryNames = attackChoices.Where(a => a.Effect.Primary)
+            .Select(a => a.Effect.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (metadata.Routines.SelectMany(r => r.Slots).SelectMany(s => s.Choices)
+            .Select(c => byId[c.EffectId]).Any(e => e.AttackRoll && !primaryNames.Contains(e.Name))) return;
+        foreach (var routine in metadata.Routines)
+        {
+            if (routine.Slots.Count == 0) { routineLabels.Add("No attack or action uses in this routine"); continue; }
+            var slots = routine.Slots.Select(slot =>
+            {
+                var alternatives = slot.Choices.Select(choice =>
+                {
+                    var effect = byId[choice.EffectId];
+                    var cap = Math.Min(choice.MaxUses ?? int.MaxValue, effect.MaxUsesPerTurn ?? int.MaxValue);
+                    var condition = effect.Availability switch { "mythic" => " (Mythic only)", "recharge" => " (when recharged)", _ => "" };
+                    return effect.Name + condition + (cap < int.MaxValue ? $" (max {cap})" : "");
+                }).Distinct().ToArray();
+                if (alternatives.Length > 1) hasFlexibleRoutine = true;
+                return $"{slot.Count} × " + (alternatives.Length > 1 ? "(" + string.Join(" or ", alternatives) + ")" : alternatives[0]);
+            });
+            routineLabels.Add(string.Join(" + ", slots));
+        }
+        foreach (var attack in attackChoices.Where(a => a.Effect.Primary))
+        {
+            // A separate legal optimisation finds this attack's maximum, not its
+            // currently selected frequency. Global usage caps remain in force.
+            bool Matches(MonsterMechanicalEffect e) => e.AttackRoll && e.Section == "Action" &&
+                string.Equals(e.Name, attack.Effect.Name, StringComparison.OrdinalIgnoreCase);
+            var maxPlan = MonsterMechanicsEngine.Select(Data, e => Matches(e) ? 1 : 0, _ => true);
+            attack.MaxRoutineUses = maxPlan?.Uses.Count(Matches);
+        }
+    }
+
+    private void SyncAttacks()
+    {
+        var choices = attackChoices.ToDictionary(a => a.Effect.Name, StringComparer.OrdinalIgnoreCase);
+        double Gain(MonsterPoiseCatalog.Effect e)
+        {
+            var choice = choices[e.Name];
+            return (choice.AttackGain + .6 * choice.HitGain) * (choice.PerProjectile ? choice.Pattern.Sum() : choice.Pattern.Count);
+        }
+        var plan = MonsterPoiseCatalog.PlanAttacks(Data, catalog, Gain, Available, e => choices[e.Name].Pattern.Count);
+        attackPlanNotice = plan.Notice;
+        PoiseAttackSlot Slot(AttackChoice a, int multiplier = 1) => new() { Name = a.Effect.Name, Section = a.Effect.Section, AttackGain = a.AttackGain, HitGain = a.HitGain, OnAttack = a.AttackGain > 0, OnHit = a.HitGain > 0, TriggerMultiplier = multiplier, RollPatternIndex = a.PatternIndex, PerProjectile = a.PerProjectile };
+        settings.Attacks = plan.Attacks.SelectMany(e => choices[e.Name].Pattern.Select(projectiles => Slot(choices[e.Name], choices[e.Name].PerProjectile ? projectiles : 1))).Take(10).ToList();
+        foreach (var choice in attackChoices) choice.Count = settings.Attacks.Count(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase));
+        settings.AttackSelections = attackChoices.Select(a => Slot(a)).ToList();
+    }
+    private void SyncSchedule()
+    {
+        SyncAttacks();
+        foreach (var c in saveChoices) c.Save.AfterAttack = Math.Clamp(c.Save.AfterAttack, 0, settings.Attacks.Count);
+        settings.Saves = saveChoices.SelectMany(c => Enumerable.Range(0, Math.Clamp(c.Count, 0, 10)).Select(_ => c.Save.Copy())).Take(20).ToList();
+    }
+    private static string F(double x) => x.ToString("0.00", CultureInfo.InvariantCulture);
+    private static string Signed(double x) => x.ToString("+0.000;-0.000;0.000", CultureInfo.InvariantCulture);
+    private void SetGain(int i, ChangeEventArgs e) { if (int.TryParse(e.Value?.ToString(), out var v)) settings.Set(i, Math.Clamp(v, 0, 12)); }
+    private void SetRadius(ChangeEventArgs e) { if (int.TryParse(e.Value?.ToString(), out var v)) settings.Radius = Math.Clamp(v, 0, 10000); }
+    private void Reset() { Initialize(null); error = null; }
+    private async Task Apply()
+    {
+        try { SyncSchedule(); await OnApply.InvokeAsync(MonsterPoise.Apply(Data, settings)); }
+        catch (Exception) { error = "Poise could not be applied. The original stat block has not been changed."; }
+    }
+}

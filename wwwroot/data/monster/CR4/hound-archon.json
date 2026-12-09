@@ -173,7 +173,156 @@
           "Bonus Actions": "bold"
         }
       },
-      "raw_text": "**HOUND ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 75 (10d8 + 30)\n**Speed** 30 ft., 50 ft. (hound form), teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 19 (+4) | **DEX** 16 (+3) | **CON** 16 (+3) | **INT** 13 (+1) | **WIS** 16 (+3) | **CHA** 15 (+2)\n**Saving Throws** Dex +5\n**Skills** Athletics +6, Insight +7, Perception +7\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 17\n**Languages** all\n**Challenge Rating** 4 (1100 XP) **Proficiency Bonus** +2\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 4 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** aid, continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** bless, dimension door, thunderous leap\n• ***2/Day each:*** weapon of domination\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Greatsword attacks, or it makes one Bite attack and two Claw attacks.\n\n***Greatsword (Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 11 (2d6 + 4) slashing damage plus 4 (1d6) radiant damage.\n\n***Bite (Hound or Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 10 (1d10 + 4) piercing damage. If the target is as large or smaller than the archon it is grappled and restrained (escape DC 16).\n\n***Claw (Hound or Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) slashing damage.\n\n**Bonus Actions**\n***Change Shape.*** The archon magically assumes the form of a Small, Medium or Large canine, or returns to its true form. While in the form of a canine it has advantage on Dexterity (stealth) checks and its movement speed becomes 50 ft., but otherwise its statistics remain the same. When in hound form its equipment and items meld into its new form. The archon returns to its true form when killed."
+      "raw_text": "**HOUND ARCHON**\n*Medium celestial (archon), lawful good*\n**Armor Class** 16 (natural armor)\n**Hit Points** 75 (10d8 + 30)\n**Speed** 30 ft., 50 ft. (hound form), teleport 30 ft.\n**Quality Traits** Anchored, magic resist\n**STR** 19 (+4) | **DEX** 16 (+3) | **CON** 16 (+3) | **INT** 13 (+1) | **WIS** 16 (+3) | **CHA** 15 (+2)\n**Saving Throws** Dex +5\n**Skills** Athletics +6, Insight +7, Perception +7\n**Immunities** lightning, poison, radiant; B/S/P (magical)\n**Condition Immunities** exhaustion, paralyzed, petrified, poisoned\n**Senses** darkvision 60 ft., passive Perception 17\n**Languages** all\n**Challenge Rating** 4 (1100 XP) **Proficiency Bonus** +2\n\n***Aura of Pacification.*** A hostile creature that starts its turn within 30 feet of the archon or moves there for the first time on its turn must make a DC 13 Charisma saving throw. On a failure, the creature is frightened of the archon until the start of their next turn. A creature that succeeds this save is immune to the Aura of Pacification of all archons with a CR of 4 or lower for 24 hours.\n\n***Innate Spellcasting.*** The archon’s spellcasting ability is Charisma. They can cast the following spells, requiring no components:\n• ***At will:*** aid, continual flame, protection from evil and good, sacred flame\n• ***1/Day each:*** bless, dimension door, thunderous leap\n• ***2/Day each:*** weapon of domination\n\n**ACTIONS**\n***Multiattack.*** The archon makes two Greatsword attacks, or it makes one Bite attack and two Claw attacks.\n\n***Greatsword (Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 11 (2d6 + 4) slashing damage plus 4 (1d6) radiant damage.\n\n***Bite (Hound or Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 10 (1d10 + 4) piercing damage. If the target is as large or smaller than the archon it is grappled and restrained (escape DC 16).\n\n***Claw (Hound or Humanoid Form).*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (1d8 + 4) slashing damage.\n\n**Bonus Actions**\n***Change Shape.*** The archon magically assumes the form of a Small, Medium or Large canine, or returns to its true form. While in the form of a canine it has advantage on Dexterity (stealth) checks and its movement speed becomes 50 ft., but otherwise its statistics remain the same. When in hound form its equipment and items meld into its new form. The archon returns to its true form when killed.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": [
+          {
+            "id": "action-greatsword-humanoid-form",
+            "name": "Greatsword (Humanoid Form)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bite-hound-or-humanoid-form",
+            "name": "Bite (Hound or Humanoid Form)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-claw-hound-or-humanoid-form",
+            "name": "Claw (Hound or Humanoid Form)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-change-shape",
+            "name": "Change Shape",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-aura-of-pacification",
+            "name": "Aura of Pacification",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CHA",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-innate-spellcasting",
+            "name": "Innate Spellcasting",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The archon makes two Greatsword attacks, or it makes one Bite attack and two Claw attacks.",
+        "routine_status": "generated",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-greatsword-humanoid-form"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-bite-hound-or-humanoid-form"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-claw-hound-or-humanoid-form"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
