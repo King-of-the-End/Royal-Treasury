@@ -34,6 +34,15 @@
     ]
   },
   {
+    "Term": "Accel",
+    "Definition": "A creature that is going through Accel has a spring to their step, pushing themselves to move faster or are being carried through magical effects to become nimble as the breeze.\n\nThis creature gains 5-ft. of additional walking speed and, if already available, flying speed for each Accel count they are benefitting from, to a maximum value of 5 times their proficiency bonus plus 5. All count of the Condition is lost at the start of the creature’s next turn.",
+    "CaseSensitive": true,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ]
+  },
+  {
     "Term": "Adamant Hide",
     "Definition": "When the creature is hit by a critical hit, it becomes a normal hit instead. It is still treated as an automatic hit on a d20 result of 20.",
     "CaseSensitive": false,
@@ -1645,6 +1654,15 @@
     ]
   },
   {
+    "Term": "Fragile",
+    "Definition": "A Fragilized creature feels their interiors becoming brittle, and any blow could easily break them as the weakness sinks in, rendering attacks much more effective against them.\n\nA creature suffering from Fragile has the next damage type they take considered as if their resistance was one step down, with immunities becoming resistance, resistance becoming normal and normal becoming a vulnerability.\n\nAfter taking a damage like this, one count of Fragile is removed.\n\nWhen multiple damage types are inflicted, Fragile is consumed in order of greatest resilience (Absorption to Invulnerability, Invulnerability to Resistance, Resistance to Standard, Standard to Vulnerable).\n\nIf multiple damage types are at the same level of resilience, the highest damaging type is affected first.\n\nFragile activates for every damage type of an attack till there are no more counts of Fragile, or the creature is being treated as being Vulnerable to all damage from the attack, unless something specifically prevents its resilience being lowered to that degree. In which case, Fragile is consumed until all damage is at that degree of resilience",
+    "CaseSensitive": true,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ]
+  },
+  {
     "Term": "Frightened",
     "Definition": "A frightened creature has disadvantage on ability checks and attack rolls while the source of its fear is within line of sight.\n\nThe creature can’t willingly move closer to the source of its fear.",
     "CaseSensitive": false,
@@ -1907,15 +1925,6 @@
     "CaseSensitive": true,
     "NoOverlay": false,
     "Contexts": []
-  },
-  {
-    "Term": "Haste",
-    "Definition": "A creature that is going through Haste has a spring to their step, pushing themselves to move faster or are being carried through magical effects to become nimble as the breeze.\n\nThis creature gains 5-ft. of additional walking speed and, if already available, flying speed for each Haste count they are benefitting from, to a maximum value of 5 times their proficiency bonus plus 5. All count of the Condition is lost at the start of the creature’s next turn.",
-    "CaseSensitive": true,
-    "NoOverlay": false,
-    "Contexts": [
-      "Status"
-    ]
   },
   {
     "Term": "Hat of Disguise",

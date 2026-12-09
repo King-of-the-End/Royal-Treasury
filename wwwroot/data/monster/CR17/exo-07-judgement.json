@@ -1,6 +1,6 @@
 {
   "Name": "EXO-07 - JUDGEMENT",
-  "Group": "Frame Units",
+  "Group": "DGR Frame Units",
   "Source": "Zagalhtas Exolunar Collection",
   "Information": "**EXO-07 - JUDGEMENT**\n\nPivoting from the construction application of earlier exo-armors, JUDGEMENT was a test to see how quickly the Ignisforge could push the military functions of their units. JUDGEMENT was designed as a weapon of mass destruction. It is highly mobile but lacks flight capabilities, which it makes up for with its destructive artillery.\n\n**Construct Traits.** The construct does not require air, food or water to survive.",
   "Information Sections": [
@@ -151,9 +151,19 @@
         "uses": 3,
         "options": [
           {
-            "name": "TBA",
-            "name_format": "plain",
-            "description": ""
+            "name": "CHARGE: APOCALYPSE RAIL",
+            "name_format": "bold_italic",
+            "description": "Starting when this reaction is taken, at the start of each of the EXO-07 - JUDGEMENT’s turns it gains one Charge, to a maximum of 10. It also gains a Charge each time it takes no damage due to its Damage Threshold.\n\nAs an action on its turn, it may expend this charge to use High Charge Rail, not expending a use of the attack. When fired this way, the Frame Unit may fire as if it had been concentrating for a minute, and deals an extra d6 of damage of each damage type per Charge, with the radius of the area increasing by 5 ft. per 2 Charges used. The DC of the attack also increases to 22, and increases to 23 if 5 or more Charges are used, and 24 if the maximum of 10 is used."
+          },
+          {
+            "name": "ANTIMATTER SHROUD",
+            "name_format": "bold_italic",
+            "description": "EXO-07 - JUDGEMENT gains immunity to all non-Eidolic damage, resistance to all Eidolic damage, and cannot become less than Resistant. While this effect is up, it gains 2d12 force damage to its Charge attack, and cannot use its Sensorspike bonus action. Its field of view is limited to a 60-foot-radius sphere around itself and it is considered [[Status|Deafened]].\n\nCreatures attacking the Frame Unit act as if their critical range is expanded by one. Upon a critical hit landing, this effect ends, and the frame becomes [[Status|Blinded]], [[Status|Deafened]], and [[Status|Sluggish]] until the end of its next turn. Finally, EXO-07 - JUDGEMENT gains [[Status|Fragile]] equal to the number of rounds it maintained this effect, multiplied by 2 (minimum 2)."
+          },
+          {
+            "name": "MAGNETIC DISTORTION//POLARIZATION FIELD",
+            "name_format": "bold_italic",
+            "description": "Burying their cannon into the ground, EXO-07 - JUDGEMENT discharges built-up magnetic noise into a polarising beam directly beneath it. An area of 120-foot radius from that spot becomes Magnetised Terrain (Potency: 6), which has the following attributes.\n\n• Flying creatures suffer [[Status|Bind]] equal to the potency while in the area; creatures on the ground suffer half.\n• Attacks that deal lightning damage have 1s on dice treated as 2s.\n• Dexterity saving throws are performed at disadvantage.\n• Potency decreases by 1 per round at initiative count 20, or at the end of the turn of the creature who caused it.\n\nThe Frame Unit does not gain [[Status|Bind]] while in this area, instead gaining [[Status|Accel]] of equal count."
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
@@ -255,8 +265,8 @@
             "max_uses_per_turn": null
           },
           {
-            "id": "legendary-reaction-tba",
-            "name": "TBA",
+            "id": "legendary-reaction-charge-apocalypse-rail",
+            "name": "CHARGE: APOCALYPSE RAIL",
             "section": "Legendary reaction",
             "source_path": [
               "legendary_reactions",
@@ -268,7 +278,41 @@
             "attack_types": [],
             "attack_kind": null,
             "saving_throws": [],
-            "limited_use": false,
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-antimatter-shroud",
+            "name": "ANTIMATTER SHROUD",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "options",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "legendary-reaction-magnetic-distortion-polarization-field",
+            "name": "MAGNETIC DISTORTION//POLARIZATION FIELD",
+            "section": "Legendary reaction",
+            "source_path": [
+              "legendary_reactions",
+              "options",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
             "max_uses_per_turn": null
           }
         ],
