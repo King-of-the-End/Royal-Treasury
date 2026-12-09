@@ -240,6 +240,7 @@ public sealed class SpellService
             {
                 spell.BrowserTypes = info.Types ?? new();
                 spell.BrowserDamageMethods = info.DamageMethods ?? new();
+                spell.BrowserDamageTypes = info.DamageTypes ?? new();
                 spell.BrowserStatuses = info.Statuses ?? new();
             }
             else

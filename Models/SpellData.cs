@@ -115,6 +115,9 @@ public sealed class SpellData
     public List<string> BrowserDamageMethods { get; set; } = new();
 
     [JsonIgnore]
+    public List<string> BrowserDamageTypes { get; set; } = new();
+
+    [JsonIgnore]
     public List<string> BrowserStatuses { get; set; } = new();
 
     [JsonIgnore]
@@ -210,5 +213,6 @@ public sealed class SpellTypeInfo
 {
     public List<string> Types { get; set; } = new();
     public List<string> DamageMethods { get; set; } = new();
+    public List<string> DamageTypes { get; set; } = new();
     public List<string> Statuses { get; set; } = new();
 }

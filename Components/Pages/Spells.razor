@@ -269,6 +269,16 @@
                             <option value="Saving Throw">Saving Throw</option>
                         </select>
                     </label>
+                    <label class="spell-filter-field">
+                        <span>Damage Type</span>
+                        <select @bind="selectedDamageType" @bind:after="SyncUrl">
+                            <option value="">Any Damage Type</option>
+                            @foreach (var damageType in DamageTypeOptions)
+                            {
+                                <option value="@damageType">@damageType</option>
+                            }
+                        </select>
+                    </label>
                 }
                 else if (selectedType == "Status Condition")
                 {
@@ -567,7 +577,15 @@
 
     private string selectedType = string.Empty;
     private string selectedDamageMethod = string.Empty;
+    private string selectedDamageType = string.Empty;
     private string selectedStatus = string.Empty;
+
+    private static readonly string[] DamageTypeOptions =
+    {
+        "Acid", "Bludgeoning", "Cold", "Fire", "Force",
+        "Lightning", "Necrotic", "Piercing", "Poison",
+        "Psychic", "Radiant", "Slashing", "Thunder"
+    };
 
     private string selectedSource = string.Empty;
 
@@ -682,9 +700,12 @@
         }
         if (selectedType == "Damage Dealing")
         {
-            return spell.BrowserDamageMethods.Count == 0
+            var method = spell.BrowserDamageMethods.Count == 0
                 ? "Direct or automatic damage"
                 : string.Join(" · ", spell.BrowserDamageMethods);
+            return string.IsNullOrWhiteSpace(selectedDamageType)
+                ? method
+                : selectedDamageType + " · " + method;
         }
         return string.Join(" · ", spell.BrowserTypes);
     }
@@ -740,6 +761,13 @@
                 !string.IsNullOrWhiteSpace(selectedDamageMethod) &&
                 !spell.BrowserDamageMethods.Any(method => string.Equals(
                     method, selectedDamageMethod,
+                    StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            if (selectedType == "Damage Dealing" &&
+                !string.IsNullOrWhiteSpace(selectedDamageType) &&
+                !spell.BrowserDamageTypes.Any(damageType => string.Equals(
+                    damageType, selectedDamageType,
                     StringComparison.OrdinalIgnoreCase)))
                 return false;
 
@@ -903,9 +931,14 @@
 
         selectedType = QueryValue(query, "type");
         selectedDamageMethod = QueryValue(query, "method");
+        selectedDamageType = QueryValue(query, "damageType");
         selectedStatus = QueryValue(query, "status");
         selectedSource = QueryValue(query, "source");
-        if (selectedType != "Damage Dealing") selectedDamageMethod = string.Empty;
+        if (selectedType != "Damage Dealing")
+        {
+            selectedDamageMethod = string.Empty;
+            selectedDamageType = string.Empty;
+        }
         if (selectedType != "Status Condition") selectedStatus = string.Empty;
 
 
@@ -987,6 +1020,7 @@
         selectedSource = string.Empty;
         selectedType = string.Empty;
         selectedDamageMethod = string.Empty;
+        selectedDamageType = string.Empty;
         selectedStatus = string.Empty;
 
         selectedClass =
@@ -1079,6 +1113,7 @@
         {
             selectedType = string.Empty;
             selectedDamageMethod = string.Empty;
+            selectedDamageType = string.Empty;
             selectedStatus = string.Empty;
         }
         SyncUrl();
@@ -1095,6 +1130,7 @@
     private void TypeChanged()
     {
         selectedDamageMethod = string.Empty;
+        selectedDamageType = string.Empty;
         selectedStatus = string.Empty;
         SyncUrl();
     }
@@ -1223,6 +1259,9 @@
         if (selectedType == "Damage Dealing" &&
             !string.IsNullOrWhiteSpace(selectedDamageMethod))
             query["method"] = selectedDamageMethod;
+        if (selectedType == "Damage Dealing" &&
+            !string.IsNullOrWhiteSpace(selectedDamageType))
+            query["damageType"] = selectedDamageType;
         if (selectedType == "Status Condition" &&
             !string.IsNullOrWhiteSpace(selectedStatus))
             query["status"] = selectedStatus;
