@@ -2797,3 +2797,32 @@ html.site-page-is-loading body {
         padding: 1rem;
     }
 }
+
+
+/* Spell and spell-browser cross-references inside the unified Feat Overview.
+   This lives in app.css so links generated from safe encoded text are styled
+   even when Blazor's isolated component CSS cannot scope dynamic markup. */
+.feat-detail-page .feat-overview-body a.feat-reference-link {
+    color: #f4d58d;
+    font-weight: 650;
+    text-decoration-line: underline;
+    text-decoration-color: rgba(219, 173, 83, .68);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+    border-radius: 2px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.feat-detail-page .feat-overview-body a.feat-reference-link:hover,
+.feat-detail-page .feat-overview-body a.feat-reference-link:focus-visible {
+    color: #fff6d8;
+    text-decoration-color: #fff0b1;
+}
+.feat-detail-page .feat-overview-body a.feat-reference-link:focus-visible {
+    outline: 2px solid #e2b95f;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .feat-detail-page .feat-overview-body a.feat-reference-link {
+        transition: none;
+    }
+}

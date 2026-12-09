@@ -2,7 +2,13 @@
 @rendermode InteractiveServer
 
 @using System.Text.Json
+@using System.Text.Encodings.Web
+@using System.Text.RegularExpressions
+@using Microsoft.AspNetCore.WebUtilities
+@using Website_of_Everything.Models
+@using Website_of_Everything.Services
 @inject IWebHostEnvironment Host
+@inject SpellService SpellService
 
 <PageTitle>@(Feat?.Name ?? "Feat") - Royal Treasury</PageTitle>
 
@@ -52,7 +58,7 @@
                 <div class="feat-overview-body">
                     @if (!string.IsNullOrWhiteSpace(Feat.Description))
                     {
-                        <p class="feat-overview-description">@Feat.Description</p>
+                        <p class="feat-overview-description">@Linkify(Feat.Description)</p>
                     }
 
                     @if (Feat.Benefits.Count > 0)
@@ -60,7 +66,7 @@
                         <ul class="feat-overview-benefits">
                             @foreach (var benefit in Feat.Benefits)
                             {
-                                <li>@benefit</li>
+                                <li>@Linkify(benefit)</li>
                             }
                         </ul>
                     }
@@ -70,14 +76,14 @@
                     {
                         @if (!string.IsNullOrWhiteSpace(section.Text))
                         {
-                            <p class="feat-overview-continuation">@section.Text</p>
+                            <p class="feat-overview-continuation">@Linkify(section.Text)</p>
                         }
                         @if (section.Benefits.Count > 0)
                         {
                             <ul class="feat-overview-benefits">
                                 @foreach (var benefit in section.Benefits)
                                 {
-                                    <li>@benefit</li>
+                                    <li>@Linkify(benefit)</li>
                                 }
                             </ul>
                         }
@@ -103,7 +109,7 @@
                                             <tr>
                                                 @foreach (var cell in cells)
                                                 {
-                                                    <td>@cell</td>
+                                                    <td>@Linkify(cell, isTableCell: true)</td>
                                                 }
                                             </tr>
                                         }
@@ -122,14 +128,14 @@
                             }
                             @if (!string.IsNullOrWhiteSpace(section.Text))
                             {
-                                <p>@section.Text</p>
+                                <p>@Linkify(section.Text)</p>
                             }
                             @if (section.Benefits.Count > 0)
                             {
                                 <ul class="feat-overview-benefits">
                                     @foreach (var benefit in section.Benefits)
                                     {
-                                        <li>@benefit</li>
+                                        <li>@Linkify(benefit)</li>
                                     }
                                 </ul>
                             }
@@ -147,9 +153,34 @@
     private FeatData? Feat;
     private string ErrorMessage = "Feat not found.";
 
+    // The same source catalogue and spell routes used by /spells and /spells/{level}/{slug}.
+    // Build only the spell-title matches relevant to this particular feat.
+    private Dictionary<string, string> spellUrls = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, string> classNames = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, string> schoolNames = new(StringComparer.OrdinalIgnoreCase);
+    private Regex? spellNamePattern;
+    private Regex? classSpellListPattern;
+    private Regex? classEnumerationPattern;
+    private Regex? classNamePattern;
+    private Regex? schoolPattern;
+
+    // Some spell names are also ordinary game terms. Link these only when
+    // the prose specifically calls them a spell/cantrip, or in a spell table.
+    private static readonly HashSet<string> AmbiguousSpellNames = new(
+        new[] { "Awaken", "Command", "Darkvision", "Deflect", "Divination",
+                "Harm", "Heal", "Initiative", "Jump", "Light", "Luck",
+                "Protection", "Resistance", "Shield", "Teleport" },
+        StringComparer.OrdinalIgnoreCase);
+
+    private sealed record FeatTextLink(int Start, int Length, string Url, string Kind, int Priority);
+
     protected override async Task OnParametersSetAsync()
     {
         Feat = null;
+        spellNamePattern = classSpellListPattern = classEnumerationPattern = classNamePattern = schoolPattern = null;
+        spellUrls.Clear();
+        classNames.Clear();
+        schoolNames.Clear();
         if (string.IsNullOrWhiteSpace(Slug) || !Slug.All(c => char.IsAsciiLetterOrDigit(c) || c == '-'))
         {
             return;
@@ -162,12 +193,208 @@
         {
             await using var stream = File.OpenRead(path);
             Feat = await JsonSerializer.DeserializeAsync<FeatData>(stream);
+            if (Feat is not null)
+            {
+                // A missing spell catalogue should never prevent a feat from loading.
+                try { BuildReferencePatterns(await SpellService.GetAllSpellsAsync()); }
+                catch (Exception) { /* Keep the rules readable as plain text. */ }
+            }
         }
         catch (Exception)
         {
             ErrorMessage = "The feat data could not be read.";
         }
     }
+
+
+    private void BuildReferencePatterns(IReadOnlyList<SpellData> spells)
+    {
+        if (Feat is null) return;
+
+        var textParts = new List<string> { Feat.Description, Feat.Prerequisite };
+        textParts.AddRange(Feat.Benefits);
+        foreach (var section in Feat.Sections)
+        {
+            textParts.Add(section.Heading);
+            textParts.Add(section.Text);
+            textParts.AddRange(section.Benefits);
+        }
+        foreach (var table in Feat.Tables)
+            foreach (var row in table.Rows)
+                textParts.AddRange(row);
+        var featText = string.Join("\n", textParts);
+
+        foreach (var spell in spells)
+        {
+            if (string.IsNullOrWhiteSpace(spell.Name) ||
+                string.IsNullOrWhiteSpace(spell.Slug) ||
+                string.IsNullOrWhiteSpace(spell.LevelFolder) ||
+                !featText.Contains(spell.Name, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var route = $"/spells/{Uri.EscapeDataString(spell.LevelFolder)}/{Uri.EscapeDataString(spell.Slug)}";
+            spellUrls.TryAdd(spell.Name, QueryHelpers.AddQueryString(
+                route, "returnUrl", "/feats/" + Uri.EscapeDataString(Slug)));
+        }
+        spellNamePattern = AlternationPattern(spellUrls.Keys, "spell");
+
+        foreach (var name in spells.SelectMany(spell => spell.Classes)
+                     .Where(value => !string.IsNullOrWhiteSpace(value))
+                     .Select(value => value.Trim())
+                     .Distinct(StringComparer.OrdinalIgnoreCase))
+            classNames.TryAdd(name, name);
+        foreach (var name in spells.Select(spell => spell.SpellSchool)
+                     .Where(value => !string.IsNullOrWhiteSpace(value) && value != "School")
+                     .Select(value => value.Trim())
+                     .Distinct(StringComparer.OrdinalIgnoreCase))
+            schoolNames.TryAdd(name, name);
+
+        var classes = RegexChoices(classNames.Keys);
+        if (classes.Length > 0)
+        {
+            classNamePattern = AlternationPattern(classNames.Keys, "class");
+            classSpellListPattern = new Regex(
+                @"(?<![\p{L}\p{N}])(?<phrase>(?:" + classes +
+                @")\s+spell\s+list)(?![\p{L}\p{N}])",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+            // For enumerations such as "bard, cleric, ... or wizard spell list",
+            // each class links to its own filtered Spells page.
+            var separator = @"(?:\s*,\s*(?:or\s+)?|\s+or\s+|\s+and\s+)";
+            classEnumerationPattern = new Regex(
+                @"(?<![\p{L}\p{N}])(?:choose\s+a\s+class:|choose\s+one\s+of\s+the\s+following\s+classes:|from\s+the)\s*(?<names>(?:" +
+                classes + @")(?:" + separator + @"(?:" + classes + @"))+)(?=\s*(?:spell\s+list\b|[.;]))",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+
+        var schools = RegexChoices(schoolNames.Keys);
+        if (schools.Length > 0)
+        {
+            // Recognises "Divination spells", "Illusion school of magic", and
+            // "Divination or Enchantment school of magic", but not ordinary
+            // narrative words such as "illusions".
+            schoolPattern = new Regex(
+                @"(?<![\p{L}\p{N}])(?<school>" + schools +
+                @")(?=\s+(?:(?:or|and)\s+(?:" + schools +
+                @")\s+)?(?:school(?:\s+of\s+magic)?|spells?)\b)",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+    }
+
+    private static string RegexChoices(IEnumerable<string> names) =>
+        string.Join("|", names.Where(name => !string.IsNullOrWhiteSpace(name))
+            .OrderByDescending(name => name.Length)
+            .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
+            .Select(Regex.Escape));
+
+    private static Regex? AlternationPattern(IEnumerable<string> names, string group)
+    {
+        var alternatives = RegexChoices(names);
+        return alternatives.Length == 0 ? null : new Regex(
+            @"(?<![\p{L}\p{N}])(?<" + group + ">" + alternatives +
+            @")(?![\p{L}\p{N}])",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    }
+
+    private MarkupString Linkify(string? text, bool isTableCell = false)
+    {
+        if (string.IsNullOrEmpty(text)) return new MarkupString(string.Empty);
+
+        var candidates = new List<FeatTextLink>();
+        if (classEnumerationPattern is not null && classNamePattern is not null)
+        {
+            foreach (Match enumeration in classEnumerationPattern.Matches(text))
+            {
+                var names = enumeration.Groups["names"];
+                foreach (Match name in classNamePattern.Matches(names.Value))
+                {
+                    if (classNames.TryGetValue(name.Value, out var canonical))
+                        candidates.Add(new FeatTextLink(names.Index + name.Index,
+                            name.Length, ClassListUrl(canonical), "filter", 15));
+                }
+            }
+        }
+        if (classSpellListPattern is not null)
+        {
+            foreach (Match match in classSpellListPattern.Matches(text))
+            {
+                var name = match.Groups["phrase"].Value;
+                var className = name[..name.LastIndexOf(" spell", StringComparison.OrdinalIgnoreCase)];
+                if (classNames.TryGetValue(className, out var canonical))
+                    candidates.Add(new FeatTextLink(match.Index, match.Length,
+                        ClassListUrl(canonical), "filter", 20));
+            }
+        }
+        if (schoolPattern is not null)
+        {
+            foreach (Match match in schoolPattern.Matches(text))
+            {
+                var name = match.Groups["school"];
+                if (!schoolNames.TryGetValue(name.Value, out var canonical)) continue;
+
+                // Link only the school name. Words like "school of magic"
+                // and "spells" remain ordinary text outside the anchor.
+                candidates.Add(new FeatTextLink(name.Index, name.Length,
+                    SchoolListUrl(canonical), "filter", 20));
+            }
+        }
+        if (spellNamePattern is not null)
+        {
+            foreach (Match match in spellNamePattern.Matches(text))
+            {
+                if (!spellUrls.TryGetValue(match.Value, out var url) ||
+                    !IsActualSpellMention(text, match, isTableCell))
+                    continue;
+                candidates.Add(new FeatTextLink(match.Index, match.Length, url, "spell", 10));
+            }
+        }
+
+        var selected = new List<FeatTextLink>();
+        foreach (var link in candidates.OrderByDescending(link => link.Priority)
+                     .ThenByDescending(link => link.Length).ThenBy(link => link.Start))
+        {
+            if (selected.All(previous => link.Start >= previous.Start + previous.Length ||
+                                         previous.Start >= link.Start + link.Length))
+                selected.Add(link);
+        }
+
+        var html = new System.Text.StringBuilder();
+        var offset = 0;
+        foreach (var link in selected.OrderBy(link => link.Start))
+        {
+            html.Append(HtmlEncoder.Default.Encode(text[offset..link.Start]));
+            html.Append("<a class=\"feat-reference-link feat-reference-link--")
+                .Append(link.Kind)
+                .Append("\" href=\"")
+                .Append(HtmlEncoder.Default.Encode(link.Url))
+                .Append("\">")
+                .Append(HtmlEncoder.Default.Encode(text.Substring(link.Start, link.Length)))
+                .Append("</a>");
+            offset = link.Start + link.Length;
+        }
+        html.Append(HtmlEncoder.Default.Encode(text[offset..]));
+        return new MarkupString(html.ToString());
+    }
+
+    private static bool IsActualSpellMention(string text, Match match, bool isTableCell)
+    {
+        if (!AmbiguousSpellNames.Contains(match.Value)) return true;
+        if (isTableCell && text.Trim().Equals(match.Value, StringComparison.OrdinalIgnoreCase))
+            return true;
+        var before = text[..match.Index];
+        var after = text[(match.Index + match.Length)..];
+        return Regex.IsMatch(after, @"^\s+(?:spell|cantrip)\b", RegexOptions.IgnoreCase) ||
+               Regex.IsMatch(before, @"\b(?:cast|learn|prepare|choose)\s+(?:the\s+|a\s+)?$",
+                   RegexOptions.IgnoreCase);
+    }
+
+    private static string ClassListUrl(string name) =>
+        QueryHelpers.AddQueryString("/spells", new Dictionary<string, string?>
+        { ["class"] = name, ["classOpen"] = "1" });
+
+    private static string SchoolListUrl(string name) =>
+        QueryHelpers.AddQueryString("/spells", new Dictionary<string, string?>
+        { ["school"] = name, ["schoolOpen"] = "1" });
 
     // Legacy data may contain Benefits/Additional Rules as section names.
     // Their actual paragraphs/lists belong in Overview; do not render extra headings.

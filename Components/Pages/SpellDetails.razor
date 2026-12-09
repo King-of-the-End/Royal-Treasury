@@ -727,6 +727,14 @@ else
         get
         {
             if (BackUrl.StartsWith(
+                "/feats/",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return "← Back to Feat";
+            }
+
+
+            if (BackUrl.StartsWith(
                 "/bestiary",
                 StringComparison.OrdinalIgnoreCase))
             {
@@ -771,6 +779,10 @@ else
             ||
             value.StartsWith(
                 "/bestiary",
+                StringComparison.OrdinalIgnoreCase)
+            ||
+            value.StartsWith(
+                "/feats/",
                 StringComparison.OrdinalIgnoreCase);
     }
 
