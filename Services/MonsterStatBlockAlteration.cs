@@ -9,7 +9,12 @@ namespace Website_of_Everything.Services;
 public static class MonsterStatBlockAlteration
 {
     public sealed record Result(StatBlockData Data, double OriginalCr, double TargetCr,
-        MonsterScalingStyle Style, double HpMultiplier, double DamageMultiplier, IReadOnlyList<string> Notes);
+        MonsterScalingStyle Style, double HpMultiplier, double DamageMultiplier, IReadOnlyList<string> Notes)
+    {
+        // Separate routine source: scaled text is used only when scaling actually rewrites the routine.
+        public bool RoutineChanged { get; init; }
+        public StatBlockData? RoutineProjection { get; init; }
+    }
 
     private const RegexOptions Rx = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
     private const string Number = @"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an|once|twice|thrice)";
@@ -182,7 +187,8 @@ public static class MonsterStatBlockAlteration
             notes.Add("Spell lists, slots and external spell effects are not rewritten; explicit attack bonuses and DCs are scaled.");
         if (original.LegendaryActions.Count > 0 || original.BonusActions.Count > 0 || original.Reactions.Count > 0)
             notes.Add("Directly written off-turn damage scales independently; named attack references inherit the altered attack dice. Conditional off-turn uses remain approximate.");
-        return new(clone, sourceCr, targetCr, style, hpFactor, damageFactor, notes.Distinct().ToArray());
+        return new(clone, sourceCr, targetCr, style, hpFactor, damageFactor, notes.Distinct().ToArray())
+        { RoutineChanged = plan.Add || plan.Remove || plan.Text is not null, RoutineProjection = ProjectRoutines(original, clone, plan) };
     }
 
     private sealed record AbilityChange(int OldScore, int NewScore, int ModifierDelta, int OldCheck, int NewCheck, int OldSave, int NewSave, int Proficiency);
@@ -400,6 +406,65 @@ public static class MonsterStatBlockAlteration
         public string? Text { get; set; }
         public bool Add { get; set; }
         public bool Remove { get; set; }
+        public Dictionary<Attack, int>? Extra { get; set; }
+        public List<Dictionary<Attack, int>>? FixedRoutines { get; set; }
+        public int? GenericReducedCount { get; set; }
+    }
+
+    // A planning-only copy retains structural metadata, not scaled numerical values.
+    // Whenever possible, derive rewritten routines directly from the scaler's plan.
+    private static StatBlockData? ProjectRoutines(StatBlockData original, StatBlockData scaled, Plan plan)
+    {
+        if (!plan.Add && !plan.Remove && plan.Text is null) return null;
+        var source = MonsterMechanicsEngine.Read(original);
+        if (source is null || !MonsterMechanicsEngine.CanPlan(original, source)) return null;
+        List<MonsterRoutineSlot>? Slots(Dictionary<Attack, int> counts)
+        {
+            var slots = new List<MonsterRoutineSlot>();
+            foreach (var pair in counts)
+            {
+                var matches = source.Effects.Where(e => e.Section == "Action" && e.AttackRoll &&
+                    e.Name.Equals(pair.Key.Entry.Name.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+                if (matches.Count != 1 || pair.Value <= 0 || pair.Value > 20) return null;
+                slots.Add(new MonsterRoutineSlot { Count = pair.Value, Choices = new() { new MonsterRoutineChoice { EffectId = matches[0].Id } } });
+            }
+            return slots;
+        }
+        var routines = new List<MonsterActionRoutine>();
+        if (plan.Remove)
+        {
+            var choices = source.Effects.Where(e => e.Section == "Action" && e.AttackRoll)
+                .Select(e => new MonsterRoutineChoice { EffectId = e.Id }).ToList();
+            if (choices.Count == 0) return null;
+            routines.Add(new() { Slots = new() { new MonsterRoutineSlot { Count = 1, Choices = choices } } });
+        }
+        else if (plan.FixedRoutines is not null)
+        {
+            foreach (var counts in plan.FixedRoutines)
+            {
+                var slots = Slots(counts); if (slots is null) return null;
+                routines.Add(new() { Slots = slots });
+            }
+        }
+        else if (plan.Extra is not null)
+        {
+            var extra = Slots(plan.Extra); if (extra is null) return null;
+            routines = source.Routines.Select(r => new MonsterActionRoutine { Slots = r.Slots.Concat(extra).ToList() }).ToList();
+        }
+        else if (plan.GenericReducedCount is int count && source.Routines.Count == 1 && source.Routines[0].Slots.Count == 1)
+        {
+            routines.Add(new() { Slots = new() { new MonsterRoutineSlot { Count = count, Choices = source.Routines[0].Slots[0].Choices.ToList() } } });
+        }
+        else return null;
+        if (routines.Count == 0 || routines.Any(r => r.Slots.Sum(slot => slot.Count) > 20)) return null;
+        var view = scaled.CopyForAlteration();
+        view.Mechanics = new MonsterMechanics
+        {
+            Version = source.Version, Origin = "temporary-scaling-routine", Effects = source.Effects,
+            Routines = routines, RoutineStatus = "manual",
+            MultiattackSource = scaled.Actions.FirstOrDefault(e => MonsterPoiseCatalog.IsMulti(e.Name))?.Description
+        };
+        return MonsterMechanicsEngine.Select(view, _ => 0, _ => true) is null ? null : view;
     }
     private static double AttackDamage(StatBlockEntry e)
     {
@@ -613,6 +678,8 @@ public static class MonsterStatBlockAlteration
                     scale = added.ContainsKey(attack) ? 1 : 1 + (target - current) / adjustable;
                 plan.Factors[attack.Entry] = scale;
             }
+            if (plan.Add) plan.FixedRoutines = new() { routine };
+            else plan.Extra = added;
             plan.Text = plan.Add ? $"The creature makes {AttackList(routine)}." :
                 multi!.Description.TrimEnd().TrimEnd('.') + $". In addition, the creature makes {AttackList(added)} as part of this action.";
             notes.Add($"Multiattack expanded by {added.Values.Sum() - (plan.Add ? 1 : 0)} attack(s), using repeatable attacks in ascending damage order.");
@@ -649,9 +716,14 @@ public static class MonsterStatBlockAlteration
             else if (choosing || (!alternatives && attacks.All(a => !Regex.IsMatch(multi.Description, @"\b" + Regex.Escape(a.Name.TrimEnd('s')) + @"(?:s|es)?\b", Rx))))
             {
                 var count = maxReduced.Values.Sum();
+                plan.GenericReducedCount = count;
                 plan.Text = Regex.Replace(multi.Description, @"\b(" + Number + @")\s+((?:(?:melee|ranged|weapon|weapons)\s+)*attacks?)\b", m => $"{count} {m.Groups[2].Value}", Rx);
             }
-            else plan.Text = "The creature makes " + string.Join(" or ", reduced.Select(AttackList).Distinct()) + ".";
+            else
+            {
+                plan.FixedRoutines = reduced;
+                plan.Text = "The creature makes " + string.Join(" or ", reduced.Select(AttackList).Distinct()) + ".";
+            }
             notes.Add($"Multiattack reduced from {routine.Values.Sum()} to {maxReduced.Values.Sum()} attack(s); remaining attack damage is rescaled to the lower budget.");
             if (linkedDamage > 0) notes.Add("Legendary and bonus-action attack references retain their action economy and share the reduced damage budget.");
         }

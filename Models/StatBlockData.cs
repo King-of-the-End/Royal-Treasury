@@ -18,6 +18,11 @@ public sealed class StatBlockData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MonsterMechanics? Mechanics { get; set; }
 
+    // Testing sheets are excluded from the ordinary Bestiary.
+    [JsonPropertyName("Testing")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Testing { get; set; }
+
 
     // =====================================
     // ID

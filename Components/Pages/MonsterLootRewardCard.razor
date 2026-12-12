@@ -1,6 +1,7 @@
 @using Website_of_Everything.Models
 @using System.Text
 @using System.Text.RegularExpressions
+@using Website_of_Everything.Services
 
 <article class="rti-card @CardStyleClass">
     <header class="rti-head">
@@ -37,7 +38,7 @@
 
         @if (!string.IsNullOrWhiteSpace(introduction))
         {
-            <p class="rti-intro">@introduction</p>
+            <p class="rti-intro">@if (GlossaryContextMarkup.HasMarkup(introduction)) { <FormattedGlossaryText Text="@introduction" Context="GlossaryContext.General" /> } else { @introduction }</p>
         }
 
         @if (nativeChapters.Count > 0)
@@ -47,7 +48,7 @@
                 {
                     <div class="rti-native-ability" @key="chapter.Heading">
                         <h6>@chapter.Heading</h6>
-                        <div class="rti-native-body">@chapter.Body</div>
+                        <div class="rti-native-body">@if (GlossaryContextMarkup.HasMarkup(chapter.Body)) { <FormattedGlossaryText Text="@chapter.Body" Context="GlossaryContext.General" /> } else { @chapter.Body }</div>
                     </div>
                 }
             </section>
@@ -70,7 +71,7 @@
                                 <span>@chapter.Heading</span>
                                 <span class="rti-chevron" aria-hidden="true"></span>
                             </summary>
-                            <div class="rti-chapter-text">@chapter.Body</div>
+                            <div class="rti-chapter-text">@if (GlossaryContextMarkup.HasMarkup(chapter.Body)) { <FormattedGlossaryText Text="@chapter.Body" Context="GlossaryContext.General" /> } else { @chapter.Body }</div>
                             @if (chapter.Heading == "SUMMONING A COSMOGONY" && conjureDc.HasValue)
                             {
                                 <div class="rti-dc-reference" aria-label="Conjuring saving throw and exhaustion thresholds">

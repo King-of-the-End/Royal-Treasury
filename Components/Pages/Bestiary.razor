@@ -25,19 +25,30 @@
 
     <header class="spell-browser-header">
 
-        <div class="landing-kicker">
-            Compendium
-        </div>
+        <button type="button"
+                class="landing-kicker bestiary-testing-toggle"
+                aria-label="@(testingMode ? "Exit testing mode" : "Enter testing mode")"
+                aria-pressed="@testingMode"
+                disabled="@isLoading"
+                @onclick="ToggleTestingAsync">
+            @(testingMode ? "Testing · Return to Bestiary" : "Compendium")
+        </button>
 
 
         <h1>
-            Bestiary
+            @(testingMode ? "Testing Bestiary" : "Bestiary")
         </h1>
 
 
         <p>
-            Browse monsters by challenge rating,
-            type, group, and source.
+            @if (testingMode)
+            {
+                <text>Browse testing stat blocks by challenge rating, type, group, and source.</text>
+            }
+            else
+            {
+                <text>Browse monsters by challenge rating, type, group, and source.</text>
+            }
         </p>
 
     </header>
@@ -686,18 +697,21 @@
     // each CR after it has been read.
     // =====================================
 
-    private readonly Dictionary<
-        string,
-        IReadOnlyList<StatBlockData>>
-        searchMonstersByChallengeRating =
-            new(
-                StringComparer.OrdinalIgnoreCase);
+    private bool testingMode;
+    private int loadRevision;
 
+    // Separate indexes prevent testing sheets from appearing in normal search results.
+    private sealed class SearchTabIndex
+    {
+        public Dictionary<string, IReadOnlyList<StatBlockData>> Monsters { get; } =
+            new(StringComparer.OrdinalIgnoreCase);
+        public bool Ready { get; set; }
+        public Task? BuildTask { get; set; }
+    }
 
-    private bool searchTabIndexReady;
-
-
-    private Task? searchTabIndexTask;
+    private readonly SearchTabIndex normalIndex = new();
+    private readonly SearchTabIndex testingIndex = new();
+    private SearchTabIndex CurrentIndex => testingMode ? testingIndex : normalIndex;
 
 
     // =====================================
@@ -775,10 +789,8 @@
         get
         {
             if (
-                string.IsNullOrWhiteSpace(
-                    searchQuery)
-                ||
-                !searchTabIndexReady)
+                (!testingMode && string.IsNullOrWhiteSpace(searchQuery))
+                || !CurrentIndex.Ready)
             {
                 return
                     ChallengeRatings;
@@ -793,16 +805,15 @@
                 ChallengeRatings
                     .Where(
                         cr =>
-                            searchMonstersByChallengeRating
+                            CurrentIndex.Monsters
                                 .TryGetValue(
                                     cr.FileName,
                                     out var crMonsters)
                             &&
                             crMonsters.Any(
                                 monster =>
-                                    MonsterMatchesSearch(
-                                        monster,
-                                        search)))
+                                    string.IsNullOrWhiteSpace(search)
+                                    || MonsterMatchesSearch(monster, search)))
                     .ToArray();
         }
     }
@@ -1247,9 +1258,7 @@
             false;
 
 
-        if (
-            !string.IsNullOrWhiteSpace(
-                searchQuery))
+        if (testingMode || !string.IsNullOrWhiteSpace(searchQuery))
         {
             await EnsureSearchTabIndexAsync();
 
@@ -1349,6 +1358,28 @@
 
 
     // =====================================
+    // HIDDEN TESTING MODE
+    // =====================================
+
+    private async Task ToggleTestingAsync()
+    {
+        testingMode = !testingMode;
+        // Old filter options can refer to monsters in the other mode.
+        ClearMonsterFilters(syncUrl: false);
+        ++loadRevision;
+        monsters = Array.Empty<StatBlockData>();
+        loadError = null;
+        isLoading = true;
+        if (testingMode)
+        {
+            await EnsureSearchTabIndexAsync();
+            EnsureActiveChallengeRatingVisible();
+        }
+        await LoadActiveChallengeRatingAsync();
+        SyncUrl();
+    }
+
+    // =====================================
     // SELECT CR
     // =====================================
 
@@ -1384,6 +1415,9 @@
     private async Task
         LoadActiveChallengeRatingAsync()
     {
+        var revision = ++loadRevision;
+        var mode = testingMode;
+        var rating = ActiveChallengeRating;
         isLoading =
             true;
 
@@ -1398,30 +1432,27 @@
 
         try
         {
-            monsters =
-                await MonsterService
-                    .GetMonstersForChallengeRatingAsync(
-                        ActiveChallengeRating.FileName);
-
+            var loaded = await MonsterService.GetMonstersForChallengeRatingAsync(
+                rating.FileName, mode);
+            if (revision != loadRevision) return;
+            monsters = loaded;
 
             if (monsters.Count == 0)
             {
-                loadError =
-                    $"No monsters were found for " +
-                    $"{ActiveChallengeRating.Label}.";
+                loadError = mode && CurrentIndex.Ready &&
+                    CurrentIndex.Monsters.Values.All(items => items.Count == 0)
+                    ? "No testing stat blocks were found."
+                    : $"No {(mode ? "testing " : "")}monsters were found for {rating.Label}.";
             }
         }
         catch (Exception ex)
         {
-            loadError =
-                $"Could not load " +
-                $"{ActiveChallengeRating.Label}: " +
-                ex.Message;
+            if (revision == loadRevision)
+                loadError = $"Could not load {rating.Label}: {ex.Message}";
         }
         finally
         {
-            isLoading =
-                false;
+            if (revision == loadRevision) isLoading = false;
         }
     }
 
@@ -1480,11 +1511,9 @@
                 MonsterSlug(monster))}";
 
 
-        return
-            QueryHelpers.AddQueryString(
-                detailUrl,
-                "returnUrl",
-                BuildListUrl());
+        var query = new Dictionary<string, string?> { ["returnUrl"] = BuildListUrl() };
+        if (testingMode) query["testing"] = "1";
+        return QueryHelpers.AddQueryString(detailUrl, query);
     }
 
 
@@ -1563,9 +1592,7 @@
             value;
 
 
-        if (
-            !string.IsNullOrWhiteSpace(
-                searchQuery))
+        if (testingMode || !string.IsNullOrWhiteSpace(searchQuery))
         {
             await EnsureSearchTabIndexAsync();
 
@@ -1591,7 +1618,9 @@
     // Does not change the selected CR.
     // =====================================
 
-    private void ClearMonsterFilters()
+    private void ClearMonsterFilters() => ClearMonsterFilters(syncUrl: true);
+
+    private void ClearMonsterFilters(bool syncUrl)
     {
         typeFilterOpen =
             false;
@@ -1621,7 +1650,7 @@
             string.Empty;
 
 
-        SyncUrl();
+        if (syncUrl) SyncUrl();
     }
 
 
@@ -1917,6 +1946,7 @@
             QueryHelpers.ParseQuery(
                 uri.Query);
 
+        testingMode = QueryIsTrue(query, "testing");
 
         // =================================
         // CR
@@ -2073,6 +2103,7 @@
                     activeChallengeRating
             };
 
+        if (testingMode) query["testing"] = "1";
 
         // =================================
         // SEARCH
@@ -2169,21 +2200,14 @@
 
     private async Task EnsureSearchTabIndexAsync()
     {
-        if (searchTabIndexReady)
-        {
-            return;
-        }
-
-
-        searchTabIndexTask ??=
-            BuildSearchTabIndexAsync();
-
-
-        await searchTabIndexTask;
+        var index = CurrentIndex;
+        if (index.Ready) return;
+        index.BuildTask ??= BuildSearchTabIndexAsync(index, testingMode);
+        await index.BuildTask;
     }
 
 
-    private async Task BuildSearchTabIndexAsync()
+    private async Task BuildSearchTabIndexAsync(SearchTabIndex index, bool mode)
     {
         foreach (
             var cr
@@ -2191,11 +2215,10 @@
         {
             try
             {
-                searchMonstersByChallengeRating[
-                    cr.FileName] =
+                index.Monsters[cr.FileName] =
                     await MonsterService
                         .GetMonstersForChallengeRatingAsync(
-                            cr.FileName);
+                            cr.FileName, mode);
             }
             catch
             {
@@ -2204,15 +2227,13 @@
                 // every other CR. The normal CR
                 // loader still reports its own
                 // error if that tab is opened.
-                searchMonstersByChallengeRating[
-                    cr.FileName] =
+                index.Monsters[cr.FileName] =
                     Array.Empty<StatBlockData>();
             }
         }
 
 
-        searchTabIndexReady =
-            true;
+        index.Ready = true;
     }
 
 
@@ -2226,12 +2247,9 @@
 
     private bool EnsureActiveChallengeRatingVisible()
     {
-        if (
-            string.IsNullOrWhiteSpace(
-                searchQuery))
+        if (!testingMode && string.IsNullOrWhiteSpace(searchQuery))
         {
-            return
-                false;
+            return false;
         }
 
 

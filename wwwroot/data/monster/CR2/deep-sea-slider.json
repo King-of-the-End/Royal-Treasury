@@ -1,0 +1,254 @@
+{
+  "Name": "Deep Sea Slider",
+  "Group": "Sea Horror",
+  "Testing": true,
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Deep_Sea_Slider.png",
+  "Information Sections": [
+    {
+      "Title": "Researched Behaviour",
+      "Text": "The Deep Sea Slider has shown to be the most numerous of the Sea Horrors, acting as their basic pawns for any manner of assault. They are not too remarkable when compared to others of their kin, showing no special abilities besides quantity, yet they still brandish strong, menacing appendages capable of causing severe Nervous Impairment to those on their way. They will only find and attack the nearest target of the Hivemind without much regard for their own self preservation, if at all, showing no distinct behaviours as well."
+    }
+  ],
+  "Loot": {
+    "title": "Loot",
+    "description": "The following can be looted from the creature's corpse by rolling 1d4:",
+    "tables": [
+      {
+        "headers": [
+          "d4",
+          "Loot Obtained"
+        ],
+        "rows": [
+          [
+            "1",
+            "Nothing"
+          ],
+          [
+            "2–3",
+            "One Dried Sea Horror Tentacle"
+          ],
+          [
+            "4",
+            "Two Dried Sea Horror Tentacles"
+          ]
+        ]
+      }
+    ],
+    "items": [
+      {
+        "name": "Dried Sea Horror Tentacle",
+        "description": "Other, Uncommon\nSelling Price: 30gp\n\nA Dried Slider Tentacle has lost good part of its blue coloration, becoming a shriveled husk that's rough to the touch. It's injectors are now barely functional, but it still holds some venom. A creature that is Proficient with Alchemist's Supplies, Brewer's Supplies, Cook's Utensils or Tinker's Tools may extract this poison by putting it into a press during a Long Rest, creating an Nervous Impairment Oil, which a creature can spend their Bonus Action to coat their weapon or ten pieces of ammunition with, causing them to inflict 2 Nervous Impairment on a hit for the next minute or until consumed, respectively.\n\nAfter doing this, the Tentacle loses any property, becoming just a piece of junk. To extract it's poison, a creature still needs to have one of the listed Artisan's Tools on hand to do so."
+      }
+    ]
+  },
+  "Stat Blocks": [
+    {
+      "id": "deep_sea_slider",
+      "section_type": "Stat Block",
+      "title": "Deep Sea Slider",
+      "creature": {
+        "size": "Medium",
+        "type": "aberration (seaborn)",
+        "alignment": "unaligned"
+      },
+      "armor_class": "11 (Natural Armor)",
+      "hit_points": "44 (8d8 + 8)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "CON": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 8,
+          "modifier": "-1"
+        }
+      },
+      "skills": [
+        "Athletics +4",
+        "Perception +3"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 14"
+      ],
+      "languages": [],
+      "challenge_rating": "2 (450 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Abyssal Horror",
+          "name_format": "bold_italic",
+          "description": "The first time one sees a Sea Horror is always a shock, causing the Sea Horror to inflict an additional 2 [[Status|Sinking]] count against creatures without the Condition."
+        },
+        {
+          "name": "Nethersea Brand Utopia",
+          "name_format": "bold_italic",
+          "description": "While this Sea Horror is ontop of Nethersea Branded Terrain, it gains a +1 to Attack and Damage Rolls. It also inflicts double the [[Status|Nervous Impairment]] Count it would."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Deep Sea Slider either makes two Slam Down attacks or one Slam Down attack and one Ripping Mutilation attack."
+        },
+        {
+          "name": "Slam Down",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d10+2) bludgeoning damage and inflicts 1 [[Status|Sinking]] Count and 1 [[Status|Nervous Impairment]] Count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Ripping Mutilation",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) slashing damage and inflicts 2 [[Status|Sinking]] Count and 2 [[Status|Nervous Impairment]] Count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-slam-down",
+            "name": "Slam Down",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-ripping-mutilation",
+            "name": "Ripping Mutilation",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-abyssal-horror",
+            "name": "Abyssal Horror",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-nethersea-brand-utopia",
+            "name": "Nethersea Brand Utopia",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Deep Sea Slider either makes two Slam Down attacks or one Slam Down attack and one Ripping Mutilation attack.",
+        "routine_status": "manual",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-slam-down"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-slam-down"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-ripping-mutilation"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

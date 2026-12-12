@@ -243,7 +243,7 @@ public static class MonsterPoiseCatalog
             foreach (var sentence in sentences.Skip(1))
             {
                 if (Regex.IsMatch(sentence, @"^\s*Alternatively\b", RegexOptions.IgnoreCase)) alternatives.Add(ParseClause(sentence,primary,gain,source));
-                else if (Regex.IsMatch(sentence, @"^\s*(?:It|He|She|They)\s+then\b", RegexOptions.IgnoreCase))
+                else if (Regex.IsMatch(sentence, @"^\s*(?:(?:It|He|She|They)\s+then\b|In addition,\s+the creature makes\b)", RegexOptions.IgnoreCase))
                     foreach (var routine in alternatives) routine.AddRange(ParseClause(sentence,primary,gain,source));
             }
         }

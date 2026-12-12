@@ -1,0 +1,323 @@
+{
+  "Name": "Basin Sea Reaper",
+  "Group": "Sea Horror",
+  "Testing": true,
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR5/Basin_Sea_Reaper.png",
+  "Information Sections": [
+    {
+      "Title": "Researched Behaviour",
+      "Text": "The Basin Sea Reapers are formidable foes that can cause an unexpected amount of damage when provoked, being rumored to be the breachers of the Sea Terror; They remain in a form of Standby Mode until they are alerted, they become ridiculously violent upon that event, using their scythe-like appendages to cause as much damage as possible before their quick demise upon the overwhelming nutrient use of their Combat Ready State."
+    }
+  ],
+  "Loot": {
+    "title": "Loot",
+    "description": "The following can be looted from the creature's corpse by rolling 1d6:",
+    "tables": [
+      {
+        "headers": [
+          "d6",
+          "Loot Obtained"
+        ],
+        "rows": [
+          [
+            "1",
+            "Nothing"
+          ],
+          [
+            "2–5",
+            "One Dried Sea Horror Tentacle"
+          ],
+          [
+            "6",
+            "One Sea Reaper Scythe"
+          ]
+        ]
+      }
+    ],
+    "items": [
+      {
+        "name": "Dried Sea Horror Tentacle",
+        "description": "Other, Uncommon\nSelling Price: 30gp\n\nA Dried Slider Tentacle has lost good part of its blue coloration, becoming a shriveled husk that's rough to the touch. It's injectors are now barely functional, but it still holds some venom. A creature that is Proficient with Alchemist's Supplies, Brewer's Supplies, Cook's Utensils or Tinker's Tools may extract this poison by putting it into a press during a Long Rest, creating an [[Status|Nervous Impairment]] Oil, which a creature can spend their Bonus Action to coat their weapon or ten pieces of ammunition with, causing them to inflict 2 [[Status|Nervous Impairment]] on a hit for the next minute or until consumed, respectively.\n\nAfter doing this, the Tentacle loses any property, becoming just a piece of junk. To extract it's poison, a creature still needs to have one of the listed Artisan's Tools on hand to do so."
+      },
+      {
+        "name": "Sea Reaper Scythe",
+        "description": "Other, Rare\nSelling Price: 200gp\n\nA perfectly formed and unbroken scythe that once belonged to a Basin Sea Ripper. A creature may spend a Long Rest with Smith's Tools or Tinker's Tools to turn it into a Seaborn Scythe by consuming the original Scythe. This functions as a Dagger, except it inflicts 2 [[Status|Nervous Impairment]]."
+      },
+      {
+        "name": "Seaborn Scythe",
+        "description": "Weapon, Rare\nPrice: 260 GP\nMartial Melee Weapon\nWeight: 11 lb. (5 kg.)\nDamage: 1d12 slashing\nProperties: heavy, reach, two-handed\n\nA perfectly formed claw from a Basin Sea Reaper, it still twitches slightly despite being given a handle that counteracts the constant spread of its toxin to those who wield it.\n\nYou have a +1 modifier to Attack and Damage rolls while using this weapon. Furthermore, you inflict 2 [[Status|Sinking]] and [[Status|Nervous Impairment]] Counts on a hit with it."
+      }
+    ]
+  },
+  "Stat Blocks": [
+    {
+      "id": "basin_sea_reaper",
+      "section_type": "Stat Block",
+      "title": "Basin Sea Reaper",
+      "creature": {
+        "size": "Large",
+        "type": "aberration (seaborn)",
+        "alignment": "unaligned"
+      },
+      "armor_class": "15 (Natural Armor)",
+      "hit_points": "70 (10d10 + 20)",
+      "speed": {
+        "walk": "15 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 18,
+          "modifier": "+4"
+        },
+        "DEX": {
+          "score": 9,
+          "modifier": "-1"
+        },
+        "CON": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "INT": {
+          "score": 4,
+          "modifier": "-3"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "skills": [
+        "Athletics +7"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 12"
+      ],
+      "languages": [],
+      "challenge_rating": "5 (1,800 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Abyssal Horror",
+          "name_format": "bold_italic",
+          "description": "The first time one sees a Sea Horror is always a shock, causing the Sea Horror to inflict an additional 2 [[Status|Sinking]] count against creatures without the Condition."
+        },
+        {
+          "name": "Standby for Reaping",
+          "name_format": "bold_italic",
+          "description": "The Reaper starts in a Standby State, of which it does not take hostile action against other creatures. Upon taking damage for the first time during combat, it enters a Combat-Ready State until it cannot perceive any more hostiles. The Reaper suffers 1d6+2 damage at the end of its turns and gains 30-ft of Walking Speed while in this State."
+        },
+        {
+          "name": "Nethersea Brand Utopia",
+          "name_format": "bold_italic",
+          "description": "While this Sea Horror is ontop of Nethersea Branded Terrain, it gains a +1 to Attack and Damage Rolls. It also inflicts double the [[Status|Nervous Impairment]] Count it would."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Basin Sea Reaper only attacks while in its Combat Ready State, performing up to two Incision of Life attacks or one Incision of Life attack and one Frenzy attack every other turn or against a creature that attacked it before its turn."
+        },
+        {
+          "name": "Incision of Life",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage and suffers 2 [[Status|Sinking]] Count and 2 [[Status|Nervous Impairment]] Count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Frenzy",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (3d6 + 4) slashing damage and suffers 4 [[Status|Sinking]] Count and 4 [[Status|Nervous Impairment]] Count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-incision-of-life",
+            "name": "Incision of Life",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-frenzy",
+            "name": "Frenzy",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-reap-nutrients",
+            "name": "Reap Nutrients",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "attack_roll_patterns": [
+              [
+                1,
+                1
+              ]
+            ],
+            "default_roll_pattern": [
+              1,
+              1
+            ]
+          },
+          {
+            "id": "trait-abyssal-horror",
+            "name": "Abyssal Horror",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-standby-for-reaping",
+            "name": "Standby for Reaping",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-nethersea-brand-utopia",
+            "name": "Nethersea Brand Utopia",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Basin Sea Reaper only attacks while in its Combat Ready State, performing up to two Incision of Life attacks or one Incision of Life attack and one Frenzy attack every other turn or against a creature that attacked it before its turn.",
+        "routine_status": "manual",
+        "review_note": "Combat-ready eligible-turn scenario only: both action routines require Combat Ready State, and the alternating-turn/retaliation restriction in Multiattack still applies. The current engine cannot model turn-dependent availability, the triggering damage, self-damage, or state transitions. Reap Nutrients is a conditional standby reaction with two distinct attack rolls; not included in the baseline action routines.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-incision-of-life"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-incision-of-life"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-frenzy"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "saving_throws": [
+        "Str +7",
+        "Con +5"
+      ],
+      "reactions": [
+        {
+          "name": "Reap Nutrients",
+          "name_format": "bold_italic",
+          "description": "While outside of its Combat Ready State, if the Reaper suffers damage from a creature within 5-ft. of itself it may spend its Reaction to perform two melee weapon attacks against it. These attacks have a +7 to hit and deal 1d8+4 slashing damage on a hit, also inflicting 4 [[Status|Nervous Impairment]] on a hit."
+        }
+      ]
+    }
+  ]
+}

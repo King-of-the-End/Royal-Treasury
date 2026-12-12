@@ -1407,3 +1407,33 @@
 
 }
 
+
+
+/* The existing Compendium kicker doubles as a discreet testing switch. */
+.bestiary-testing-toggle {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--gold);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+}
+.bestiary-testing-toggle:hover {
+    background: transparent;
+    color: var(--gold);
+    border: 0;
+}
+.bestiary-testing-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+.bestiary-testing-toggle:disabled {
+    cursor: default;
+}

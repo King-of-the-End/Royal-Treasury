@@ -1113,6 +1113,10 @@ else
 
     private string? loadedMonsterRoute;
 
+    [SupplyParameterFromQuery(Name = "testing")]
+    public string? TestingQuery { get; set; }
+    private bool TestingMode => TestingQuery == "1";
+
     private DetailTab TabFromUrl()
     {
         var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
@@ -1143,7 +1147,7 @@ else
         // Do not reload the monster and reset its selected variant/loot plan.
         activeTab = TabFromUrl();
 
-        var routeKey = $"{ChallengeRating}/{Slug}";
+        var routeKey = $"{ChallengeRating}/{Slug}?testing={TestingMode}";
         if (string.Equals(loadedMonsterRoute, routeKey, StringComparison.OrdinalIgnoreCase))
             return;
 
@@ -1160,7 +1164,8 @@ else
             await MonsterService
                 .GetMonsterAsync(
                     ChallengeRating,
-                    Slug);
+                    Slug,
+                    TestingMode);
 
 
         // =================================
@@ -1197,7 +1202,8 @@ else
             await MonsterService
                 .GetMonsterVariantsAsync(
                     ChallengeRating,
-                    Slug);
+                    Slug,
+                    TestingMode);
 
 
         if (monsterVariants.Count == 0)
@@ -1746,14 +1752,10 @@ else
             // BUILD BESTIARY URL
             // =================================
 
-            return
-                string.IsNullOrWhiteSpace(
-                    cr)
-
-                ? "/bestiary"
-
-                : $"/bestiary?cr=" +
-                  $"{Uri.EscapeDataString(cr)}";
+            var backQuery = new Dictionary<string, string?>();
+            if (!string.IsNullOrWhiteSpace(cr)) backQuery["cr"] = cr;
+            if (TestingMode) backQuery["testing"] = "1";
+            return QueryHelpers.AddQueryString("/bestiary", backQuery);
         }
     }
 

@@ -149,3 +149,12 @@
 /* Undertomes Status categories are separate from Simple CR Alteration. */
 .rt-status-group { display: flex; flex-direction: column; gap: .65rem; border-top: 1px solid #704431; padding-top: .75rem; }
 .rt-status-group h4 { margin: 0; color: var(--gold-light, #ffd64d); font-family: Georgia, serif; font-size: 1rem; }
+
+/* A single draft can contain multiple independent alterations. */
+.rt-alteration-option-row { display: flex; align-items: stretch; gap: .55rem; }
+.rt-alteration-option-row .rt-alteration-option { flex: 1; min-width: 0; }
+.rt-alteration-option-row .rt-alteration-secondary { flex: 0 0 auto; }
+.rt-combined-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; border-top: 1px solid #704431; padding-top: .8rem; font-size: .9rem; }
+.rt-combined-summary strong, .rt-combined-tools strong { color: var(--gold-light, #ffd64d); }
+.rt-combined-tools { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+@media (max-width: 430px) { .rt-alteration-option-row { flex-direction: column; } .rt-alteration-option-row .rt-alteration-secondary { align-self: flex-end; } }

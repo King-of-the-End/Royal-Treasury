@@ -11,7 +11,7 @@
                 <strong>Temporary stat block alteration</strong>
                 <span>CR @MonsterScalingCurves.Label(preview.OriginalCr) → @MonsterScalingCurves.Label(preview.TargetCr) · @StyleName(preview.Style) scaling (BETA). The original stat block is unchanged.</span>
             </div>
-            <button type="button" class="rt-alteration-secondary" @onclick="ResetPreview">Restore original</button>
+            <button type="button" class="rt-alteration-secondary" @onclick="RemoveScaling">Remove CR scaling</button>
         </div>
     </div>
 }
@@ -26,6 +26,18 @@
             <button type="button" class="rt-alteration-secondary" @onclick="RemovePoise">Remove Poise</button>
         </div>
     </div>
+}
+
+@if (preview is not null || poisePreview is not null)
+{
+    <div class="rt-alteration-tools rt-combined-tools">
+        <span>Final CR: <strong>@DisplayedData.ChallengeRating</strong></span>
+        <button type="button" class="rt-alteration-secondary" @onclick="ResetPreview">Restore original</button>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(appliedError))
+{
+    <p class="rt-alteration-error" role="alert">@appliedError</p>
 }
 
 @if (preview is not null)
@@ -102,15 +114,39 @@
             @if (!showSimple && !showStatuses && !showPoise)
             {
                 <div class="rt-alteration-body">
-                    <p>Choose how you want to alter this creature's stat block.</p>
-                    <button type="button" class="rt-alteration-option" @onclick="SelectSimple" @ref="initialFocus">
-                        <strong>Simple CR Alteration (BETA)</strong>
-                        <span>Increase or decrease challenge rating using N19 or DnD scaling.</span>
-                    </button>
-                    <button type="button" class="rt-alteration-option" @onclick="SelectStatuses">
-                        <strong>Undertomes Status</strong>
-                        <span>Add or edit Undertomes status effects and estimate their CR impact.</span>
-                    </button>
+                    <p>Configure any number of alterations, then apply them together.</p>
+                    <div class="rt-alteration-option-row">
+                        <button type="button" class="rt-alteration-option" @onclick="SelectSimple" @ref="initialFocus">
+                            <strong>Simple CR Alteration (BETA)</strong>
+                            <span>@(draftScale is null ? "Not selected" : $"Selected · CR {MonsterScalingCurves.Label(draftScale.TargetCr)} · {StyleName(draftScale.Style)}")</span>
+                        </button>
+                        @if (draftScale is not null)
+                        {
+                            <button type="button" class="rt-alteration-secondary" @onclick="RemoveDraftScaling">Remove</button>
+                        }
+                    </div>
+                    <div class="rt-alteration-option-row">
+                        <button type="button" class="rt-alteration-option" @onclick="SelectStatuses">
+                            <strong>Undertomes Status</strong>
+                            <span>@(draftPoise is null ? "Add or edit status effects" : "Selected · Poise")</span>
+                        </button>
+                        @if (draftPoise is not null)
+                        {
+                            <button type="button" class="rt-alteration-secondary" @onclick="RemoveDraftPoise">Remove Poise</button>
+                        }
+                    </div>
+                    <div class="rt-combined-summary">
+                        <span>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong></span>
+                        <span>Combined CR: <strong>@DraftDisplayedData.ChallengeRating</strong></span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(error))
+                    {
+                        <p class="rt-alteration-error" role="alert">@error</p>
+                    }
+                    <div class="rt-alteration-footer">
+                        <button type="button" class="rt-alteration-secondary" @onclick="CloseAlteration">Cancel</button>
+                        <button type="button" class="rt-alteration-primary" @onclick="ApplyAll">Apply alterations</button>
+                    </div>
                 </div>
             }
             else if (showPoise)
@@ -118,7 +154,7 @@
                 <div class="rt-alteration-body">
                     <button type="button" class="rt-alteration-back" @onclick="SelectStatuses" @ref="initialFocus">← General Statuses</button>
                     <p class="rt-alteration-help">Undertomes Status / General Statuses</p>
-                    <PoiseModifier Data="@PoiseBase" Initial="@(poisePreview?.Settings)" OnApply="ApplyPoise" />
+                    <PoiseModifier Data="@DraftBase" PlanningData="@DraftRoutineSource" Initial="@(draftPoise?.Settings)" OnApply="ApplyPoise" />
                 </div>
             }
             else if (showStatuses)
@@ -129,9 +165,13 @@
                     <section aria-labelledby="general-statuses-title" class="rt-status-group">
                         <h4 id="general-statuses-title">General Statuses</h4>
                         <button type="button" class="rt-alteration-option" @onclick="SelectPoise">
-                            <strong>@(poisePreview is null ? "Add Poise" : "Edit Poise") (BETA)</strong>
-                            <span>Choose generation triggers, attacks, saving throws and area; calculate the resulting CR.</span>
+                            <strong>@(draftPoise is null ? "Add Poise" : "Edit Poise") (BETA)</strong>
+                            <span>@(draftPoise is null ? "Configure Poise generation" : $"Selected · CR {draftPoise.Estimate.DeltaCr.ToString("+0.000;-0.000;0.000", CultureInfo.InvariantCulture)}")</span>
                         </button>
+                        @if (draftPoise is not null)
+                        {
+                            <button type="button" class="rt-alteration-secondary" @onclick="RemoveDraftPoise">Remove Poise</button>
+                        }
                     </section>
                 </div>
             }
@@ -140,7 +180,7 @@
                 <div class="rt-alteration-body">
                     <button type="button" class="rt-alteration-back" @onclick="BackToOptions">← Alteration options</button>
                     <h3>Simple CR Alteration (BETA)</h3>
-                    <p>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong>. Each alteration starts from the original stat block and removes any applied Poise modifier.</p>
+                    <p>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong>. Status modifiers are applied after scaling.</p>
                     <label for="rt-alteration-cr">Target Challenge Rating</label>
                     <select id="rt-alteration-cr" @bind="TargetCrValue" @ref="initialFocus">
                         @foreach (var rating in MonsterScalingCurves.Ratings)
@@ -171,8 +211,8 @@
                         <p class="rt-alteration-error" role="alert">@error</p>
                     }
                     <div class="rt-alteration-footer">
-                        <button type="button" class="rt-alteration-secondary" @onclick="CloseAlteration">Cancel</button>
-                        <button type="button" class="rt-alteration-primary" @onclick="Apply" disabled="@(targetCr == sourceCr)">Alter</button>
+                        <button type="button" class="rt-alteration-secondary" @onclick="BackToOptions">Back</button>
+                        <button type="button" class="rt-alteration-primary" @onclick="SaveScaling">Save scaling</button>
                     </div>
                 </div>
             }
@@ -185,7 +225,13 @@
     private StatBlockData? original;
     private MonsterStatBlockAlteration.Result? preview;
     private MonsterPoise.Application? poisePreview;
-    private StatBlockData PoiseBase => preview?.Data ?? Data;
+    private MonsterStatBlockAlteration.Result? draftScale;
+    private MonsterPoise.Application? draftPoise;
+    private string? appliedError;
+    private StatBlockData DraftBase => MonsterAlterationComposer.Base(Data, draftScale);
+    private StatBlockData DraftRoutineSource => MonsterAlterationComposer.RoutineSource(Data, draftScale);
+    private StatBlockData DraftDisplayedData => draftPoise?.Data ?? DraftBase;
+    private StatBlockData PoiseBase => MonsterAlterationComposer.Base(Data, preview);
     private StatBlockData DisplayedData => poisePreview?.Data ?? PoiseBase;
     private bool CanAlter => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out _);
     private bool isOpen, showSimple, showStatuses, showPoise, focusDialog, focusLaunch;
@@ -205,6 +251,9 @@
         original = Data;
         preview = null;
         poisePreview = null;
+        draftScale = null;
+        draftPoise = null;
+        appliedError = null;
         isOpen = false;
         showSimple = false;
         showStatuses = false;
@@ -273,36 +322,77 @@
     private void OpenAlteration()
     {
         if (!CanAlter) return;
+        draftScale = preview;
+        draftPoise = poisePreview;
+        appliedError = null;
         isOpen = true;
-        showSimple = false;
-        showStatuses = false;
-        showPoise = false;
-        targetCr = preview?.TargetCr ?? sourceCr;
-        style = preview?.Style ?? style;
-        error = null;
-        focusDialog = true;
+        BackToOptions();
     }
-    private void SelectSimple() { showSimple = true; showStatuses = false; showPoise = false; focusDialog = true; }
-    private void SelectStatuses() { showSimple = false; showStatuses = true; showPoise = false; focusDialog = true; }
-    private void SelectPoise() { showSimple = false; showStatuses = false; showPoise = true; focusDialog = true; }
-    private void ApplyPoise(MonsterPoise.Application value) { poisePreview = value; CloseAlteration(); }
-    private void RemovePoise() { poisePreview = null; focusLaunch = true; }
+    private void SelectSimple()
+    {
+        targetCr = draftScale?.TargetCr ?? sourceCr;
+        style = draftScale?.Style ?? style;
+        showSimple = true; showStatuses = false; showPoise = false; error = null; focusDialog = true;
+    }
+    private void SelectStatuses() { showSimple = false; showStatuses = true; showPoise = false; error = null; focusDialog = true; }
+    private void SelectPoise() { showSimple = false; showStatuses = false; showPoise = true; error = null; focusDialog = true; }
+    private void ApplyPoise(MonsterPoise.Application value)
+    {
+        draftPoise = value;
+        BackToOptions();
+    }
+    private void RemoveDraftPoise() { draftPoise = null; error = null; }
+    private void RemovePoise() { poisePreview = null; appliedError = null; focusLaunch = true; }
     private void BackToOptions() { showSimple = false; showStatuses = false; showPoise = false; error = null; focusDialog = true; }
-    private void CloseAlteration() { isOpen = false; error = null; focusLaunch = true; }
-    private void ResetPreview() { preview = null; poisePreview = null; targetCr = sourceCr; focusLaunch = true; }
+    private void CloseAlteration()
+    {
+        isOpen = false; error = null; draftScale = null; draftPoise = null;
+        focusDialog = false; focusLaunch = true;
+    }
+    private void ResetPreview() { preview = null; poisePreview = null; appliedError = null; targetCr = sourceCr; focusLaunch = true; }
     private void OnDialogKey(KeyboardEventArgs args) { if (args.Key == "Escape") CloseAlteration(); }
-    private void Apply()
+    private void ApplyAll()
+    {
+        // Both drafts have already been built on a clean base. Commit atomically.
+        preview = draftScale;
+        poisePreview = draftPoise;
+        appliedError = null;
+        CloseAlteration();
+    }
+    private void SetDraftScaling(MonsterStatBlockAlteration.Result? next)
+    {
+        // Build both candidates before changing either draft; errors preserve the previous selections.
+        var nextPoise = MonsterAlterationComposer.ReapplyPoise(Data, next, draftPoise?.Settings);
+        draftScale = next;
+        draftPoise = nextPoise;
+    }
+    private void SaveScaling()
     {
         try
         {
-            if (targetCr == sourceCr) return;
-            preview = MonsterStatBlockAlteration.Alter(Data, targetCr, style);
-            poisePreview = null;
-            CloseAlteration();
+            SetDraftScaling(targetCr == sourceCr ? null : MonsterStatBlockAlteration.Alter(Data, targetCr, style));
+            BackToOptions();
         }
         catch (Exception)
         {
-            error = "This stat block could not be altered safely. The original has not been changed.";
+            error = "The new scaling could not be combined with the current status settings. Your previous selections are unchanged. Remove or edit Poise and try again.";
         }
+    }
+    private void RemoveDraftScaling()
+    {
+        try { SetDraftScaling(null); error = null; }
+        catch (Exception) { error = "CR scaling could not be removed without invalidating the current Poise settings. Your selections are unchanged."; }
+    }
+    private void RemoveScaling()
+    {
+        try
+        {
+            var nextPoise = MonsterAlterationComposer.ReapplyPoise(Data, null, poisePreview?.Settings);
+            preview = null;
+            poisePreview = nextPoise;
+            appliedError = null;
+            focusLaunch = true;
+        }
+        catch (Exception) { appliedError = "CR scaling could not be removed while preserving Poise. The current stat block is unchanged."; }
     }
 }

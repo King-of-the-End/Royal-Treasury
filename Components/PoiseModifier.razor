@@ -182,13 +182,15 @@
     {
         <p role="alert" class="poise-warning">Unable to match Poise triggers: @(string.Join(", ", alterations.Unmatched))</p>
     }
-    <div class="poise-footer"><button type="button" class="poise-button" @onclick="Reset">Reset</button><button type="button" class="poise-button poise-primary" disabled="@(!alterations.HasChanges || alterations.Unmatched.Count > 0)" @onclick="Apply">Apply Poise</button></div>
+    <div class="poise-footer"><button type="button" class="poise-button" @onclick="Reset">Reset</button><button type="button" class="poise-button poise-primary" disabled="@(!alterations.HasChanges || alterations.Unmatched.Count > 0)" @onclick="Apply">Save Poise</button></div>
     @if (error is not null) { <p role="alert" class="poise-warning">@error</p> }
 </div>
 
 @code {
     [Parameter, EditorRequired] public StatBlockData Data { get; set; } = new();
     [Parameter] public PoiseSettings? Initial { get; set; }
+    [Parameter] public StatBlockData? PlanningData { get; set; }
+    private StatBlockData RoutineData => PlanningData ?? Data;
     [Parameter] public EventCallback<MonsterPoise.Application> OnApply { get; set; }
     private PoiseSettings settings = new();
     private string? error;
@@ -224,7 +226,7 @@
         settings = initial?.Copy() ?? new PoiseSettings();
         settings.AllyAttacks = 4;
         settings.EnemyAttacks = 2;
-        catalog = MonsterPoiseCatalog.Find(Data);
+        catalog = MonsterPoiseCatalog.Find(RoutineData);
         var effects = catalog;
         attackChoices = effects.Where(e => e.Attack).Select(e => new AttackChoice(e)).ToList();
         ReadRoutineDisplay();
@@ -233,7 +235,8 @@
             var previous = initial.AttackSelections.Count > 0 ? initial.AttackSelections : initial.Attacks;
             foreach (var choice in attackChoices)
             {
-                var slots = previous.Where(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase)).ToList();
+                var slots = previous.Where(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase) &&
+                    (string.IsNullOrWhiteSpace(a.Section) || a.Section.Equals(choice.Effect.Section, StringComparison.OrdinalIgnoreCase))).ToList();
                 if (slots.Count > 0)
                 {
                     choice.AttackGain = slots.Max(a => a.EffectiveAttackGain(initial.Attack));
@@ -265,22 +268,15 @@
         foreach (var choice in saveChoices) { choice.Count = Math.Clamp(choice.Count, 0, Math.Min(10, saveBudget)); saveBudget -= choice.Count; }
         SyncSchedule();
     }
-    private bool HasAvailability(string kind) => Data.Mechanics?.Effects.Any(e => e.Availability == kind) == true;
-    private bool Available(MonsterMechanicalEffect e) => e.Availability switch
-    {
-        "mythic" => settings.MythicActive,
-        "recharge" => settings.RechargeAvailable,
-        null or "" => true,
-        _ => false
-    };
+    private bool HasAvailability(string kind) => RoutineData.Mechanics?.Effects.Any(e => e.Availability == kind) == true;
     private void ReadRoutineDisplay()
     {
         routineLabels.Clear();
         hasFlexibleRoutine = false;
         foreach (var attack in attackChoices) attack.MaxRoutineUses = null;
-        var metadata = MonsterMechanicsEngine.Read(Data);
-        if (metadata is null || !MonsterMechanicsEngine.CanPlan(Data, metadata) ||
-            MonsterMechanicsEngine.Select(Data, _ => 0) is null) return;
+        var metadata = MonsterMechanicsEngine.Read(RoutineData);
+        if (metadata is null || !MonsterMechanicsEngine.CanPlan(RoutineData, metadata) ||
+            MonsterMechanicsEngine.Select(RoutineData, _ => 0) is null) return;
         var byId = metadata.Effects.ToDictionary(e => e.Id, StringComparer.Ordinal);
         // Only describe routines validated by the same engine that selects the simulation.
         var primaryNames = attackChoices.Where(a => a.Effect.Primary)
@@ -310,25 +306,24 @@
             // currently selected frequency. Global usage caps remain in force.
             bool Matches(MonsterMechanicalEffect e) => e.AttackRoll && e.Section == "Action" &&
                 string.Equals(e.Name, attack.Effect.Name, StringComparison.OrdinalIgnoreCase);
-            var maxPlan = MonsterMechanicsEngine.Select(Data, e => Matches(e) ? 1 : 0, _ => true);
+            var maxPlan = MonsterMechanicsEngine.Select(RoutineData, e => Matches(e) ? 1 : 0, _ => true);
             attack.MaxRoutineUses = maxPlan?.Uses.Count(Matches);
         }
     }
 
     private void SyncAttacks()
     {
-        var choices = attackChoices.ToDictionary(a => a.Effect.Name, StringComparer.OrdinalIgnoreCase);
-        double Gain(MonsterPoiseCatalog.Effect e)
+        settings.AttackSelections = attackChoices.Select(a => new PoiseAttackSlot
         {
-            var choice = choices[e.Name];
-            return (choice.AttackGain + .6 * choice.HitGain) * (choice.PerProjectile ? choice.Pattern.Sum() : choice.Pattern.Count);
-        }
-        var plan = MonsterPoiseCatalog.PlanAttacks(Data, catalog, Gain, Available, e => choices[e.Name].Pattern.Count);
+            Name = a.Effect.Name, Section = a.Effect.Section, AttackGain = a.AttackGain,
+            HitGain = a.HitGain, OnAttack = a.AttackGain > 0, OnHit = a.HitGain > 0,
+            RollPatternIndex = a.Effect.RollPatterns.Count > 0 ? a.PatternIndex : -1,
+            PerProjectile = a.PerProjectile
+        }).ToList();
+        var plan = MonsterAlterationComposer.ReplanAttacks(RoutineData, settings);
         attackPlanNotice = plan.Notice;
-        PoiseAttackSlot Slot(AttackChoice a, int multiplier = 1) => new() { Name = a.Effect.Name, Section = a.Effect.Section, AttackGain = a.AttackGain, HitGain = a.HitGain, OnAttack = a.AttackGain > 0, OnHit = a.HitGain > 0, TriggerMultiplier = multiplier, RollPatternIndex = a.PatternIndex, PerProjectile = a.PerProjectile };
-        settings.Attacks = plan.Attacks.SelectMany(e => choices[e.Name].Pattern.Select(projectiles => Slot(choices[e.Name], choices[e.Name].PerProjectile ? projectiles : 1))).Take(10).ToList();
-        foreach (var choice in attackChoices) choice.Count = settings.Attacks.Count(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase));
-        settings.AttackSelections = attackChoices.Select(a => Slot(a)).ToList();
+        foreach (var choice in attackChoices)
+            choice.Count = settings.Attacks.Count(a => a.Name.Equals(choice.Effect.Name, StringComparison.OrdinalIgnoreCase));
     }
     private void SyncSchedule()
     {

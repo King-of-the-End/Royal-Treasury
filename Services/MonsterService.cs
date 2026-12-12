@@ -102,7 +102,8 @@ public sealed class MonsterService
     public async Task<
         IReadOnlyList<StatBlockData>>
         GetMonstersForChallengeRatingAsync(
-            string requestedName)
+            string requestedName,
+            bool testing = false)
     {
         if (
             string.IsNullOrWhiteSpace(
@@ -126,7 +127,7 @@ public sealed class MonsterService
                 requestedName,
                 out var cached))
         {
-            return cached;
+            return cached.Where(monster => monster.Testing == testing).ToArray();
         }
 
 
@@ -300,7 +301,7 @@ public sealed class MonsterService
                         !string.IsNullOrWhiteSpace(
                             monster.Title))
                 .GroupBy(
-                    MonsterIdentity,
+                    monster => $"{monster.Testing}:{MonsterIdentity(monster)}",
                     StringComparer.OrdinalIgnoreCase)
                 .Select(
                     group =>
@@ -320,7 +321,7 @@ public sealed class MonsterService
             finalResults;
 
 
-        return finalResults;
+        return finalResults.Where(monster => monster.Testing == testing).ToArray();
     }
 
 
@@ -336,7 +337,8 @@ public sealed class MonsterService
     public async Task<StatBlockData?>
         GetMonsterAsync(
             string challengeRating,
-            string slug)
+            string slug,
+            bool testing = false)
     {
         if (
             string.IsNullOrWhiteSpace(
@@ -351,7 +353,7 @@ public sealed class MonsterService
 
         var monsters =
             await GetMonstersForChallengeRatingAsync(
-                challengeRating);
+                challengeRating, testing);
 
 
         var normalizedSlug =
@@ -399,7 +401,8 @@ public sealed class MonsterService
         IReadOnlyList<StatBlockData>>
         GetMonsterVariantsAsync(
             string challengeRating,
-            string slug)
+            string slug,
+            bool testing = false)
     {
         if (
             string.IsNullOrWhiteSpace(
@@ -415,7 +418,7 @@ public sealed class MonsterService
 
         var monsters =
             await GetMonstersForChallengeRatingAsync(
-                challengeRating);
+                challengeRating, testing);
 
 
         var normalizedSlug =
@@ -1378,6 +1381,9 @@ public sealed class MonsterService
                 return;
             }
 
+            // A sheet can override the flag inherited from its enclosing document.
+            monster.Testing = ReadTestingFlag(element) ?? metadata.Testing ?? false;
+
             // Honor explicit mythic JSON tags; infer missing tags from the
             // awakening trait so current monster files need no destructive rewrite.
             MythicChallengeResolver.ApplyIfMissing(monster);
@@ -1712,6 +1718,18 @@ public sealed class MonsterService
     // READ OUTER MONSTER METADATA
     // =====================================
 
+    private static bool? ReadTestingFlag(JsonElement element)
+    {
+        if (!TryGetNormalizedProperty(element, "testing", out var flag))
+            return null;
+        return flag.ValueKind switch
+        {
+            JsonValueKind.True => true,
+            JsonValueKind.False => false,
+            _ => null
+        };
+    }
+
     private MonsterMetadata
         ReadMetadata(
             JsonElement element)
@@ -1839,7 +1857,8 @@ public sealed class MonsterService
                 loreTables,
                 lootSections,
                 groups,
-                sources);
+                sources,
+                ReadTestingFlag(element));
     }
 
 
@@ -1979,7 +1998,8 @@ public sealed class MonsterService
                 loreTables,
                 lootSections,
                 groups,
-                sources);
+                sources,
+                local.Testing ?? inherited.Testing);
     }
 
 
@@ -3282,7 +3302,8 @@ public sealed class MonsterService
         IReadOnlyList<MonsterLoreTableData> LoreTables,
         IReadOnlyList<MonsterLootSection> LootSections,
         IReadOnlyList<string> Groups,
-        IReadOnlyList<string> Sources)
+        IReadOnlyList<string> Sources,
+        bool? Testing)
     {
         public static MonsterMetadata Empty { get; } =
             new(
@@ -3300,6 +3321,7 @@ public sealed class MonsterService
                 Array.Empty<MonsterLoreTableData>(),
                 Array.Empty<MonsterLootSection>(),
                 Array.Empty<string>(),
-                Array.Empty<string>());
+                Array.Empty<string>(),
+                null);
     }
 }
