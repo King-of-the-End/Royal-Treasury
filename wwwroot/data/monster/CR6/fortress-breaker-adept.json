@@ -84,7 +84,7 @@
         {
           "name": "Explosive Battering Ram",
           "name_format": "bold_italic",
-          "description": "Whenever the Adept breaks an object or structure, all creatures within 15 ft. of them must pass a DC 13 Dexterity saving throw or suffer 2d8 bludgeoning damage from the exploding debris, or half on a success. Additionally, if the Adept successfully breaks a structure through their Shatter the Wall attack, they may move up to 10 ft. further and perform the attack again, repeating this effect up to two times.",
+          "description": "Whenever the Adept breaks an object or structure, all creatures within 15 ft. of them must pass a DC 15 Dexterity saving throw or suffer 2d8 bludgeoning damage from the exploding debris, or half on a success. Additionally, if the Adept successfully breaks a structure through their Shatter the Wall attack, they may move up to 10 ft. further and perform the attack again, repeating this effect up to two times.",
           "inline_formatting": {
             "Shatter the Wall": "italic"
           }
@@ -104,7 +104,7 @@
         {
           "name": "Breakthrough",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (1d12 + 2) bludgeoning damage and one [[Status|Rupture]].",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) bludgeoning damage and one [[Status|Rupture]].",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -113,7 +113,7 @@
         {
           "name": "Seize the Momentum",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage and two [[Status|Rupture]]. When a creature is hit by this attack, they are moved up to 15 ft. away from the Adept. If the target hits a wall or another creature, they suffer from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC.",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage and two [[Status|Rupture]]. When a creature is hit by this attack, they are moved up to 15 ft. away from the Adept. If the target hits a wall or another creature, they suffer from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -122,7 +122,7 @@
         {
           "name": "Shatter the Wall",
           "name_format": "bold_italic",
-          "description": "The Adept goes on a mad rush toward one creature within a range equal to their remaining movement speed. All creatures in a line from the Adept to the target must pass a DC 13 Dexterity saving throw or suffer 3d10 bludgeoning damage and be knocked [[Status|Prone]]. That initial target also suffers from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC. Any structure or object that is not worn or carried in the way instantly fails this saving throw. If the target had an AC of 20 or more, reduce its AC by 4 instead."
+          "description": "The Adept goes on a mad rush toward one creature within a range equal to their remaining movement speed. All creatures in a line from the Adept to the target must pass a DC 15 Dexterity saving throw or suffer 3d10 bludgeoning damage and be knocked [[Status|Prone]]. That initial target also suffers from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC. Any structure or object that is not worn or carried in the way instantly fails this saving throw. If the target had an AC of 20 or more, reduce its AC by 4 instead."
         },
         {
           "name": "Crushing Horns (Recharge 5-6)",
@@ -207,7 +207,7 @@
             "saving_throws": [
               {
                 "ability": "DEX",
-                "dc": 13
+                "dc": 15
               }
             ],
             "limited_use": false,
@@ -280,7 +280,7 @@
             "saving_throws": [
               {
                 "ability": "DEX",
-                "dc": 13
+                "dc": 15
               }
             ],
             "limited_use": false,
@@ -327,7 +327,7 @@
         ],
         "multiattack_source": "The Adept makes two Breakthrough attacks and either one Shatter the Wall attack or Seize the Momentum attack. If a creature within 35 ft. of the Adept has Shattered Bones, they may perform a Crushing Horns attack against them instead of the latter choice.",
         "routine_status": "manual",
-        "review_note": "Two Breakthrough attacks plus either Seize the Momentum or Shatter the Wall. Crushing Horns replaces only the final action when a creature within 35 ft. has Shattered Bones and Recharge 5-6 is available. The engine cannot model target Shattered Bones, so this alternative is recorded with a conditional availability excluded from automatic baseline selection. Structure-breaking repeats, Explosive Battering Ram, Horned Shoving, conditional self-damage, AC changes, existing status infliction and the grapple reaction are not simulated in baseline routines. Supplied attack bonuses and dice expressions retained; Seize the Momentum displayed average corrected to match its dice. CR remains 6 pending review.",
+        "review_note": "Two Breakthrough attacks plus either Seize the Momentum or Shatter the Wall. Crushing Horns replaces only the final action when a creature within 35 ft. has Shattered Bones and Recharge 5-6 is available. The engine cannot model target Shattered Bones, so this alternative is recorded with a conditional availability excluded from automatic baseline selection. Structure-breaking repeats, Explosive Battering Ram, Horned Shoving, conditional self-damage, AC changes, existing status infliction and the grapple reaction are not simulated in baseline routines. Melee attack bonuses and damage modifiers corrected for Strength +4 and proficiency +3. Explosive Battering Ram and Shatter the Wall use DC 15; Crushing Horns retains DC 16. CR remains 6 for testing.",
         "routines": [
           {
             "slots": [
