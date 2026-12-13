@@ -1,0 +1,381 @@
+{
+  "Name": "Flaming Dawn Adept",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Flaming Dawn Adept",
+      "Text": "Violence is the lifeblood for an Adept of the Flaming Dawn, their only desire and reason for existence. They are that which is called upon when eradication is the primary problem to be solved, leaving nothing but bloodied and burnt feathers where remains should be, although their failure to differentiate friend and foe may be quite worrisome for leash-holders that don't carefully consider how to expend their beasts."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "flaming_dawn_adept",
+      "section_type": "Stat Block",
+      "title": "Flaming Dawn Adept",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Unnatural Armor)",
+      "hit_points": "90 (12d8 + 36)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 21,
+          "modifier": "+5"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 6,
+          "modifier": "-2"
+        },
+        "WIS": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "saving_throws": [
+        "Str +8",
+        "Con +6"
+      ],
+      "skills": [
+        "Athletics +8",
+        "Intimidation +8"
+      ],
+      "senses": [
+        "passive Perception 11"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "6 (2,300 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Burning Pyre of Feathers",
+          "name_format": "bold_italic",
+          "description": "While at or below half their maximum Hit Points, the Flaming Dawn Adept gains an additional 10 ft. of movement speed and inflicts an additional 2 [[Status|Burn]] counts on a hit."
+        },
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Dawn Adept inflicts an additional [[Status|Burn]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Rooster branch."
+        },
+        {
+          "name": "Bloodflame Blade",
+          "name_format": "bold_italic",
+          "description": "Once per round, whenever the Dawn Adept first suffers and first deals damage, they gain one count of Bloodflame Blade. They deal an additional 2 [[Status|Burn]] and 2 fire damage on hits for each count of the effect, to a maximum of 6 for each.",
+          "inline_formatting": {
+            "Bloodflame Blade": "bold"
+          }
+        },
+        {
+          "name": "Dopamine Rush",
+          "name_format": "bold_italic",
+          "description": "Whenever the Flaming Dawn Adept kills a creature, they gain 4 [[Status|Poise]] and 2 Bloodflame Blade counts.",
+          "inline_formatting": {
+            "Bloodflame Blade": "bold"
+          }
+        },
+        {
+          "name": "Flame Rooster's Death Defiance",
+          "name_format": "bold_italic",
+          "description": "The sun may set yet the cackling of the Dawn Adept never ceases. When reduced to one Hit Point or lower, the Dawn Adept's current Hit Points remain at 1 until the end of their next turn. This may happen only once per combat."
+        },
+        {
+          "name": "Fowl Play",
+          "name_format": "bold_italic",
+          "description": "The Adept has Advantage against being [[Status|Grappled]] or [[Status|Stunned]]."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Adept makes four Mutilating Talons attacks or one Bloodflame Massacre if they have reached 3 Bloodflame Blade counts. If they have 6 Bloodflame Blade counts, they use Rooster's Rampaging Blades Under the Ensanguined Heaven instead."
+        },
+        {
+          "name": "Mutilating Talons",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Bloodflame Massacre",
+          "name_format": "bold_italic",
+          "description": "The Adept unleashes a bloodcurdling cackle as they fly across their target to maim and cremate their body beyond repair. One target creature within 5 ft. must pass a DC 15 Constitution saving throw or suffer 3d8 + 3 slashing damage plus a number of d4 fire damage equal to half the sum of [[Status|Burn]] on the target, also becoming unable to recover Hit Points until the end of their next turn. They only suffer half that damage on a success."
+        },
+        {
+          "name": "Rooster's Rampaging Blades Under the Ensanguined Heaven",
+          "name_format": "bold_italic",
+          "description": "The Adept goes on a bloody rampage targeting all that their feathers may reach, surrounding a 30-ft. radius centered at themselves in blade swings and stray flames. For each remaining Bloodflame Blade count, one is spent and the Adept performs one Mutilating Talons attack against all creatures within reach, rolling to hit only once and comparing the result to each creature’s AC to determine if it hits or misses.",
+          "inline_formatting": {
+            "Bloodflame Blade": "bold",
+            "Mutilating Talons": "italic"
+          }
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-burning-pyre-of-feathers",
+            "name": "Burning Pyre of Feathers",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-bloodflame-blade",
+            "name": "Bloodflame Blade",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dopamine-rush",
+            "name": "Dopamine Rush",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-flame-roosters-death-defiance",
+            "name": "Flame Rooster's Death Defiance",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-fowl-play",
+            "name": "Fowl Play",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              5
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-mutilating-talons",
+            "name": "Mutilating Talons",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-bloodflame-massacre",
+            "name": "Bloodflame Massacre",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null,
+            "availability": "bloodflame"
+          },
+          {
+            "id": "action-roosters-rampaging-blades-under-the-ensanguined-heaven",
+            "name": "Rooster's Rampaging Blades Under the Ensanguined Heaven",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null,
+            "availability": "bloodflame"
+          },
+          {
+            "id": "reaction-rising-rooster",
+            "name": "Rising Rooster",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          },
+          {
+            "id": "reaction-preemptive-vengeance",
+            "name": "Preemptive Vengeance",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Adept makes four Mutilating Talons attacks or one Bloodflame Massacre if they have reached 3 Bloodflame Blade counts. If they have 6 Bloodflame Blade counts, they use Rooster's Rampaging Blades Under the Ensanguined Heaven instead.",
+        "routine_status": "manual",
+        "review_note": "Unconditional Multiattack is four Mutilating Talons attacks. Bloodflame Massacre requires 3 Bloodflame Blade counts; at 6 counts the rampage replaces it and repeats Talons once per spent count, one shared attack roll per repetition against all targets. The current engine cannot simulate this resource or area attack sequence, so both conditional actions are marked unavailable for baseline calculation. No resource mechanics are changed; existing conditional Burn, Poise and Death Defiance are preserved in text. Both reactions conditionally make one Mutilating Talons attack and share the normal reaction economy; they are excluded from the baseline.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 4,
+                "choices": [
+                  {
+                    "effect_id": "action-mutilating-talons"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "reactions": [
+        {
+          "name": "Rising Rooster",
+          "name_format": "bold_italic",
+          "description": "When the Adept would be knocked [[Status|Prone]], they may instantly rise to their feet and end the Condition, also having to perform a Mutilating Talons attack against any creature within their reach.",
+          "inline_formatting": {
+            "Mutilating Talons": "italic"
+          }
+        },
+        {
+          "name": "Preemptive Vengeance",
+          "name_format": "bold_italic",
+          "description": "Whenever the Adept is attacked as a Reaction, they may spend their own Reaction to instantly perform a Mutilating Talons attack against the triggering creature. They may do so before being attacked.",
+          "inline_formatting": {
+            "Mutilating Talons": "italic"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "Name": "Thirsty Kaki",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Thirsty Kaki",
+      "Text": "A brandless customer of the Grand Magasin Sisyphe, le Kaki, these people are just trying to get by with what little they have, only to lose that as well. Overcome by hunger and thirst and with a lack of proper training, there's not much they can do alone, and their groups are easily dealt with."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "thirsty_kaki",
+      "section_type": "Stat Block",
+      "title": "Thirsty Kaki",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "any alignment"
+      },
+      "armor_class": "10",
+      "hit_points": "11 (2d8 + 2)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "initiative": "+1 (11)",
+      "ability_scores": {
+        "STR": {
+          "score": 11,
+          "modifier": "+0"
+        },
+        "DEX": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 10,
+          "modifier": "+0"
+        }
+      },
+      "senses": [
+        "passive Perception 10"
+      ],
+      "languages": [
+        "Common"
+      ],
+      "challenge_rating": "1/8 (25 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Glass bottles need to be handled carefully...!",
+          "name_format": "bold_italic",
+          "description": "Once per round, when the thirsty kaki is hit by an attack, they suffer 1 count of [[Status|Bleed]]. While they're [[Status|Bleeding]], they add a +1 to their attack and damage rolls."
+        },
+        {
+          "name": "I must fill the bottle.",
+          "name_format": "bold_italic",
+          "description": "Once per turn, when the thirsty kaki hits a [[Status|Bleeding]] creature, they recover 1d4 + 1 Hit Points."
+        },
+        {
+          "name": "Phew, my bottle's safe.",
+          "name_format": "bold_italic",
+          "description": "While the thirsty kaki isn't [[Status|Bleeding]], they gain a bonus of +2 to their AC."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Batter",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage. Inflict 1 count of [[Status|Tremor]].",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Body Slam (Recharge 4-6)",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage. Inflict 2 counts of [[Status|Tremor]] and 1 count of [[Status|Bleed]], plus 1 additional count for each count the thirsty kaki is currently suffering from.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Slam Down (Recharge 5-6)",
+          "name_format": "bold_italic",
+          "description": "The thirsty kaki throws themselves towards a creature within 5 feet of them that they can see. That creature must roll a Dexterity saving throw (DC 11). On a failed save, they suffer 3 counts of [[Status|Tremor]] and a [[Status|Tremor Burst]], as well as 2 counts of [[Status|Bleed]], plus 1 additional count for each count the thirsty kaki is currently suffering from. On a successful save, they only take half of the Condition counts and damage."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-batter",
+            "name": "Batter",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-body-slam",
+            "name": "Body Slam (Recharge 4-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "action-slam-down",
+            "name": "Slam Down (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 11
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "trait-glass-bottles",
+            "name": "Glass bottles need to be handled carefully...!",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          },
+          {
+            "id": "trait-fill-the-bottle",
+            "name": "I must fill the bottle.",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          },
+          {
+            "id": "trait-bottles-safe",
+            "name": "Phew, my bottle's safe.",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": null,
+        "routine_status": "manual",
+        "review_note": "One action per ordinary turn: Batter, or Body Slam or Slam Down when the corresponding recharge ability is available. No Multiattack is listed. Slam Down has no explicit damage dice or amount; no damage value is inferred. Status-dependent attack/AC bonuses, healing and status application are preserved in descriptions rather than automatically simulated.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-batter"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-body-slam"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-slam-down"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "Name": "Serpentine Veilstriker",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Serpentine Veilstriker",
+      "Text": "The Serpentine Veilstriker is one of the black beasts, donning dark clothes and purple implements to warn of the imminent danger of their presence, yet such a warning is useless to those already afflicted by their potent poisons. The Veilstriker's primary means of harm is not through lances and weaponry, but directly injecting venom to extract any respite their opponents may come to find."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "serpentine_veilstriker",
+      "section_type": "Stat Block",
+      "title": "Serpentine Veilstriker",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "13 (Unnatural Armor)",
+      "hit_points": "40 (9d8)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 9,
+          "modifier": "-1"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "INT": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "saving_throws": [
+        "Wis +5"
+      ],
+      "skills": [
+        "Nature +3",
+        "Perception +5",
+        "Stealth +5"
+      ],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Serpentine Veilstriker inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Serpent branch."
+        },
+        {
+          "name": "Serpent Arm",
+          "name_format": "bold_italic",
+          "description": "The Serpentine Veilstriker may Flank other creatures as long as they are within a 15-ft. line opposite to another friendly creature within 5 ft. of the Flanking target."
+        },
+        {
+          "name": "Sickening Blood",
+          "name_format": "bold_italic",
+          "description": "If targeted by a Bite attack or similarly blood-absorbing attack, the creature who attacked the Veilstriker must pass a DC 18 Constitution saving throw or be [[Status|Poisoned]] for one minute, also suffering 2d4 poison damage at the end of their subsequent turns until the Condition ends. A creature [[Status|Poisoned]] in this way may retry this saving throw at the end of their next turns, after taking damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Veilstriker makes two Elongating Arm attacks and either one Serpent's Shadowpuncture attack or uses Eyeing for a Chance."
+        },
+        {
+          "name": "Elongating Arm",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 15 ft., one target. Hit: 5 (1d4 + 3) piercing damage and 2 [[Status|Rupture]] counts.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Serpent's Shadowpuncture",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (2d4 + 3) piercing damage and the target must pass a DC 15 Constitution saving throw or suffer 13 (3d8) poison damage and one [[Status|Deathrite [Venom]]], or half that damage on a success.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Eyeing for a Chance",
+          "name_format": "bold_italic",
+          "description": "The Serpent stands guard for a better opportunity to attack, gaining 2 [[Status|Poise]]."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Predatorial Opportunism",
+          "name_format": "bold_italic",
+          "description": "Whenever the Veilstriker successfully perceives another creature attempting to Hide, they may instantly move up to 15 ft. toward that creature and perform the Serpent's Shadowpuncture attack."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-serpent-arm",
+            "name": "Serpent Arm",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sickening-blood",
+            "name": "Sickening Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-elongating-arm",
+            "name": "Elongating Arm",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-serpents-shadowpuncture",
+            "name": "Serpent's Shadowpuncture",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-eyeing-for-a-chance",
+            "name": "Eyeing for a Chance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-predatorial-opportunism",
+            "name": "Predatorial Opportunism",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Veilstriker makes two Elongating Arm attacks and either one Serpent's Shadowpuncture attack or uses Eyeing for a Chance.",
+        "routine_status": "manual",
+        "review_note": "Two mandatory Elongating Arm attacks plus either Serpent’s Shadowpuncture or Eyeing for a Chance. Shadowpuncture forces a Constitution save on hit. Predatorial Opportunism conditionally makes a Shadowpuncture attack, with its associated save, and is excluded from baseline routines. Sickening Blood is conditional on a blood-absorbing attack. Existing status infliction and Eyeing for a Chance Poise generation are preserved in descriptions, not automatically simulated.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-elongating-arm"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-serpents-shadowpuncture"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-elongating-arm"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-eyeing-for-a-chance"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

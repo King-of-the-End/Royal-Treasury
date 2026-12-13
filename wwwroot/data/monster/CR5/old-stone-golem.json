@@ -1,0 +1,841 @@
+{
+  "Name": "Old Stone Golem",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Old Stone Golem",
+      "Text": "An old golem made in the image of a European knight that clutches tightly to its sword, carved out of precious bedrock. It is cold and unfeeling, recognizing only its orders and serving more as a tool than companion. It was usually employed in Vienna during the 1800s."
+    },
+    {
+      "Title": "Building: Old Stone Golem",
+      "Text": "A creature with sufficient expertise may create this golem and become its master during a 36-hour total workload that may be divided into roughly three long-rests. They must have a set of Stonemason's Tools in hand and at least 450 GP's worth of stone and magical material to create the golem's body and weapons. As part of building this golem, they may choose the construct's given weapon."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "old_stone_golem",
+      "section_type": "Stat Block",
+      "title": "Old Stone Golem (Sword)",
+      "creature": {
+        "size": "Medium",
+        "type": "construct",
+        "alignment": "same alignment as its master"
+      },
+      "armor_class": "17 (Natural Armor)",
+      "hit_points": "83 (14d8 + 20)",
+      "speed": {
+        "walk": "25 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CON": {
+          "score": 18,
+          "modifier": "+4"
+        },
+        "INT": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "vulnerabilities": [
+        "thunder"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks",
+        "fire"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "skills": [
+        "Athletics +6",
+        "Perception +5"
+      ],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "Common, plus any languages of its current master."
+      ],
+      "challenge_rating": "5 (1,800 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Binding & Building",
+          "name_format": "bold_italic",
+          "description": "A creature may attempt a two-hour long ritual to become the Golem's master, provided their last master is dead or has resigned from their contract. This spends a total amount of 75 GP in materials. This ritual is only known to those with repute within the realms of arcana or artifice, such as Artificers and Wizards of at least 7th-level. Either of these can also construct the Golem from scratch, as per the Building: Old Stone Golem description found below this monster sheet."
+        },
+        {
+          "name": "Exquisite Sculpture",
+          "name_format": "bold_italic",
+          "description": "The Golem's may have various cracks upon its surface, but it has been built in a way that assures its longevity no matter how long its servitude may last. The Golem gains 1d8+4 Temporary Hit Points at the start of its turns while it isn't [[Status|Unconscious]] and has no current Temporary Hit Points. While it is benefitting from such, it has Resistance to all damage types except Thunder."
+        },
+        {
+          "name": "Set in Stone",
+          "name_format": "bold_italic",
+          "description": "The Golem usually has no personality of its own, instead maintaining short, well-mannered speech as its preferred way of communication if necessary. It is also cordial and holds no biases despite being able to form and recall memory, simply following its master's current orders in the most logically efficient way it is able to."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock."
+        },
+        {
+          "name": "Swift Slice",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 3) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Swift Chop",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (1d12 + 3) slashing damage. After being hit, the target must pass a Constitution saving throw (DC 14) or have their AC reduced by 1 if they are benefitting from armor. This is reset after their next long rest or if they switch their currently worn armor.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Glory of the Bedrock (Recharge 5-6)",
+          "name_format": "bold_italic",
+          "description": "The Golem raises its weapon and slams it in the ground to cause a potent earth tremor toward a creature within 30-ft. of it. That creature must pass a Strength Save (DC 15) or suffer 2d8 thunder damage, be knocked [[Status|Prone]] and have their movement speed reduced by 20-ft. until the end of their next turn."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Sentinel's Duty",
+          "name_format": "bold_italic",
+          "description": "Whenever it could make an opportunity attack the Golem may instead attempt to Grapple the creature who would trigger this Reaction."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-swift-slice",
+            "name": "Swift Slice",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-swift-chop",
+            "name": "Swift Chop",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-glory-of-the-bedrock",
+            "name": "Glory of the Bedrock (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "trait-binding-and-building",
+            "name": "Binding & Building",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-exquisite-sculpture",
+            "name": "Exquisite Sculpture",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-set-in-stone",
+            "name": "Set in Stone",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-sentinels-duty",
+            "name": "Sentinel's Duty",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock.",
+        "routine_status": "needs_review",
+        "review_note": "The source does not specify the number of Swift attacks per Multiattack. No complete legal baseline routine is asserted; the alteration engine may use its legacy fallback until this number is supplied. Glory of the Bedrock is a one-use alternative when recharged. Swift Chop forces a CON save on hit; Glory of the Bedrock forces a STR save. Temporary HP, conditional resistance and grappling reaction are not automatically simulated.",
+        "routines": []
+      },
+      "tag": "Sword"
+    },
+    {
+      "id": "old_stone_golem_axe",
+      "section_type": "Stat Block",
+      "title": "Old Stone Golem (Axe)",
+      "creature": {
+        "size": "Medium",
+        "type": "construct",
+        "alignment": "same alignment as its master"
+      },
+      "armor_class": "17 (Natural Armor)",
+      "hit_points": "83 (14d8 + 20)",
+      "speed": {
+        "walk": "25 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 8,
+          "modifier": "-1"
+        },
+        "CON": {
+          "score": 18,
+          "modifier": "+4"
+        },
+        "INT": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "vulnerabilities": [
+        "thunder"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks",
+        "fire"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "skills": [
+        "Athletics +6",
+        "Perception +5"
+      ],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "Common, plus any languages of its current master."
+      ],
+      "challenge_rating": "5 (1,800 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Binding & Building",
+          "name_format": "bold_italic",
+          "description": "A creature may attempt a two-hour long ritual to become the Golem's master, provided their last master is dead or has resigned from their contract. This spends a total amount of 75 GP in materials. This ritual is only known to those with repute within the realms of arcana or artifice, such as Artificers and Wizards of at least 7th-level. Either of these can also construct the Golem from scratch, as per the Building: Old Stone Golem description found below this monster sheet."
+        },
+        {
+          "name": "Exquisite Sculpture",
+          "name_format": "bold_italic",
+          "description": "The Golem's may have various cracks upon its surface, but it has been built in a way that assures its longevity no matter how long its servitude may last. The Golem gains 1d8+4 Temporary Hit Points at the start of its turns while it isn't [[Status|Unconscious]] and has no current Temporary Hit Points. While it is benefitting from such, it has Resistance to all damage types except Thunder."
+        },
+        {
+          "name": "Set in Stone",
+          "name_format": "bold_italic",
+          "description": "The Golem usually has no personality of its own, instead maintaining short, well-mannered speech as its preferred way of communication if necessary. It is also cordial and holds no biases despite being able to form and recall memory, simply following its master's current orders in the most logically efficient way it is able to."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock."
+        },
+        {
+          "name": "Swift Slice",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Swift Chop",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. After being hit, the target must pass a Constitution saving throw (DC 14) or have their AC reduced by 1 if they are benefitting from armor. This is reset after their next long rest or if they switch their currently worn armor.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Glory of the Bedrock (Recharge 5-6)",
+          "name_format": "bold_italic",
+          "description": "The Golem raises its weapon and slams it in the ground to cause a potent earth tremor toward a creature within 30-ft. of it. That creature must pass a Strength Save (DC 15) or suffer 2d10 thunder damage, be knocked [[Status|Prone]] and have their movement speed reduced by 20-ft. until the end of their next turn."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Sentinel's Duty",
+          "name_format": "bold_italic",
+          "description": "Whenever it could make an opportunity attack the Golem may instead attempt to Grapple the creature who would trigger this Reaction."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-swift-slice",
+            "name": "Swift Slice",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-swift-chop",
+            "name": "Swift Chop",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-glory-of-the-bedrock",
+            "name": "Glory of the Bedrock (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "trait-binding-and-building",
+            "name": "Binding & Building",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-exquisite-sculpture",
+            "name": "Exquisite Sculpture",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-set-in-stone",
+            "name": "Set in Stone",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-sentinels-duty",
+            "name": "Sentinel's Duty",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock.",
+        "routine_status": "needs_review",
+        "review_note": "The source does not specify the number of Swift attacks per Multiattack. No complete legal baseline routine is asserted; the alteration engine may use its legacy fallback until this number is supplied. Glory of the Bedrock is a one-use alternative when recharged. Swift Chop forces a CON save on hit; Glory of the Bedrock forces a STR save. Temporary HP, conditional resistance and grappling reaction are not automatically simulated.",
+        "routines": []
+      },
+      "tag": "Axe"
+    },
+    {
+      "id": "old_stone_golem_spear",
+      "section_type": "Stat Block",
+      "title": "Old Stone Golem (Spear)",
+      "creature": {
+        "size": "Medium",
+        "type": "construct",
+        "alignment": "same alignment as its master"
+      },
+      "armor_class": "17 (Natural Armor)",
+      "hit_points": "83 (14d8 + 20)",
+      "speed": {
+        "walk": "25 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 8,
+          "modifier": "-1"
+        },
+        "CON": {
+          "score": 18,
+          "modifier": "+4"
+        },
+        "INT": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "vulnerabilities": [
+        "thunder"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks",
+        "fire"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "skills": [
+        "Athletics +6",
+        "Perception +5"
+      ],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "Common, plus any languages of its current master."
+      ],
+      "challenge_rating": "5 (1,800 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Binding & Building",
+          "name_format": "bold_italic",
+          "description": "A creature may attempt a two-hour long ritual to become the Golem's master, provided their last master is dead or has resigned from their contract. This spends a total amount of 75 GP in materials. This ritual is only known to those with repute within the realms of arcana or artifice, such as Artificers and Wizards of at least 7th-level. Either of these can also construct the Golem from scratch, as per the Building: Old Stone Golem description found below this monster sheet."
+        },
+        {
+          "name": "Exquisite Sculpture",
+          "name_format": "bold_italic",
+          "description": "The Golem's may have various cracks upon its surface, but it has been built in a way that assures its longevity no matter how long its servitude may last. The Golem gains 1d8+4 Temporary Hit Points at the start of its turns while it isn't [[Status|Unconscious]] and has no current Temporary Hit Points. While it is benefitting from such, it has Resistance to all damage types except Thunder."
+        },
+        {
+          "name": "Set in Stone",
+          "name_format": "bold_italic",
+          "description": "The Golem usually has no personality of its own, instead maintaining short, well-mannered speech as its preferred way of communication if necessary. It is also cordial and holds no biases despite being able to form and recall memory, simply following its master's current orders in the most logically efficient way it is able to."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock."
+        },
+        {
+          "name": "Swift Slice",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Swift Chop",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) slashing damage. After being hit, the target must pass a Constitution saving throw (DC 14) or have their AC reduced by 1 if they are benefitting from armor. This is reset after their next long rest or if they switch their currently worn armor.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Glory of the Bedrock (Recharge 5-6)",
+          "name_format": "bold_italic",
+          "description": "The Golem raises its weapon and slams it in the ground to cause a potent earth tremor toward a creature within 30-ft. of it. That creature must pass a Strength Save (DC 15) or suffer 2d6 thunder damage, be knocked [[Status|Prone]] and have their movement speed reduced by 20-ft. until the end of their next turn."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Sentinel's Duty",
+          "name_format": "bold_italic",
+          "description": "The Golem may make an opportunity attack against a creature that moves out of its 5-foot or 10-foot range. Whenever it could make an opportunity attack the Golem may instead attempt to Grapple the creature who would trigger this Reaction."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "action-swift-slice",
+            "name": "Swift Slice",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-swift-chop",
+            "name": "Swift Chop",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 14
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-glory-of-the-bedrock",
+            "name": "Glory of the Bedrock (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "STR",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "trait-binding-and-building",
+            "name": "Binding & Building",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-exquisite-sculpture",
+            "name": "Exquisite Sculpture",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-set-in-stone",
+            "name": "Set in Stone",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-sentinels-duty",
+            "name": "Sentinel's Duty",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Old Stone Golem either makes any combination of its Swift attacks or one Glory of the Bedrock.",
+        "routine_status": "needs_review",
+        "review_note": "The source does not specify the number of Swift attacks per Multiattack. No complete legal baseline routine is asserted; the alteration engine may use its legacy fallback until this number is supplied. Glory of the Bedrock is a one-use alternative when recharged. Swift Chop forces a CON save on hit; Glory of the Bedrock forces a STR save. Temporary HP, conditional resistance and grappling reaction are not automatically simulated. Expanded opportunity attack reach is not automatically simulated.",
+        "routines": []
+      },
+      "tag": "Spear"
+    }
+  ]
+}

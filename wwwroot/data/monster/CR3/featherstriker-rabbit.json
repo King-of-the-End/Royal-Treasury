@@ -1,0 +1,252 @@
+{
+  "Name": "Featherstriker Rabbit",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Featherstriker Rabbit",
+      "Text": "The Featherstriker Rabbit is one of the black beasts, belonging to the Rabbit branch. They are fierce assassins that make use of their intrepid movement and stealth to harass and maim their targets, serving mainly as interceptors and flankers to the rest of the pack."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "featherstriker_rabbit",
+      "section_type": "Stat Block",
+      "title": "Featherstriker Rabbit",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Armor)",
+      "hit_points": "52 (8d8 + 16)",
+      "speed": {
+        "walk": "35 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "INT": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "saving_throws": [
+        "Dex +5"
+      ],
+      "skills": [
+        "Acrobatics +5",
+        "Stealth +5"
+      ],
+      "senses": [
+        "passive Perception 12"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Featherstriker Rabbit inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Rabbit branch."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Rabbit either makes two Curseblade Unleashed attacks or one Feather Strike attack."
+        },
+        {
+          "name": "Curseblade Unleashed",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage and 1 [[Status|Rupture]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Feather Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage and 1 [[Status|Rupture]] count for each 5 ft. the Rabbit has moved this turn, to a maximum of 5.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Blinkstep",
+          "name_format": "bold_italic",
+          "description": "The Rabbit activates their mutations to shift their legs into that of their namesake, taking a short leap to quickly move up to half of their movement speed in a direction of their choice. They may move through other Large or lesser sized creatures as if they weren't there. When moving like this, creatures have Disadvantage on Opportunity Attacks against the Rabbit."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Black Beasts Interceptor",
+          "name_format": "bold_italic",
+          "description": "When the Rabbit moves within 5 ft. of another creature using their Blinkstep feature, they may spend their Reaction to perform a Feather Strike attack against that creature after moving.",
+          "inline_formatting": {
+            "Blinkstep": "italic",
+            "Feather Strike": "italic"
+          }
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Bonus Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-curseblade-unleashed",
+            "name": "Curseblade Unleashed",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-feather-strike",
+            "name": "Feather Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "bonus-action-blinkstep",
+            "name": "Blinkstep",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          },
+          {
+            "id": "reaction-black-beasts-interceptor",
+            "name": "Black Beasts Interceptor",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Rabbit either makes two Curseblade Unleashed attacks or one Feather Strike attack.",
+        "routine_status": "manual",
+        "review_note": "Baseline action routines only. Blinkstep movement and the conditional Black Beasts Interceptor reaction (which makes a Feather Strike attack) are not included in the baseline attack totals. Conditional Rupture generation is preserved in the descriptions.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-curseblade-unleashed"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-feather-strike"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

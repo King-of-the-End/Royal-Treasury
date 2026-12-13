@@ -1,0 +1,167 @@
+@using Website_of_Everything.Models
+@using Website_of_Everything.Services
+@using System.Globalization
+
+@{
+    var effects = MonsterPoiseCatalog.Find(PlanningData ?? Data);
+    var estimate = MonsterBurn.Evaluate(PlanningData ?? Data, settings, SourceCr, MonsterBurn.ReadPb(Data,SourceCr));
+    var selected = settings.For(variant);
+    var familyImpacts = estimate.Variants.Where(v=>MonsterBurn.Family(v.Name)==Family).ToList();
+    var familyDpr = familyImpacts.Sum(v=>v.Dpr);
+    var familyRate = MonsterBurn.Rate(SourceCr,settings.Style,familyDpr,0);
+    var burst = selected.BurstSave;
+}
+<div class="burn-editor">
+    <header class="burn-header"><h3>@Family Infliction (BETA)</h3><span>Base CR: @MonsterScalingCurves.Label(SourceCr)</span></header>
+    <div class="burn-grid">
+        @if(Family=="Burn")
+        {
+        <label>Burn variant
+            <select @bind="variant">
+                @foreach (var v in MonsterBurn.Variants.Where(v=>MonsterBurn.Family(v.Name)==Family))
+                {
+                    <option value="@v.Name">@v.Name — @v.DamageType @(IsActive(v.Name) ? " ✓" : "")</option>
+                }
+            </select>
+        </label>
+        }
+        <label>CR balancing style
+            <select @bind="settings.Style" disabled="@(CombinedStyle.HasValue)"><option value="DnD">DnD (2014)</option><option value="N19">N19</option></select>
+        </label>
+    </div>
+    <div class="burn-variants">
+        @foreach(var v in MonsterBurn.Variants.Where(v=>Family=="Burn" && MonsterBurn.Family(v.Name)==Family && IsActive(v.Name)))
+        {
+            var name = v.Name;
+            <button type="button" class="burn-chip" @onclick="()=>variant=name">@name · @v.DamageType</button>
+        }
+    </div>
+    @if ((PlanningData ?? Data).Mechanics?.Effects.Any(e=>e.Availability=="mythic")==true)
+    { <label class="burn-check"><input type="checkbox" @bind="settings.MythicActive" /> Mythic Awakening active</label> }
+    <label class="burn-check"><input type="checkbox" @bind="settings.RechargeAvailable" /> Recharge abilities available</label>
+    <section class="burn-panel">
+        <h4>Infliction trait — @variant</h4>
+        <div class="burn-grid">
+            <label>Counts inflicted<input type="number" min="0" @bind="selected.TraitCount" @bind:after="NormalizeTrait" /></label>
+            <label>Trigger<select value="@BoolOption(selected.EveryDamage)" @onchange="e => selected.EveryDamage = ReadBoolOption(e)"><option value="false">First time dealing damage on a turn</option><option value="true">Every time dealing damage</option></select></label>
+        </div>
+        @if(Family=="Tremor")
+        {
+            <div class="burn-grid">
+                <label>First damage each turn — burst<select @bind="selected.FirstBurst"><option value="None">None</option><option value="May">May trigger</option><option value="Does">Triggers</option></select></label>
+                @if(selected.FirstBurst!="None") { <label>Burst type<select @bind="selected.FirstBurstType"><option value="Burst">Tremor Burst (Thunder)</option>@foreach(var type in MonsterBurn.DamageTypes) { <option value="@type">Amplitude Conversion (@type)</option> }</select></label> }
+            </div>
+        }
+    </section>
+    <details open class="burn-panel">
+        <summary>Attacks — @variant</summary>
+        @foreach(var e in effects.Where(x=>x.Attack))
+        {
+            var key = MonsterBurn.Key(e);
+            <div class="burn-row" @key="key">
+                <div><strong>@e.Name</strong><small>@e.Section · @estimate.Uses.GetValueOrDefault(key) modelled uses</small></div>
+                <label>On hit<input type="number" min="0" value="@selected.Attacks.GetValueOrDefault(key)" @onchange="x=>Set(selected.Attacks,key,x)" /></label>
+                @if(Family=="Rupture")
+                {
+                    <label>Rupture on hit<select value="@(selected.Triggers.GetValueOrDefault(key,"Default"))" @onchange="x=>SetChoice(selected.Triggers,key,x)"><option value="Default">Standard (triggers)</option><option value="Yes">Explicitly triggers</option><option value="No">Does not trigger</option></select></label>
+                }
+                @if(Family=="Tremor")
+                {
+                    <label>Burst on hit<select value="@(selected.Triggers.GetValueOrDefault(key,"None"))" @onchange="x=>SetChoice(selected.Triggers,key,x)"><option value="None">None</option><option value="May">May trigger</option><option value="Does">Triggers</option></select></label>
+                    @if(selected.Triggers.GetValueOrDefault(key,"None")!="None")
+                    { <label>Burst type<select value="@(selected.BurstTypes.GetValueOrDefault(key,"Burst"))" @onchange="x=>SetChoice(selected.BurstTypes,key,x)"><option value="Burst">Tremor Burst (Thunder)</option>@foreach(var type in MonsterBurn.DamageTypes) { <option value="@type">Amplitude Conversion (@type)</option> }</select></label> }
+                }
+                @if(!e.Primary && !e.Save)
+                { <label>Extra uses / round<input type="number" min="0" max="10" value="@settings.ExtraUses.GetValueOrDefault(key)" @onchange="x=>Set(settings.ExtraUses,key,x,10)" /></label> }
+            </div>
+        }
+        @if(!effects.Any(e=>e.Attack)) { <small>No named attacks found.</small> }
+    </details>
+    <details open class="burn-panel">
+        <summary>Saving throw effects — @variant</summary>
+        @foreach(var e in effects.Where(x=>x.Save))
+        {
+            var key = MonsterBurn.Key(e);
+            <div class="burn-row" @key="key">
+                <div><strong>@e.Name</strong><small>@e.Section · @estimate.Uses.GetValueOrDefault(key) modelled uses</small></div>
+                <label>On failed save<input type="number" min="0" value="@selected.Saves.GetValueOrDefault(key)" @onchange="x=>Set(selected.Saves,key,x)" /></label>
+                <label class="burn-check"><input type="checkbox" checked="@MonsterBurn.DamagingSave(settings,e)" @onchange="x=>settings.SaveDamage[key]=(bool)(x.Value??false)" /> Deals separate save damage</label>
+                @if(!e.Primary)
+                { <label>Extra uses / round<input type="number" min="0" max="10" value="@settings.ExtraUses.GetValueOrDefault(key)" @onchange="x=>Set(settings.ExtraUses,key,x,10)" /></label> }
+            </div>
+        }
+        @if(!effects.Any(e=>e.Save)) { <small>No named saving throw effects found.</small> }
+    </details>
+    @if(Family=="Tremor")
+    {
+        <details open class="burn-panel">
+            <summary>Additional burst saving throw</summary>
+            <label class="burn-check"><input type="checkbox" @bind="burst.Enabled" /> Add a saving throw ability</label>
+            @if(burst.Enabled)
+            {
+                <div class="burn-grid">
+                    <label>Action economy<select value="@BoolOption(burst.BonusAction)" @onchange="e => burst.BonusAction = ReadBoolOption(e)"><option value="false">Action</option><option value="true">Bonus action</option></select></label>
+                    <label>Targets<select value="@BoolOption(burst.AllTargets)" @onchange="e => burst.AllTargets = ReadBoolOption(e)"><option value="false">One creature</option><option value="true">All other creatures in area</option></select></label>
+                    <label>Area<select @bind="burst.AreaShape"><option value="Radius">Radius around self</option><option value="Cone">Cone</option><option value="Line">Line</option></select></label>
+                    <label>@(burst.AreaShape=="Radius"?"Radius (ft.)":"Length (ft.)")<input type="number" min="0" max="10000" @bind="burst.Radius" @bind:after="NormalizeBurst" /></label>
+                    @if(burst.AreaShape=="Line") { <label>Width (ft.)<input type="number" min="5" max="10000" @bind="burst.LineWidth" @bind:after="NormalizeBurst" /></label> }
+                    <label>Saving throw<select @bind="burst.Ability">@foreach(var ability in new[]{"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"}) { <option value="@ability">@ability</option> }</select></label>
+                    <label>Save DC<input type="number" min="1" max="40" @bind="burst.Dc" @bind:after="NormalizeBurst" /></label>
+                    <label>Burst type<select @bind="burst.BurstType"><option value="Burst">Tremor Burst (Thunder)</option>@foreach(var type in MonsterBurn.DamageTypes) { <option value="@type">Amplitude Conversion (@type)</option> }</select></label>
+                </div>
+
+            }
+        </details>
+    }
+    <h4>Estimated @Family impact</h4>
+    <div class="burn-metrics">
+        <div><small>Maximum attack rolls</small><strong>@estimate.MaxAttacks</strong></div>
+        <div><small>Infliction budget / round</small><strong>@F(familyImpacts.Sum(v=>v.Total))</strong></div>
+        <div><small>Added DPR</small><strong>+@F(familyDpr)</strong></div>
+        <div><small>CR (@Family only)</small><strong>@F(familyRate.Target) → @MonsterScalingCurves.Label(familyRate.Rounded)</strong></div>
+    </div>
+    <div class="burn-scroll"><table class="burn-table"><thead><tr><th>Variant</th><th>Trait attacks</th><th>Specific attacks</th><th>Saves incl. trait</th><th>Added DPR</th></tr></thead><tbody>
+    @foreach(var v in familyImpacts.Where(v=>IsActive(v.Name)))
+    { <tr><th scope="row">@v.Name (@v.DamageType)</th><td>@F(v.TraitAttackCount)</td><td>@F(v.AttackCount)</td><td>@F(v.SaveCount)</td><td>+@F(v.Dpr)</td></tr> }
+    </tbody></table></div>
+    @if(Family=="Burn") { <small>Each count adds 5 DPR.</small> }
+    else if(Family=="Rupture") { <small>PB +@(MonsterBurn.ReadPb(Data,SourceCr)): @MonsterBurn.RuptureDice(MonsterBurn.ReadPb(Data,SourceCr)) per two counts (rounded up). Rounded per trigger; non-triggering hits retain stacks. Remaining stacks are credited once.</small> }
+    else if(Family=="Bleed") { <small>Bleed: @(MonsterBurn.BleedDice(SourceCr))d6 per round when inflicted (based on base CR).</small> }
+    else { <small>Each count adds 2.5 DPR. Trigger options do not count the same stacks a second time.</small> }
+    <small>Saving throw infliction is modelled per use against one target. The routine is shared across configured infliction statuses.</small>
+    @if(estimate.Notice is not null) { <p class="burn-warning">@estimate.Notice</p> }
+    @if(settings.HasFamily(Family))
+    {
+        <details class="burn-panel"><summary>Generated stat block alterations</summary>
+            @if(MonsterBurn.Trait(settings,Family) is { Length: > 0 } trait) { <p><strong>@Family Infliction.</strong> @GlossaryContextMarkup.Strip(trait)</p> }
+            @if(Family=="Tremor" && burst.Enabled) { <p><strong>New @(burst.BonusAction?"bonus action":"action").</strong> @GlossaryContextMarkup.Strip(MonsterBurn.BurstSaveText(burst))</p> }
+            @foreach(var e in effects)
+            { var text=MonsterBurn.EntryText(settings,MonsterBurn.Key(e),Family); if(text.Length>0) { <p><strong>@e.Name.</strong> @GlossaryContextMarkup.Strip(text)</p> } }
+        </details>
+    }
+    @if(error is not null) { <p class="burn-warning" role="alert">@error</p> }
+    <footer class="burn-footer"><button type="button" @onclick="Reset">Reset</button><button type="button" class="burn-primary" @onclick="Apply">Save @Family</button></footer>
+</div>
+@code {
+    [Parameter,EditorRequired] public StatBlockData Data { get; set; } = new();
+    [Parameter] public StatBlockData? PlanningData { get; set; }
+    [Parameter] public string Family { get; set; } = "Burn";
+    [Parameter] public BurnSettings? Initial { get; set; }
+    [Parameter] public MonsterScalingStyle? CombinedStyle { get; set; }
+    [Parameter] public EventCallback<BurnSettings> OnApply { get; set; }
+    private BurnSettings settings = new();
+    private string variant = "Burn";
+    private string? error;
+    private double SourceCr => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating,out var cr)?cr:0;
+    protected override void OnInitialized() { settings=Initial?.Copy()??new(); variant=Family; if(CombinedStyle.HasValue) settings.Style=CombinedStyle.Value; }
+    private bool IsActive(string name)=>settings.Variants.TryGetValue(name,out var v)&&v.HasChanges;
+    private static string BoolOption(bool value) => value ? "true" : "false";
+    private static bool ReadBoolOption(ChangeEventArgs e) => string.Equals(e.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
+    private void NormalizeTrait()=>settings.For(variant).TraitCount=Math.Max(0,settings.For(variant).TraitCount);
+    private static void Set(Dictionary<string,int> values,string key,ChangeEventArgs e,int max=int.MaxValue) { if(int.TryParse(e.Value?.ToString(),out var n)) values[key]=Math.Clamp(n,0,max); }
+    private static void SetChoice(Dictionary<string,string> values,string key,ChangeEventArgs e) { if(e.Value is string value) values[key]=value; }
+    private void NormalizeBurst() { var b=settings.For(variant).BurstSave; b.Radius=Math.Clamp(b.Radius,0,10000); b.LineWidth=Math.Clamp(b.LineWidth,5,10000); b.Dc=Math.Clamp(b.Dc,1,40); b.TargetSaveBonus=Math.Clamp(b.TargetSaveBonus,-20,30); b.TargetCount=Math.Clamp(b.TargetCount,1,10); b.ExternalTremor=Math.Max(0,b.ExternalTremor); b.UsesInThreeRounds=Math.Clamp(b.UsesInThreeRounds,0,3); }
+    private static string F(double n)=>n.ToString("0.##",CultureInfo.InvariantCulture);
+    private void Reset() { settings=settings.Without(Family); variant=Family; error=null; }
+    private async Task Apply() { try { await OnApply.InvokeAsync(settings.Copy()); } catch(Exception ex) { error=ex.Message; } }
+}

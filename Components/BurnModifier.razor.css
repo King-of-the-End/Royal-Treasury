@@ -1,0 +1,22 @@
+.burn-editor{display:flex;flex-direction:column;gap:.8rem;color:#f0ece6;min-width:0}
+.burn-header{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:1px solid #775827;padding-bottom:.4rem}
+.burn-editor h3,.burn-editor h4{margin:0;color:var(--gold-light,#ffd64d)}
+.burn-header span,.burn-editor small{color:var(--text-muted,#b8aea5);font-size:.83rem}
+.burn-grid,.burn-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.6rem}
+.burn-editor label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;color:var(--gold-light,#ffd64d);font-size:.86rem;min-width:0}
+.burn-editor input:not([type=checkbox]),.burn-editor select{width:100%;box-sizing:border-box;background:#211d1a;color:#f0ece6;border:1px solid #704431;border-radius:6px;min-height:2.2rem;padding:.35rem .45rem;font:inherit;color-scheme:dark}
+.burn-panel{padding:.65rem .8rem;border:1px solid #775827;border-radius:9px;background:rgba(48,33,27,.15);min-width:0}
+.burn-panel summary{color:var(--gold-light,#ffd64d);font-weight:700;cursor:pointer}
+.burn-panel>*+*{margin-top:.55rem}
+.burn-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:.6rem;align-items:center;border-bottom:1px solid #503b30;padding:.5rem 0}
+.burn-row:last-child{border:0}.burn-row strong,.burn-row small{display:block;overflow-wrap:anywhere}
+.burn-editor .burn-check{flex-direction:row;align-items:center;gap:.35rem}.burn-editor input[type=checkbox]{accent-color:#ad842d}
+.burn-variants{display:flex;gap:.35rem;flex-wrap:wrap}.burn-variants:empty{display:none}
+.burn-metrics>div{padding:.55rem;border:1px solid #704431;border-radius:6px;background:#211d1a}.burn-metrics strong{display:block;font-size:1.2rem;color:#fff3d4}
+.burn-scroll{overflow-x:auto}.burn-table{width:100%;font-size:.84rem;font-variant-numeric:tabular-nums;border-collapse:collapse}.burn-table th,.burn-table td{padding:.4rem;text-align:right;border-bottom:1px solid #704431}.burn-table th:first-child{text-align:left}
+.burn-footer{display:flex;justify-content:flex-end;gap:.5rem}.burn-editor button{cursor:pointer;border:1px solid #9b7426;border-radius:6px;padding:.45rem .7rem;background:#30211b;color:#ffd64d;font:inherit}.burn-editor button.burn-primary{background:#891d15;color:#fff8e9;font-weight:700}.burn-editor button:disabled{opacity:.45;cursor:not-allowed}.burn-warning{color:#ffc5bb;margin:0}.burn-editor :is(input,select,button,summary):focus-visible{outline:2px solid #ffd64d;outline-offset:2px}
+@media(max-width:600px){.burn-row{grid-template-columns:1fr 1fr}.burn-row>div:first-child{grid-column:1/-1}.burn-header{flex-wrap:wrap}}
+
+/* Keep additional trigger selectors readable on compact screens. */
+.burn-row label{min-width:0}.burn-row select{font-size:.82rem}
+@media(min-width:601px){.burn-row{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr))}}

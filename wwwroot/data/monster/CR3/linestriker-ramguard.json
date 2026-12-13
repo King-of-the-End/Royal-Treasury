@@ -1,0 +1,266 @@
+{
+  "Name": "Linestriker Ramguard",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Linestriker Ramguard",
+      "Text": "The forefront of the Black Beasts is comprised of the Ramguard, those who use their great horns as battering rams not only to break any gates in their way but also to use their very opponents as makeshift ballistic missiles, all to break the enemy's defences with brute force alone."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "linestriker_ramguard",
+      "section_type": "Stat Block",
+      "title": "Linestriker Ramguard",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Unnatural Armor)",
+      "hit_points": "67 (9d8 + 27)",
+      "speed": {
+        "walk": "35 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 12,
+          "modifier": "+1"
+        }
+      },
+      "saving_throws": [
+        "Con +5"
+      ],
+      "skills": [
+        "Athletics +4"
+      ],
+      "senses": [
+        "passive Perception 12"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Beast of Sieges",
+          "name_format": "bold_italic",
+          "description": "The Ramguard deals double any damage they would deal to structures and objects that aren't being worn or carried."
+        },
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Linestriker Ramguard inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Goat branch."
+        },
+        {
+          "name": "Everlasting Fear",
+          "name_format": "bold_italic",
+          "description": "The mutations of the Ramguard have them always think that a great beast is after them. If they haven't spent at least 10 ft. of movement during their turn, they suffer 2d8 psychic damage at the end of it."
+        },
+        {
+          "name": "Horned Shoving",
+          "name_format": "bold_italic",
+          "description": "Whenever the Linestriker moves a creature, if the creature would be moved far enough that they would hit a wall or another creature, they and the creature suffer a number of d8 bludgeoning damage for each 5 ft. they have moved."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Ramguard makes two Horned Rend attacks or one Seize the Momentum attack."
+        },
+        {
+          "name": "Horned Rend",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage, one [[Status|Rupture]] and the target is forcefully moved up to 5 ft. away from the Linestriker.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Seize the Momentum",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage and two [[Status|Rupture]]. When a creature is hit by this attack, they are moved up to 15 ft. away from the Linestriker. If the target hits a wall or another creature, they suffer from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-beast-of-sieges",
+            "name": "Beast of Sieges",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-everlasting-fear",
+            "name": "Everlasting Fear",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-horned-shoving",
+            "name": "Horned Shoving",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-horned-rend",
+            "name": "Horned Rend",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-seize-the-momentum",
+            "name": "Seize the Momentum",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Ramguard makes two Horned Rend attacks or one Seize the Momentum attack.",
+        "routine_status": "manual",
+        "review_note": "Two Horned Rend attacks or one Seize the Momentum attack. Collision damage, Shattered Bones, conditional additional Rupture, and self-damage from Everlasting Fear are preserved in prose and are not simulated as baseline attacks or saves.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-horned-rend"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-seize-the-momentum"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "vulnerabilities": [
+        "cold"
+      ],
+      "condition_immunities": [
+        "frightened"
+      ]
+    }
+  ]
+}

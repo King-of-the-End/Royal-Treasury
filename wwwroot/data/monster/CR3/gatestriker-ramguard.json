@@ -1,0 +1,273 @@
+{
+  "Name": "Gatestriker Ramguard",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Gatestriker Ramguard",
+      "Text": "The forefront of the Black Beasts is comprised of the Ramguard, those who sprout great horns from their bodies like brambles on a tree and use these protrusions as armor to keep themselves from breaking while tearing down an opening for their fellows."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "gatestriker_ramguard",
+      "section_type": "Stat Block",
+      "title": "Gatestriker Ramguard",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Unnatural Armor)",
+      "hit_points": "75 (10d8 + 30)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 12,
+          "modifier": "+1"
+        }
+      },
+      "saving_throws": [
+        "Con +5"
+      ],
+      "skills": [
+        "Athletics +4"
+      ],
+      "senses": [
+        "passive Perception 12"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Beast of Sieges",
+          "name_format": "bold_italic",
+          "description": "The Ramguard deals double any damage they would deal to structures and objects that aren't being worn or carried."
+        },
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Gatestriker Ramguard inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Goat branch."
+        },
+        {
+          "name": "Everlasting Fear",
+          "name_format": "bold_italic",
+          "description": "The mutations of the Ramguard have them always think that a great beast is after them. If they haven't spent at least 10 ft. of movement during their turn, they suffer 2d8 psychic damage at the end of it."
+        },
+        {
+          "name": "Explosive Battering Ram",
+          "name_format": "bold_italic",
+          "description": "Whenever the Gatestriker breaks an object or structure, all creatures within 15 ft. of them must pass a DC 13 Dexterity saving throw or suffer 2d8 bludgeoning damage from the exploding debris, or half on a success. Additionally, if the Ramguard successfully breaks a structure through their Shatter the Wall attack, they may move up to 10 ft. further and perform the attack again, repeating this effect up to two times.",
+          "inline_formatting": {
+            "Shatter the Wall": "italic"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Ramguard makes two Breakthrough attacks or one Shatter the Wall attack if they are further than 10 ft. away from a target."
+        },
+        {
+          "name": "Breakthrough",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (1d12 + 2) bludgeoning damage and one [[Status|Rupture]].",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Shatter the Wall",
+          "name_format": "bold_italic",
+          "description": "The Ramguard goes on a mad rush toward one creature within a range equal to their remaining movement speed. All creatures in a line from the Ramguard to the target must pass a DC 13 Dexterity saving throw or suffer 3d10 bludgeoning damage and be knocked [[Status|Prone]]. That initial target also suffers from Shattered Bones until the start of their next turn, taking an additional d8 bludgeoning damage when they would suffer bludgeoning damage and suffering a -2 negative modifier to their AC. Any structure or object that is not worn or carried in the way instantly fails this saving throw."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-beast-of-sieges",
+            "name": "Beast of Sieges",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-everlasting-fear",
+            "name": "Everlasting Fear",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-explosive-battering-ram",
+            "name": "Explosive Battering Ram",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-breakthrough",
+            "name": "Breakthrough",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-shatter-the-wall",
+            "name": "Shatter the Wall",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 13
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          }
+        ],
+        "multiattack_source": "The Ramguard makes two Breakthrough attacks or one Shatter the Wall attack if they are further than 10 ft. away from a target.",
+        "routine_status": "manual",
+        "review_note": "Two Breakthrough attacks or one Shatter the Wall when further than 10 ft. from a target. Distance and remaining movement conditions are not evaluated by the baseline routine selector. Explosive Battering Ram saves are conditional on breaking objects or structures; up to two additional Shatter the Wall uses from breaking structures, Shattered Bones and self-damage from Everlasting Fear are not included in baseline routine counts.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-breakthrough"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-shatter-the-wall"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "vulnerabilities": [
+        "cold"
+      ],
+      "condition_immunities": [
+        "frightened"
+      ]
+    }
+  ]
+}

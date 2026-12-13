@@ -1,0 +1,347 @@
+{
+  "Name": "Moon Warden Adept",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Moon Warden Adept",
+      "Text": "Leading the Rabbit branch, the Moon Warden Adepts are their frightening vanguard who can leap through great distances and deliver horrible blows to their targets in an instant, breaking them from the inside out with their talisman-wreathed blades."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "moon_warden_adept",
+      "section_type": "Stat Block",
+      "title": "Moon Warden Adept",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "17 (Armor)",
+      "hit_points": "78 (12d8 + 24)",
+      "speed": {
+        "walk": "40 ft.",
+        "climb": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 19,
+          "modifier": "+4"
+        },
+        "CON": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "INT": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "WIS": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "CHA": {
+          "score": 13,
+          "modifier": "+1"
+        }
+      },
+      "saving_throws": [
+        "Dex +7",
+        "Wis +6"
+      ],
+      "skills": [
+        "Acrobatics +10",
+        "Stealth +7"
+      ],
+      "senses": [
+        "passive Perception 13"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "6 (2,300 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Moon Warden Adept inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Rabbit branch."
+        },
+        {
+          "name": "Deathrite [Haste]",
+          "name_format": "bold_italic",
+          "description": "Upon hitting a creature with Etching Strike, they deal an additional d8 damage on their next attack for each 10 ft. moved during their turn, for a maximum of 4d8.",
+          "inline_formatting": {
+            "Etching Strike": "italic"
+          }
+        },
+        {
+          "name": "Dominator",
+          "name_format": "bold_italic",
+          "description": "If the Adept has passed a Dexterity saving throw, a hostile creature within 30 ft. of them has failed a Dexterity saving throw or the Adept has moved at least 30 ft. since their last turn, they gain a +1 to hit until the end of their next turn."
+        },
+        {
+          "name": "Cursewriter",
+          "name_format": "bold_italic",
+          "description": "Whenever attacking a creature with 5 [[Status|Rupture]] count or greater, the Adept gains a +1 bonus modifier to hit."
+        },
+        {
+          "name": "Quick-Rise",
+          "name_format": "bold_italic",
+          "description": "The Adept spends only 5 ft. to get up from the Prone Condition."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Adept either makes three Startling Strike attacks or any combination of two Startling Strike attacks and either one Startling Strike or one Cursewrit Butcherblade attack, if able."
+        },
+        {
+          "name": "Startling Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage and 2 [[Status|Rupture]] counts.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Etching Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage and 5 [[Status|Rupture]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Cursewrit Butcherblade - Blinkstep (Recharge 5-6)",
+          "name_format": "bold_italic",
+          "description": "The Adept sweeps across a 30-ft. line in a direction of their choice, reappearing at its end and having a slicing trail follow them, cutting any creature in their path. Each creature within that area must pass a DC 15 Dexterity saving throw or suffer 4d8 slashing damage and 4 [[Status|Rupture]] count. This DC increases for creatures that the Adept would have a bonus modifier to hit, as per their Dominator and Cursewriter traits. The damage for this also increases according to the Deathrite [Haste] trait."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Blinkstep",
+          "name_format": "bold_italic",
+          "description": "The Adept activates their mutations to shift their legs into that of their namesake, taking a short leap to quickly move up to half of their movement speed in a direction of their choice. They may move through other Large or lesser sized creatures as if they weren’t there. When moving like this, creatures have Disadvantage on Opportunity Attacks against the Rabbit."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Bonus Actions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-deathrite-haste",
+            "name": "Deathrite [Haste]",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-dominator",
+            "name": "Dominator",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-cursewriter",
+            "name": "Cursewriter",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-quick-rise",
+            "name": "Quick-Rise",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              4
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-startling-strike",
+            "name": "Startling Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-etching-strike",
+            "name": "Etching Strike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-cursewrit-butcherblade-blinkstep",
+            "name": "Cursewrit Butcherblade - Blinkstep (Recharge 5-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "DEX",
+                "dc": 15
+              }
+            ],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "bonus-action-blinkstep",
+            "name": "Blinkstep",
+            "section": "Bonus action",
+            "source_path": [
+              "bonus_actions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Adept either makes three Startling Strike attacks or any combination of two Startling Strike attacks and either one Startling Strike or one Cursewrit Butcherblade attack, if able.",
+        "routine_status": "manual",
+        "review_note": "Three Startling Strikes or two Startling Strikes plus a recharge-gated Cursewrit Butcherblade - Blinkstep are the listed Multiattack alternatives. Etching Strike is a standalone action, not an indicated Multiattack replacement. Dynamic hit bonuses, conditional saving throw DC bonuses, movement-dependent Deathrite [Haste] damage, and existing Rupture infliction are preserved in the visible text and not simulated by the baseline routine metadata. HP, Wisdom save, attack bonuses and Startling Strike average corrected; CR remains 6. Deathrite [Haste] is a bespoke trait, not status application.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-startling-strike"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-startling-strike"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-cursewrit-butcherblade-blinkstep",
+                    "max_uses": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

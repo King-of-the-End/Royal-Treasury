@@ -1,0 +1,351 @@
+{
+  "Name": "Poisoner of the Garden Adept",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Poisoner of the Garden Adept",
+      "Text": "Leading the Snake branch through the shadows and emerging from darkness to drag back all within its path, the Poisoner of the Garden is a horrifying assassin whose body mutations have gone to a point that renders their arms unfit for prolonged combat, instead relying on their elasticity and control to go for a quick killing blow whenever possible."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "poisoner_of_the_garden_adept",
+      "section_type": "Stat Block",
+      "title": "Poisoner of the Garden Adept",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Unnatural Armor)",
+      "hit_points": "71 (11d8 + 22)",
+      "speed": {
+        "walk": "35 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 7,
+          "modifier": "-2"
+        },
+        "DEX": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "CON": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "INT": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "WIS": {
+          "score": 19,
+          "modifier": "+4"
+        },
+        "CHA": {
+          "score": 5,
+          "modifier": "-3"
+        }
+      },
+      "saving_throws": [
+        "Dex +8",
+        "Wis +7"
+      ],
+      "skills": [
+        "Nature +5",
+        "Perception +7",
+        "Sleight of Hand +8",
+        "Stealth +8"
+      ],
+      "senses": [
+        "passive Perception 17"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "6 (2,300 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Poisoner inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Serpent branch."
+        },
+        {
+          "name": "Like a Serpent",
+          "name_format": "bold_italic",
+          "description": "The Poisoner has an uncanny eye for a chance to strike true, gaining 3 [[Status|Poise]] at the start of their turns. While having [[Status|Poise]] count, the Poisoner may use their Sleight of Hand skill instead of Athletics for Grappling."
+        },
+        {
+          "name": "Serpent Arm",
+          "name_format": "bold_italic",
+          "description": "The Poisoner may Flank other creatures as long as they are within a 15-ft. line opposite to another friendly creature within 5 ft. of the Flanking target."
+        },
+        {
+          "name": "Sickening Blood",
+          "name_format": "bold_italic",
+          "description": "If targeted by a Bite attack or similarly blood-absorbing attack, the creature who attacked the Poisoner must pass a DC 18 Constitution saving throw or be [[Status|Poisoned]] for one minute, also suffering 2d4 poison damage at the end of their subsequent turns until the Condition ends. A creature [[Status|Poisoned]] in this way may retry this saving throw at the end of their next turns, after taking damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Poisoner makes any combination of two Snake Bite or Reversal Kick attacks and one Serpent's Shadowpuncture attack or, if able, a Serpentshear Puncturing Arm attack."
+        },
+        {
+          "name": "Snake Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 8 (1d6 + 5) piercing damage and 2 [[Status|Rupture]] counts.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Reversal Kick",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (1d10 + 5) bludgeoning damage and the Poisoner moves up to 15 ft. in a backward line, or only 5 ft. on a missed attack.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Serpent's Shadowpuncture",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 8 (2d4 + 3) piercing damage and the target must pass a DC 15 Constitution saving throw or suffer 13 (3d8) poison damage and one [[Status|Deathrite [Venom]]], or half that damage on a success.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Serpentshear Puncturing Arm",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (3d4 + 5) piercing damage and inflicts three [[Status|Deathrite [Venom]]], or half that damage on a success. This attack may only be taken against creatures that are currently being [[Status|Grappled]], ending the [[Status|Grappled]] condition on a success.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Predatorial Enwrapment",
+          "name_format": "bold_italic",
+          "description": "Whenever another creature misses an attack within 15 ft. of the Poisoner, the Poisoner may use their Reaction to instantly slide across the ground and move up to 15 ft. toward the creature who missed, then to Grapple them."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-like-a-serpent",
+            "name": "Like a Serpent",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-serpent-arm",
+            "name": "Serpent Arm",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sickening-blood",
+            "name": "Sickening Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-snake-bite",
+            "name": "Snake Bite",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-reversal-kick",
+            "name": "Reversal Kick",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-serpents-shadowpuncture",
+            "name": "Serpent's Shadowpuncture",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-serpentshear-puncturing-arm",
+            "name": "Serpentshear Puncturing Arm",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-predatorial-enwrapment",
+            "name": "Predatorial Enwrapment",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Poisoner makes any combination of two Snake Bite or Reversal Kick attacks and one Serpent's Shadowpuncture attack or, if able, a Serpentshear Puncturing Arm attack.",
+        "routine_status": "manual",
+        "review_note": "Baseline Multiattack: two attacks chosen freely from Snake Bite and Reversal Kick, followed by Serpent’s Shadowpuncture. Serpentshear Puncturing Arm is an alternative for the final slot only against a grappled target; the current engine does not model grapple availability, so this conditional replacement is described but excluded from the unconditional baseline routine. Its success/half damage wording does not specify a saving throw or DC. Predatorial Enwrapment is a conditional grapple reaction, not an attack roll; the engine does not simulate the grapple. Existing Poise and status infliction are preserved in the visible descriptions.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-snake-bite"
+                  },
+                  {
+                    "effect_id": "action-reversal-kick"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-serpents-shadowpuncture"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

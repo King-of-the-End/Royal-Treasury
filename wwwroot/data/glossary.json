@@ -1240,6 +1240,85 @@
     ]
   },
   {
+    "Term": "Deathrite Fissure",
+    "Definition": "When a creature with points of Deathrite Fissure would take additional damage from Rupture, their movement speed is reduced by 5-ft for each point of Rupture removed, recovering 5-ft at the end of each of their subsequent turns. Furthermore, that creature's Initiative is reduced by the same value, being restored by 1 at the end of their subsequent turns. After these effects are applied, the afflicted creature loses a point of Deathrite Fissure.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Deathrite [Fissure]"
+    ]
+  },
+  {
+    "Term": "Deathrite Haste",
+    "Definition": "A creature with points of Deathrite Haste takes an additional die of damage when attacked for each 30 feet the attacker has traveled during their turn. After taking this damage, they gain stacks of Rupture equal to the amount of extra dice used.\n\nOnce the attack successfully hits, they lose all of their stacks of Deathrite Haste and the condition ends.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Deathrite [Haste]"
+    ]
+  },
+  {
+    "Term": "Deathrite Impede",
+    "Definition": "A creature with Deathrite [Impede] count is having their joints lock up and their muscles progressively get heavier to the point of soon becoming unable to move.\n\nUpon reaching 5 counts of Impede, all count is lost and the creature has their movement speed reduced to 5-ft. For each 10-ft. lost this way they suffer a -1 negative modifier to Dexterity saving throws and ability or skill checks. This lasts until the end of the creature's turn.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Deathrite [Impede]"
+    ]
+  },
+  {
+    "Term": "Deathrite Venom",
+    "Definition": "A creature with stacks of Deathrite Venom suffers the following effects:\n\n• They gain the Poisoned condition even if they are immune to it;\n• Their AC is lowered by 1 per stack of Deathrite Venom;\n• Their attack rolls and saving throws suffer a -1 penalty per stack of Deathrite Venom;\n• Whenever they suffer a Poise critical or a critical hit, they take an additional 2d8 Poison damage and lose 1 stack of Deathrite Venom.\n\nA creature loses 1 stack of Deathrite Venom at the end of their turn. After losing all stacks of Deathrite Venom, the afflicted creature is immune to it for 24 hours.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Deathrite [Venom]"
+    ],
+    "Blocks": [
+      {
+        "type": "paragraph",
+        "text": "A creature with stacks of Deathrite Venom suffers the following effects:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "They gain the Poisoned condition even if they are immune to it;",
+          "Their AC is lowered by 1 per stack of Deathrite Venom;",
+          "Their attack rolls and saving throws suffer a -1 penalty per stack of Deathrite Venom;",
+          "Whenever they suffer a Poise critical or a critical hit, they take an additional 2d8 Poison damage and lose 1 stack of Deathrite Venom."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A creature loses 1 stack of Deathrite Venom at the end of their turn. After losing all stacks of Deathrite Venom, the afflicted creature is immune to it for 24 hours."
+      }
+    ]
+  },
+  {
+    "Term": "Deathrite Wane",
+    "Definition": "A creature with Deathrite [Wane] count is more prone to having their body torn and to suffer the effects of corporal erosion.\n\nWhenever the creature suffers damage they suffer an additional d4 necrotic damage and they then lose one count of the condition. A creature can only suffer up to 10 count at any given time.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Deathrite [Wane]"
+    ]
+  },
+  {
     "Term": "Debris Resist",
     "Definition": "This creature has advantage on checks and saving throws made against the Density DC of debris fields.",
     "CaseSensitive": false,
@@ -3384,6 +3463,20 @@
     ]
   },
   {
+    "Term": "Snake Arms",
+    "Definition": "A creature with Snake Arms has 2 stacks of Poise for each stack of Snake Arms they have.\n\nSnake Arms lasts until the end of the creature’s next turn, and then all stacks are lost. A creature can only have a maximum of 3 stacks of Snake Arms.\n\nSnake Arms usually manifests as violet scales on the creature’s thin, fast arms, making them move about like whips.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Serpent Arm",
+      "Serpent Arms",
+      "Snake Arm"
+    ]
+  },
+  {
     "Term": "Sniper's Concentration",
     "Definition": "",
     "CaseSensitive": false,
@@ -3928,5 +4021,18 @@
     "CaseSensitive": false,
     "NoOverlay": false,
     "Contexts": []
+  },
+  {
+    "Term": "Amplitude Conversion(X)",
+    "Definition": "Amplitude Conversion acts as Tremor Burst, with one change. The Tremor damage type is changed to X from thunder damage.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Wildcard": true,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Amplitude Conversion (X)"
+    ]
   }
 ]

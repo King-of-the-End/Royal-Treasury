@@ -12,7 +12,7 @@ namespace Website_of_Everything.Services;
 public static class GlossaryContextMarkup
 {
     private static readonly Regex Markup = new(
-        @"\[\[(?<context>Status|Style)\|(?<text>[^\]\r\n]{1,100})\]\]",
+        @"\[\[(?<context>Status|Style)\|(?<text>Deathrite \[(?:Venom|Fissure|Haste|Impede|Wane)\]|[^\]\r\n]{1,100})\]\]",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
         TimeSpan.FromMilliseconds(300));
 
@@ -20,7 +20,7 @@ public static class GlossaryContextMarkup
     // The JSON array values themselves must remain clean machine-readable
     // values; the row still uses StatBlock context for other glossary terms.
     private static readonly Regex ConditionName = new(
-        @"(?<![\w])(?:Heavily Bleeding|Pulsing Array field|Pulsating Field|Pulsing Field|Heavy Blood|Heavy Bleed|Panicked|Dynamo|Target of the Prescripts|Marked by the Prescripts|Grace of the Prescripts|Marked by the Prescript|Target of the Prescript|The Prescript's Target|The Prescript’s Target|Grace of the Prescript|Karmic Consequences|Tremor - Hemorrhage|Tremor -Hemorrhage|Tremor- Hemorrhage|Tremor-Hemorrhage|Blind Obsession|Tremor - Scorch|Tremor -Scorch|Combat Fatigue|Tremor- Scorch|Festive Fever|Tremor-Scorch|Incapacitated|Concentration|Electric Arc|Tremor Burst|Immobilized|Unconscious|Bloodflame|Frightened|Bloodfeast|Exhaustion|Restrained|Immolation|Invisible|Paralyzed|Petrified|Poisoned|Grappled|Sluggish|Deafened|Blinded|Ignited|Sinking|Enraged|Rupture|Charmed|Stunned|Charge|Tremor|Poise|Prone|Haste|Nails|Dying|Bleed|Burn)(?![\w])",
+        @"(?<![\w])(?:Deathrite (?:Venom|Fissure|Haste|Impede|Wane|\[(?:Venom|Fissure|Haste|Impede|Wane)\])|Heavily Bleeding|Pulsing Array field|Pulsating Field|Pulsing Field|Heavy Blood|Heavy Bleed|Panicked|Dynamo|Target of the Prescripts|Marked by the Prescripts|Grace of the Prescripts|Marked by the Prescript|Target of the Prescript|The Prescript's Target|The Prescript’s Target|Grace of the Prescript|Karmic Consequences|Tremor - Hemorrhage|Tremor -Hemorrhage|Tremor- Hemorrhage|Tremor-Hemorrhage|Blind Obsession|Tremor - Scorch|Tremor -Scorch|Combat Fatigue|Tremor- Scorch|Festive Fever|Tremor-Scorch|Incapacitated|Concentration|Electric Arc|Tremor Burst|Immobilized|Unconscious|Bloodflame|Frightened|Bloodfeast|Exhaustion|Restrained|Immolation|Invisible|Paralyzed|Petrified|Poisoned|Grappled|Sluggish|Deafened|Blinded|Ignited|Sinking|Enraged|Rupture|Charmed|Stunned|Charge|Tremor|Poise|Prone|Haste|Nails|Dying|Bleed|Burn)(?![\w])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
         TimeSpan.FromMilliseconds(300));
 

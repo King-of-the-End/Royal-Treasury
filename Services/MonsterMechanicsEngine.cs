@@ -30,9 +30,9 @@ public static class MonsterMechanicsEngine
 
     /// <summary>Choose the highest-scoring complete legal routine. All uses consume
     /// their slot even when they are not attack rolls. Caps apply to an effect across
-    /// the whole routine, including mandatory slots. Scores are additive and supplied
-    /// by the caller (Poise, damage, or another future modifier).</summary>
-    public static RoutinePlan? Select(StatBlockData data, Func<MonsterMechanicalEffect, double> score, Func<MonsterMechanicalEffect, bool>? available = null, Func<MonsterMechanicalEffect, int>? rollCount = null)
+    /// the whole routine, including mandatory slots. Scores are supplied by the caller; an optional ordered state transition
+    /// and terminal score support effects that reset or accumulate between uses.</summary>
+    public static RoutinePlan? Select(StatBlockData data, Func<MonsterMechanicalEffect, double> score, Func<MonsterMechanicalEffect, bool>? available = null, Func<MonsterMechanicalEffect, int>? rollCount = null, Func<MonsterMechanicalEffect, bool>? activatesOnce = null, double onceBonus = 0, Func<MonsterMechanicalEffect,int>? parityCount = null, int onceParity = 0, int initialParity = 0, double oddBonus = 0, Func<MonsterMechanicalEffect,bool>? activatesSecondary = null, double secondaryBonus = 0, Func<MonsterMechanicalEffect,int,(int State,double Score)>? orderedStep = null, Func<int,double>? orderedFinish = null, Func<MonsterMechanicalEffect,int>? tiePreference = null)
     {
         available ??= e => string.IsNullOrEmpty(e.Availability);
         rollCount ??= e => e.AttackRoll ? 1 : 0;
@@ -61,10 +61,10 @@ public static class MonsterMechanicsEngine
             var used = new Dictionary<string, int>(StringComparer.Ordinal);
             var memo = new Dictionary<string, RoutinePlan?>();
             // Memoise only constrained effects; unconstrained choices do not affect later slots.
-            RoutinePlan? Solve(int position)
+            RoutinePlan? Solve(int position, bool activated = false, int parity = 0, bool secondaryActivated = false, int orderedState = 0)
             {
-                if (position == expanded.Count) return new(Array.Empty<MonsterMechanicalEffect>(), 0);
-                var key = position + ":" + string.Join(",", keys.Select(k => used.GetValueOrDefault(k)));
+                if (position == expanded.Count) return new(Array.Empty<MonsterMechanicalEffect>(), (parity==1 ? oddBonus : 0) + (orderedFinish?.Invoke(orderedState) ?? 0));
+                var key = position + ":" + orderedState + ":" + parity + ":" + (secondaryActivated ? "1:" : "0:") + (activated ? "1:" : "0:") + string.Join(",", keys.Select(k => used.GetValueOrDefault(k)));
                 if (memo.TryGetValue(key, out var cached)) return cached;
                 RoutinePlan? result = null;
                 foreach (var id in expanded[position].Choices.Select(c => c.EffectId).Distinct(StringComparer.Ordinal))
@@ -74,25 +74,38 @@ public static class MonsterMechanicsEngine
                     int n = used.GetValueOrDefault(id);
                     if (limited && n >= cap) continue;
                     if (limited) used[id] = n + 1;
-                    var rest = Solve(position + 1);
+                    bool first = !activated && onceBonus > 0 && activatesOnce?.Invoke(byId[id]) == true;
+                    var nextParity = (parity + (parityCount?.Invoke(byId[id]) ?? 0) + (first ? onceParity : 0)) & 1;
+                    bool secondaryFirst = !secondaryActivated && secondaryBonus > 0 && activatesSecondary?.Invoke(byId[id]) == true;
+                    var step = orderedStep?.Invoke(byId[id],orderedState) ?? (State:orderedState,Score:0d);
+                    var rest = Solve(position + 1, activated || first, nextParity, secondaryActivated || secondaryFirst, step.State);
                     if (limited) used[id] = n;
                     if (rest is null) continue;
                     var e = byId[id];
-                    var candidate = new RoutinePlan(new[] { e }.Concat(rest.Uses).ToArray(), score(e) + rest.Score);
-                    if (Better(candidate, result, rollCount)) result = candidate;
+                    var candidate = new RoutinePlan(new[] { e }.Concat(rest.Uses).ToArray(), score(e) + step.Score + rest.Score + (first ? onceBonus : 0) + (secondaryFirst ? secondaryBonus : 0));
+                    if (Better(candidate, result, rollCount, tiePreference)) result = candidate;
                 }
                 memo[key] = result;
                 return result;
             }
-            var selected = Solve(0);
+            var selected = Solve(0, false, initialParity & 1);
             // A branch can be unavailable in the selected phase/recharge scenario.
             if (selected is null) continue;
-            if (Better(selected, best, rollCount)) best = selected;
+            if (Better(selected, best, rollCount, tiePreference)) best = selected;
         }
         return best;
     }
 
-    private static bool Better(RoutinePlan? a, RoutinePlan? b, Func<MonsterMechanicalEffect, int> rollCount) => a is not null &&
-        (b is null || a.Score > b.Score + 1e-9 ||
-         (Math.Abs(a.Score - b.Score) <= 1e-9 && a.Uses.Sum(rollCount) > b.Uses.Sum(rollCount)));
+    private static bool Better(RoutinePlan? a, RoutinePlan? b, Func<MonsterMechanicalEffect, int> rollCount, Func<MonsterMechanicalEffect,int>? tiePreference)
+    {
+        if(a is null) return false;
+        if(b is null || a.Score > b.Score + 1e-9) return true;
+        if(Math.Abs(a.Score-b.Score)>1e-9) return false;
+        if(tiePreference is not null)
+        {
+            var preference=a.Uses.Sum(tiePreference).CompareTo(b.Uses.Sum(tiePreference));
+            if(preference!=0) return preference>0;
+        }
+        return a.Uses.Sum(rollCount)>b.Uses.Sum(rollCount);
+    }
 }

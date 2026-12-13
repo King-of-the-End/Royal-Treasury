@@ -1,0 +1,536 @@
+{
+  "Name": "Lord of the Black Beasts",
+  "Testing": true,
+  "Stat Blocks": [
+    {
+      "id": "lord_of_the_black_beasts",
+      "section_type": "Stat Block",
+      "title": "Lord of the Black Beasts",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (paladin)",
+        "alignment": "typically lawful neutral"
+      },
+      "armor_class": "18 (Unarmoured Defense)",
+      "hit_points": "150 (20d8 + 60)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "WIS": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "CHA": {
+          "score": 18,
+          "modifier": "+4"
+        }
+      },
+      "skills": [
+        "Athletics +10",
+        "Insight +10",
+        "Perception +10",
+        "Persuasion +14",
+        "Intimidation +9"
+      ],
+      "senses": [
+        "passive Perception 20"
+      ],
+      "languages": [
+        "Common, plus any two languages"
+      ],
+      "challenge_rating": "14 (23,000 XP)",
+      "proficiency_bonus": "+5",
+      "traits": [
+        {
+          "name": "Bringer of Deterioration",
+          "name_format": "bold_italic",
+          "description": "The Lord has a +1 bonus modifier to hit creatures suffering from a sum of 6 or greater Conditions."
+        },
+        {
+          "name": "Heed Me, Black Beasts!",
+          "name_format": "bold_italic",
+          "description": "The Lord is emboldened by each beast they hold on a leash, gaining the following if one of the following packs is within 60 ft. of them and is not [[Status|Unconscious]]:",
+          "bullets": [
+            "Rabbits grant the Lord an additional 10 ft. walking speed.",
+            "Roosters grant the Lord an additional 1d6 fire damage whenever they deal damage.",
+            "Serpents grant the Lord Advantage on the first attack during their turn.",
+            "Goats grant the Lord a +1 bonus modifier to their AC."
+          ]
+        },
+        {
+          "name": "Presence of a Lord",
+          "name_format": "bold_italic",
+          "description": "All friendly Black Beast creatures that start their turn within 30 ft. of the Lord gain a unique bonus depending on their pack, as per the following:",
+          "bullets": [
+            "Rabbits deal an additional [[Status|Rupture]] count whenever they would inflict the condition and gain an additional 10 ft. walking speed.",
+            "Roosters deal an additional [[Status|Burn]] count whenever they would inflict the condition and gain 1d8 + 4 Temporary Hit Points.",
+            "Serpents deal an additional 1d6 poison damage on a hit and have their attack's reach increased by 5 ft.",
+            "Goats deal an additional [[Status|Sinking]] count whenever they would inflict the condition and gain a +2 bonus modifier to their AC."
+          ]
+        },
+        {
+          "name": "Walking the Path of a Lord",
+          "name_format": "bold_italic",
+          "description": "The Lord gains 3 [[Status|Poise]] count at the start of their turns."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Lord of the Black Beasts either makes up to four attacks in any combination of Ascertain, Thunderstrike or Cull the Horde, or two of the previously mentioned attacks and one Push to Collapse attack. They may replace Push to Collapse with Carving the Path of a Lord if able."
+        },
+        {
+          "name": "Ascertain",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage and inflicts 4 [[Status|Rupture]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Thunderstrike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) bludgeoning damage plus 5 (2d4) thunder damage and inflicts 2 [[Status|Rupture]] count and 4 [[Status|Deathrite [Wane]]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Cull the Horde",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage and inflicts 2 [[Status|Rupture]] count and 2 [[Status|Deathrite [Impede]]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Push to Collapse",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage and triggers and consumes all count of any Deathrite the target is suffering from to the following effects:",
+          "bullets": [
+            "[[Status|Deathrite [Haste]]]. Deals an additional 4d8 bludgeoning damage and inflicts 4 [[Status|Rupture]] count on a hit.",
+            "[[Status|Deathrite [Impede]]]. The target instantly suffers the effects of 5 counts of this Condition.",
+            "[[Status|Deathrite [Venom]]]. Deals an additional 2d8 poison damage for each count consumed and the Lord gains an equal amount of [[Status|Poise]].",
+            "[[Status|Deathrite [Wane]]]. The target instantly suffers an additional d6 bludgeoning damage whenever it takes damage until the start of the Lord's next turn."
+          ],
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Carving the Path of a Lord (Recharge 4-6)",
+          "name_format": "bold_italic",
+          "description": "The Lord performs one Chivalrous Warfare Tactic with a friendly Black Beast of the required branch within the Combo Range. The participating Black Beast must spend its Reaction, rather than its Action, to participate. No Prepare Action or Concentration is required. Consult the Chivalrous Warfare Tactics below."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Do Not Meddle",
+          "name_format": "bold_italic",
+          "description": "Whenever a creature would attempt to spend their Reaction to take damage instead of another creature within 30 ft. of the Lord, the Lord may move up to 5 ft. of the defender and perform an Ascertain attack against them as a Reaction. (Features such as the Protection Fighting Style count for the use of this Reaction.)"
+        },
+        {
+          "name": "Lordsguard",
+          "name_format": "bold_italic",
+          "description": "Whenever a friendly creature the Lord can see that has another friendly creature within 5 ft. of them would be targeted for an attack, the Lord may spend their Reaction to dictate the other to guard the target, applying Disadvantage to the attack roll."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-bringer-of-deterioration",
+            "name": "Bringer of Deterioration",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-heed-me-black-beasts",
+            "name": "Heed Me, Black Beasts!",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-presence-of-a-lord",
+            "name": "Presence of a Lord",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-walking-the-path-of-a-lord",
+            "name": "Walking the Path of a Lord",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-ascertain",
+            "name": "Ascertain",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-thunderstrike",
+            "name": "Thunderstrike",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-cull-the-horde",
+            "name": "Cull the Horde",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-push-to-collapse",
+            "name": "Push to Collapse",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              4
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-carving-the-path-of-a-lord",
+            "name": "Carving the Path of a Lord (Recharge 4-6)",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              5
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1,
+            "availability": "recharge"
+          },
+          {
+            "id": "reaction-do-not-meddle",
+            "name": "Do Not Meddle",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          },
+          {
+            "id": "reaction-lordsguard",
+            "name": "Lordsguard",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Lord of the Black Beasts either makes up to four attacks in any combination of Ascertain, Thunderstrike or Cull the Horde, or two of the previously mentioned attacks and one Push to Collapse attack. They may replace Push to Collapse with Carving the Path of a Lord if able.",
+        "routine_status": "manual",
+        "review_note": "Positive attack-count choices from the up-to-four branch and both two-attack-plus-replacement branches are encoded. Carving the Path of a Lord is recharge-gated and also requires an eligible friendly Black Beast; the participating Black Beast must spend its Reaction. The five tactics are defined in the static Additional Sections; ally-dependent attacks, saves, movement and status effects are not inferred as unconditional rolls for the Lord’s baseline routine. Do Not Meddle is a conditional Ascertain reaction and is not included in the ordinary turn routine. Pack bonuses, existing start-of-turn Poise, conditional Deathrite consumption and status application are preserved in text, not simulated by the baseline engine. Creature size is Medium. Displayed base damage averages are rounded down from their dice expressions; supplied skill modifiers are retained.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 3,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 4,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-push-to-collapse",
+                    "max_uses": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-ascertain"
+                  },
+                  {
+                    "effect_id": "action-thunderstrike"
+                  },
+                  {
+                    "effect_id": "action-cull-the-horde"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-carving-the-path-of-a-lord",
+                    "max_uses": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "Group": "Black Beasts",
+  "Additional Sections": [
+    {
+      "title": "Chivalrous Warfare Tactics",
+      "section_type": "Chivalrous Warfare Tactics",
+      "intro": "When the Lord uses Carving the Path of a Lord (Recharge 4-6), a friendly Black Beast of the required branch within the listed Combo Range must spend its Reaction to participate.\n\nCombo Range is the maximum distance between the participants; Target Range is the maximum distance to the target from the specified participant (from either participant if unspecified).\n\nUnless otherwise stated, a saving throw uses either the Lord’s save DC of 17 or an applicable save DC of the participating Black Beast, chosen by the Lord. When moving in tandem, both creatures move together to occupy the same space whenever either moves during its turn.",
+      "entries": [
+        {
+          "name": "Warpath: Foul's Feast",
+          "action_type": "Rooster branch",
+          "description": "Combo Range: 30 ft.. Target Range: 5 ft. of the Lord.\n\nThe Lord exudes their presence over the target creature, pressuring them to keep themselves in place. The target must pass a DC 17 Wisdom saving throw or have its movement speed reduced to 0, suffer 6 [[Status|Rupture]] count and have its Armor Class reduced by the Lord’s proficiency bonus against the Rooster’s weapon attack rolls until the end of the target’s next turn or the end of the round, whichever comes first. The Rooster then instantly moves within melee reach of the target and may perform a number of melee weapon attacks against it up to the Rooster’s proficiency bonus, inflicting 2 additional [[Status|Burn]] count on each hit."
+        },
+        {
+          "name": "Warpath: Carved in Talons",
+          "action_type": "Rooster branch",
+          "description": "Combo Range: 15 ft.. Target Range: 30 ft. of the Lord.\n\nThe Rooster hops in a flurry of attacks and unfocused harassment, covering a 15-ft. radius centered on a point within the Target Range in a cloud of combat. Hostile creatures in the radius must pass a Dexterity saving throw or suffer the damage the Rooster would deal with one of its melee weapon attacks, plus any Conditions it would inflict on a hit. Afterward, the Lord may instantly move within melee reach of one of the creatures that failed the saving throw and perform a melee weapon attack against it with Advantage, doubling the weapon’s damage dice and damage modifier on a hit. This does not multiply the damage dice of additional effects."
+        },
+        {
+          "name": "Warpath: Toward the Highest Heaven",
+          "action_type": "Rabbit branch",
+          "description": "Combo Range: 5 ft.. Target Range: 60 ft..\n\nBoth creatures move in tandem until executing the joint attack. The Rabbit dashes fast enough to disappear from the naked eye and reappears 5 ft. behind the target, then performs a melee weapon attack against it. On a hit, the Rabbit inflicts additional [[Status|Rupture]] count equal to twice its proficiency bonus. After this hit, the Lord rushes to an unoccupied space within 5 ft. of the target so as to flank it with the Rabbit, then performs a melee weapon attack against it."
+        },
+        {
+          "name": "Warpath: From the Dark Side",
+          "action_type": "Rabbit branch",
+          "description": "Combo Range: 30 ft. | Target Range: 5 ft. of the Lord.\n\nUpon execution of the joint attack, the Lord rushes up to the target and performs a melee weapon attack against it, inflicting additional [[Status|Rupture]] count equal to twice the Lord’s proficiency bonus on a hit. Afterward, the Rabbit instantly moves to an unoccupied space within 5 ft. of the target and performs a melee weapon attack against it, dealing an additional 1d6 damage on a hit for every 2 [[Status|Rupture]] count the target is suffering from, to a maximum number of additional dice equal to the Rabbit’s proficiency bonus."
+        },
+        {
+          "name": "Warpath: The Death-Masked General",
+          "action_type": "Goat branch",
+          "description": "Combo Range: 60 ft.. Target Range: 5 ft. of the Goat.\n\nThe Lord slams their weapon on the ground, imposing a greater fear than what assails the Goat’s heart. The Goat becomes [[Status|Frightened]] of the Lord if it is not immune to that Condition. Immediately after the Lord’s turn, the Goat may move up to its walking speed and take an additional Action without needing to have prepared for this tactic. Until the end of the round, the Goat gains an additional 15 ft. of movement speed and inflicts 4 additional [[Status|Sinking]] count on a melee weapon hit. Additionally, it may perform one additional attack as part of its Attack Action."
+        },
+        {
+          "name": "Warpath: Perch on the Tower",
+          "action_type": "Serpent branch",
+          "description": "Combo Range: 5 ft.. Target Range: 5 ft..\n\nBoth creatures move in tandem until the end of the round, with the Lord able to move up to their walking speed after the joint attack is executed. Whenever the pair first moves within 5 ft. of a creature, the Lord may perform a melee weapon attack against it. Whenever the pair first moves further than 5 ft. away from a creature, the Serpent may perform a weapon attack or cast a damaging cantrip against it, if able. Whenever the Lord hits a creature, the Serpent gains one count of [[Status|Snake Arms]]. Whenever the Serpent hits a creature, the Lord gains 3 [[Status|Poise]] count. Opportunity Attacks against either participant have Disadvantage for the duration."
+        }
+      ]
+    }
+  ]
+}

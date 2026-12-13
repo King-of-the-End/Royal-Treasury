@@ -1,0 +1,312 @@
+{
+  "Name": "Serpentine Depthstriker",
+  "Group": "Black Beasts",
+  "Testing": true,
+  "Information Sections": [
+    {
+      "Title": "Serpentine Depthstriker",
+      "Text": "The Serpentine Depthstriker is one of the black beasts, donning dark clothes and purple implements to warn of the imminent danger of their presence, yet such a warning means little to something already in the range of their elongating arms. The Depthstriker is one which uses crystalline lances to tear at and shove others with ease, breaking down defenses in the blink of an eye."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "serpentine_depthstriker",
+      "section_type": "Stat Block",
+      "title": "Serpentine Depthstriker",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (beast)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "13 (Unnatural Armor)",
+      "hit_points": "40 (9d8)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 9,
+          "modifier": "-1"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "INT": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "saving_throws": [
+        "Wis +5"
+      ],
+      "skills": [
+        "Perception +5",
+        "Sleight of Hand +5",
+        "Stealth +5"
+      ],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "Common",
+        "One of its leash-holder's languages"
+      ],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Black Beast Tactics",
+          "name_format": "bold_italic",
+          "description": "The Serpentine Depthstriker inflicts an additional [[Status|Rupture]] count as long as it is within 5 ft. of another of its branch or is Flanking another creature with them. They are part of the Serpent branch."
+        },
+        {
+          "name": "Serpent Arm",
+          "name_format": "bold_italic",
+          "description": "The Serpentine Depthstriker may Flank other creatures as long as they are within a 15-ft. line opposite to another friendly creature within 5 ft. of the Flanking target."
+        },
+        {
+          "name": "Sickening Blood",
+          "name_format": "bold_italic",
+          "description": "If targeted by a Bite attack or similarly blood-absorbing attack, the creature who attacked the Depthstriker must pass a DC 18 Constitution saving throw or be [[Status|Poisoned]] for one minute, also suffering 2d4 poison damage at the end of their subsequent turns until the Condition ends. A creature [[Status|Poisoned]] in this way may retry this saving throw at the end of their next turns, after taking damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent's Keenlance attack or uses Eyeing for a Chance."
+        },
+        {
+          "name": "Blindsiding Cleave",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 6 (1d6 + 3) piercing damage and 1 [[Status|Rupture]] count.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Serpent's Keenlance",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 15 ft., one target. Hit: 9 (1d12 + 3) piercing damage and the target must pass a DC 15 Constitution saving throw or be pushed back 5 ft.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Eyeing for a Chance",
+          "name_format": "bold_italic",
+          "description": "The Serpent stands guard for a better opportunity to attack, gaining 2 [[Status|Poise]]."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Predatorial Sway",
+          "name_format": "bold_italic",
+          "description": "Whenever a creature within 30 ft. of the Depthstriker attempts a [[Status|Concentration]] check, the Depthstriker may move up to 15 ft. toward the concentrating creature and impose Disadvantage on their check."
+        }
+      ],
+      "formatting": {
+        "title": "bold",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Actions": "bold",
+          "Reactions": "bold"
+        }
+      },
+      "mechanics": {
+        "version": 1,
+        "origin": "manual",
+        "effects": [
+          {
+            "id": "trait-black-beast-tactics",
+            "name": "Black Beast Tactics",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-serpent-arm",
+            "name": "Serpent Arm",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              1
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "trait-sickening-blood",
+            "name": "Sickening Blood",
+            "section": "Trait",
+            "source_path": [
+              "traits",
+              2
+            ],
+            "attack_roll": false,
+            "forces_save": true,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 18
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-blindsiding-cleave",
+            "name": "Blindsiding Cleave",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              1
+            ],
+            "attack_roll": true,
+            "forces_save": false,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-serpents-keenlance",
+            "name": "Serpent's Keenlance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              2
+            ],
+            "attack_roll": true,
+            "forces_save": true,
+            "attack_types": [
+              "melee"
+            ],
+            "attack_kind": "weapon_or_other",
+            "saving_throws": [
+              {
+                "ability": "CON",
+                "dc": 15
+              }
+            ],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "action-eyeing-for-a-chance",
+            "name": "Eyeing for a Chance",
+            "section": "Action",
+            "source_path": [
+              "actions",
+              3
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": false,
+            "max_uses_per_turn": null
+          },
+          {
+            "id": "reaction-predatorial-sway",
+            "name": "Predatorial Sway",
+            "section": "Reaction",
+            "source_path": [
+              "reactions",
+              0
+            ],
+            "attack_roll": false,
+            "forces_save": false,
+            "attack_types": [],
+            "attack_kind": null,
+            "saving_throws": [],
+            "limited_use": true,
+            "max_uses_per_turn": 1
+          }
+        ],
+        "multiattack_source": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent's Keenlance attack or uses Eyeing for a Chance.",
+        "routine_status": "manual",
+        "review_note": "Two mandatory Blindsiding Cleave attacks plus either Serpent’s Keenlance or Eyeing for a Chance. Keenlance forces a Constitution save on hit. Sickening Blood is conditional on a blood-absorbing attack and is not a baseline action. Eyeing for a Chance grants existing Poise; its effect is not automatically simulated. Predatorial Sway is conditional and does not make an attack roll.",
+        "routines": [
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-blindsiding-cleave"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-serpents-keenlance"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "slots": [
+              {
+                "count": 2,
+                "choices": [
+                  {
+                    "effect_id": "action-blindsiding-cleave"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "choices": [
+                  {
+                    "effect_id": "action-eyeing-for-a-chance"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

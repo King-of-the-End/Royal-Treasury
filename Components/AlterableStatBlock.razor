@@ -28,7 +28,17 @@
     </div>
 }
 
-@if (preview is not null || poisePreview is not null)
+@if (burnPreview is not null)
+{
+    <div class="rt-alteration-tools">
+        <div class="rt-alteration-banner" role="status">
+            <div><strong>Temporary infliction modifiers (BETA)</strong><span>Added DPR +@burnPreview.Estimate.Dpr.ToString("0.00", CultureInfo.InvariantCulture) · @(string.Join(", ", burnPreview.Estimate.Variants.Where(v => burnPreview.Settings.HasFamily(MonsterBurn.Family(v.Name)) && burnPreview.Settings.Variants[v.Name].HasChanges).Select(v => v.Name)))</span></div>
+            @foreach(var family in MonsterBurn.Families.Where(burnPreview.Settings.HasFamily))
+            { <button type="button" class="rt-alteration-secondary" @onclick="()=>RemoveInfliction(family)">Remove @family</button> }
+        </div>
+    </div>
+}
+@if (preview is not null || poisePreview is not null || burnPreview is not null)
 {
     <div class="rt-alteration-tools rt-combined-tools">
         <span>Final CR: <strong>@DisplayedData.ChallengeRating</strong></span>
@@ -111,7 +121,7 @@
                 <h2 id="rt-alteration-title">Stat Block Alteration</h2>
                 <button type="button" class="rt-alteration-close" aria-label="Close stat block alteration" @onclick="CloseAlteration">×</button>
             </header>
-            @if (!showSimple && !showStatuses && !showPoise)
+            @if (!showSimple && !showStatuses && !showPoise && !showBurn)
             {
                 <div class="rt-alteration-body">
                     <p>Configure any number of alterations, then apply them together.</p>
@@ -128,12 +138,14 @@
                     <div class="rt-alteration-option-row">
                         <button type="button" class="rt-alteration-option" @onclick="SelectStatuses">
                             <strong>Undertomes Status</strong>
-                            <span>@(draftPoise is null ? "Add or edit status effects" : "Selected · Poise")</span>
+                            <span>@StatusSelectionLabel</span>
                         </button>
                         @if (draftPoise is not null)
                         {
                             <button type="button" class="rt-alteration-secondary" @onclick="RemoveDraftPoise">Remove Poise</button>
                         }
+                        @foreach(var family in MonsterBurn.Families.Where(f=>draftBurn?.Settings.HasFamily(f)==true))
+                        { <button type="button" class="rt-alteration-secondary" @onclick="()=>RemoveDraftInfliction(family)">Remove @family</button> }
                     </div>
                     <div class="rt-combined-summary">
                         <span>Original CR: <strong>@MonsterScalingCurves.Label(sourceCr)</strong></span>
@@ -157,6 +169,14 @@
                     <PoiseModifier Data="@DraftBase" PlanningData="@DraftRoutineSource" Initial="@(draftPoise?.Settings)" OnApply="ApplyPoise" />
                 </div>
             }
+            else if (showBurn)
+            {
+                <div class="rt-alteration-body">
+                    <button type="button" class="rt-alteration-back" @onclick="SelectStatuses" @ref="initialFocus">← General Statuses</button>
+                    <p class="rt-alteration-help">Undertomes Status / General Statuses</p>
+                    <BurnModifier Family="@inflictionFamily" Data="@DraftBase" PlanningData="@DraftRoutineSource" Initial="@(draftBurn?.Settings)" CombinedStyle="@(draftScale?.Style ?? draftPoise?.Settings.Style)" OnApply="ApplyBurn" />
+                </div>
+            }
             else if (showStatuses)
             {
                 <div class="rt-alteration-body">
@@ -171,6 +191,15 @@
                         @if (draftPoise is not null)
                         {
                             <button type="button" class="rt-alteration-secondary" @onclick="RemoveDraftPoise">Remove Poise</button>
+                        }
+                        @foreach(var family in MonsterBurn.Families)
+                        {
+                            var selected = draftBurn?.Settings.HasFamily(family)==true;
+                            <button type="button" class="rt-alteration-option" @onclick="()=>SelectInfliction(family)">
+                                <strong>@(selected ? "Edit " : "Add ")@family (BETA)</strong>
+                                <span>@(selected ? $"Selected · +{draftBurn!.Estimate.Variants.Where(v=>MonsterBurn.Family(v.Name)==family).Sum(v=>v.Dpr):0.##} DPR" : "Configure infliction and triggers")</span>
+                            </button>
+                            @if(selected) { <button type="button" class="rt-alteration-secondary" @onclick="()=>RemoveDraftInfliction(family)">Remove @family</button> }
                         }
                     </section>
                 </div>
@@ -227,14 +256,17 @@
     private MonsterPoise.Application? poisePreview;
     private MonsterStatBlockAlteration.Result? draftScale;
     private MonsterPoise.Application? draftPoise;
+    private MonsterBurn.Application? burnPreview, draftBurn;
+    private string inflictionFamily = "Burn";
+    private string StatusSelectionLabel => draftPoise is null && draftBurn is null ? "Add or edit status effects" : "Selected · " + string.Join(", ", (draftPoise is null ? Array.Empty<string>() : new[]{"Poise"}).Concat(MonsterBurn.Families.Where(f=>draftBurn?.Settings.HasFamily(f)==true)));
     private string? appliedError;
     private StatBlockData DraftBase => MonsterAlterationComposer.Base(Data, draftScale);
     private StatBlockData DraftRoutineSource => MonsterAlterationComposer.RoutineSource(Data, draftScale);
-    private StatBlockData DraftDisplayedData => draftPoise?.Data ?? DraftBase;
+    private StatBlockData DraftDisplayedData => draftBurn?.Data ?? draftPoise?.Data ?? DraftBase;
     private StatBlockData PoiseBase => MonsterAlterationComposer.Base(Data, preview);
-    private StatBlockData DisplayedData => poisePreview?.Data ?? PoiseBase;
+    private StatBlockData DisplayedData => burnPreview?.Data ?? poisePreview?.Data ?? PoiseBase;
     private bool CanAlter => MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out _);
-    private bool isOpen, showSimple, showStatuses, showPoise, focusDialog, focusLaunch;
+    private bool isOpen, showSimple, showStatuses, showPoise, showBurn, focusDialog, focusLaunch;
     private ElementReference initialFocus, launchButton;
     private double sourceCr, targetCr;
     private string TargetCrValue
@@ -253,11 +285,12 @@
         poisePreview = null;
         draftScale = null;
         draftPoise = null;
+        burnPreview = null; draftBurn = null;
         appliedError = null;
         isOpen = false;
         showSimple = false;
         showStatuses = false;
-        showPoise = false;
+        showPoise = false; showBurn = false;
         error = null;
         MonsterStatBlockAlteration.TryReadCr(Data.ChallengeRating, out sourceCr);
         targetCr = sourceCr;
@@ -324,6 +357,7 @@
         if (!CanAlter) return;
         draftScale = preview;
         draftPoise = poisePreview;
+        draftBurn = burnPreview;
         appliedError = null;
         isOpen = true;
         BackToOptions();
@@ -332,39 +366,54 @@
     {
         targetCr = draftScale?.TargetCr ?? sourceCr;
         style = draftScale?.Style ?? style;
-        showSimple = true; showStatuses = false; showPoise = false; error = null; focusDialog = true;
+        showSimple = true; showStatuses = false; showPoise = false; showBurn = false; error = null; focusDialog = true;
     }
-    private void SelectStatuses() { showSimple = false; showStatuses = true; showPoise = false; error = null; focusDialog = true; }
-    private void SelectPoise() { showSimple = false; showStatuses = false; showPoise = true; error = null; focusDialog = true; }
-    private void ApplyPoise(MonsterPoise.Application value)
+    private void SelectStatuses() { showSimple = false; showStatuses = true; showPoise = false; showBurn = false; error = null; focusDialog = true; }
+    private void SelectPoise() { showSimple = false; showStatuses = false; showPoise = true; showBurn = false; error = null; focusDialog = true; }
+    private void SelectInfliction(string family) { inflictionFamily=family; showSimple = false; showStatuses = false; showPoise = false; showBurn = true; error = null; focusDialog = true; }
+    private MonsterBurn.Application? BuildBurn(MonsterStatBlockAlteration.Result? scale, MonsterPoise.Application? poise, BurnSettings? settings) =>
+        settings is null || !settings.HasChanges ? null : MonsterBurn.Apply(MonsterAlterationComposer.Base(Data,scale),MonsterAlterationComposer.RoutineSource(Data,scale),settings,poise,scale?.Style);
+    private void ApplyBurn(BurnSettings value)
     {
-        draftPoise = value;
+        draftBurn = BuildBurn(draftScale,draftPoise,value);
         BackToOptions();
     }
-    private void RemoveDraftPoise() { draftPoise = null; error = null; }
-    private void RemovePoise() { poisePreview = null; appliedError = null; focusLaunch = true; }
-    private void BackToOptions() { showSimple = false; showStatuses = false; showPoise = false; error = null; focusDialog = true; }
+    private void ApplyPoise(MonsterPoise.Application value)
+    {
+        var nextBurn = BuildBurn(draftScale,value,draftBurn?.Settings);
+        draftPoise = value; draftBurn = nextBurn;
+        BackToOptions();
+    }
+    private void RemoveDraftPoise()
+    {
+        try { var next = BuildBurn(draftScale,null,draftBurn?.Settings); draftPoise=null; draftBurn=next; error=null; }
+        catch(Exception ex) { error=ex.Message; }
+    }
+    private void RemoveDraftInfliction(string family) { try { draftBurn=BuildBurn(draftScale,draftPoise,draftBurn?.Settings.Without(family)); error=null; } catch(Exception ex) { error=ex.Message; } }
+    private void RemovePoise()
+    {
+        try { var next=BuildBurn(preview,null,burnPreview?.Settings); poisePreview=null; burnPreview=next; appliedError=null; focusLaunch=true; }
+        catch(Exception ex) { appliedError=ex.Message; }
+    }
+    private void RemoveInfliction(string family) { try { burnPreview=BuildBurn(preview,poisePreview,burnPreview?.Settings.Without(family)); appliedError=null; focusLaunch=true; } catch(Exception ex) { appliedError=ex.Message; } }
+    private void BackToOptions() { showSimple=false; showStatuses=false; showPoise=false; showBurn=false; error=null; focusDialog=true; }
     private void CloseAlteration()
     {
-        isOpen = false; error = null; draftScale = null; draftPoise = null;
-        focusDialog = false; focusLaunch = true;
+        isOpen=false; error=null; draftScale=null; draftPoise=null; draftBurn=null;
+        focusDialog=false; focusLaunch=true;
     }
-    private void ResetPreview() { preview = null; poisePreview = null; appliedError = null; targetCr = sourceCr; focusLaunch = true; }
-    private void OnDialogKey(KeyboardEventArgs args) { if (args.Key == "Escape") CloseAlteration(); }
+    private void ResetPreview() { preview=null; poisePreview=null; burnPreview=null; appliedError=null; targetCr=sourceCr; focusLaunch=true; }
+    private void OnDialogKey(KeyboardEventArgs args) { if(args.Key=="Escape") CloseAlteration(); }
     private void ApplyAll()
     {
-        // Both drafts have already been built on a clean base. Commit atomically.
-        preview = draftScale;
-        poisePreview = draftPoise;
-        appliedError = null;
-        CloseAlteration();
+        preview=draftScale; poisePreview=draftPoise; burnPreview=draftBurn;
+        appliedError=null; CloseAlteration();
     }
     private void SetDraftScaling(MonsterStatBlockAlteration.Result? next)
     {
-        // Build both candidates before changing either draft; errors preserve the previous selections.
-        var nextPoise = MonsterAlterationComposer.ReapplyPoise(Data, next, draftPoise?.Settings);
-        draftScale = next;
-        draftPoise = nextPoise;
+        var nextPoise=MonsterAlterationComposer.ReapplyPoise(Data,next,draftPoise?.Settings);
+        var nextBurn=BuildBurn(next,nextPoise,draftBurn?.Settings);
+        draftScale=next; draftPoise=nextPoise; draftBurn=nextBurn;
     }
     private void SaveScaling()
     {
@@ -375,24 +424,26 @@
         }
         catch (Exception)
         {
-            error = "The new scaling could not be combined with the current status settings. Your previous selections are unchanged. Remove or edit Poise and try again.";
+            error = "The new scaling could not be combined with the current status settings. Your previous selections are unchanged. Remove or edit the status modifiers and try again.";
         }
     }
     private void RemoveDraftScaling()
     {
         try { SetDraftScaling(null); error = null; }
-        catch (Exception) { error = "CR scaling could not be removed without invalidating the current Poise settings. Your selections are unchanged."; }
+        catch (Exception) { error = "CR scaling could not be removed without invalidating the current status settings. Your selections are unchanged."; }
     }
     private void RemoveScaling()
     {
         try
         {
             var nextPoise = MonsterAlterationComposer.ReapplyPoise(Data, null, poisePreview?.Settings);
+            var nextBurn = BuildBurn(null,nextPoise,burnPreview?.Settings);
             preview = null;
             poisePreview = nextPoise;
+            burnPreview = nextBurn;
             appliedError = null;
             focusLaunch = true;
         }
-        catch (Exception) { appliedError = "CR scaling could not be removed while preserving Poise. The current stat block is unchanged."; }
+        catch (Exception) { appliedError = "CR scaling could not be removed while preserving the status modifiers. The current stat block is unchanged."; }
     }
 }
