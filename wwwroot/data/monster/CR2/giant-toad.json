@@ -1,0 +1,117 @@
+{
+  "Name": "Giant Toad",
+  "Source": "Blaine's Anime in DnD Series",
+  "Information": "These gigantic toads are an invasive species created by a failed lab experiment testing strength enhancement potions. The DNA of the toads had mutated, giving them enough strength to escape their confines and breed in the wild.\n\nPhysical interaction with a toad reveals their flesh to be incredibly fragile, making them easy to dispatch with well-built weaponry.\n\nGiant toads often attack farm animals and live in wide open plains due to their size and weaknesses.",
+  "Information Sections": [
+    {
+      "Title": "Giant Toads",
+      "Text": "These gigantic toads are an invasive species created by a failed lab experiment testing strength enhancement potions. The DNA of the toads had mutated, giving them enough strength to escape their confines and breed in the wild."
+    },
+    {
+      "Title": "Fragile Flesh",
+      "Text": "Physical interaction with a toad reveals their flesh to be incredibly fragile, making them easy to dispatch with well-built weaponry."
+    },
+    {
+      "Title": "Habitat and Prey",
+      "Text": "Giant toads often attack farm animals and live in wide open plains due to their size and weaknesses."
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "giant-toad",
+      "section_type": "Stat Block",
+      "title": "Giant Toad",
+      "creature": {
+        "size": "Huge",
+        "type": "beast",
+        "alignment": "unaligned"
+      },
+      "armor_class": "12",
+      "hit_points": "80 (13d12 + 4)",
+      "speed": {
+        "walk": "30 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 3,
+          "modifier": "-4"
+        }
+      },
+      "saving_throws": [],
+      "skills": [
+        "Stealth +4",
+        "Perception +2"
+      ],
+      "vulnerabilities": [
+        "damage from nonmagical metal weapons"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "darkvision 30 ft.",
+        "passive Perception 12"
+      ],
+      "languages": [],
+      "challenge_rating": "2 (450 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Amphibious",
+          "name_format": "bold_italic"
+        },
+        {
+          "name": "Standing Leap",
+          "name_format": "bold_italic",
+          "description": "The toad's long jump is up to 25 feet and its high jump is up to 15 feet, with or without a running start."
+        },
+        {
+          "name": "Magic Resistance",
+          "name_format": "bold_italic",
+          "description": "The toad has advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the toad can't bite another target."
+        },
+        {
+          "name": "Swallow",
+          "name_format": "bold_italic",
+          "description": "The toad makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the toad, and it takes 7 (3d4) acid damage at the start of each of the toad's turns. The toad can have only one target swallowed at a time. If the toad dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone."
+        },
+        {
+          "name": "Tongue",
+          "name_format": "bold_italic",
+          "description": "The toad targets one Large or smaller creature that it can see within 20 feet of it. The target must make a DC 13 Strength saving throw. On a failed save, the target is pulled into an unoccupied space within 5 feet of the toad, and the toad can make a bite attack against it as a bonus action."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "legendary_actions": []
+    }
+  ]
+}

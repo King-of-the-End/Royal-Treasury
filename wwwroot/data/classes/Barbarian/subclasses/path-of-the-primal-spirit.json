@@ -30,192 +30,199 @@
           "text": "You can spend one minute per short rest caring for your primal companion. When you do, the spirit regains 2d6 hit points. Your primal companion regains all lost hit points at the end of a long rest. If your primal companion dies, the spirit manifests in a form of your choice the next time you finish a long rest."
         },
         {
-          "type": "stat_block",
-          "data": {
-            "id": "primal_guardian",
-            "section_type": "Stat Block",
-            "title": "Primal Guardian",
-            "creature": {
-              "size": "Medium (Large if Land or Sea)",
-              "type": "beast",
-              "alignment": "neutral"
-            },
-            "armor_class": "12 plus PB (natural armor)",
-            "hit_points": "5 + six times your barbarian level",
-            "speed": {
-              "walk": "30 ft.",
-              "fly": "45 ft. (Sky only)",
-              "swim": "45 ft. (Sea only)"
-            },
-            "ability_scores": {
-              "STR": {
-                "score": 15,
-                "check": "+2"
-              },
-              "DEX": {
-                "score": 12,
-                "check": "+1"
-              },
-              "CON": {
-                "score": 16,
-                "check": "+3"
-              },
-              "INT": {
-                "score": 4,
-                "check": "-3"
-              },
-              "WIS": {
-                "score": 12,
-                "check": "+1"
-              },
-              "CHA": {
-                "score": 6,
-                "check": "-2"
+          "type": "stat_block_tabs",
+          "id": "primal-companion-stat-blocks",
+          "label": "Primal companion",
+          "tabs": [
+            {
+              "label": "Guardian",
+              "data": {
+                "id": "primal_guardian",
+                "section_type": "Stat Block",
+                "title": "Primal Guardian",
+                "creature": {
+                  "size": "Medium (Large if Land or Sea)",
+                  "type": "beast",
+                  "alignment": "neutral"
+                },
+                "armor_class": "12 plus PB (natural armor)",
+                "hit_points": "5 + six times your barbarian level",
+                "speed": {
+                  "walk": "30 ft.",
+                  "fly": "45 ft. (Sky only)",
+                  "swim": "45 ft. (Sea only)"
+                },
+                "ability_scores": {
+                  "STR": {
+                    "score": 15,
+                    "check": "+2"
+                  },
+                  "DEX": {
+                    "score": 12,
+                    "check": "+1"
+                  },
+                  "CON": {
+                    "score": 16,
+                    "check": "+3"
+                  },
+                  "INT": {
+                    "score": 4,
+                    "check": "-3"
+                  },
+                  "WIS": {
+                    "score": 12,
+                    "check": "+1"
+                  },
+                  "CHA": {
+                    "score": 6,
+                    "check": "-2"
+                  }
+                },
+                "saving_throws": [
+                  "Str +2 plus PB",
+                  "Con +3 plus PB"
+                ],
+                "skills": [
+                  "Athletics +2 plus PB",
+                  "Intimidation -2 plus PB × 2",
+                  "Perception +1 plus PB"
+                ],
+                "senses": [
+                  "Darkvision 60 ft.",
+                  "passive Perception 11 plus PB"
+                ],
+                "languages": "Understands your languages but cannot speak.",
+                "challenge_rating": "equal to your PB",
+                "proficiency_bonus": "equals your bonus",
+                "traits": [
+                  {
+                    "name": "Resilient Rage",
+                    "name_format": "bold_italic",
+                    "description": "When the guardian’s hit points fall below half its maximum, it’s [[Status|enraged]] for 10 minutes, gaining temp hit points equal to half of its maximum."
+                  },
+                  {
+                    "name": "Vigilant",
+                    "name_format": "bold_italic",
+                    "description": "The guardian can’t be surprised."
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "Natural Weapon",
+                    "name_format": "bold_italic",
+                    "description": "Melee Weapon Attack: +2 plus PB, reach 5 ft., one target. Hit: 1d4 + 2 bludgeoning, piercing, or slashing damage (based on form chosen).",
+                    "inline_formatting": {
+                      "Melee Weapon Attack": "italic",
+                      "Hit": "italic"
+                    }
+                  }
+                ],
+                "reactions": [
+                  {
+                    "name": "Body Block",
+                    "name_format": "bold_italic",
+                    "description": "When an ally within 5 feet of it is hit by an attack, the guardian takes the damage instead."
+                  }
+                ]
               }
             },
-            "saving_throws": [
-              "Str +2 plus PB",
-              "Con +3 plus PB"
-            ],
-            "skills": [
-              "Athletics +2 plus PB",
-              "Intimidation -2 plus PB × 2",
-              "Perception +1 plus PB"
-            ],
-            "senses": [
-              "Darkvision 60 ft.",
-              "passive Perception 11 plus PB"
-            ],
-            "languages": "Understands your languages but cannot speak.",
-            "challenge_rating": "equal to your PB",
-            "proficiency_bonus": "equals your bonus",
-            "traits": [
-              {
-                "name": "Resilient Rage",
-                "name_format": "bold_italic",
-                "description": "When the guardian’s hit points fall below half its maximum, it’s [[Status|enraged]] for 10 minutes, gaining temp hit points equal to half of its maximum."
-              },
-              {
-                "name": "Vigilant",
-                "name_format": "bold_italic",
-                "description": "The guardian can’t be surprised."
+            {
+              "label": "Striker",
+              "data": {
+                "id": "primal_striker",
+                "section_type": "Stat Block",
+                "title": "Primal Striker",
+                "creature": {
+                  "size": "Medium",
+                  "type": "beast",
+                  "alignment": "neutral"
+                },
+                "armor_class": "12 plus PB (natural armor)",
+                "hit_points": "5 + four times your barbarian level",
+                "speed": {
+                  "walk": "40 ft.",
+                  "fly": "60 ft. (Sky only)",
+                  "swim": "60 ft. (Sea only)"
+                },
+                "ability_scores": {
+                  "STR": {
+                    "score": 15,
+                    "check": "+2"
+                  },
+                  "DEX": {
+                    "score": 15,
+                    "check": "+2"
+                  },
+                  "CON": {
+                    "score": 14,
+                    "check": "+2"
+                  },
+                  "INT": {
+                    "score": 4,
+                    "check": "-3"
+                  },
+                  "WIS": {
+                    "score": 12,
+                    "check": "+1"
+                  },
+                  "CHA": {
+                    "score": 7,
+                    "check": "-2"
+                  }
+                },
+                "saving_throws": [
+                  "Dex +2 plus PB",
+                  "Wis +1 plus PB"
+                ],
+                "skills": [
+                  "Perception +1 plus PB",
+                  "Stealth +2 plus PB"
+                ],
+                "senses": [
+                  "Darkvision 60 ft.",
+                  "passive Perception 11 plus PB"
+                ],
+                "languages": "Understands your languages but cannot speak.",
+                "challenge_rating": "equal to your PB",
+                "proficiency_bonus": "equals your bonus",
+                "traits": [
+                  {
+                    "name": "Flyby (Sky Only)",
+                    "name_format": "bold_italic",
+                    "description": "The striker doesn’t provoke opportunity attacks when it flies out of an enemy’s reach."
+                  },
+                  {
+                    "name": "Aquatic Assault (Sea Only)",
+                    "name_format": "bold_italic",
+                    "description": "While the striker is submerged in water it has advantage on natural weapon attacks made against other creatures without a swim speed submerged in water."
+                  },
+                  {
+                    "name": "Enraged Strikes",
+                    "name_format": "bold_italic",
+                    "description": "While you are raging, the striker’s natural weapon attacks gain a damage bonus equal to your Rage Damage."
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "Natural Weapon",
+                    "name_format": "bold_italic",
+                    "description": "Melee Weapon Attack: +2 plus PB, reach 5 ft., one target. Hit: 1d8 + PB bludgeoning, piercing, or slashing damage (based on form chosen).",
+                    "inline_formatting": {
+                      "Melee Weapon Attack": "italic",
+                      "Hit": "italic"
+                    }
+                  }
+                ],
+                "reactions": [
+                  {
+                    "name": "Harry (Land Only)",
+                    "name_format": "bold_italic",
+                    "description": "When a creature within 5 feet of the striker is attacked, the striker gives that attack roll advantage."
+                  }
+                ]
               }
-            ],
-            "actions": [
-              {
-                "name": "Natural Weapon",
-                "name_format": "bold_italic",
-                "description": "Melee Weapon Attack: +2 plus PB, reach 5 ft., one target. Hit: 1d4 + 2 bludgeoning, piercing, or slashing damage (based on form chosen).",
-                "inline_formatting": {
-                  "Melee Weapon Attack": "italic",
-                  "Hit": "italic"
-                }
-              }
-            ],
-            "reactions": [
-              {
-                "name": "Body Block",
-                "name_format": "bold_italic",
-                "description": "When an ally within 5 feet of it is hit by an attack, the guardian takes the damage instead."
-              }
-            ]
-          }
-        },
-        {
-          "type": "stat_block",
-          "data": {
-            "id": "primal_striker",
-            "section_type": "Stat Block",
-            "title": "Primal Striker",
-            "creature": {
-              "size": "Medium",
-              "type": "beast",
-              "alignment": "neutral"
-            },
-            "armor_class": "12 plus PB (natural armor)",
-            "hit_points": "5 + four times your barbarian level",
-            "speed": {
-              "walk": "40 ft.",
-              "fly": "60 ft. (Sky only)",
-              "swim": "60 ft. (Sea only)"
-            },
-            "ability_scores": {
-              "STR": {
-                "score": 15,
-                "check": "+2"
-              },
-              "DEX": {
-                "score": 15,
-                "check": "+2"
-              },
-              "CON": {
-                "score": 14,
-                "check": "+2"
-              },
-              "INT": {
-                "score": 4,
-                "check": "-3"
-              },
-              "WIS": {
-                "score": 12,
-                "check": "+1"
-              },
-              "CHA": {
-                "score": 7,
-                "check": "-2"
-              }
-            },
-            "saving_throws": [
-              "Dex +2 plus PB",
-              "Wis +1 plus PB"
-            ],
-            "skills": [
-              "Perception +1 plus PB",
-              "Stealth +2 plus PB"
-            ],
-            "senses": [
-              "Darkvision 60 ft.",
-              "passive Perception 11 plus PB"
-            ],
-            "languages": "Understands your languages but cannot speak.",
-            "challenge_rating": "equal to your PB",
-            "proficiency_bonus": "equals your bonus",
-            "traits": [
-              {
-                "name": "Flyby (Sky Only)",
-                "name_format": "bold_italic",
-                "description": "The striker doesn’t provoke opportunity attacks when it flies out of an enemy’s reach."
-              },
-              {
-                "name": "Aquatic Assault (Sea Only)",
-                "name_format": "bold_italic",
-                "description": "While the striker is submerged in water it has advantage on natural weapon attacks made against other creatures without a swim speed submerged in water."
-              },
-              {
-                "name": "Enraged Strikes",
-                "name_format": "bold_italic",
-                "description": "While you are raging, the striker’s natural weapon attacks gain a damage bonus equal to your Rage Damage."
-              }
-            ],
-            "actions": [
-              {
-                "name": "Natural Weapon",
-                "name_format": "bold_italic",
-                "description": "Melee Weapon Attack: +2 plus PB, reach 5 ft., one target. Hit: 1d8 + PB bludgeoning, piercing, or slashing damage (based on form chosen).",
-                "inline_formatting": {
-                  "Melee Weapon Attack": "italic",
-                  "Hit": "italic"
-                }
-              }
-            ],
-            "reactions": [
-              {
-                "name": "Harry (Land Only)",
-                "name_format": "bold_italic",
-                "description": "When a creature within 5 feet of the striker is attacked, the striker gives that attack roll advantage."
-              }
-            ]
-          }
+            }
+          ]
         }
       ]
     },

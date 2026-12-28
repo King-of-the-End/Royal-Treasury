@@ -140,235 +140,242 @@
           "text": "The Boost Jolt upgrade deals one die of additional damage (3d6) if the golem is Tank or Tetrapod. Also, attacks limited to Slam will now be limited to the basic attacks of each golem type."
         },
         {
-          "type": "stat_block",
-          "data": {
-            "id": "reverse_joint_piloted_golem",
-            "section_type": "Stat Block",
-            "title": "Reverse Joint Piloted Golem",
-            "creature": {
-              "size": "Large",
-              "type": "construct"
-            },
-            "armor_class": "17",
-            "hit_points": "(artificer level + proficiency bonus) × 4",
-            "speed": {
-              "walk": "40 ft."
-            },
-            "ability_scores": {
-              "STR": {
-                "score": 12,
-                "check": "+1"
-              },
-              "DEX": {
-                "score": 16,
-                "check": "+3"
-              },
-              "CON": {
-                "score": 12,
-                "check": "+1"
+          "type": "stat_block_tabs",
+          "id": "custom-golem-designs",
+          "label": "Golem design",
+          "tabs": [
+            {
+              "label": "Reverse Joint",
+              "data": {
+                "id": "reverse_joint_piloted_golem",
+                "section_type": "Stat Block",
+                "title": "Reverse Joint Piloted Golem",
+                "creature": {
+                  "size": "Large",
+                  "type": "construct"
+                },
+                "armor_class": "17",
+                "hit_points": "(artificer level + proficiency bonus) × 4",
+                "speed": {
+                  "walk": "40 ft."
+                },
+                "ability_scores": {
+                  "STR": {
+                    "score": 12,
+                    "check": "+1"
+                  },
+                  "DEX": {
+                    "score": 16,
+                    "check": "+3"
+                  },
+                  "CON": {
+                    "score": 12,
+                    "check": "+1"
+                  }
+                },
+                "condition_immunities": [
+                  "exhaustion"
+                ],
+                "proficiency_bonus": "equals your bonus",
+                "ability_note": "The golem uses the pilot’s mental ability scores.",
+                "traits": [
+                  {
+                    "name": "Inanimate",
+                    "name_format": "bold_italic",
+                    "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
+                  },
+                  {
+                    "name": "Mindless",
+                    "name_format": "bold_italic",
+                    "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
+                  },
+                  {
+                    "name": "Naturally Armored",
+                    "name_format": "bold_italic",
+                    "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
+                  },
+                  {
+                    "name": "Jumper (replaces Bulky)",
+                    "name_format": "bold_italic",
+                    "description": "The golem has two digitigrade legs, making it nimble. Its jump distance doubles, without taking fall damage. It has disadvantage on Stealth checks. It can perform any action its pilot can, except for attacking with weapons."
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "Kick",
+                    "name_format": "bold_italic",
+                    "description": "Melee attack roll: proficiency bonus + Dexterity modifier to hit, reach 5 ft. Hit: 1d10 + Dexterity modifier bludgeoning damage.",
+                    "inline_formatting": {
+                      "Melee attack roll": "italic",
+                      "Hit": "italic"
+                    }
+                  }
+                ]
               }
             },
-            "condition_immunities": [
-              "exhaustion"
-            ],
-            "proficiency_bonus": "equals your bonus",
-            "ability_note": "The golem uses the pilot’s mental ability scores.",
-            "traits": [
-              {
-                "name": "Inanimate",
-                "name_format": "bold_italic",
-                "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
-              },
-              {
-                "name": "Mindless",
-                "name_format": "bold_italic",
-                "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
-              },
-              {
-                "name": "Naturally Armored",
-                "name_format": "bold_italic",
-                "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
-              },
-              {
-                "name": "Jumper (replaces Bulky)",
-                "name_format": "bold_italic",
-                "description": "The golem has two digitigrade legs, making it nimble. Its jump distance doubles, without taking fall damage. It has disadvantage on Stealth checks. It can perform any action its pilot can, except for attacking with weapons."
-              }
-            ],
-            "actions": [
-              {
-                "name": "Kick",
-                "name_format": "bold_italic",
-                "description": "Melee attack roll: proficiency bonus + Dexterity modifier to hit, reach 5 ft. Hit: 1d10 + Dexterity modifier bludgeoning damage.",
-                "inline_formatting": {
-                  "Melee attack roll": "italic",
-                  "Hit": "italic"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "stat_block",
-          "data": {
-            "id": "tank_piloted_golem",
-            "section_type": "Stat Block",
-            "title": "Tank Piloted Golem",
-            "creature": {
-              "size": "Large",
-              "type": "construct"
-            },
-            "armor_class": "14",
-            "hit_points": "(artificer level + proficiency bonus) × 7",
-            "speed": {
-              "walk": "25 ft."
-            },
-            "ability_scores": {
-              "STR": {
-                "score": 18,
-                "check": "+4"
-              },
-              "DEX": {
-                "score": 6,
-                "check": "-2"
-              },
-              "CON": {
-                "score": 16,
-                "check": "+3"
-              }
-            },
-            "condition_immunities": [
-              "exhaustion"
-            ],
-            "proficiency_bonus": "equals your bonus",
-            "ability_note": "The golem uses the pilot’s mental ability scores.",
-            "traits": [
-              {
-                "name": "Inanimate",
-                "name_format": "bold_italic",
-                "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
-              },
-              {
-                "name": "Mindless",
-                "name_format": "bold_italic",
-                "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
-              },
-              {
-                "name": "Bulky",
-                "name_format": "bold_italic",
-                "description": "The golem has disadvantage on Dexterity checks. It can perform any action its pilot can, except for attacking with weapons."
-              },
-              {
-                "name": "Naturally Armored",
-                "name_format": "bold_italic",
-                "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
-              },
-              {
-                "name": "All-terrain",
-                "name_format": "bold_italic",
-                "description": "The golem is equipped with wheels or treads for movement, as it is particularly heavy. It cannot jump and is unaffected by difficult terrain."
-              }
-            ],
-            "actions": [
-              {
-                "name": "Heavy Slam",
-                "name_format": "bold_italic",
-                "description": "Melee attack roll: proficiency bonus + Strength modifier to hit, reach 5 ft. Hit: 1d12 + Strength modifier bludgeoning damage.",
-                "inline_formatting": {
-                  "Melee attack roll": "italic",
-                  "Hit": "italic"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "stat_block",
-          "data": {
-            "id": "tetrapod_piloted_golem",
-            "section_type": "Stat Block",
-            "title": "Tetrapod Piloted Golem",
-            "creature": {
-              "size": "Large",
-              "type": "construct"
-            },
-            "armor_class": "15 (natural armor)",
-            "hit_points": "(artificer level + proficiency bonus) × 6",
-            "speed": {
-              "walk": "30 ft."
-            },
-            "ability_scores": {
-              "STR": {
-                "score": 16,
-                "check": "+3"
-              },
-              "DEX": {
-                "score": 8,
-                "check": "-1"
-              },
-              "CON": {
-                "score": 16,
-                "check": "+3"
+            {
+              "label": "Tank",
+              "data": {
+                "id": "tank_piloted_golem",
+                "section_type": "Stat Block",
+                "title": "Tank Piloted Golem",
+                "creature": {
+                  "size": "Large",
+                  "type": "construct"
+                },
+                "armor_class": "14",
+                "hit_points": "(artificer level + proficiency bonus) × 7",
+                "speed": {
+                  "walk": "25 ft."
+                },
+                "ability_scores": {
+                  "STR": {
+                    "score": 18,
+                    "check": "+4"
+                  },
+                  "DEX": {
+                    "score": 6,
+                    "check": "-2"
+                  },
+                  "CON": {
+                    "score": 16,
+                    "check": "+3"
+                  }
+                },
+                "condition_immunities": [
+                  "exhaustion"
+                ],
+                "proficiency_bonus": "equals your bonus",
+                "ability_note": "The golem uses the pilot’s mental ability scores.",
+                "traits": [
+                  {
+                    "name": "Inanimate",
+                    "name_format": "bold_italic",
+                    "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
+                  },
+                  {
+                    "name": "Mindless",
+                    "name_format": "bold_italic",
+                    "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
+                  },
+                  {
+                    "name": "Bulky",
+                    "name_format": "bold_italic",
+                    "description": "The golem has disadvantage on Dexterity checks. It can perform any action its pilot can, except for attacking with weapons."
+                  },
+                  {
+                    "name": "Naturally Armored",
+                    "name_format": "bold_italic",
+                    "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
+                  },
+                  {
+                    "name": "All-terrain",
+                    "name_format": "bold_italic",
+                    "description": "The golem is equipped with wheels or treads for movement, as it is particularly heavy. It cannot jump and is unaffected by difficult terrain."
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "Heavy Slam",
+                    "name_format": "bold_italic",
+                    "description": "Melee attack roll: proficiency bonus + Strength modifier to hit, reach 5 ft. Hit: 1d12 + Strength modifier bludgeoning damage.",
+                    "inline_formatting": {
+                      "Melee attack roll": "italic",
+                      "Hit": "italic"
+                    }
+                  }
+                ]
               }
             },
-            "saving_throws": [
-              "Str +3",
-              "Dex −1",
-              "Con +3"
-            ],
-            "condition_immunities": [
-              "exhaustion"
-            ],
-            "proficiency_bonus": "equals your bonus",
-            "ability_note": "The golem uses the pilot’s mental ability scores.",
-            "traits": [
-              {
-                "name": "Inanimate",
-                "name_format": "bold_italic",
-                "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
-              },
-              {
-                "name": "Mindless",
-                "name_format": "bold_italic",
-                "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
-              },
-              {
-                "name": "Bulky",
-                "name_format": "bold_italic",
-                "description": "The golem has disadvantage on Dexterity checks. It can perform any action its pilot can, except for attacking with weapons."
-              },
-              {
-                "name": "Naturally Armored",
-                "name_format": "bold_italic",
-                "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
-              },
-              {
-                "name": "Airborne",
-                "name_format": "bold_italic",
-                "description": "The golem has four specialized legs that enable it to fly. For 1 minute, it can expel magic from its legs, gaining a flying speed of 30 feet. It can use this feature a number of times equal to your Intelligence modifier divided by two (round up)."
+            {
+              "label": "Tetrapod",
+              "data": {
+                "id": "tetrapod_piloted_golem",
+                "section_type": "Stat Block",
+                "title": "Tetrapod Piloted Golem",
+                "creature": {
+                  "size": "Large",
+                  "type": "construct"
+                },
+                "armor_class": "15 (natural armor)",
+                "hit_points": "(artificer level + proficiency bonus) × 6",
+                "speed": {
+                  "walk": "30 ft."
+                },
+                "ability_scores": {
+                  "STR": {
+                    "score": 16,
+                    "check": "+3"
+                  },
+                  "DEX": {
+                    "score": 8,
+                    "check": "-1"
+                  },
+                  "CON": {
+                    "score": 16,
+                    "check": "+3"
+                  }
+                },
+                "saving_throws": [
+                  "Str +3",
+                  "Dex −1",
+                  "Con +3"
+                ],
+                "condition_immunities": [
+                  "exhaustion"
+                ],
+                "proficiency_bonus": "equals your bonus",
+                "ability_note": "The golem uses the pilot’s mental ability scores.",
+                "traits": [
+                  {
+                    "name": "Inanimate",
+                    "name_format": "bold_italic",
+                    "description": "The golem is [[Status|incapacitated]] without a pilot and energy from spell slots."
+                  },
+                  {
+                    "name": "Mindless",
+                    "name_format": "bold_italic",
+                    "description": "The golem uses the pilot’s mental stats. If it is subjected to an effect that deals psychic damage, the pilot takes that damage instead. Without a pilot, the golem is immune to mental attacks and effects."
+                  },
+                  {
+                    "name": "Bulky",
+                    "name_format": "bold_italic",
+                    "description": "The golem has disadvantage on Dexterity checks. It can perform any action its pilot can, except for attacking with weapons."
+                  },
+                  {
+                    "name": "Naturally Armored",
+                    "name_format": "bold_italic",
+                    "description": "The golem gains the properties of the materials from which it’s made, and it cannot use shields."
+                  },
+                  {
+                    "name": "Airborne",
+                    "name_format": "bold_italic",
+                    "description": "The golem has four specialized legs that enable it to fly. For 1 minute, it can expel magic from its legs, gaining a flying speed of 30 feet. It can use this feature a number of times equal to your Intelligence modifier divided by two (round up)."
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "Slam",
+                    "name_format": "bold_italic",
+                    "description": "Melee attack roll: proficiency bonus + Strength modifier to hit, reach 5 ft. Hit: 1d10 + Strength modifier bludgeoning damage.",
+                    "inline_formatting": {
+                      "Melee attack roll": "italic",
+                      "Hit": "italic"
+                    }
+                  },
+                  {
+                    "name": "Airshot",
+                    "name_format": "bold_italic",
+                    "description": "Ranged attack roll: proficiency bonus + Strength modifier to hit, range 30 ft. Hit: 1d8 + Strength modifier piercing damage.",
+                    "inline_formatting": {
+                      "Ranged attack roll": "italic",
+                      "Hit": "italic"
+                    }
+                  }
+                ]
               }
-            ],
-            "actions": [
-              {
-                "name": "Slam",
-                "name_format": "bold_italic",
-                "description": "Melee attack roll: proficiency bonus + Strength modifier to hit, reach 5 ft. Hit: 1d10 + Strength modifier bludgeoning damage.",
-                "inline_formatting": {
-                  "Melee attack roll": "italic",
-                  "Hit": "italic"
-                }
-              },
-              {
-                "name": "Airshot",
-                "name_format": "bold_italic",
-                "description": "Ranged attack roll: proficiency bonus + Strength modifier to hit, range 30 ft. Hit: 1d8 + Strength modifier piercing damage.",
-                "inline_formatting": {
-                  "Ranged attack roll": "italic",
-                  "Hit": "italic"
-                }
-              }
-            ]
-          }
+            }
+          ]
         }
       ]
     },

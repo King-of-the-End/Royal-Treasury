@@ -1,0 +1,151 @@
+{
+  "Name": "Orbed Piercer",
+  "Group": "Orbed Piercers",
+  "Source": "Blaine's Anime in DnD Series",
+  "Information": "Orbed Piercers are territorial herbivores that dwell in humid, dark environments. They possess venomous needles across their entire bodies that can be launched at intruders. Orbed Piercers are aggressive to the point of insanity and will attack every creature they encounter.\n\n**Sensing Organ.** The squishy orb-like protrusion on the front of an orbed piercer’s body functions like a radar, picking up the movements and intentions of nearby creatures. Disabling the beast by attacking this exposed organ is easier said than done; orbed piercers possess uncanny speed and forethought that ensures its safety.\n\n**Deadly Venom.** If unprepared, an encounter with an orbed piercer is guaranteed to be a slow and painful death. A creature jabbed by its needles is administered a dose of lethal venom that causes intense swelling and death within minutes.\n\n**Territorial.** The best way to discern if an orbed piercer is nearby is through the lack of creatures in the region. Orbed piercers force everything that moves far away from their claimed territory, turning diverse environments into quiet fields of vegetation.\n\n**Life Cycle.** Orbed piercers are solitary beasts that rarely breed; doing so violently, which often causes the death of one or both partners. If a child is born, they grow slowly and receive no care from their parents. These children are pushed out of their mother’s territory and forced to survive on their own. Young orbed piercers lack enough needles and poison to protect themselves and are regularly killed before reaching maturity.",
+  "Information Sections": [
+    {
+      "Title": "Orbed Piercer",
+      "Text": "Orbed Piercers are territorial herbivores that dwell in humid, dark environments. They possess venomous needles across their entire bodies that can be launched at intruders. Orbed Piercers are aggressive to the point of insanity and will attack every creature they encounter."
+    },
+    {
+      "Title": "Sensing Organ",
+      "Text": "The squishy orb-like protrusion on the front of an orbed piercer’s body functions like a radar, picking up the movements and intentions of nearby creatures. Disabling the beast by attacking this exposed organ is easier said than done; orbed piercers possess uncanny speed and forethought that ensures its safety."
+    },
+    {
+      "Title": "Deadly Venom",
+      "Text": "If unprepared, an encounter with an orbed piercer is guaranteed to be a slow and painful death. A creature jabbed by its needles is administered a dose of lethal venom that causes intense swelling and death within minutes."
+    },
+    {
+      "Title": "Territorial",
+      "Text": "The best way to discern if an orbed piercer is nearby is through the lack of creatures in the region. Orbed piercers force everything that moves far away from their claimed territory, turning diverse environments into quiet fields of vegetation."
+    },
+    {
+      "Title": "Life Cycle",
+      "Text": "Orbed piercers are solitary beasts that rarely breed; doing so violently, which often causes the death of one or both partners. If a child is born, they grow slowly and receive no care from their parents. These children are pushed out of their mother’s territory and forced to survive on their own. Young orbed piercers lack enough needles and poison to protect themselves and are regularly killed before reaching maturity."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR10/ORBED%20PIERCER.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR10/ORBED%20PIERCER.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Image 1",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR10/ORBED%20PIERCER.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "orbed_piercer",
+      "section_type": "Stat Block",
+      "title": "Orbed Piercer",
+      "creature": {
+        "size": "Large",
+        "type": "beast",
+        "alignment": "unaligned"
+      },
+      "armor_class": "17 (natural armor)",
+      "hit_points": "105 (10d10 + 50)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 22,
+          "modifier": "+6",
+          "save": "+10"
+        },
+        "CON": {
+          "score": 21,
+          "modifier": "+5"
+        },
+        "INT": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2",
+          "save": "+6"
+        },
+        "CHA": {
+          "score": 9,
+          "modifier": "-1"
+        }
+      },
+      "saving_throws": [
+        "Dex +10",
+        "Wis +6"
+      ],
+      "skills": [
+        "Perception +6",
+        "Insight +6"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "condition_immunities": [
+        "blinded",
+        "deafened"
+      ],
+      "senses": [
+        "blindsight 120 ft. (blind beyond this radius)"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "10 (5,900 XP)",
+      "proficiency_bonus": "+4",
+      "traits": [
+        {
+          "name": "Sensitive Snout",
+          "name_format": "bold_italic",
+          "description": "The orbed piercer has a vulnerable organ protruding from its body. Critical hits made against the creature damage this organ and reduce its blindsight radius to 20 feet for 1 hour."
+        },
+        {
+          "name": "Aura Vision",
+          "name_format": "bold_italic",
+          "description": "The orbed piercer always knows the location and intention of everything within its blindsight radius. Creatures have disadvantage on attack rolls made against the orbed piercer while it can see them, and the orbed piercer has advantage on Dexterity saving throws against effects it can see."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Barrage",
+          "name_format": "bold_italic",
+          "description": "The orbed piercer makes three Quill attacks."
+        },
+        {
+          "name": "Quill",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: +10 to hit, range 60 ft., one target. Hit: 11 (2d4 + 6) piercing damage, and the target must make a DC 17 Constitution saving throw, taking 6 (1d10) poison damage on a failed save, or half as much damage on a successful one. The target is also poisoned for 1 minute, taking 1d10 poison damage at the start of each of its turns. Healing of any amount allows a creature to repeat the saving throw. On a success, the effect ends.",
+          "inline_formatting": {
+            "Ranged Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Read Mind",
+          "name_format": "bold_italic",
+          "description": "The orbed piercer gathers information on a creature’s near future. One creature within its blindsight radius must make an Intelligence (Deception) check contested by the orbed piercer’s Wisdom (Insight) check. If the orbed piercer wins the contest, its next attack against the creature scores a critical hit, and the creature’s next attack roll against the orbed piercer scores a critical miss. This effect ends early if the creature is outside the orbed piercer’s blindsight radius."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [
+        {
+          "name": "Sprint",
+          "name_format": "bold_italic",
+          "description": "If a creature moves within 10 feet of the orbed piercer, it can move up to its speed without provoking opportunity attacks."
+        },
+        {
+          "name": "Predictions",
+          "name_format": "bold_italic",
+          "description": "If the orbed piercer still has its reaction by the start of its turn, it can use Read Mind."
+        }
+      ]
+    }
+  ]
+}

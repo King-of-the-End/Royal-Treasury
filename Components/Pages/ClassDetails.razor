@@ -330,6 +330,7 @@ else if (classDocument is not null)
     private string? errorMessage;
     private string activeTab = "lore";
     private int activeMechanicsTabIndex = 0;
+    private readonly Dictionary<string, int> activeFeatureStatBlockTabs = new(StringComparer.OrdinalIgnoreCase);
     private string activeInvocationTab = "General";
     private string activeLevelOptionTab = "3";
 
@@ -1853,6 +1854,56 @@ private RenderFragment RenderBlock(JsonElement block) => builder =>
         return;
     }
 
+    if (type is "stat_block_tabs" or "statblock_tabs")
+    {
+        if (GetProperty(block, "tabs") is not JsonElement tabs ||
+            tabs.ValueKind != JsonValueKind.Array || tabs.GetArrayLength() == 0)
+            return;
+
+        var tabGroupId = GetString(block, "id") ?? "feature-stat-blocks";
+        var selectedIndex = Math.Clamp(activeFeatureStatBlockTabs.GetValueOrDefault(tabGroupId), 0, tabs.GetArrayLength() - 1);
+        builder.OpenElement(seq++, "section");
+        builder.AddAttribute(seq++, "class", "class-feature-variant-group");
+        builder.OpenElement(seq++, "div");
+        builder.AddAttribute(seq++, "class", "class-mechanics-tab-buttons class-feature-variant-tabs");
+        builder.AddAttribute(seq++, "role", "group");
+        builder.AddAttribute(seq++, "aria-label", GetString(block, "label") ?? "Stat block variants");
+        for (var i = 0; i < tabs.GetArrayLength(); i++)
+        {
+            var tabIndex = i;
+            var tab = tabs[i];
+            builder.OpenElement(seq++, "button");
+            builder.AddAttribute(seq++, "type", "button");
+            builder.AddAttribute(seq++, "aria-pressed", selectedIndex == tabIndex ? "true" : "false");
+            builder.AddAttribute(seq++, "aria-controls", $"{tabGroupId}-panel");
+            builder.AddAttribute(seq++, "class", $"class-mechanics-tab-button {(selectedIndex == tabIndex ? "active" : "")}");
+            builder.AddAttribute(seq++, "onclick", EventCallback.Factory.Create(this, () => SetFeatureStatBlockTab(tabGroupId, tabIndex)));
+            builder.AddContent(seq++, GetString(tab, "label") ?? $"Option {tabIndex + 1}");
+            builder.CloseElement();
+        }
+        builder.CloseElement();
+
+        var selectedTab = tabs[selectedIndex];
+        var selectedData = GetProperty(selectedTab, "data") ?? GetProperty(selectedTab, "statblock");
+        if (selectedData is JsonElement statBlockDataElement)
+        {
+            var statBlockData = JsonSerializer.Deserialize<StatBlockData>(statBlockDataElement.GetRawText());
+            if (statBlockData is not null)
+            {
+                builder.OpenElement(seq++, "div");
+                builder.AddAttribute(seq++, "id", $"{tabGroupId}-panel");
+                builder.AddAttribute(seq++, "aria-live", "polite");
+                builder.AddAttribute(seq++, "class", "class-feature-variant-panel");
+                builder.OpenComponent<StatBlock>(seq++);
+                builder.AddAttribute(seq++, "Data", statBlockData);
+                builder.CloseComponent();
+                builder.CloseElement();
+            }
+        }
+        builder.CloseElement();
+        return;
+    }
+
     if (type == "stats")
     {
         if (GetProperty(block, "items") is JsonElement items)
@@ -2048,6 +2099,11 @@ private RenderFragment RenderBlock(JsonElement block) => builder =>
         return;
     }
 };
+
+private void SetFeatureStatBlockTab(string tabGroupId, int index)
+{
+    activeFeatureStatBlockTabs[tabGroupId] = index;
+}
 
     private RenderFragment RenderFormula(JsonElement formula) => builder =>
     {

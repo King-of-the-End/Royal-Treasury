@@ -2520,6 +2520,67 @@
     ]
   },
   {
+    "Term": "Nervous Impairment",
+    "Definition": "A debilitating collapse in the nervous system causes damage when a creature reaches the Nervous Impairment count for its size.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Nervous Impairments"
+    ],
+    "Blocks": [
+      {
+        "Type": "paragraph",
+        "Text": "A creature suffering from Nervous Impairment is experiencing a sharp collapse in its nervous system, creating tiny gaps in its synapses that are harmful and debilitating. When its Nervous Impairment count reaches the threshold for its size, it suffers unreducible damage equal to 25% of its maximum hit points, rounded down."
+      },
+      {
+        "Type": "table",
+        "Columns": [
+          {
+            "Key": "size",
+            "Label": "Creature Size"
+          },
+          {
+            "Key": "count",
+            "Label": "Necessary Count"
+          }
+        ],
+        "Rows": [
+          {
+            "size": "Tiny",
+            "count": "10"
+          },
+          {
+            "size": "Small",
+            "count": "15"
+          },
+          {
+            "size": "Medium",
+            "count": "20"
+          },
+          {
+            "size": "Large",
+            "count": "30"
+          },
+          {
+            "size": "Huge",
+            "count": "40"
+          },
+          {
+            "size": "Gargantuan",
+            "count": "80"
+          }
+        ]
+      },
+      {
+        "Type": "paragraph",
+        "Text": "After triggering this effect, the creature’s Nervous Impairment count is reduced to 0."
+      }
+    ]
+  },
+  {
     "Term": "nearly dying",
     "Definition": "",
     "CaseSensitive": false,

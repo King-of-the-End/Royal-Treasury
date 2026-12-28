@@ -1,0 +1,758 @@
+{
+  "Name": "Eeveelution",
+  "Source": "Blaine's Anime in DnD Series",
+  "Information": "Eeveelutions are Eevee that have evolved, picking up traits needed to survive wherever they are found. Add additional features to an Eeveelution stat block based on each Eevee’s upbringing.",
+  "Information Sections": [
+    {
+      "Title": "Eeveelution",
+      "Text": "Eeveelutions are Eevee that have evolved, picking up traits needed to survive wherever they are found. Add additional features to an Eeveelution stat block based on each Eevee’s upbringing."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Jolteon.webp",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Jolteon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Flareon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Espeon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Glaceon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Sylveon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Umbreon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Leafeon.webp",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Vaporeon.webp"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Jolteon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Jolteon.webp"
+    },
+    {
+      "Label": "Flareon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Flareon.webp"
+    },
+    {
+      "Label": "Espeon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Espeon.webp"
+    },
+    {
+      "Label": "Glaceon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Glaceon.webp"
+    },
+    {
+      "Label": "Sylveon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Sylveon.webp"
+    },
+    {
+      "Label": "Umbreon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Umbreon.webp"
+    },
+    {
+      "Label": "Leafeon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Leafeon.webp"
+    },
+    {
+      "Label": "Vaporeon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Vaporeon.webp"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "eeveelution_jolteon",
+      "section_type": "Stat Block",
+      "title": "Jolteon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "lightning"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) lightning damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Lightning Strike (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Jolteon drops a lightning bolt down in a 10-foot-radius, 1,000-foot-tall cylinder striking up to 30 feet away. Each creature in that area must make a DC 10 Dexterity saving throw, taking 9 (2d8) lightning damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Jolteon",
+      "information": "Jolteon can be found in deserts and rocky coasts."
+    },
+    {
+      "id": "eeveelution_flareon",
+      "section_type": "Stat Block",
+      "title": "Flareon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "fire"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) fire damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Fire Breath (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Flareon exhales fire in a 15-foot cone. Each creature in that area must make a DC 10 Dexterity saving throw, taking 9 (2d8) fire damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Flareon",
+      "information": "Flareon live close to volcanoes and other scorching hot locations."
+    },
+    {
+      "id": "eeveelution_espeon",
+      "section_type": "Stat Block",
+      "title": "Espeon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "psychic"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) psychic damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Psychic Wave (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Espeon emits psychic energy in a 15-foot cone. Each creature in that area must make a DC 10 Intelligence saving throw, taking 9 (2d8) psychic damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Espeon",
+      "information": "Espeon evolve on different planets and are often the pets of aberrations."
+    },
+    {
+      "id": "eeveelution_glaceon",
+      "section_type": "Stat Block",
+      "title": "Glaceon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "cold"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) cold damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Cold Breath (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Glaceon exhales an icy blast of hail in a 15-foot cone. Each creature in that area must make a DC 10 Constitution saving throw, taking 9 (2d8) cold damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Glaceon",
+      "information": "Glaceon evolve in frigid caves and the frozen edges of the world."
+    },
+    {
+      "id": "eeveelution_sylveon",
+      "section_type": "Stat Block",
+      "title": "Sylveon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "radiant"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) radiant damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Draining Kiss (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Sylveon nuzzles an adjacent creature. The target must make a DC 10 Wisdom saving throw, taking 9 (1d8) radiant damage on a failed save, and healing Sylveon equal to the damage dealt."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Sylveon",
+      "information": "Sylveon evolve in celestial and infernal planes, accompanying creatures who possess beautiful appearances."
+    },
+    {
+      "id": "eeveelution_umbreon",
+      "section_type": "Stat Block",
+      "title": "Umbreon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [
+        "necrotic"
+      ],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        },
+        {
+          "name": "Thick Hide",
+          "name_format": "bold_italic",
+          "description": "Bludgeoning, piercing, and slashing damage that umbreon takes from nonmagical weapons is reduced by 3."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage. plus 2 (1d4) necrotic damage. If the target is a creature, it must succeed on a DC 10 Constitution saving throw or be incapacitated until the start of its next turn.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Umbreon",
+      "information": "Umbreon evolve in locations where necromancy and death are most palpable."
+    },
+    {
+      "id": "eeveelution_leafeon",
+      "section_type": "Stat Block",
+      "title": "Leafeon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        },
+        {
+          "name": "Thick Hide",
+          "name_format": "bold_italic",
+          "description": "Bludgeoning, piercing, and slashing damage that leafeon takes from nonmagical weapons is reduced by 3."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Razor Leaves (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Leafeon summons razor-sharp leaves in a 15-foot cube originating from itself. Each creature in that area must make a DC 10 Dexterity saving throw, taking 9 (2d8) slashing damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Leafeon",
+      "information": "Leafeon evolve anywhere that plants grow enough to darken most of the floor below."
+    },
+    {
+      "id": "eeveelution_vaporeon",
+      "section_type": "Stat Block",
+      "title": "Vaporeon Eeveelution",
+      "creature": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "22 (4d8 + 4)",
+      "speed": {
+        "walk": "40 ft.",
+        "burrow": "10 ft.",
+        "swim": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 11,
+          "modifier": "+0"
+        }
+      },
+      "skills": [
+        "Stealth +5",
+        "Perception +3"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Tactics",
+          "name_format": "bold_italic",
+          "description": "Eevee adds an extra +5 to its initiative."
+        },
+        {
+          "name": "Thick Hide",
+          "name_format": "bold_italic",
+          "description": "Bludgeoning, piercing, and slashing damage that vaporeon takes from nonmagical weapons is reduced by 3."
+        },
+        {
+          "name": "Amphibious",
+          "name_format": "bold_italic",
+          "description": "Vaporeon can breathe air and water."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) piercing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Wave (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Vaporeon summons a wave of water in a 15-foot radius centered on itself. Each creature in that area must make a DC 10 Strength saving throw, taking 9 (2d8) bludgeoning damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "tag": "Vaporeon",
+      "information": "Vaporeon evolve in rivers and oceans and make their homes near the water’s edge."
+    }
+  ]
+}

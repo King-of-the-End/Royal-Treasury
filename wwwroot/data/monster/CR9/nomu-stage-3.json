@@ -1,0 +1,162 @@
+{
+  "Name": "Nomu (Stage 3)",
+  "Group": "Nomu",
+  "Source": "Blaine's Anime in DnD Series",
+  "Information": "Horrific mutations created by an evil mage set on ruling the world. Nomu possess mutated powers stolen from magical creatures. These creatures’ special connection to the arcane is sapped and injected into the nomu’s bodies.\n\n**Slave For Evil.** Nomu exist as mindless obedient slaves for masters of pure evil. They are often used as expendable weapons against noncombatants as a way to instill fear into the public. Stronger nomu are sent out on missions to cripple heroes and slay world leaders.\n\n**Warped Servitude.** At one point all nomu were humanoids with gifted magical talent. Agents of evil fell upon these people and imprisoned them inside research labs. Some would have their magic stolen and were discarded while a single host would receive the magical harvest. Through laborious experimentation and augmentation, a nomu’s mind warps beyond repair. When complete, these minions know only how to serve their masters to the best of their ability. A nomu that has lost a task from its master is comparable to a puppet without strings. They become stationary and docile until given another order from their master to follow.",
+  "Information Sections": [
+    {
+      "Title": "Nomu",
+      "Text": "Horrific mutations created by an evil mage set on ruling the world. Nomu possess mutated powers stolen from magical creatures. These creatures’ special connection to the arcane is sapped and injected into the nomu’s bodies."
+    },
+    {
+      "Title": "Slave For Evil",
+      "Text": "Nomu exist as mindless obedient slaves for masters of pure evil. They are often used as expendable weapons against noncombatants as a way to instill fear into the public. Stronger nomu are sent out on missions to cripple heroes and slay world leaders."
+    },
+    {
+      "Title": "Warped Servitude",
+      "Text": "At one point all nomu were humanoids with gifted magical talent. Agents of evil fell upon these people and imprisoned them inside research labs. Some would have their magic stolen and were discarded while a single host would receive the magical harvest. Through laborious experimentation and augmentation, a nomu’s mind warps beyond repair. When complete, these minions know only how to serve their masters to the best of their ability. A nomu that has lost a task from its master is comparable to a puppet without strings. They become stationary and docile until given another order from their master to follow."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/NOMU.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/NOMU.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Image 1",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/NOMU.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "nomu_stage_3",
+      "section_type": "Stat Block",
+      "title": "Nomu (Stage 3)",
+      "creature": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "147 (14d10 + 70)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 27,
+          "modifier": "+8"
+        },
+        "DEX": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CON": {
+          "score": 22,
+          "modifier": "+5"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 10,
+          "modifier": "+0"
+        }
+      },
+      "saving_throws": [
+        "Str +12",
+        "Con +9"
+      ],
+      "skills": [
+        "Athletics +12"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "frightened"
+      ],
+      "senses": [
+        "darkvision 120 ft."
+      ],
+      "languages": [
+        "understands Common and can speak simple words and phrases"
+      ],
+      "challenge_rating": "9 (5000 XP)",
+      "proficiency_bonus": "+4",
+      "traits": [],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The nomu makes two unarmed strike attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "selectable_sections": [
+        {
+          "title": "Nomu Mutations",
+          "section_type": "Nomu Mutations",
+          "intro": "The nomu can choose up to 4 additional features from Nomu Mutations. Select up to 4 mutations.",
+          "selection": {
+            "mode": "multiple",
+            "required": false,
+            "allow_none": true,
+            "min_selections": 0,
+            "max_selections": 4
+          },
+          "entries": [
+            {
+              "name": "Flight",
+              "action_type": "Trait",
+              "description": "The nomu gains a flying speed of (10 × CR) feet and doesn’t provoke opportunity attacks while flying."
+            },
+            {
+              "name": "Regeneration",
+              "action_type": "Trait",
+              "description": "The nomu regains (3 × CR) hit points at the start of its turn if it has at least 1 hit point."
+            },
+            {
+              "name": "Elemental Rebuke",
+              "action_type": "Trait",
+              "description": "Whenever the nomu takes damage, it deals 1d10 fire, lightning, or cold damage (nomu’s choice) to every creature adjacent to it."
+            },
+            {
+              "name": "Shock Absorption",
+              "action_type": "Trait",
+              "description": "The nomu gains resistance to nonmagical bludgeoning, piercing, and slashing damage."
+            },
+            {
+              "name": "Heavy Strikes",
+              "action_type": "Trait",
+              "description": "The nomu can make an additional attack as part of a Multiattack action."
+            },
+            {
+              "name": "Siege Strength",
+              "action_type": "Trait",
+              "description": "The nomu deals double damage to objects and structures."
+            },
+            {
+              "name": "Self-Destruct",
+              "action_type": "Trait",
+              "description": "The nomu explodes when it is reduced to 0 hit points, dealing (CR)d8 damage to every object and creature within 10 feet of itself."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

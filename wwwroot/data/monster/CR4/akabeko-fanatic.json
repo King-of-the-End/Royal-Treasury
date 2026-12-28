@@ -1,0 +1,88 @@
+{
+  "Name": "Akabeko Fanatic",
+  "Source": "Blaine's Anime in DnD Series",
+  "Information": "Akabeko fanatics have dealt society poison and provide aid under the gauze of their cult. These undead masquerade as fragments of the legendary healing beast, Akabeko, promoting protection from newly spreading illness through their doctrine. These sicknesses are nefariously introduced by the fanatics themselves to suffocate the population into accepting their aid. Special crimson red cow masks they deal out protect against the contagion, but their true purpose lies in mind control. Once enough citizens have donned masks, fanatics activate their curses to steal control, amass an army, and overthrow a region overnight.",
+  "Information Sections": [
+    {
+      "Title": "Akabeko Fanatics",
+      "Text": "Akabeko fanatics have dealt society poison and provide aid under the gauze of their cult. These undead masquerade as fragments of the legendary healing beast, Akabeko, promoting protection from newly spreading illness through their doctrine. These sicknesses are nefariously introduced by the fanatics themselves to suffocate the population into accepting their aid. Special crimson red cow masks they deal out protect against the contagion, but their true purpose lies in mind control. Once enough citizens have donned masks, fanatics activate their curses to steal control, amass an army, and overthrow a region overnight."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR4/AKABEKO%20FANATIC.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR4/AKABEKO%20FANATIC.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Image 1",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR4/AKABEKO%20FANATIC.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "akabeko-fanatic",
+      "section_type": "Stat Block",
+      "title": "Akabeko Fanatic",
+      "creature": {
+        "size": "Medium",
+        "type": "undead",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "12 (natural armor)",
+      "hit_points": "18 (5d8 - 5)",
+      "speed": {
+        "walk": "25 ft."
+      },
+      "ability_scores": {
+        "STR": { "score": 8, "modifier": "-1" },
+        "DEX": { "score": 16, "modifier": "+2" },
+        "CON": { "score": 8, "modifier": "-1" },
+        "INT": { "score": 22, "modifier": "+6" },
+        "WIS": { "score": 18, "modifier": "+4" },
+        "CHA": { "score": 16, "modifier": "+3" }
+      },
+      "saving_throws": [],
+      "skills": ["Persuasion", "Deception"],
+      "resistances": ["poison", "psychic"],
+      "immunities": [],
+      "condition_immunities": ["poisoned"],
+      "senses": ["darkvision 60 ft."],
+      "languages": ["Common", "three other languages"],
+      "challenge_rating": "4 (1,100 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Unusual Nature",
+          "name_format": "bold_italic",
+          "description": "The fanatic doesn’t require air, food, drink, or sleep."
+        },
+        {
+          "name": "AkaBackup",
+          "name_format": "bold_italic",
+          "description": "On initiative count 20 and 1, 1d4 guards enter combat. Each individual group of guards stays grouped together. These guards are controlled by mental commands while the fanatic is conscious."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Venomous Jab",
+          "name_format": "bold_italic",
+          "description": "Melee Spell Attack: +4 to hit, reach 15 ft., one target. Hit: 17 (4d6 + 6) piercing damage. The target is also poisoned until the end of their next turn."
+        },
+        {
+          "name": "Grasping Hands",
+          "name_format": "bold_italic",
+          "description": "The fanatic attempts to grab a Large or smaller creature within 15 feet of it. The target must succeed on a DC 14 Dexterity saving throw or be grappled (escape DC 14). The fanatic can grapple up to three creatures at a time, and cannot use Venomous Jab while this limit is reached."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [
+        {
+          "name": "Pawn",
+          "name_format": "bold_italic",
+          "description": "Before the fanatic would take damage or make a saving throw, it can instead magically swap positions with an ally within 60 feet of it. The ally is subjected to any damage or failed saving throw that the fanatic could have taken. If the fanatic swaps to a location that’s still being threatened by the same negative effect, they’re affected as normal."
+        }
+      ],
+      "legendary_actions": []
+    }
+  ]
+}

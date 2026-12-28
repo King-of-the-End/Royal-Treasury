@@ -1,0 +1,398 @@
+{
+  "Name": "Greater Aconite Dragon",
+  "Group": "Floral Dragons",
+  "Source": "The Field Guide to Floral Dragons",
+  "Information": "",
+  "Stat Blocks": [
+    {
+      "id": "greater-aconite-dragon",
+      "section_type": "Stat Block",
+      "title": "Greater Aconite Dragon",
+      "tag": "Greater Aconite Dragon",
+      "creature": {
+        "size": "Huge",
+        "type": "dragon",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "190 (20d12 \u002B 60)",
+      "speed": {
+        "walk": "30 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 20,
+          "modifier": "\u002B5"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CON": {
+          "score": 17,
+          "modifier": "\u002B3"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "\u002B2"
+        },
+        "CHA": {
+          "score": 8,
+          "modifier": "-1"
+        }
+      },
+      "saving_throws": [
+        "Dex \u002B6",
+        "Con \u002B7"
+      ],
+      "skills": [
+        "Perception \u002B6",
+        "Stealth \u002B6"
+      ],
+      "resistances": [],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [],
+      "challenge_rating": "11 (7,200 XP)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Ambusher",
+          "name_format": "bold_italic",
+          "description": "In the first round of a combat, the dragon has advantage on attack rolls against any creature it has surprised."
+        },
+        {
+          "name": "Spider Climb",
+          "name_format": "bold_italic",
+          "description": "The dragon can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+        },
+        {
+          "name": "Keen Sight",
+          "name_format": "bold_italic",
+          "description": "The dragon has advantage on Wisdom (Perception) checks that rely on sight."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The dragon can use its Bioluminescent Floral Presence and make three bite attacks."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B7 to hit, reach 5 ft., one target. Hit: 21 (3d10 \u002B 5) piercing damage plus 4 (1d8) poison damage. The target must succeed on a DC 15 Constitution saving throw or take 4 (1d8) poison damage at the start of each of its turns until it or another creature uses an action to wipe the poison away."
+        },
+        {
+          "name": "Bioluminescent Floral Presence",
+          "name_format": "bold_italic",
+          "description": "The dragon\u2019s lure glows with an enticing light. Each creature that can see the lure must make a DC 15 Wisdom saving throw. A creature unaware that the lure is part of the dragon makes this saving throw at disadvantage. On a failure, the target is charmed by the dragon until it takes damage. A charmed target must move on its turn toward the dragon by the most direct route. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature\u2019s saving throw is successful or the effect ends for it, the creature is immune to the dragon\u2019s Bioluminescent Floral Presence for the next 24 hours."
+        },
+        {
+          "name": "Spit",
+          "name_format": "bold_italic",
+          "description": "The dragon spits its toxic drool in a 30-foot cone originating from itself. Each creature in that area must make a DC 15 Constitution saving throw. On a failed save, a target takes 7 (2d6) poison damage and is paralyzed until the start of its next turn."
+        }
+      ],
+      "legendary_actions": [
+        {
+          "name": "Legendary Actions",
+          "name_format": "bold",
+          "description": "The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature\u2019s turn. The dragon regains spent legendary actions at the start of its turn."
+        },
+        {
+          "name": "Bite Attack",
+          "name_format": "bold_italic",
+          "description": "The dragon makes a bite attack."
+        },
+        {
+          "name": "Detect",
+          "name_format": "bold_italic",
+          "description": "The dragon makes a Wisdom (Perception) check."
+        },
+        {
+          "name": "Prey (Costs 2 Actions)",
+          "name_format": "bold_italic",
+          "description": "The dragon snacks on a nearby clematis dragon or similar creature, regaining 9 (2d6 \u002B 2) hit points."
+        }
+      ],
+      "lair_actions": [
+        {
+          "name": "Lair Actions",
+          "name_format": "bold",
+          "description": "Aconite dragons lair in filthy swamps and marshes. While in its lair, an aconite dragon is empowered by the fetid conditions and has access to special actions. On initiative count 20 (losing initiative ties), the dragon takes a lair action; it can\u2019t use the same effect two rounds in a row."
+        },
+        {
+          "name": "Polluting Fog",
+          "name_format": "bold_italic",
+          "description": "The dragon exudes pheromones that react with the polluted water around it, producing a 20-foot-radius sphere of fog centered on a point the dragon chooses within 30 feet of it. The sphere\u2019s area is heavily obscured. The fog disperses at the start of the dragon\u2019s next turn."
+        },
+        {
+          "name": "Foul Bog Water",
+          "name_format": "bold_italic",
+          "description": "The dragon targets any number of creatures it sees in swamp water within 90 feet. A target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage and be poisoned until the end of its next turn. A target in a boat or otherwise not in direct contact with the water has advantage on this saving throw."
+        },
+        {
+          "name": "Corrupt Vegetation",
+          "name_format": "bold_italic",
+          "description": "Corrupt vegetation in a 20-foot cube within 60 feet of the dragon that it can see grasps all creatures in the area. Each creature must succeed on a DC 17 Strength saving throw or be pulled up to 20 feet into the water and knocked prone. A target in a boat or otherwise not in direct contact with water has advantage on this saving throw."
+        }
+      ],
+      "regional_effects": [
+        {
+          "name": "Regional Effects",
+          "name_format": "bold",
+          "description": "The region containing an aconite dragon\u2019s lair is poisoned by its presence, creating one or more of these effects:"
+        },
+        {
+          "name": "Bleached Trees",
+          "name_format": "bold_italic",
+          "description": "Trees within 1 mile of the dragon\u2019s lair have white bark and gnarled branches."
+        },
+        {
+          "name": "Tainted Water",
+          "name_format": "bold_italic",
+          "description": "Water sources within 1 mile of the lair are tainted with toxic drool, rendering them unsuitable for drinking, washing, or cooking. It cannot be boiled clean. The purify food and drink spell removes the toxicity, but the water retains its sludgy viscosity."
+        },
+        {
+          "name": "Potent Aconite",
+          "name_format": "bold_italic",
+          "description": "Aconite flowers growing within 1 mile of the lair make especially potent toxins."
+        },
+        {
+          "name": "Effects Fade",
+          "name_format": "bold_italic",
+          "description": "If the dragon dies, these effects fade over the course of 1d10 days."
+        }
+      ],
+      "legendary_reactions": {
+        "header": "Legendary Reactions",
+        "uses": 3,
+        "options": [
+          {
+            "name": "TBA",
+            "name_format": "plain",
+            "description": ""
+          }
+        ],
+        "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
+      }
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/FGFD_HandoutDragon_Cards-01PNP-p02-5.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/FGFD_HandoutDragon_Cards-01PNP-p02-5.png",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/aconite-dragon-field-notes-rotated.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Aconite Dragon reference",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/FGFD_HandoutDragon_Cards-01PNP-p02-5.png"
+    },
+    {
+      "Label": "Rotated field notes",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/aconite-dragon-field-notes-rotated.png"
+    }
+  ],
+  "Information Sections": [
+    {
+      "Title": "The Accidental Aconite Dragon",
+      "Text": "Legends say that the first aconite dragon was the creation of a young bog witch called Lilura. Although Lilura had a domesticated toad that she loved, she wanted a more powerful companion who could help with her magic. Lilura took the extract of aconite flowers and combined it with a thickening agent, fetid water from her swamp, and a pinch of forbidden magic to create a potion.\n\nLilura fed the concoction to her beloved toad, hoping that it would enhance the toad\u2019s latent magic. The toad couldn\u2019t withstand the poison and began to die. A panicked Lilura hurriedly cast a spell to change it into a creature that could tolerate the toxin. Rushed, the first thing that came to mind was a dragon. The spell worked, but the dragon was unlike any other Lilura had ever seen. It retained the petals of the aconite flower and grew huge, sharp teeth from a mouth dripping with thick saliva. Bioluminescent lures hung over its head and back.\n\nWhen Lilura took her altered companion outside, it thrashed around, spraying drool everywhere, before hopping into the water. Though Lilura never saw it emerge during the daytime again, every night she loyally watched out of her window for the dragon\u2019s glowing lures so she could throw food into the swamp for it.\n\nInfluenced by the dragon\u2019s presence, the bog\u2019s poisonous aconite flowers were forever tainted; they took on strange, new magical properties, inspiring Lilura to learn the art of poisons. As her abilities as a poison master grew, so did the swamp\u2019s aconite dragon population as she transformed more toads for the joy of watching their strange glow and the fear they inspired in others.",
+      "Bullets": []
+    },
+    {
+      "Title": "Physiology",
+      "Text": "Aconite dragons are hulking creatures with wide mouths and thick, muscular limbs. Among their most notable features are the three bioluminescent lures that hang over the head and back to attract prey in the dark. The feet of an aconite dragon are webbed, and its suckered toes allow it to adhere to trees and wait for prey. Its flowers bloom in shades of purple. A thin layer of slime coats the dragon\u2019s skin to keep it from drying out when it isn\u2019t submerged in water. This slime is exuded from glands on its back, which are mottled light green. Young aconite dragons are darkest in color; older dragons become lighter as they age.\n\nMost aconite dragons are around nine feet long and live between 150 and 200 years. Female aconite dragons are larger and heavier than males and are capable of growing up to three heads. These heads only grow on the most bloodthirsty aconite dragons; a female dragon must consume several other aconite dragons to grow another head. These three-headed dragons are known as greater aconite dragons.\n\nAconite dragons have two hearts, one inside their chests and one in their bulbous heads. The second heart-like structure in the head circulates a tarry substance called ikvor instead of blood, pumping the black fluid throughout its body and to its huge maw. This deadly ikvor is a paralytic and poisonous agent the dragon secretes through the roof of the mouth and into tiny canals in the teeth. An aconite dragon constantly drools this mixture, coating its prey in such vast quantities that the toxin can\u2019t be easily washed off, even in the dragon\u2019s boggy habitat. Greater aconite dragons have ikvor-hearts in all three of their heads.",
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CAconite dragons grow bioluminescent lures from their large heads.\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "Field illustration",
+      "Text": "An aconite dragon waits against a tree, its lure glowing to attract prey.",
+      "Bullets": []
+    },
+    {
+      "Title": "Habitat",
+      "Text": "Aconite dragons dwell in marshes, bogs, and swamps. They favor cooler temperatures and areas with plenty of dense trees. Despite their size, aconite dragons are agile climbers and hide in large trees to ambush prey. A tree repeatedly exposed to the aconite dragon\u2019s toxic drool will die, but not before its bark is bleached white and its boughs are gnarled by the poisonous substance.\n\nClematis dragons are often found near the dwellings of aconite dragons; aconite dragons are immune to the toxins of the smaller, frog-like dragons and devour them as a vital food source. Aconite dragons often lay their clutches of eggs near a body of water where a clematis dragon has laid their eggs so their ravenous young have an easy first meal.\n\nWhereas clematis dragons naturally cleanse swamps and marshes over time, aconite dragons pollute them. Algae growing in the bog occupied by an aconite dragon gradually turns a pale green to match the patches on the dragon\u2019s back, and aconite flowers spring up in the surrounding area. A few drops of an aconite dragon\u2019s drool is enough to contaminate a whole marsh.",
+      "Bullets": []
+    },
+    {
+      "Title": "Behavior",
+      "Text": "Aconite dragons eat all manner of prey. As powerful apex predators, they tend to overhunt and will eat each other if they run out of other food. It\u2019s unusual for a bog to be home to more than one aconite dragon unless it has an uncommonly large and fast-growing population of creatures like deer, newts, or clematis dragons that the aconites can prey on.\n\nDuring the daytime, aconite dragons stay submerged underwater, leaving only their lures visible above the surface. Though they are mostly inactive in daylight, the dragon will take the opportunity to feed if a tasty source of food comes within striking distance. Otherwise, it hunts at night. It climbs trees and dangles its lure to attract prey. Once the prey is close enough, the aconite dragon spits its toxic drool on it, paralyzing the creature and giving the dragon time to kill it whenever it likes.\n\nOnce every few years, a female aconite dragon emits a sound at a frequency undetectable to humanoids to attract male dragons to her bog. She mates with the first one to find her and, once they have finished, will eat him if he is too slow to leave. Aconite dragon eggs incubate for around six months; the young are independent from the time they hatch. If their mother\u2019s bog has a plentiful source of prey, the young dragons compete for residence in other areas of the same bog; otherwise, they must find another body of water to live in.\n\nAconite dragons unable to find a suitable swamp have been known to settle in clean, exposed bodies of water, quickly turning them into their favored habitat. This habit can cause massive problems for the humanoid settlements that depend on the water polluted by the dragon. Aconite dragons rarely leave their homes; if they eat humanoids, it\u2019s usually because a lost humanoid wandered into an aconite dragon\u2019s territory or otherwise fell victim to the dragon\u2019s bioluminescent lure.",
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CThere was no way to continue through the marsh except to sneak around the dragon. It had its back to us, and I thought we\u2019d gotten away when it turned and looked right at me!\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CIt had thick black drool dripping from its jaws and its back was covered in slime. It\u2019s almost as bad as the vampire lily dragon. I\u2019ll be glad to leave this place.\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CI was walking around a marsh with Zethandriel, who told me not to stray off the path. I followed their instructions, but then I saw the prettiest light and couldn\u2019t stop myself from going toward it. When I was close enough to see what I was looking at, I realized it was this giant, awful, frog mutant thing! Gross! Zethandriel said it was an aconite dragon, one of the floral dragons we are researching. And I thought all floral dragons were pretty. I won\u2019t be making that mistake again.\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CI thought these things couldn\u2019t get any worse! Apparently these dragons can grow up to three heads as if one wasn\u2019t bad enough. This three-headed dragon was much bigger than the others and three times as terrifying.\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "",
+      "Text": "Anima: \u201CForget the vampire lily! THIS is my least favorite floral dragon I\u2019ve seen so far.\u201D",
+      "IsQuote": true,
+      "Bullets": []
+    },
+    {
+      "Title": "An Aconite Dragon\u2019s Lair",
+      "Text": "Aconite dragons lair in filthy swamps and marshes. While in its lair, an aconite dragon is empowered by the fetid conditions and has access to special actions.",
+      "Bullets": []
+    },
+    {
+      "Title": "Lair Actions",
+      "Text": "On initiative count 20 (losing initiative ties), the dragon takes a lair action to cause one of the following effects. The dragon can\u2019t use the same effect two rounds in a row.",
+      "Bullets": [
+        "The dragon exudes pheromones that react with the polluted water around it, producing a 20-foot-radius sphere of fog centered on a point the dragon chooses within 30 feet of it. The sphere\u2019s area is heavily obscured. The fog disperses at the start of the dragon\u2019s next turn.",
+        "The dragon uses the foul bog water in the lair to overpower its foes. The dragon can target any number of creatures it sees in swamp water within 90 feet of it. A target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage and be poisoned until the end of its next turn. A target in a boat or otherwise not in direct contact with the water has advantage on this saving throw.",
+        "Corrupt vegetation growing in and around the swamp grasps all creatures in a 20-foot cube within 60 feet of the dragon that it can see. Each creature in the area must succeed on a DC 17 Strength saving throw or be pulled up to 20 feet into the water and knocked prone. A target in a boat or otherwise not in direct contact with the water has advantage on this saving throw."
+      ]
+    },
+    {
+      "Title": "Regional Effects",
+      "Text": "The region containing an aconite dragon\u2019s lair is poisoned by the dragon\u2019s presence, which creates one or more of the following effects:",
+      "Bullets": [
+        "Trees within 1 mile of the dragon\u2019s lair have white bark and gnarled branches.",
+        "Water sources within 1 mile of the dragon\u2019s lair are tainted with toxic drool, rendering them unsuitable for drinking, washing, or cooking. It cannot be boiled clean. The purify food and drink spell removes the toxicity, but the water retains its sludgy viscosity.",
+        "Aconite flowers growing within 1 mile of the dragon\u2019s lair make especially potent toxins."
+      ],
+      "EndingText": "If the dragon dies, these effects fade over the course of 1d10 days."
+    }
+  ],
+  "Tables": [
+    {
+      "Title": "Aconite Dragon Personality Traits",
+      "Columns": [
+        "d8",
+        "Trait"
+      ],
+      "Rows": [
+        [
+          "1",
+          "I eat only the crunchiest of clematis dragons."
+        ],
+        [
+          "2",
+          "There\u2019s nothing more satisfying than enticing unsuspecting prey with my lure."
+        ],
+        [
+          "3",
+          "I climb trees slowly by putting one toe on the trunk at a time."
+        ],
+        [
+          "4",
+          "I have yet to find something my bite can\u2019t snap in half."
+        ],
+        [
+          "5",
+          "I\u2019ve been seeing the same mate for decades, and she hasn\u2019t eaten me\u2014yet."
+        ],
+        [
+          "6",
+          "The marsh may be big enough for several aconite dragons, but I was here first and I won\u2019t let anyone forget it."
+        ],
+        [
+          "7",
+          "Nobody gets to touch my favorite tree."
+        ],
+        [
+          "8",
+          "My three heads frequently disagree with each other."
+        ]
+      ]
+    },
+    {
+      "Title": "Aconite Dragon Motivations",
+      "Columns": [
+        "d6",
+        "Motivation"
+      ],
+      "Rows": [
+        [
+          "1",
+          "My lure is dull, and I want to find a way to make it brighter."
+        ],
+        [
+          "2",
+          "I won\u2019t rest until every body of water for miles around is a filthy bog."
+        ],
+        [
+          "3",
+          "Clematis dragons are a bane, and it is my job to cull them."
+        ],
+        [
+          "4",
+          "I\u2019m bored of hunting weaker prey. I want a challenge."
+        ],
+        [
+          "5",
+          "I must eat other aconite dragons to grow two more heads."
+        ],
+        [
+          "6",
+          "I tasted humanoid flesh once, and I crave more."
+        ]
+      ]
+    },
+    {
+      "Title": "Adventure Hooks",
+      "Columns": [
+        "d4",
+        "Adventure hook"
+      ],
+      "Rows": [
+        [
+          "1",
+          "An alchemist went missing after an expedition to collect aconite flowers from a toxic bog. They haven\u2019t been seen since, and the scouts who went searching for them have also not returned."
+        ],
+        [
+          "2",
+          "Villagers tell of a divine light that appears each night across the marsh. They worship it, believing it to be a local deity, and are planning a pilgrimage to find its source."
+        ],
+        [
+          "3",
+          "A group of researchers claims to have found a rare three-headed dragon and plan to capture it for study."
+        ],
+        [
+          "4",
+          "An entrepreneur has been illegally breeding aconite dragons in a remote bog, hoping to start a clematis dragon pest management service. He now has three large, hungry aconite dragons that he can\u2019t control."
+        ]
+      ]
+    }
+  ]
+}

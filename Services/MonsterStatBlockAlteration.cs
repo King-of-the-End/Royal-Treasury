@@ -196,11 +196,17 @@ public static class MonsterStatBlockAlteration
     private static int AbilityModifier(int score) => (int)Math.Floor((score - 10) / 2.0);
     private static int ScaleAbilityScore(int score, double hpFactor)
     {
-        // Retain natural weaknesses, while shrinking or expanding above-average abilities.
-        // Sublinear scaling keeps mental/physical identity and avoids extreme CR jumps producing absurd scores.
-        if (score <= 10) return score;
-        var scaled = 10 + Round((score - 10) * Math.Pow(hpFactor, .35));
-        return Math.Clamp(scaled, 10, Math.Max(30, score));
+        // Ability scores do not have a DMG CR table. Use a gentle logarithmic HP-curve
+        // step as a proxy for overall scale, applying the same modifier shift to every
+        // ability so the creature keeps its relative strengths and weaknesses. The old
+        // distance-from-10 formula could send a strong score to 30 after a large CR jump
+        // and left every score of 10 or lower frozen during downscaling.
+        var modifierSteps = Round(Math.Log2(Math.Max(hpFactor, 0.000001)) * .65);
+        var scaled = score + modifierSteps * 2;
+        // Keep imported homebrew scores above the standard 30 ceiling intact when a buff
+        // would otherwise lower them; ordinary scores stay inside the 5e range.
+        if (hpFactor > 1 && score > 30) return Math.Max(score, scaled);
+        return Math.Clamp(scaled, 1, 30);
     }
     private static int InferProficiency(int excess, int pb)
     {
@@ -261,19 +267,30 @@ public static class MonsterStatBlockAlteration
         if (hp == target) return input;
         var averageDie = (sides + 1) / 2.0;
         var perDie = Math.Max(1, averageDie + flat / (double)count + conDelta);
-        var newCount = Math.Clamp(Round(target / perDie), 1, 10000);
-        // Increase the number of the original hit dice. A small flat adjustment reconciles the displayed average.
-        // A constitution-aware die count, with a small residual adjustment to preserve the HP target.
-        // If even one original die is too large, use a smaller die or fixed HP rather than a negative roll.
-        if (target < Math.Floor(averageDie) && flat >= 0)
+        var desiredCount = Math.Clamp(Round(target / perDie), 1, 10000);
+        // A downscaled monster can have fewer HP than the average of one original die.
+        // Use the nearest smaller die that can represent the new average; fixed HP is the
+        // only safe result when even the smallest die would have a non-positive minimum.
+        if (target < Math.Floor(averageDie))
         {
             sides = Sides.Where(d => Math.Floor((d + 1) / 2.0) <= target).DefaultIfEmpty(0).Max();
             if (sides == 0) return target.ToString(CultureInfo.InvariantCulture) + input[match.Length..];
             averageDie = (sides + 1) / 2.0;
-            newCount = 1;
+            desiredCount = 1;
         }
-        if (flat >= 0) newCount = Math.Min(newCount, Math.Max(1, (int)Math.Floor((target + .4999) / averageDie)));
-        var newFlat = target - (int)Math.Floor(newCount * averageDie);
+
+        // Choose a nearby number of dice whose residual modifier still leaves at least
+        // 1 HP on the minimum roll. This allows negative Constitution adjustments safely.
+        var maxCount = target >= 10000 ? 10000 : Math.Max(1, target + 1);
+        var candidates = Enumerable.Range(1, maxCount)
+            .Select(n => (Count: n, Flat: target - (int)Math.Floor(n * averageDie)))
+            .Where(x => x.Count + x.Flat >= 1)
+            .OrderBy(x => Math.Abs(x.Count - desiredCount))
+            .ThenBy(x => Math.Abs(x.Flat))
+            .ThenBy(x => x.Count)
+            .ToArray();
+        if (candidates.Length == 0) return target.ToString(CultureInfo.InvariantCulture) + input[match.Length..];
+        var (newCount, newFlat) = candidates[0];
         var result = $"{target} ({newCount}d{sides}{FlatText(newFlat)})";
         return result + input[match.Length..];
     }
