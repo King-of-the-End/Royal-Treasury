@@ -23,7 +23,7 @@
         "alignment": ""
       },
       "armor_class": "20 (natural armor)",
-      "hit_points": "115 (10d12 + 50)",
+      "hit_points": "115 (10d12 \u002B 50)",
       "speed": {
         "walk": "40 ft.",
         "fly": "60 ft.",
@@ -35,15 +35,15 @@
       "ability_scores": {
         "STR": {
           "score": 21,
-          "modifier": "+5"
+          "modifier": "\u002B5"
         },
         "DEX": {
           "score": 16,
-          "modifier": "+3"
+          "modifier": "\u002B3"
         },
         "CON": {
           "score": 20,
-          "modifier": "+5"
+          "modifier": "\u002B5"
         },
         "INT": {
           "score": 5,
@@ -52,19 +52,19 @@
         "WIS": {
           "score": 10,
           "modifier": "-",
-          "save": "+4"
+          "save": "\u002B4"
         },
         "CHA": {
           "score": 14,
-          "modifier": "+2"
+          "modifier": "\u002B2"
         }
       },
       "saving_throws": [
-        "Wis +4"
+        "Wis \u002B4"
       ],
       "skills": [
-        "Athletics +9",
-        "Perception +8"
+        "Athletics \u002B9",
+        "Perception \u002B8"
       ],
       "resistances": [
         "B/P/S (adamantine)"
@@ -83,7 +83,7 @@
       ],
       "languages": [],
       "challenge_rating": "9 (5,000 XP)",
-      "proficiency_bonus": "+4",
+      "proficiency_bonus": "\u002B4",
       "formatting": {
         "title": "bold",
         "creature_line": "italic",
@@ -111,7 +111,7 @@
         {
           "name": "Pincers",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 32 (5d10 + 5) piercing damage. If the target is Large or smaller it is [[Status|restrained]] and [[Status|grappled]] (escape DC 17). If the lumite is grappling a creature it must be the target of its Pincers, and the attack deals an extra 9 (2d8) acid damage to creatures it is grappling.",
+          "description": "Melee Weapon Attack: \u002B9 to hit, reach 10 ft., one target. Hit: 32 (5d10 \u002B 5) piercing damage. If the target is Large or smaller it is [[Status|restrained]] and [[Status|grappled]] (escape DC 17). If the lumite is grappling a creature it must be the target of its Pincers, and the attack deals an extra 9 (2d8) acid damage to creatures it is grappling.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -120,7 +120,7 @@
         {
           "name": "Ravage",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 28 (5d8 + 5) slashing damage.",
+          "description": "Melee Weapon Attack: \u002B9 to hit, reach 10 ft., one target. Hit: 28 (5d8 \u002B 5) slashing damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -129,7 +129,7 @@
         {
           "name": "Acid Spit",
           "name_format": "bold_italic",
-          "description": "The lumite spits a burst of acidic bile that splashes around a point the lumite chooses within 60 feet. Each creature within 10 feet of that point must make a DC 17 Constitution saving throw, taking 49 (8d10 + 5) acid damage on a failure, or half as much damage on a success."
+          "description": "The lumite spits a burst of acidic bile that splashes around a point the lumite chooses within 60 feet. Each creature within 10 feet of that point must make a DC 17 Constitution saving throw, taking 49 (8d10 \u002B 5) acid damage on a failure, or half as much damage on a success."
         }
       ],
       "bonus_actions": [],
@@ -137,7 +137,7 @@
         {
           "name": "Escape Punisher",
           "name_format": "bold_italic",
-          "description": "When a creature escapes the lumite’s grapple, the lumite can make one Ravage attack against them immediately."
+          "description": "When a creature escapes the lumite\u2019s grapple, the lumite can make one Ravage attack against them immediately."
         }
       ],
       "legendary_actions": [],
@@ -260,7 +260,8 @@
           }
         ],
         "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
-      }
+      },
+      "initiative": "\u002B3 (13)"
     }
   ]
 }

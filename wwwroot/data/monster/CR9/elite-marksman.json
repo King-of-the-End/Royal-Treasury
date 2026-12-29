@@ -17,7 +17,7 @@
         "alignment": "usually chaotic neutral"
       },
       "armor_class": "17 (studded leather)",
-      "hit_points": "102 (14d8 + 42)",
+      "hit_points": "102 (14d8 \u002B 42)",
       "speed": {
         "walk": "30 ft."
       },
@@ -25,41 +25,41 @@
       "ability_scores": {
         "STR": {
           "score": 16,
-          "modifier": "+3"
+          "modifier": "\u002B3"
         },
         "DEX": {
           "score": 20,
-          "modifier": "+5",
-          "save": "+9"
+          "modifier": "\u002B5",
+          "save": "\u002B9"
         },
         "CON": {
           "score": 16,
-          "modifier": "+3"
+          "modifier": "\u002B3"
         },
         "INT": {
           "score": 11,
           "modifier": "-",
-          "save": "+4"
+          "save": "\u002B4"
         },
         "WIS": {
           "score": 18,
-          "modifier": "+4",
-          "save": "+8"
+          "modifier": "\u002B4",
+          "save": "\u002B8"
         },
         "CHA": {
           "score": 12,
-          "modifier": "+1"
+          "modifier": "\u002B1"
         }
       },
       "saving_throws": [
-        "Dex +9",
-        "Int +4",
-        "Wis +8"
+        "Dex \u002B9",
+        "Int \u002B4",
+        "Wis \u002B8"
       ],
       "skills": [
-        "Acrobatics +9",
-        "Stealth +9",
-        "Perception +12"
+        "Acrobatics \u002B9",
+        "Stealth \u002B9",
+        "Perception \u002B12"
       ],
       "resistances": [],
       "immunities": [],
@@ -71,12 +71,12 @@
         "any one language"
       ],
       "challenge_rating": "9 (5,000 XP)",
-      "proficiency_bonus": "+4",
+      "proficiency_bonus": "\u002B4",
       "traits": [
         {
           "name": "Hawkeye",
           "name_format": "bold_italic",
-          "description": "The marksman’s ranged attacks ignore half and two-thirds cover."
+          "description": "The marksman\u2019s ranged attacks ignore half and two-thirds cover."
         },
         {
           "name": "Magic Bullet (3/Day)",
@@ -103,7 +103,7 @@
         {
           "name": "Shortsword",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 9 (1d6 + 5) piercing damage plus 5 (1d8) poison damage.",
+          "description": "Melee Weapon Attack: \u002B9 to hit, reach 5 ft., one target. Hit: 9 (1d6 \u002B 5) piercing damage plus 5 (1d8) poison damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -112,7 +112,7 @@
         {
           "name": "Revolver",
           "name_format": "bold_italic",
-          "description": "Ranged Weapon Attack: +9 to hit, range 20/60 ft., one target. Hit: 16 (3d6 + 5) piercing damage.",
+          "description": "Ranged Weapon Attack: \u002B9 to hit, range 20/60 ft., one target. Hit: 16 (3d6 \u002B 5) piercing damage.",
           "inline_formatting": {
             "Ranged Weapon Attack": "italic",
             "Hit": "italic"
@@ -121,7 +121,7 @@
         {
           "name": "Scoped Rifle",
           "name_format": "bold_italic",
-          "description": "Ranged Weapon Attack: +9 to hit, range 40/120 ft., one target. Hit: 22 (3d10 + 5) piercing damage. If the marksman is [[Status|prone]] when making this attack they have advantage, and don’t suffer disadvantage when firing up to their long range or at [[Status|prone]] targets.",
+          "description": "Ranged Weapon Attack: \u002B9 to hit, range 40/120 ft., one target. Hit: 22 (3d10 \u002B 5) piercing damage. If the marksman is [[Status|prone]] when making this attack they have advantage, and don\u2019t suffer disadvantage when firing up to their long range or at [[Status|prone]] targets.",
           "inline_formatting": {
             "Ranged Weapon Attack": "italic",
             "Hit": "italic"
@@ -130,9 +130,9 @@
       ],
       "bonus_actions": [
         {
-          "name": "Marksman’s Eye (3/Day)",
+          "name": "Marksman\u2019s Eye (3/Day)",
           "name_format": "bold_italic",
-          "description": "When the marksman makes a ranged weapon attack, they can roll a d10 and add the result to their attack roll. If this attack had disadvantage due to firing at the weapon’s long range, the attack uses the higher d20 result of the two rolled, as if it had advantage."
+          "description": "When the marksman makes a ranged weapon attack, they can roll a d10 and add the result to their attack roll. If this attack had disadvantage due to firing at the weapon\u2019s long range, the attack uses the higher d20 result of the two rolled, as if it had advantage."
         }
       ],
       "reactions": [
@@ -202,7 +202,7 @@
           },
           {
             "id": "bonus-action-marksmans-eye-3-day",
-            "name": "Marksman’s Eye (3/Day)",
+            "name": "Marksman\u2019s Eye (3/Day)",
             "section": "Bonus action",
             "source_path": [
               "bonus_actions",
@@ -329,7 +329,8 @@
           }
         ],
         "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
-      }
+      },
+      "initiative": "\u002B5 (15)"
     }
   ]
 }

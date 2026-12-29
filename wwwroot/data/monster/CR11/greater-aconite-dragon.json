@@ -73,16 +73,6 @@
           "name": "Ambusher",
           "name_format": "bold_italic",
           "description": "In the first round of a combat, the dragon has advantage on attack rolls against any creature it has surprised."
-        },
-        {
-          "name": "Spider Climb",
-          "name_format": "bold_italic",
-          "description": "The dragon can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
-        },
-        {
-          "name": "Keen Sight",
-          "name_format": "bold_italic",
-          "description": "The dragon has advantage on Wisdom (Perception) checks that rely on sight."
         }
       ],
       "actions": [
@@ -178,6 +168,10 @@
           "description": "If the dragon dies, these effects fade over the course of 1d10 days."
         }
       ],
+      "quality_traits": [
+        "Spider Climb",
+        "Keen Senses (sight)"
+      ],
       "legendary_reactions": {
         "header": "Legendary Reactions",
         "uses": 3,
@@ -189,7 +183,8 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
-      }
+      },
+      "initiative": "\u002B2 (12)"
     }
   ],
   "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/FGFD_HandoutDragon_Cards-01PNP-p02-5.png",

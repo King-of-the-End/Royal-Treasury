@@ -152,6 +152,30 @@
                     }
 
 
+                    <!-- INITIATIVE -->
+
+                    @if (
+                        !string.IsNullOrWhiteSpace(
+                            Data.Initiative))
+                    {
+                        <div>
+
+                            <dt>
+                                Initiative
+                            </dt>
+
+                            <dd>
+
+                                <GlossaryText
+                                    Text="@Data.Initiative"
+                                    Context="GlossaryContext.StatBlock" />
+
+                            </dd>
+
+                        </div>
+                    }
+
+
                     <!-- SPEED -->
 
                     @if (Data.Speed.Count > 0)

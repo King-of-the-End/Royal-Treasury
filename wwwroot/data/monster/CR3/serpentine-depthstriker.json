@@ -30,19 +30,19 @@
         },
         "DEX": {
           "score": 17,
-          "modifier": "+3"
+          "modifier": "\u002B3"
         },
         "CON": {
           "score": 10,
-          "modifier": "+0"
+          "modifier": "\u002B0"
         },
         "INT": {
           "score": 12,
-          "modifier": "+1"
+          "modifier": "\u002B1"
         },
         "WIS": {
           "score": 17,
-          "modifier": "+3"
+          "modifier": "\u002B3"
         },
         "CHA": {
           "score": 7,
@@ -50,22 +50,22 @@
         }
       },
       "saving_throws": [
-        "Wis +5"
+        "Wis \u002B5"
       ],
       "skills": [
-        "Perception +5",
-        "Sleight of Hand +5",
-        "Stealth +5"
+        "Perception \u002B5",
+        "Sleight of Hand \u002B5",
+        "Stealth \u002B5"
       ],
       "senses": [
         "passive Perception 15"
       ],
       "languages": [
         "Common",
-        "One of its leash-holder's languages"
+        "One of its leash-holder\u0027s languages"
       ],
       "challenge_rating": "3 (700 XP)",
-      "proficiency_bonus": "+2",
+      "proficiency_bonus": "\u002B2",
       "traits": [
         {
           "name": "Black Beast Tactics",
@@ -87,21 +87,21 @@
         {
           "name": "Multiattack",
           "name_format": "bold_italic",
-          "description": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent's Keenlance attack or uses Eyeing for a Chance."
+          "description": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent\u0027s Keenlance attack or uses Eyeing for a Chance."
         },
         {
           "name": "Blindsiding Cleave",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 6 (1d6 + 3) piercing damage and 1 [[Status|Rupture]] count.",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 10 ft., one target. Hit: 6 (1d6 \u002B 3) piercing damage and 1 [[Status|Rupture]] count.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
           }
         },
         {
-          "name": "Serpent's Keenlance",
+          "name": "Serpent\u0027s Keenlance",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: +5 to hit, reach 15 ft., one target. Hit: 9 (1d12 + 3) piercing damage and the target must pass a DC 15 Constitution saving throw or be pushed back 5 ft.",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 15 ft., one target. Hit: 9 (1d12 \u002B 3) piercing damage and the target must pass a DC 15 Constitution saving throw or be pushed back 5 ft.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -207,7 +207,7 @@
           },
           {
             "id": "action-serpents-keenlance",
-            "name": "Serpent's Keenlance",
+            "name": "Serpent\u0027s Keenlance",
             "section": "Action",
             "source_path": [
               "actions",
@@ -261,9 +261,9 @@
             "max_uses_per_turn": 1
           }
         ],
-        "multiattack_source": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent's Keenlance attack or uses Eyeing for a Chance.",
+        "multiattack_source": "The Depthstriker makes two Blindsiding Cleave attacks and either one Serpent\u0027s Keenlance attack or uses Eyeing for a Chance.",
         "routine_status": "manual",
-        "review_note": "Two mandatory Blindsiding Cleave attacks plus either Serpent’s Keenlance or Eyeing for a Chance. Keenlance forces a Constitution save on hit. Sickening Blood is conditional on a blood-absorbing attack and is not a baseline action. Eyeing for a Chance grants existing Poise; its effect is not automatically simulated. Predatorial Sway is conditional and does not make an attack roll.",
+        "review_note": "Two mandatory Blindsiding Cleave attacks plus either Serpent\u2019s Keenlance or Eyeing for a Chance. Keenlance forces a Constitution save on hit. Sickening Blood is conditional on a blood-absorbing attack and is not a baseline action. Eyeing for a Chance grants existing Poise; its effect is not automatically simulated. Predatorial Sway is conditional and does not make an attack roll.",
         "routines": [
           {
             "slots": [
@@ -306,7 +306,8 @@
             ]
           }
         ]
-      }
+      },
+      "initiative": "\u002B3 (13)"
     }
   ]
 }

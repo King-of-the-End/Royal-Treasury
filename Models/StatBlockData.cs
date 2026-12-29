@@ -166,6 +166,10 @@ public sealed class StatBlockData
         new();
 
 
+    [JsonPropertyName("image_rotation_degrees")]
+    public int ImageRotationDegrees { get; set; }
+
+
     // =====================================
     // REFINEMENT
     //
@@ -319,6 +323,15 @@ public sealed class StatBlockData
 
     [JsonPropertyName("hit_points")]
     public string HitPoints { get; set; } =
+        string.Empty;
+
+
+    // =====================================
+    // INITIATIVE
+    // =====================================
+
+    [JsonPropertyName("initiative")]
+    public string Initiative { get; set; } =
         string.Empty;
 
 
