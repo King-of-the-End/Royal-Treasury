@@ -1,0 +1,260 @@
+{
+  "Name": "Aspect of Genbu no Shin\u2019ensa",
+  "Group": "",
+  "Source": "Depths of Charity",
+  "Information": "The Black Gravelord is a solitary beast who generally remains hidden away in the Mitigant Cell, half-buried and disguised as a mountainous island of onyx peaks within the Under-Elm. Their realm is thought of as a jungled tomb, and Genbu itself represents the finality and sanctimony of funerals and burials. The temperament of the turtle is one of mild irritation and sagely profundity\u2014it hates to be bothered and would be satisfied remaining still for decades at a time, but once stirred awake it speaks on grim, heavy matters with certainty and experience.\n\n**Dark Poet.** The easiest way to find oneself on the brighter side of the Gravelord is to speak to it in poetic terms, and muse upon the darker underbelly of mortal life and the passage of time. Genbu no Shin\u2019ensa holds a great fondness for poetry, and so will take great joy in speaking to inscriptors, writers, and bards.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR21/Genbu%20no%20Shin\u0027ensa.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR21/Genbu%20no%20Shin\u0027ensa.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Image 1",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR21/Genbu%20no%20Shin\u0027ensa.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "aspect_genbu_no_shinensa",
+      "section_type": "Stat Block",
+      "title": "Aspect of Genbu no Shin\u2019ensa",
+      "creature": {
+        "size": "Tremendous",
+        "type": "beast",
+        "alignment": "true neutral"
+      },
+      "armor_class": "17 (natural armor)",
+      "threshold": "10",
+      "hit_points": "488 (25d20 \u002B 225)",
+      "speed": {
+        "walk": "20 ft.",
+        "burrow": "30 ft.",
+        "swim": "60 ft."
+      },
+      "quality_traits": [
+        "Deific (lesser)"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 22,
+          "check": "\u002B6"
+        },
+        "DEX": {
+          "score": 4,
+          "check": "\u22123",
+          "save": "\u002B4"
+        },
+        "CON": {
+          "score": 28,
+          "check": "\u002B9"
+        },
+        "INT": {
+          "score": 14,
+          "check": "\u002B2",
+          "save": "\u002B9"
+        },
+        "WIS": {
+          "score": 24,
+          "check": "\u002B7"
+        },
+        "CHA": {
+          "score": 15,
+          "check": "\u002B2",
+          "save": "\u002B9"
+        }
+      },
+      "skills": [
+        "Athletics \u002B13",
+        "Insight \u002B14",
+        "Nature \u002B9",
+        "Perception \u002B14",
+        "Stealth \u002B11"
+      ],
+      "resistances": [
+        "necrotic",
+        "B/P/S (adamantine)"
+      ],
+      "immunities": [
+        "B/P/S (magical, adamantine)"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "prone"
+      ],
+      "senses": [
+        "truesight 60 ft.",
+        "darkvision 480 ft.",
+        "passive Perception 24"
+      ],
+      "languages": [
+        "all"
+      ],
+      "challenge_rating": "21 (33,000 XP)",
+      "proficiency_bonus": "\u002B7",
+      "traits": [
+        {
+          "name": "Gravelord\u2019s Rumbling (Mythic Awakening)",
+          "name_format": "bold_italic",
+          "description": "When Genbu no Shin\u2019ensa is reduced to 0 hit points or killed outright, it instead resets to 200 hit points, regains all spent Legendary Reactions, and can use its Mythic Traits for 1 hour.\n\nAdditionally, when its Mythic Awakening triggers, the earth around it begins to shift and rumble within 1 mile as though a sustained earthquake were rumbling through the area. Any creature that starts its turn standing on the ground during this time must make a DC 18 Dexterity saving throw (or an Acrobatics check if it wishes). On a failure, it falls [[Status|Prone]] and cannot stand for the rest of that turn. Creatures with tremorsense or blindsight cannot benefit from those vision types while standing on the ground. Any creature with a burrow speed is immune to these effects."
+        },
+        {
+          "name": "Mythic: Onyx Shell",
+          "name_format": "bold_italic",
+          "description": "Genbu no Shin\u2019ensa is resistant to all damage unless it originates from an adamantine or eidolic weapon or source."
+        },
+        {
+          "name": "Mythic: Reflective Shell",
+          "name_format": "bold_italic",
+          "description": "When Genbu no Shin\u2019ensa succeeds on a saving throw against a magical effect targeting only itself, it can choose a new target within 60 feet of it and redirect that magical effect toward them, using the original save DC and effects of the spell. If it wishes, Genbu no Shin\u2019ensa can assume concentration on the effect to sustain it."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "Genbu no Shin\u2019ensa makes two Slam attacks. If its Mythic Awakening has been triggered, it also uses its Quake Wave."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B13 to hit, reach 10 ft., one target. Hit: 39 (6d10 \u002B 6) bludgeoning damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Earth Morph",
+          "name_format": "bold_italic",
+          "description": "Genbu no Shin\u2019ensa causes the earth around it to shift and buckle, forcing each creature it chooses within 40 feet of it to make a DC 17 Dexterity saving throw or Acrobatics check (the creature\u2019s choice). A creature that fails takes 20 (3d12) bludgeoning damage and is moved to an unoccupied space within the effect\u2019s range of Genbu no Shin\u2019ensa, chosen by Genbu no Shin\u2019ensa. A creature that succeeds takes half as much damage and isn\u2019t moved."
+        },
+        {
+          "name": "Mythic: Quake Wave",
+          "name_format": "bold_italic",
+          "description": "Each creature within 30 feet of Genbu no Shin\u2019ensa must make a DC 21 Dexterity saving throw, taking 27 (6d8) thunder damage on a failure."
+        },
+        {
+          "name": "Mythic: Emperor of Grim Burials (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "The ground opens up, and earthen tendrils attempt to drag each creature Genbu no Shin\u2019ensa chooses within 400 feet of it, each of whom cannot be more than 30 feet above the ground. Each target must make a DC 21 Strength or DC 21 Dexterity saving throw (the target\u2019s choice). On a failure, the target takes 33 (6d10) bludgeoning damage, is [[Status|Restrained]] and [[Status|Grappled]] (escape DC 21), and is pulled 15 feet below the earth, which seals over. Creatures sealed this way are [[Status|Blinded]], [[Status|Deafened]], and have total cover. If a creature escapes the grapple, it can spend an action to dig its way to the surface, emerging in the nearest unoccupied space. Creatures with a burrow speed can emerge without spending any movement."
+        }
+      ],
+      "legendary_actions": {
+        "header": "Legendary Actions",
+        "actions_per_round": 3,
+        "options": [
+          {
+            "name": "Burrow",
+            "name_format": "bold_italic",
+            "description": "Genbu no Shin\u2019ensa moves through the ground, using its burrow speed only."
+          },
+          {
+            "name": "Slam",
+            "name_format": "bold_italic",
+            "description": "Genbu no Shin\u2019ensa makes one Slam attack against a target within reach."
+          }
+        ]
+      },
+      "mythic_actions": {
+        "header": "Mythic Actions",
+        "intro": "Genbu no Shin\u2019ensa can use the following actions as Legendary Actions for 1 hour after using its Mythic Awakening.",
+        "options": [
+          {
+            "name": "Death Spin",
+            "name_format": "bold_italic",
+            "description": "Genbu no Shin\u2019ensa spins rapidly, causing each creature within 10 feet of it to make a DC 21 Dexterity saving throw. A creature that fails takes 18 (4d8) bludgeoning damage and is knocked [[Status|Prone]]."
+          },
+          {
+            "name": "Hands of the Departed (Costs 2 Actions)",
+            "name_format": "bold_italic",
+            "description": "Genbu no Shin\u2019ensa causes the clawing hands of dead spirits to reach out to grasp up to three creatures it can see within 120 feet of it. Each target must succeed on a DC 17 Wisdom saving throw. On a failure, spirits grasp the target, and it is [[Status|Stunned]] until the end of its next turn."
+          }
+        ]
+      },
+      "formatting": {
+        "title": "small_caps",
+        "creature_line": "italic",
+        "field_labels": "bold",
+        "ability_headers": "bold",
+        "section_headers": {
+          "Traits": "bold",
+          "Actions": "bold",
+          "Legendary Actions": "bold",
+          "Mythic Actions": "bold"
+        }
+      },
+      "legendary_reactions": {
+        "header": "Legendary Reactions",
+        "uses": 3,
+        "options": [
+          {
+            "name": "TBA",
+            "name_format": "plain",
+            "description": ""
+          }
+        ],
+        "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
+      },
+      "initiative": "-3 (7)"
+    }
+  ],
+  "Information Sections": [
+    {
+      "Title": "The Black Gravelord",
+      "Text": "The Black Gravelord is a solitary beast who generally remains hidden away in the Mitigant Cell, half-buried and disguised as a mountainous island of onyx peaks within the Under-Elm. Their realm is thought of as a jungled tomb, and Genbu itself represents the finality and sanctimony of funerals and burials. The temperament of the turtle is one of mild irritation and sagely profundity\u2014it hates to be bothered and would be satisfied remaining still for decades at a time, but once stirred awake it speaks on grim, heavy matters with certainty and experience."
+    },
+    {
+      "Title": "Dark Poet",
+      "Text": "The easiest way to find oneself on the brighter side of the Gravelord is to speak to it in poetic terms, and muse upon the darker underbelly of mortal life and the passage of time. Genbu no Shin\u2019ensa holds a great fondness for poetry, and so will take great joy in speaking to inscriptors, writers, and bards."
+    },
+    {
+      "Title": "Legendary Breakage",
+      "Text": "The following is a list of part break consequences specific to this monster."
+    }
+  ],
+  "Tables": [
+    {
+      "Title": "",
+      "Columns": [
+        "Result",
+        "Breakage"
+      ],
+      "Rows": [
+        [
+          "1",
+          "Debilitating Injury. When Genbu no Shin\u2019ensa makes a weapon attack, it rolls a d4 and subtracts it from the result."
+        ],
+        [
+          "2",
+          "Shell Shard. Genbu no Shin\u2019ensa\u2019s shell is damaged, reducing its Armor Class by 1d4. Its Damage Threshold is reduced by twice that amount."
+        ],
+        [
+          "3",
+          "Shuddering Fall. Genbu no Shin\u2019ensa falls [[Status|Prone]] and cannot stand for 1d4 rounds; this ignores its immunity to the condition."
+        ],
+        [
+          "4",
+          "Blinding Strike. Genbu no Shin\u2019ensa\u2019s eyes are damaged, removing its truesight and reducing its darkvision to 60 ft."
+        ],
+        [
+          "5",
+          "Strike Through. Genbu no Shin\u2019ensa takes 40 points of irreducible damage. This cannot reduce it below 20 hit points."
+        ],
+        [
+          "6",
+          "Sufficiency. When you attack Genbu no Shin\u2019ensa, roll a d6 and add it to your attack and damage result."
+        ],
+        [
+          "7",
+          "Mythic: Humbled Quake. The ongoing effects of Gravelord\u2019s Rumbling\u2014the sustained earthquake\u2014are weakened, and the DC for its effects becomes 12."
+        ],
+        [
+          "8",
+          "Mythic: Exploitation. A weakness in Genbu no Shin\u2019ensa\u2019s shell is made apparent, and it loses the benefit of its Onyx Shell trait."
+        ]
+      ]
+    }
+  ]
+}

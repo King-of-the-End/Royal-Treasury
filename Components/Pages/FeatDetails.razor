@@ -58,7 +58,7 @@
                 <div class="feat-overview-body">
                     @if (!string.IsNullOrWhiteSpace(Feat.Description))
                     {
-                        <p class="feat-overview-description">@Linkify(Feat.Description)</p>
+                        <p class="feat-overview-description">@RenderFeatText(Feat.Description)</p>
                     }
 
                     @if (Feat.Benefits.Count > 0)
@@ -66,7 +66,7 @@
                         <ul class="feat-overview-benefits">
                             @foreach (var benefit in Feat.Benefits)
                             {
-                                <li>@Linkify(benefit)</li>
+                                <li>@RenderFeatText(benefit)</li>
                             }
                         </ul>
                     }
@@ -76,14 +76,14 @@
                     {
                         @if (!string.IsNullOrWhiteSpace(section.Text))
                         {
-                            <p class="feat-overview-continuation">@Linkify(section.Text)</p>
+                            <p class="feat-overview-continuation">@RenderFeatText(section.Text)</p>
                         }
                         @if (section.Benefits.Count > 0)
                         {
                             <ul class="feat-overview-benefits">
                                 @foreach (var benefit in section.Benefits)
                                 {
-                                    <li>@Linkify(benefit)</li>
+                                    <li>@RenderFeatText(benefit)</li>
                                 }
                             </ul>
                         }
@@ -109,7 +109,7 @@
                                             <tr>
                                                 @foreach (var cell in cells)
                                                 {
-                                                    <td>@Linkify(cell, isTableCell: true)</td>
+                                                    <td>@RenderFeatText(cell, isTableCell: true)</td>
                                                 }
                                             </tr>
                                         }
@@ -128,14 +128,14 @@
                             }
                             @if (!string.IsNullOrWhiteSpace(section.Text))
                             {
-                                <p>@Linkify(section.Text)</p>
+                                <p>@RenderFeatText(section.Text)</p>
                             }
                             @if (section.Benefits.Count > 0)
                             {
                                 <ul class="feat-overview-benefits">
                                     @foreach (var benefit in section.Benefits)
                                     {
-                                        <li>@Linkify(benefit)</li>
+                                    <li>@RenderFeatText(benefit)</li>
                                     }
                                 </ul>
                             }
@@ -172,7 +172,13 @@
                 "Protection", "Resistance", "Shield", "Teleport" },
         StringComparer.OrdinalIgnoreCase);
 
-    private sealed record FeatTextLink(int Start, int Length, string Url, string Kind, int Priority);
+    private sealed record FeatTextLink(
+        int Start, int Length, string Url, string Kind, int Priority,
+        int SourceLength = 0, string? DisplayText = null)
+    {
+        public int ConsumedLength => SourceLength > 0 ? SourceLength : Length;
+        public string VisibleText => DisplayText ?? string.Empty;
+    }
 
     protected override async Task OnParametersSetAsync()
     {
@@ -301,6 +307,14 @@
         if (string.IsNullOrEmpty(text)) return new MarkupString(string.Empty);
 
         var candidates = new List<FeatTextLink>();
+        foreach (Match match in Regex.Matches(text,
+                     @"\[\[(?<context>Link)\|(?<label>[^|\]\r\n]{1,100})\|(?<url>/[^\]\r\n]{1,300})\]\]",
+                     RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+        {
+            candidates.Add(new FeatTextLink(
+                match.Index, match.Groups["label"].Length, match.Groups["url"].Value,
+                "reference", 100, match.Length, match.Groups["label"].Value));
+        }
         if (classEnumerationPattern is not null && classNamePattern is not null)
         {
             foreach (Match enumeration in classEnumerationPattern.Matches(text))
@@ -353,8 +367,8 @@
         foreach (var link in candidates.OrderByDescending(link => link.Priority)
                      .ThenByDescending(link => link.Length).ThenBy(link => link.Start))
         {
-            if (selected.All(previous => link.Start >= previous.Start + previous.Length ||
-                                         previous.Start >= link.Start + link.Length))
+            if (selected.All(previous => link.Start >= previous.Start + previous.ConsumedLength ||
+                                         previous.Start >= link.Start + link.ConsumedLength))
                 selected.Add(link);
         }
 
@@ -368,13 +382,37 @@
                 .Append("\" href=\"")
                 .Append(HtmlEncoder.Default.Encode(link.Url))
                 .Append("\">")
-                .Append(HtmlEncoder.Default.Encode(text.Substring(link.Start, link.Length)))
+                .Append(HtmlEncoder.Default.Encode(link.DisplayText ?? text.Substring(link.Start, link.Length)))
                 .Append("</a>");
-            offset = link.Start + link.Length;
+            offset = link.Start + link.ConsumedLength;
         }
         html.Append(HtmlEncoder.Default.Encode(text[offset..]));
         return new MarkupString(html.ToString());
     }
+
+    private RenderFragment RenderFeatText(string? text, bool isTableCell = false) => builder =>
+    {
+        if (!GlossaryContextMarkup.HasMarkup(text))
+        {
+            builder.AddContent(0, Linkify(text, isTableCell));
+            return;
+        }
+
+        var sequence = 0;
+        foreach (var part in GlossaryContextMarkup.Split(text))
+        {
+            if (part.Context is null)
+            {
+                builder.AddContent(sequence++, Linkify(part.Text, isTableCell));
+                continue;
+            }
+
+            builder.OpenComponent<GlossaryText>(sequence++);
+            builder.AddAttribute(sequence++, "Text", part.Text);
+            builder.AddAttribute(sequence++, "Context", part.Context.Value);
+            builder.CloseComponent();
+        }
+    };
 
     private static bool IsActualSpellMention(string text, Match match, bool isTableCell)
     {
