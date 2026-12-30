@@ -1,0 +1,81 @@
+{
+  "Name": "Blood Bulb",
+  "Group": "Blood Brood",
+  "Groups": [
+    "Blood Brood"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "",
+  "Images": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "blood-bulb",
+      "section_type": "Stat Block",
+      "title": "Blood Bulb",
+      "creature": {
+        "size": "Small",
+        "type": "aberration",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "13",
+      "hit_points": "11 (2d6 \u002B 4)",
+      "speed": {
+        "walk": "10 ft.",
+        "fly": "30 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CON": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 3,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 3,
+          "check": "\u22124"
+        }
+      },
+      "condition_immunities": [
+        "blinded",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 10"
+      ],
+      "languages": "\u2014",
+      "challenge_rating": "1/4 (50 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Blood Exchange",
+          "name_format": "bold_italic",
+          "description": "As a bonus action, the blood bulb can give hit points to one blood brooder or another blood bulb within 5 feet of it, losing hit points so the other creature gains them. The bulb can\u2019t use this trait if it has fewer than half its hit points."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Attach",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one creature. Hit: 5 (1d4 \u002B 3) bludgeoning damage. If the target is Medium or smaller, the blood bulb enters its space and attaches to it. Also, if the blood bulb has advantage on the attack roll, it attaches by engulfing the target\u2019s head. Such a target is blinded and unable to breathe while the blood bulb is attached in this way. While attached to the target, the blood bulb can attack only the target but has advantage on its attack rolls to do so. On a hit, the target loses an extra 2 (1d4) hit points to blood loss. The blood bulb moves with the target, and if it moves on its own, it detaches. Doing so costs the blood bulb 5 feet of movement. A creature can use an action to detach a blood bulb. Doing so requires a successful DC 13 Strength (Athletics) check."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ]
+}

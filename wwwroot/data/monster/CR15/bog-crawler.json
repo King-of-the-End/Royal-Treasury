@@ -1,0 +1,110 @@
+{
+  "Name": "Bog Crawler",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "bog-crawler",
+      "section_type": "Stat Block",
+      "title": "Bog Crawler",
+      "creature": {
+        "size": "Gargantuan",
+        "type": "aberration",
+        "alignment": "unaligned"
+      },
+      "armor_class": "18 (natural armor)",
+      "hit_points": "279 (18d20 + 90)",
+      "speed": {
+        "walk": "40 ft.",
+        "swim": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 26,
+          "check": "+8"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "+0"
+        },
+        "CON": {
+          "score": 21,
+          "check": "+5"
+        },
+        "INT": {
+          "score": 3,
+          "check": "−4"
+        },
+        "WIS": {
+          "score": 11,
+          "check": "+0"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "−3"
+        }
+      },
+      "saving_throws": [
+        "Con +10",
+        "Wis +5"
+      ],
+      "immunities": [
+        "acid",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "frightened",
+        "paralyzed",
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 10"
+      ],
+      "languages": "—",
+      "challenge_rating": "15 (13,000 XP)",
+      "proficiency_bonus": "+5",
+      "traits": [
+        {
+          "name": "Amphibious",
+          "name_format": "bold_italic",
+          "description": "The bog crawler can breathe air and water."
+        },
+        {
+          "name": "Slimy Movement",
+          "name_format": "bold_italic",
+          "description": "The bog crawler ignores difficult terrain, and magical effects can’t reduce its speed or cause it to be restrained. It can spend 5 feet of movement to escape from nonmagical restraints or being grappled."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The bog crawler makes two tentacle attacks, or one tentacle attack and one bite or swallow."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +13 to hit, reach 5 ft., one creature. Hit: 34 (4d12 + 8) piercing damage, and the target is grappled (escape DC 21). Until this grapple ends, the target is restrained, and the bog crawler can’t bite another target."
+        },
+        {
+          "name": "Tentacle",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +13 to hit, reach 20 ft., one creature. Hit: 26 (4d8 + 8) bludgeoning damage, and the target is grappled (escape DC 21). Until the grapple ends, the target is restrained. The bog crawler has six tentacles, each of which can grapple one target."
+        },
+        {
+          "name": "Swallow",
+          "name_format": "bold_italic",
+          "description": "The bog crawler makes one bite attack against a Huge or smaller creature it holds grappled with its bite. If the attack hits, the target takes the bite’s damage, the grapple ends, and the target is swallowed. While swallowed, a creature is blinded and restrained, has total cover against anything originating outside the bog crawler, and takes 36 (8d8) acid damage at the start of each of the bog crawler’s turns. If the bog crawler takes 30 damage or more on a single turn from a creature inside it, the bog crawler must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in spaces within 10 feet of the bog crawler. If the bog crawler dies, a swallowed creature is no longer restrained by it and can escape the corpse by using 15 feet of movement, exiting prone."
+        }
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "A stone in the gullet of a bog crawler can be fashioned into a ring that combines the magic of a ring of the ram and a ring of protection. This work requires a proficient jeweler to spend 2,500 gp in components and 5 days of work, succeeding on a DC 15 Intelligence (Arcana) check to complete the item."
+  }
+}

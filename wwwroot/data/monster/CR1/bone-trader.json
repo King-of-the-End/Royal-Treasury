@@ -1,0 +1,116 @@
+{
+  "Name": "Bone Trader",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "Bone traders are well-dressed, shrunken pale elves whose skulls seem too small for their gaunt forms. They need a steady supply of bones to survive and maintain their status, starting as scavengers before seeking richer sources and eventually humanoid bones. Villages may bargain with them, offering animal sacrifices or even humanoid sacrifices to keep them at bay. Like most fey, bone traders honor deals and punish those who break them. They often create gangs of charmed animals and intimidated humanoids to gather bones. Their lairs twist humanoid luxury with sculptures, bas-reliefs, and flooring made entirely of bones. Bone traders brand minions by sucking out a particular bone or set of bones. They are most dangerous in their lairs, where they can use their collection of bones, and may negotiate when offered a tempting deal. Lore: DC 10 Intelligence (History): A bone trader is most dangerous in its lair, where it can use its collection of bones to defend itself. DC 15 Intelligence (Arcana): Bone traders can charm opponents and are often defended by a small gang of intimidated or charmed creatures. DC 20 Intelligence (Nature): Like other fey, bone traders can be enticed by a deal and may negotiate rather than fight, even when they seem to have the upper hand.",
+  "Stat Blocks": [
+    {
+      "id": "bone-trader",
+      "section_type": "Stat Block",
+      "title": "Bone Trader",
+      "creature": {
+        "size": "Medium",
+        "type": "fey",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "12 (15 with bone armor)",
+      "hit_points": "22 (5d8)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 11,
+          "modifier": "+0",
+          "save": "+2"
+        },
+        "INT": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "WIS": {
+          "score": 15,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 18,
+          "modifier": "+4"
+        }
+      },
+      "saving_throws": [
+        "Con +2"
+      ],
+      "skills": [
+        "Perception +4",
+        "Animal Handling +4"
+      ],
+      "immunities": [],
+      "condition_immunities": [
+        "charmed"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 14"
+      ],
+      "languages": [
+        "Sylvan",
+        "two other languages"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Bone Armor (1/Day)",
+          "name_format": "bold_italic",
+          "description": "While in its lair, the bone trader can use a bonus action to summon a temporary suit of bone armor that lasts for 10 minutes or until dismissed by the bone trader. While wearing its bone armor, the bone trader has advantage on Wisdom saving throws and Charisma (Intimidation) checks."
+        },
+        {
+          "name": "Speak with Beasts",
+          "name_format": "bold_italic",
+          "description": "The bone trader can communicate with beasts as if they shared a language."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bone Club",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) bludgeoning damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Skelesuck",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) piercing damage. The target must succeed on a DC 10 Constitution saving throw or have one of its bones sucked out, resulting in the piercing damage becoming a reduction in maximum hit points until magical healing is applied.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Fey Charm",
+          "name_format": "bold_italic",
+          "description": "The bone trader targets one humanoid, goblinoid, fey, or beast it can see within 30 feet of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed. The charmed creature regards the bone trader as a trusted friend to be heeded and protected. Although the target isn’t under the bone trader’s control, it takes the bone trader’s requests or actions in the most favorable way. Each time the bone trader or its allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the bone trader dies, is on a different plane of existence from the target, or ends the effect as a bonus action. If a target’s saving throw is successful, the target is immune to the bone trader’s Fey Charm for the next 24 hours. The bone trader can have no more than one humanoid charmed at a time, along with up to three beasts."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**BONE TRADER**\n*Medium fey, neutral evil*\n**Armor Class** 12 (15 with bone armor)\n**Hit Points** 22 (5d8)\n**Speed** 30 ft.\n**STR** 10 (+0) | **DEX** 14 (+2) | **CON** 11 (+0) | **INT** 14 (+2) | **WIS** 15 (+2) | **CHA** 18 (+4)\n**Saving Throws** Con +2\n**Skills** Perception +4, Animal Handling +4\n**Condition Immunities** charmed\n**Senses** darkvision 60 ft., passive Perception 14\n**Languages** Sylvan, two other languages\n**Challenge** 1 (200 XP) **Proficiency Bonus** +2\n\n***Bone Armor (1/Day).*** While in its lair, the bone trader can use a bonus action to summon a temporary suit of bone armor that lasts for 10 minutes or until dismissed by the bone trader. While wearing its bone armor, the bone trader has advantage on Wisdom saving throws and Charisma (Intimidation) checks.\n\n***Speak with Beasts.*** The bone trader can communicate with beasts as if they shared a language.\n\n**ACTIONS**\n***Bone Club.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one creature. *Hit:* 6 (1d8 + 2) bludgeoning damage.\n\n***Skelesuck.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one creature. *Hit:* 4 (1d4 + 2) piercing damage. The target must succeed on a DC 10 Constitution saving throw or have one of its bones sucked out, resulting in the piercing damage becoming a reduction in maximum hit points until magical healing is applied.\n\n***Fey Charm.*** The bone trader targets one humanoid, goblinoid, fey, or beast it can see within 30 feet of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed. The charmed creature regards the bone trader as a trusted friend to be heeded and protected. Although the target isn’t under the bone trader’s control, it takes the bone trader’s requests or actions in the most favorable way. Each time the bone trader or its allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the bone trader dies, is on a different plane of existence from the target, or ends the effect as a bonus action. If a target’s saving throw is successful, the target is immune to the bone trader’s Fey Charm for the next 24 hours. The bone trader can have no more than one humanoid charmed at a time, along with up to three beasts."
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Bone trader lairs have many bones. Depending on how successful and powerful the bone trader is, it may also have the equipment and belongings of people it has killed or of the minions it employs. Its bone armor is infused with a peculiar magic. Smashing the armor into a paste and mixing it with appropriate amounts of coagulant from a herbalism kit allows it to be applied to a shield or weapon. This paste, called ready gunk, can be completed with a successful DC 10 Wisdom check by someone proficient with a herbalism kit. This process takes 10 minutes."
+  }
+}

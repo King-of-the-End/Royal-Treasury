@@ -1,0 +1,128 @@
+{
+  "Name": "Bogfoul",
+  "Group": "Blight Elementals",
+  "Groups": [
+    "Blight Elementals"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "",
+  "Images": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "bogfoul",
+      "section_type": "Stat Block",
+      "title": "Bogfoul",
+      "creature": {
+        "size": "Large",
+        "type": "elemental",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "15 (natural armor)",
+      "hit_points": "119 (14d10 \u002B 42)",
+      "speed": {
+        "walk": "30 ft.",
+        "swim": "90 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CON": {
+          "score": 17,
+          "check": "\u002B3"
+        },
+        "INT": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 6,
+          "check": "\u22122"
+        }
+      },
+      "skills": [
+        "Perception \u002B3",
+        "Stealth \u002B6"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "resistances": [
+        "acid",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "vulnerabilities": [],
+      "condition_immunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": "Aquan",
+      "challenge_rating": "6 (2300 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Blight",
+          "name_format": "bold_italic",
+          "description": "Any creature that touches the elemental or hits it with a melee attack while within 5 feet of it must succeed on a DC 14 Constitution saving throw or become poisoned until the end of that creature\u2019s next turn."
+        },
+        {
+          "name": "Freeze",
+          "name_format": "bold_italic",
+          "description": "If the bogfoul takes cold damage, it partially freezes. Its speed is reduced by 20 feet until the end of its next turn."
+        },
+        {
+          "name": "Water Form",
+          "name_format": "bold_italic",
+          "description": "The bogfoul can enter a hostile creature\u2019s space, subjecting that creature to Blight, and stop there. It can move through a space as narrow as 1 inch wide without squeezing."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The bogfoul makes two slam attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 10 (2d6 \u002B 3) bludgeoning damage, 7 (2d6) poison damage, and Blight."
+        },
+        {
+          "name": "Noxious Splash",
+          "name_format": "bold_italic",
+          "description": "The bogfoul hurls a glob of foul water at a point it can see within 60 feet of it. Each creature within a 10-foot-radius sphere centered on that point must make a DC 14 Constitution saving throw. The sphere goes around corners. On a failed save, a creature takes 17 (5d6) poison damage and becomes poisoned until the end of its next turn."
+        },
+        {
+          "name": "Swamp (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "Each creature fully in the bogfoul\u2019s space must make a DC 14 Constitution saving throw. On a failure, a target takes 10 (2d6 \u002B 3) bludgeoning damage and 7 (2d6) poison damage. If the target is Large or smaller, it is also grappled (escape DC 14). Until this grapple ends, the target is restrained and able to breathe only if it can breathe water. If the saving throw is successful, the target is pushed out of the bogfoul\u2019s space. A creature within 5 feet of the bogfoul can pull a creature or object out of it by taking an action to make a DC 14 Strength (Athletics) check and succeeding. Such a creature is exposed to Blight."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The remains of a blight elemental can be used to produce one of two concoctions. Each elemental leaves enough residue for three doses, which can be divided among the brews created. Someone who has proficiency with alchemist\u2019s supplies or a poisoner\u2019s kit can use one portion of the residue and other materials worth 50 gp to produce one pale tincture. Producing the tincture requires 1 day of work and a successful DC 13 Intelligence or Wisdom check. Someone who has proficiency with alchemist\u2019s supplies or an herbalism kit can instead use one portion of the residue and other reagents worth 50 gp to make one potion of resistance (poison) that also confers the benefits of antitoxin. Making the potion requires the same amount of work and a similar successful check."
+  }
+}

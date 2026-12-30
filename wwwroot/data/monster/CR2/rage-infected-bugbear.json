@@ -1,0 +1,126 @@
+{
+  "Name": "Rage-Infected Bugbear",
+  "Group": "Bugbears",
+  "Groups": [
+    "Bugbears"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Grim%20Hollow%20Monster%20Grimoire-p050-1.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Grim%20Hollow%20Monster%20Grimoire-p049-1.jpg",
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Grim%20Hollow%20Monster%20Grimoire-p050-1.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Rage-Infected Bugbear",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Grim%20Hollow%20Monster%20Grimoire-p049-1.jpg"
+    },
+    {
+      "Label": "Rage-Infected Bugbear",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Grim%20Hollow%20Monster%20Grimoire-p050-1.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "rage-infected-bugbear",
+      "section_type": "Stat Block",
+      "title": "Rage-Infected Bugbear",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (goblinoid)",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "14 (hide armor)",
+      "hit_points": "39 (6d8 + 12)",
+      "speed": {
+        "walk": "35 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "INT": {
+          "score": 7,
+          "modifier": "-2"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 8,
+          "modifier": "-1"
+        }
+      },
+      "saving_throws": [
+        "Str +5"
+      ],
+      "skills": [
+        "Athletics +5",
+        "Intimidation +3",
+        "Survival +2"
+      ],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 10"
+      ],
+      "languages": [
+        "Goblin"
+      ],
+      "challenge_rating": "2 (450 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Brute",
+          "name_format": "bold_italic",
+          "description": "A melee weapon deals one extra die of its damage when the rage-infected bugbear hits with it (included in the attack)."
+        },
+        {
+          "name": "Keen Smell",
+          "name_format": "bold_italic",
+          "description": "The rage-infected bugbear has advantage on Wisdom (Perception) checks that rely on smell."
+        },
+        {
+          "name": "Rampage",
+          "name_format": "bold_italic",
+          "description": "When the rage-infected bugbear reduces a creature to 0 hit points with a melee attack on its turn, the bugbear can take a bonus action to move up to half its speed and make a bite attack."
+        },
+        {
+          "name": "Tormach’s Rage",
+          "name_format": "bold_italic",
+          "description": "The disease Tormach’s Rage causes a rage-infected bugbear to be chaotic evil and grants it an extra 2 (1d4) damage on Strength-based attacks (included in the attacks). At the start of its turn, the bugbear can gain advantage on all melee weapon attack rolls it makes until the start of its next turn, but attack rolls against it have advantage until then. Any bugbear that comes into physical contact with the rage-infected bugbear must succeed on a DC 14 Constitution saving throw or contract this disease. Only greater restoration, similarly powerful magic, or a special herbal concoction (see Salvage) can cure this disease."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage and, if the target is a bugbear, Tormach’s Rage."
+        },
+        {
+          "name": "Greataxe",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 18 (2d12 + 1d4 + 3) slashing damage."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": []
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The viscera of a bugbear infected with Tormach’s Rage can be used as a vector or as a curative. To create an infectious agent, someone proficient with an herbalism kit or a poisoner’s kit must use the viscera and other materials worth 25 gp. Creating the vector takes 4 hours of work and requires a successful DC 13 Intelligence or Wisdom check. A bugbear exposed to the vector through a wound or by consuming it must save against Tormach’s Rage as if bitten by a rage-infected bugbear. Making the curative requires the same proficiency, reagents worth 50 gp, 8 hours of work, and a successful DC 15 Wisdom (Medicine) check. A bugbear exposed to the curative through a wound or by consuming it can repeat the saving throw against Tormach’s Rage. If the save succeeds, the disease is cured. Its effects end in a matter of minutes."
+  }
+}

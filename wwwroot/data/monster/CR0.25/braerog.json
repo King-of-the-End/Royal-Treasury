@@ -1,0 +1,124 @@
+{
+  "Name": "Braerog",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "Braerogs lurk in deep forests and fiercely protect woodland remnants untouched by evil. They move magically through the trees around them, disappearing and reappearing over short distances. Mischievous by nature, braerogs once signaled the presence of a more powerful forest guardian; without that oversight, they act unchecked. Lore: DC 10 Intelligence (Nature): Braerogs are fey with a plantlike nature that makes them vulnerable to fire. DC 15 Intelligence (Arcana): A braerog is hard to charm, and magic can’t put it to sleep. DC 20 Intelligence (Nature): A braerog can teleport between trees within 60 feet of each other and create areas of grasping thorny plants.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Braerog.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Braerog.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Image 1",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Braerog.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "braerog",
+      "section_type": "Stat Block",
+      "title": "Braerog",
+      "creature": {
+        "size": "Small",
+        "type": "fey",
+        "alignment": "chaotic neutral"
+      },
+      "armor_class": "13",
+      "hit_points": "18 (4d6 + 4)",
+      "speed": {
+        "walk": "30 ft.",
+        "burrow": "10 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 8,
+          "modifier": "-1"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 6,
+          "modifier": "-2"
+        },
+        "WIS": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "skills": [
+        "Perception +3",
+        "Stealth +5"
+      ],
+      "vulnerabilities": [
+        "fire"
+      ],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "understands Sylvan but can’t speak"
+      ],
+      "challenge_rating": "1/4 (50 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Fey Ancestry",
+          "name_format": "bold_italic",
+          "description": "The braerog has advantage on saving throws against being charmed, and magic can’t put it to sleep."
+        },
+        {
+          "name": "Tree Stride (1/Round)",
+          "name_format": "bold_italic",
+          "description": "The braerog can use 10 feet of its movement to magically step into one living tree within 5 feet of it and emerge from a second living tree within 60 feet of the first, appearing in an unoccupied space within 5 feet of the second tree. Both trees must be Medium or larger."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Beak",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Briar Patch (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Thorny vines sprout from the ground in a 20-foot square starting from a point within 5 feet of the braerog. The briar patch is difficult terrain and lasts for 1 minute, until the braerog creates another patch, until the braerog uses a bonus action to dismiss the patch, or until the braerog becomes incapacitated or dies. The braerog can designate creatures immune to the vines when creating the patch. Any other creature that enters the area or starts its turn there must succeed on a DC 11 Strength saving throw or be [[Status|grappled]] by the thorny vines (escape DC 11) and [[Status|restrained]] while [[Status|grappled]] in this way."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**BRAEROG**\n*Small fey, chaotic neutral*\n**Armor Class** 13\n**Hit Points** 18 (4d6 + 4)\n**Speed** 30 ft., burrow 10 ft., climb 30 ft.\n**STR** 8 (-1) | **DEX** 17 (+3) | **CON** 13 (+1) | **INT** 6 (-2) | **WIS** 12 (+1) | **CHA** 7 (-2)\n**Skills** Perception +3, Stealth +5\n**Damage Vulnerabilities** fire\n**Senses** darkvision 60 ft., passive Perception 13\n**Languages** understands Sylvan but can’t speak\n**Challenge** 1/4 (50 XP) **Proficiency Bonus** +2\n\n***Fey Ancestry.*** The braerog has advantage on saving throws against being charmed, and magic can’t put it to sleep.\n\n***Tree Stride (1/Round).*** The braerog can use 10 feet of its movement to magically step into one living tree within 5 feet of it and emerge from a second living tree within 60 feet of the first, appearing in an unoccupied space within 5 feet of the second tree. Both trees must be Medium or larger.\n\n**ACTIONS**\n***Beak.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 3) piercing damage.\n\n***Claw.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 5 (1d4 + 3) slashing damage.\n\n***Briar Patch (Recharge 6).*** Thorny vines sprout from the ground in a 20-foot square starting from a point within 5 feet of the braerog. The briar patch is difficult terrain and lasts for 1 minute, until the braerog creates another patch, until the braerog uses a bonus action to dismiss the patch, or until the braerog becomes incapacitated or dies. The braerog can designate creatures immune to the vines when creating the patch. Any other creature that enters the area or starts its turn there must succeed on a DC 11 Strength saving throw or be grappled by the thorny vines (escape DC 11) and restrained while grappled in this way."
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "A braerog has claws of thorns. Someone proficient with woodcarver’s tools can craft a staff of briars from the claws of ten braerogs. Creating this item takes 10 days, requires other materials worth 100 gp, and someone must cast entangle on the staff each day during its creation."
+  }
+}

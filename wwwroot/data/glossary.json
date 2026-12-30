@@ -195,6 +195,19 @@
     ]
   },
   {
+    "Term": "Amplitude Conversion(X)",
+    "Definition": "Amplitude Conversion acts as Tremor Burst, with one change. The Tremor damage type is changed to X from thunder damage.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Wildcard": true,
+    "Contexts": [
+      "Status"
+    ],
+    "Aliases": [
+      "Amplitude Conversion (X)"
+    ]
+  },
+  {
     "Term": "Amulet of Health",
     "Definition": "Wondrous item, rare (requires attunement). Your Constitution score is 19 while you wear this amulet. It has no effect on you if your Constitution is 19 or higher without it.",
     "CaseSensitive": false,
@@ -531,6 +544,15 @@
     ],
     "Aliases": [
       "Bleeding"
+    ]
+  },
+  {
+    "Term": "Bleeding",
+    "Definition": "Bleeding creatures cannot regain hit points from spells or abilities. A bleeding creature can only regain hit points by consuming hit dice or completing a long rest.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
     ]
   },
   {
@@ -1229,6 +1251,15 @@
     "CaseSensitive": false,
     "NoOverlay": false,
     "Contexts": []
+  },
+  {
+    "Term": "Dazed",
+    "Definition": "If you are concentrating on a spell and become dazed, you lose concentration on that spell and it immediately fails. While dazed, you cannot concentrate on spells.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Status"
+    ]
   },
   {
     "Term": "dead/dying ghoul",
@@ -2520,6 +2551,45 @@
     ]
   },
   {
+    "Term": "nearly dying",
+    "Definition": "",
+    "CaseSensitive": false,
+    "NoOverlay": true,
+    "Contexts": [
+      "Class"
+    ],
+    "ClassPages": [
+      "Artificer"
+    ]
+  },
+  {
+    "Term": "Necklace of Adaptation",
+    "Definition": "Wondrous item, uncommon (requires attunement). While wearing this necklace, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapors, such as Cloudkill and Stinking Cloud effects, inhaled poisons, and the breath weapons of some dragons.",
+    "CaseSensitive": false,
+    "NoOverlay": false,
+    "Contexts": [
+      "Class"
+    ],
+    "ClassPages": [
+      "Artificer"
+    ],
+    "ExcludedClassPages": [],
+    "Blocks": [
+      {
+        "Type": "source",
+        "Text": "Source: Dungeon Master's Guide"
+      },
+      {
+        "Type": "item",
+        "Text": "Wondrous item, uncommon (requires attunement)"
+      },
+      {
+        "Type": "paragraph",
+        "Text": "While wearing this necklace, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapors, such as Cloudkill and Stinking Cloud effects, inhaled poisons, and the breath weapons of some dragons."
+      }
+    ]
+  },
+  {
     "Term": "Nervous Impairment",
     "Definition": "A debilitating collapse in the nervous system causes damage when a creature reaches the Nervous Impairment count for its size.",
     "CaseSensitive": false,
@@ -2577,45 +2647,6 @@
       {
         "Type": "paragraph",
         "Text": "After triggering this effect, the creature’s Nervous Impairment count is reduced to 0."
-      }
-    ]
-  },
-  {
-    "Term": "nearly dying",
-    "Definition": "",
-    "CaseSensitive": false,
-    "NoOverlay": true,
-    "Contexts": [
-      "Class"
-    ],
-    "ClassPages": [
-      "Artificer"
-    ]
-  },
-  {
-    "Term": "Necklace of Adaptation",
-    "Definition": "Wondrous item, uncommon (requires attunement). While wearing this necklace, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapors, such as Cloudkill and Stinking Cloud effects, inhaled poisons, and the breath weapons of some dragons.",
-    "CaseSensitive": false,
-    "NoOverlay": false,
-    "Contexts": [
-      "Class"
-    ],
-    "ClassPages": [
-      "Artificer"
-    ],
-    "ExcludedClassPages": [],
-    "Blocks": [
-      {
-        "Type": "source",
-        "Text": "Source: Dungeon Master's Guide"
-      },
-      {
-        "Type": "item",
-        "Text": "Wondrous item, uncommon (requires attunement)"
-      },
-      {
-        "Type": "paragraph",
-        "Text": "While wearing this necklace, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapors, such as Cloudkill and Stinking Cloud effects, inhaled poisons, and the breath weapons of some dragons."
       }
     ]
   },
@@ -4098,18 +4129,5 @@
     "CaseSensitive": false,
     "NoOverlay": false,
     "Contexts": []
-  },
-  {
-    "Term": "Amplitude Conversion(X)",
-    "Definition": "Amplitude Conversion acts as Tremor Burst, with one change. The Tremor damage type is changed to X from thunder damage.",
-    "CaseSensitive": false,
-    "NoOverlay": false,
-    "Wildcard": true,
-    "Contexts": [
-      "Status"
-    ],
-    "Aliases": [
-      "Amplitude Conversion (X)"
-    ]
   }
 ]

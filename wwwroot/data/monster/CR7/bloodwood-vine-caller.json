@@ -1,0 +1,115 @@
+{
+  "Name": "Bloodwood Vine Caller",
+  "Group": "Bloodwood Giants",
+  "Groups": [
+    "Bloodwood Giants"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "",
+  "Images": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "bloodwood-vine-caller",
+      "section_type": "Stat Block",
+      "title": "Bloodwood Vine Caller",
+      "creature": {
+        "size": "Huge",
+        "type": "giant",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "15 (natural armor)",
+      "hit_points": "136 (13d12 \u002B 52)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 19,
+          "check": "\u002B4"
+        },
+        "INT": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "WIS": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CHA": {
+          "score": 12,
+          "check": "\u002B1"
+        }
+      },
+      "saving_throws": [],
+      "skills": [
+        "Perception \u002B6"
+      ],
+      "senses": [
+        "passive Perception 16"
+      ],
+      "languages": "Giant",
+      "challenge_rating": "7 (1800 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Bleeding Strikes",
+          "name_format": "bold_italic",
+          "description": "A creature that takes damage from the giant\u2019s blood spear attack must succeed on a DC 14 Constitution saving throw or gain the bleeding condition."
+        },
+        {
+          "name": "Forest Camouflage",
+          "name_format": "bold_italic",
+          "description": "The giant has advantage on Dexterity (Stealth) checks made to hide in forested terrain."
+        },
+        {
+          "name": "Innate Spellcasting",
+          "name_format": "bold_italic",
+          "description": "The giant\u2019s spellcasting ability is Wisdom (spell save DC 14). The giant can innately cast the following spells, requiring no material components: at will: barkskin (self only), druidcraft, poison spray (at 5th level), spare the dying; 3/day each: entangle; 1/day each: blight, detect poison and disease, faerie fire, find traps, pass without a trace."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The giant makes two blood spear attacks."
+        },
+        {
+          "name": "Blood Spear",
+          "name_format": "bold_italic",
+          "description": "Melee or Ranged Weapon Attack: \u002B8 to hit, reach 15 ft. or range 60/240 ft., one target. Hit: 21 (3d10 \u002B 5) piercing damage."
+        },
+        {
+          "name": "Rock",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B8 to hit, range 60/240 ft., one target. Hit: 21 (3d10 \u002B 5) bludgeoning damage."
+        },
+        {
+          "name": "Bloodvine",
+          "name_format": "bold_italic",
+          "description": "Ranged Spell Attack: \u002B6 to hit, range 60 ft., up to three targets. Hit: 16 (2d12 \u002B 3) piercing damage, and the creature is poisoned for 1 minute. The target can make a DC 14 Constitution saving throw at the end of each of its turns. On a success, the target is no longer poisoned."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Bloodvine Drinker",
+          "name_format": "bold_italic",
+          "description": "If the giant damages a target with a bloodvine attack, the giant regains 10 hit points."
+        }
+      ],
+      "initiative": "0 (10)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The massive bloodwood spears used by these giants are too large to be effectively wielded by Medium or smaller creatures. However, an individual proficient with carpenter\u2019s tools who succeeds on a DC 12 Dexterity (Nature) check can reduce the size of a giant\u2019s spear to the equivalent of a pike (1d10 piercing damage), which inflicts the bleeding condition if targets fail a DC 12 Constitution saving throw."
+  }
+}

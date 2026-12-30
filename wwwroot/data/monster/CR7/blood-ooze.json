@@ -1,0 +1,115 @@
+{
+  "Name": "Blood Ooze",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CI was never too fond of pets. But I never thought they\u2019d be terrifying until I saw a lord feeding a prisoner to his blood ooze.\u201D*\n\n**Bloody Pets.** Vampires and practitioners of blood magic keep blood oozes as pets. They are clever enough to learn tricks, especially if rewarded with living creatures as food. Even roughly trained, blood oozes can keep watch in areas susceptible to infiltration, such as waterways or secret passages.\n\n**Trainable Servants.** Well-trained blood oozes have a penchant for understanding what their masters want. The ooze can take different shapes to please or entertain. They follow simple instructions, but an ooze might be distracted by a potential meal.\n\n**Lore.** DC 10 Intelligence (Nature): Sapient creatures that revel in blood, such as vampires, like to keep blood oozes. These terrifying jellies act quickly when they scent blood, and they can dissolve a living creature to acid-scarred bones in a matter of moments.\n\nDC 15 Intelligence (History): Stories speak of blood oozes guarding the dungeons of evil creatures. Would-be heroes run afoul of these terrors in damp passages beneath more than one fabled castle.",
+  "Information Sections": [
+    {
+      "Title": "Blood Ooze",
+      "Text": "*\u201CI was never too fond of pets. But I never thought they\u2019d be terrifying until I saw a lord feeding a prisoner to his blood ooze.\u201D*\n\n**Bloody Pets.** Vampires and practitioners of blood magic keep blood oozes as pets. They are clever enough to learn tricks, especially if rewarded with living creatures as food. Even roughly trained, blood oozes can keep watch in areas susceptible to infiltration, such as waterways or secret passages.\n\n**Trainable Servants.** Well-trained blood oozes have a penchant for understanding what their masters want. The ooze can take different shapes to please or entertain. They follow simple instructions, but an ooze might be distracted by a potential meal.\n\n**Lore.** DC 10 Intelligence (Nature): Sapient creatures that revel in blood, such as vampires, like to keep blood oozes. These terrifying jellies act quickly when they scent blood, and they can dissolve a living creature to acid-scarred bones in a matter of moments.\n\nDC 15 Intelligence (History): Stories speak of blood oozes guarding the dungeons of evil creatures. Would-be heroes run afoul of these terrors in damp passages beneath more than one fabled castle."
+    }
+  ],
+  "Image": "",
+  "Images": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "blood-ooze",
+      "section_type": "Stat Block",
+      "title": "Blood Ooze",
+      "creature": {
+        "size": "Large",
+        "type": "ooze",
+        "alignment": "unaligned"
+      },
+      "armor_class": "11",
+      "hit_points": "150 (20d10 \u002B 40)",
+      "speed": {
+        "walk": "20 ft.",
+        "climb": "20 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 3,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 3,
+          "check": "\u22124"
+        }
+      },
+      "skills": [
+        "Stealth \u002B4"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "deafened",
+        "exhaustion",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 10"
+      ],
+      "languages": "\u2014",
+      "challenge_rating": "7 (2,900 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Amorphous",
+          "name_format": "bold_italic",
+          "description": "The blood ooze can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Blood Scent",
+          "name_format": "bold_italic",
+          "description": "Double the blood ooze\u2019s blindsight for detecting living creatures that lack all their hit points. The blood ooze can use a bonus action to make a pseudopod attack against or take the Dash action to move toward such a creature."
+        },
+        {
+          "name": "Spider Climb",
+          "name_format": "bold_italic",
+          "description": "The blood ooze can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The blood ooze makes two pseudopod attacks. It can use Engulf in place of one of these attacks."
+        },
+        {
+          "name": "Pseudopod",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 12 (2d8 \u002B 3) bludgeoning damage and 7 (2d6) necrotic damage. If the target is a Medium or smaller creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained. The blood ooze can grapple up to two creatures at a time."
+        },
+        {
+          "name": "Engulf",
+          "name_format": "bold_italic",
+          "description": "One creature grappled by the blood ooze must succeed on a DC 14 Strength saving throw or be pulled into the ooze\u2019s body. An engulfed target is blinded, restrained, unable to breathe, and has total cover from effects that originate outside the ooze. At the start of each of the ooze\u2019s turns, the engulfed creature takes 18 (4d8) acid damage. The ooze can have only one creature engulfed at a time.\n\nAn engulfed creature can try to escape by taking an action to make its choice of a DC 14 Strength (Athletics) or Dexterity (Acrobatics) check. On a success, the creature escapes and uses 5 feet of movement to enter a space of its choice within 5 feet of the ooze.\n\nIf the ooze dies, an engulfed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement. The creature also gains an infusion of the ooze\u2019s life force, regaining 16 (3d10) hit points, gaining any excess as temporary hit points that last 24 hours. If a living creature dies within 24 hours of this infusion, the corpse dissolves into a blood ooze over the next hour. Magic that cures disease or removes a curse not only prevents this change, but also removes temporary hit points gained from the infusion.\n\nIf a creature dies while engulfed by the ooze, the creature\u2019s body dissolves inside the ooze. The ooze expels anything the creature wore or carried."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "A blood ooze ejects what its prey wore or carried. That means, provided no one collects these leavings, treasure can be found in and around the ooze\u2019s lair. An ooze\u2019s keepers usually collect anything of real value, however."
+  }
+}

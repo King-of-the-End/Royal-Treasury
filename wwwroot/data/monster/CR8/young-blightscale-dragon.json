@@ -1,0 +1,116 @@
+{
+  "Name": "Young Blightscale Dragon",
+  "Group": "Blightscale Dragon",
+  "Groups": [
+    "Blightscale Dragon"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blightscale_Dragon.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blightscale_Dragon.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "young-blightscale-dragon",
+      "section_type": "Stat Block",
+      "title": "Young Blightscale Dragon",
+      "creature": {
+        "size": "Large",
+        "type": "dragon (cursed)",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "18 (natural armor)",
+      "hit_points": "152 (16d10 \u002B 64)",
+      "speed": {
+        "walk": "40 ft.",
+        "fly": "80 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 19,
+          "check": "\u002B4"
+        },
+        "DEX": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 19,
+          "check": "\u002B4"
+        },
+        "INT": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "WIS": {
+          "score": 11,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 8,
+          "check": "\u22121"
+        }
+      },
+      "saving_throws": [
+        "Dex \u002B4",
+        "Wis \u002B3",
+        "Cha \u002B2"
+      ],
+      "skills": [
+        "Insight \u002B3",
+        "Perception \u002B6",
+        "Stealth \u002B4"
+      ],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "poisoned"
+      ],
+      "senses": [
+        "blindsight 30 ft.",
+        "darkvision 120 ft.",
+        "passive Perception 16"
+      ],
+      "languages": "One national language, Draconic",
+      "challenge_rating": "8 (3900 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Accursed Death",
+          "name_format": "bold_italic",
+          "description": "When the dragon dies, it exudes a cloud of sickening, accursed gas. Each creature within 20 feet of the dragon must succeed on a DC 15 Constitution saving throw or become poisoned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. However, a creature that fails two of these saving throws becomes cursed. A creature cursed in this way takes 10 (3d6) necrotic damage and can\u2019t regain hit points, and the creature\u2019s hit point maximum is reduced by an amount equal to the necrotic damage taken. Every 24 hours, the cursed creature takes 10 (3d6) necrotic damage with similar reduction to the creature\u2019s hit point maximum. If the curse reduces the target\u2019s hit point maximum to 0, the target dies."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The dragon makes three attacks: one with its bite and two with its claws."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B7 to hit, reach 10 ft., one target. Hit: 13 (2d8 \u002B 4) piercing damage and 5 (2d4) necrotic damage."
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B7 to hit, reach 5 ft., one target. Hit: 9 (2d4 \u002B 4) slashing damage and 2 (1d4) poison damage."
+        },
+        {
+          "name": "Swarm Breath (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "The dragon exhales a 30-foot cone of poisonous insects and vile gas. Each creature in that area must make a DC 15 Constitution saving throw, taking 14 (4d6) piercing damage and 28 (8d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone who has proficiency with smith\u2019s tools or leatherworker\u2019s tools can fashion the scales of an adult or ancient blightscale dragon into dragon scale mail. Doing so takes 10 days and other materials worth 5,000 gp. The armor offers no protection against Frightful Presence but grants resistance to necrotic damage and poison damage.\n\nA claw from a young or older blightscale dragon can be fashioned into a dagger of venom. Doing so requires proficiency with smith\u2019s tools or woodcarver\u2019s tools, 5 days of work, and other materials worth 1,000 gp.\n\nIf the two eye-fangs of an adult or ancient blightscale dragon are treated with a remove curse spell and buried together in soil consecrated with a hallow spell, they grow into a blight drake that emerges from the earth in 3 days. This drake bonds with the first creature to feed it.\n\nBlood and other fluids of a blightscale dragon can be harvested and used to offset the shadowsteel component when bestowing a curse of foul blight. A wyrmling is worth 250 gp, a young dragon 750 gp, an adult 1,500 gp, and an ancient dragon 3,000 gp."
+  }
+}

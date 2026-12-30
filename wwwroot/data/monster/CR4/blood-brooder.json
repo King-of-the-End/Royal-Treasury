@@ -1,0 +1,95 @@
+{
+  "Name": "Blood Brooder",
+  "Group": "Blood Brood",
+  "Groups": [
+    "Blood Brood"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "",
+  "Images": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "blood-brooder",
+      "section_type": "Stat Block",
+      "title": "Blood Brooder",
+      "creature": {
+        "size": "Large",
+        "type": "aberration",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "105 (10d10 \u002B 50)",
+      "speed": {
+        "walk": "30 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "INT": {
+          "score": 4,
+          "check": "\u22123"
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "condition_immunities": [
+        "prone"
+      ],
+      "senses": [
+        "blindsight 30 ft.",
+        "darkvision 60 ft.",
+        "passive Perception 11"
+      ],
+      "languages": "\u2014",
+      "challenge_rating": "4 (1100 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Blood Exchange",
+          "name_format": "bold_italic",
+          "description": "As a bonus action, the blood brooder can give hit points to blood bulbs within 5 feet of it, losing hit points so the bulbs gain them. The brooder can\u2019t use this trait if it has fewer than half its hit points."
+        },
+        {
+          "name": "Bulb Pouches",
+          "name_format": "bold_italic",
+          "description": "Up to eight blood bulbs can take refuge in pouches on the blood brooder\u2019s sides, entering or exiting a pouch using 5 feet of movement. Bulbs in a pouch are in the brooder\u2019s space and move with the brooder. Blood bulbs have three-quarters cover in these pouches."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The blood brooder makes three spines attacks."
+        },
+        {
+          "name": "Spines",
+          "name_format": "bold_italic",
+          "description": "Melee or Ranged Weapon Attack: \u002B5 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 10 (2d6 \u002B 3) piercing damage."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone who has proficiency with leatherworker\u2019s tools can use the hide and spines of a blood brooder to fashion spike armor. Doing so takes 5 days of work and other materials worth 50 gp."
+  }
+}

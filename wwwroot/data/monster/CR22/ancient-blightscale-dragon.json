@@ -1,0 +1,191 @@
+{
+  "Name": "Ancient Blightscale Dragon",
+  "Group": "Blightscale Dragon",
+  "Groups": [
+    "Blightscale Dragon"
+  ],
+  "Source": "Grim Hollow",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blightscale_Dragon.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blightscale_Dragon.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "ancient-blightscale-dragon",
+      "section_type": "Stat Block",
+      "title": "Ancient Blightscale Dragon",
+      "creature": {
+        "size": "Gargantuan",
+        "type": "dragon (cursed)",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "21 (natural armor)",
+      "hit_points": "420 (24d20 \u002B 168)",
+      "speed": {
+        "walk": "40 ft.",
+        "fly": "80 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 27,
+          "check": "\u002B8"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 25,
+          "check": "\u002B7"
+        },
+        "INT": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "WIS": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 8,
+          "check": "\u22121"
+        }
+      },
+      "saving_throws": [
+        "Dex \u002B7",
+        "Wis \u002B8",
+        "Cha \u002B6"
+      ],
+      "skills": [
+        "Insight \u002B8",
+        "Perception \u002B15",
+        "Stealth \u002B7"
+      ],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "poisoned"
+      ],
+      "senses": [
+        "blindsight 60 ft.",
+        "darkvision 120 ft.",
+        "passive Perception 25"
+      ],
+      "languages": "One national language, Draconic",
+      "challenge_rating": "22 (41000 XP)",
+      "proficiency_bonus": "\u002B7",
+      "traits": [
+        {
+          "name": "Accursed Death",
+          "name_format": "bold_italic",
+          "description": "When the dragon dies, it exudes a cloud of sickening, accursed gas. Each creature within 30 feet of the dragon must succeed on a DC 22 Constitution saving throw or become poisoned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. However, a creature that fails two of these saving throws becomes cursed. A creature cursed in this way takes 22 (4d10) necrotic damage and can\u2019t regain hit points, and the creature\u2019s hit point maximum is reduced by an amount equal to the necrotic damage taken. Every 24 hours, the cursed creature takes 22 (4d10) necrotic damage with similar reduction to the creature\u2019s hit point maximum. If the curse reduces the target\u2019s hit point maximum to 0, the target dies."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The dragon can use its sickening presence. It then makes three attacks: one with its bite and two with its claws."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 15 ft., one target. Hit: 21 (2d12 \u002B 8) piercing damage and 10 (3d6) necrotic damage."
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 10 ft., one target. Hit: 17 (2d8 \u002B 8) slashing damage and 5 (2d4) poison damage."
+        },
+        {
+          "name": "Tail",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 20 ft., one target. Hit: 19 (2d10 \u002B 8) bludgeoning damage."
+        },
+        {
+          "name": "Sickening Presence",
+          "name_format": "bold_italic",
+          "description": "Each creature within 60 feet of the dragon must succeed on a DC 22 Constitution saving throw or become poisoned until the end of the dragon\u2019s next turn. On a successful saving throw, the creature is immune to the dragon\u2019s Sickening Presence for 1 hour."
+        },
+        {
+          "name": "Swarm Breath (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "The dragon exhales a 90-foot cone of poisonous insects and vile gas. Each creature in that area must make a DC 22 Constitution saving throw, taking 35 (10d6) piercing damage and 42 (12d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "legendary_actions": {
+        "header": "Legendary Actions",
+        "actions_per_round": 3,
+        "intro": "The dragon can take 3 legendary actions, choosing from the options here. Only one legendary action can be used at a time and only at the end of another creature\u2019s turn. The dragon regains spent legendary actions at the start of its turn.",
+        "options": [
+          {
+            "name": "Detect",
+            "name_format": "bold_italic",
+            "description": "The dragon makes a Wisdom (Perception) check."
+          },
+          {
+            "name": "Tail Attack",
+            "name_format": "bold_italic",
+            "description": "The dragon makes a tail attack."
+          },
+          {
+            "name": "Wing Attack (Costs 2 Actions)",
+            "name_format": "bold_italic",
+            "description": "The dragon beats its wings. Each creature within {radius} feet of the dragon must succeed on a DC 23 Dexterity saving throw or take 17 (2d8 \u002B 8) bludgeoning damage and fall prone. The dragon can then fly up to half its flying speed."
+          }
+        ]
+      },
+      "lair_actions": {
+        "header": "Lair Actions",
+        "intro": "On initiative count 20 (losing initiative ties), an adult or ancient blightscale dragon takes a lair action to cause one of the following effects. The dragon can\u2019t use the same effect two rounds in a row.",
+        "options": [
+          {
+            "name": "Insect Hive",
+            "name_format": "bold_italic",
+            "description": "Insects burst from a hive built on a surface that the dragon can see within 120 feet of it. Any creature within 20 feet of the hive must succeed on a DC 15 Constitution saving throw, taking 10 (3d6) piercing damage on a failed save, or half as much damage on a successful one. A creature that ends its turn in the cloud takes 10 (3d6) piercing damage. The insects disperse on initiative count 20 of the next round. They disperse early if subjected to intense wind or a damaging area effect."
+          },
+          {
+            "name": "Puslike Fluid",
+            "name_format": "bold_italic",
+            "description": "Puslike fluid erupts in a 20-foot radius centered on a point on the ground the dragon can see within 120 feet of it. That area becomes difficult terrain, and a creature moving through this terrain must succeed on a DC 15 Strength saving throw or be grappled (escape DC 15) by the sucking glop and restrained while grappled in this way. Another creature can pull a restrained target free by taking an action and succeeding on a DC 15 Strength (Athletics) check. The ground dries sufficiently to return to normal on initiative count 20 of the next round."
+          },
+          {
+            "name": "Foul Gas",
+            "name_format": "bold_italic",
+            "description": "Foul gas belches forth in a 20-foot-radius sphere from a point the dragon can see within 120 feet of it. The cloud spreads around corners, and its area is heavily obscured. Each creature within the cloud at the start of its turn must make a DC 15 Constitution saving throw against poison. On a failed save, the creature is poisoned. Creatures that don\u2019t need to breathe or are immune to poison automatically succeed on this saving throw. This cloud disperses on initiative count 20 of the next round. It disperses early if subjected to intense wind."
+          }
+        ]
+      },
+      "legendary_reactions": {
+        "header": "Legendary Reactions",
+        "uses": 3,
+        "options": [
+          {
+            "name": "TBA",
+            "name_format": "plain",
+            "description": ""
+          }
+        ],
+        "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
+      },
+      "initiative": "0 (10)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone who has proficiency with smith\u2019s tools or leatherworker\u2019s tools can fashion the scales of an adult or ancient blightscale dragon into dragon scale mail. Doing so takes 10 days and other materials worth 5,000 gp. The armor offers no protection against Frightful Presence but grants resistance to necrotic damage and poison damage.\n\nA claw from a young or older blightscale dragon can be fashioned into a dagger of venom. Doing so requires proficiency with smith\u2019s tools or woodcarver\u2019s tools, 5 days of work, and other materials worth 1,000 gp.\n\nIf the two eye-fangs of an adult or ancient blightscale dragon are treated with a remove curse spell and buried together in soil consecrated with a hallow spell, they grow into a blight drake that emerges from the earth in 3 days. This drake bonds with the first creature to feed it.\n\nBlood and other fluids of a blightscale dragon can be harvested and used to offset the shadowsteel component when bestowing a curse of foul blight. A wyrmling is worth 250 gp, a young dragon 750 gp, an adult 1,500 gp, and an ancient dragon 3,000 gp."
+  },
+  "Information Sections": [
+    {
+      "Title": "A Blightscale Dragon\u2019s Lair",
+      "Text": "Blightscale dragons create temporary lairs in which they suffer the curse in rage and despair. Whether a cave or a building, the dragon pulls easy entrances down so that none can view it in its agonized state. The air inside is rank, and those who draw a full breath become nauseated. The curse attracts insects that construct colonies resembling yellow, congealed lumps."
+    },
+    {
+      "Title": "Regional Effects",
+      "Text": "An adult or ancient blightscale dragon\u2019s curse warps the land around the dragon\u2019s lair, creating one or more of the following effects:\n\n\u2022 The smell of decay can be detected 6 miles from the lair, growing stronger as one moves nearer.\n\n\u2022 Water sources within 1 mile of the lair have soured, and the water smells and tastes foul. Only the dragon can drink it safely. Any other creature that does so must succeed on a DC 15 Constitution saving throw 10 minutes later or become poisoned. A poisoned creature can repeat the saving throw every hour, ending the effect on itself on a success. A creature that succeeds on a DC 15 Wisdom (Medicine) check or a DC 15 Wisdom check using proficiency with an herbalism kit can cure this condition with 10 minutes of effort.\n\n\u2022 Vegetation within 1 mile of the lair is sickly and nasty. It provides no more than half its normal food value. Within 1,500 feet of the lair, plants are inedible, and no wildlife can be found.\n\n\u2022 Beasts and plant creatures within 1 mile of the lair are aggressive and hard to reason with. In combat, at the start of its turn, such a creature gains advantage on all melee weapon attack rolls it makes during that turn, but attack rolls against it have advantage until the start of its next turn. Effects that cure disease can end this effect for 1 day, but it returns if the creature remains in the area.\n\nIf the dragon dies, these effects fade over 2d4 days. Signs of environmental damage remain indefinitely."
+    }
+  ]
+}

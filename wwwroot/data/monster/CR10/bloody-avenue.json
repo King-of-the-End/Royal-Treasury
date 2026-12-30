@@ -1,0 +1,134 @@
+{
+  "Name": "Bloody Avenue",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CThe rulers of this city hold supreme power over its population, crushing rebels in the streets. Or sometimes crushing rebels with the streets.\u201D*\n\n**Grisly Masonry.** The lengths to which evil dictators go to maintain power beggars the imagination. Wicked minions, obedient thralls, and greedy mercenaries are all tools to hold sway over a population. One of the most horrifying and imaginative instruments, however, is the bloody avenue.\n\nArcanists mix the blood and bones of slain foes with the masonry of city streets, making them weapons of subjugation. The ritual connects the senses of the bloody avenue to other servants of the city\u2019s overlord. Using this bond, bloody avenues deliver information to other agents in the city.\n\n**Stone and Bone.** When a bloody avenue attacks, dirt, stone, and bone coalesce into a malleable snakelike form. It can mire anyone standing on it when it activates, and it can slam nearby enemies or hurl rubble at them.\n\n**Lore.** DC 15 Intelligence (History): Rulers with few scruples and access to powerful arcane rituals have turned streets into guardian constructs. The telltale signs of this ritual are blood and bone in the masonry and tiny runes on the cobbles.\n\nDC 20 Intelligence (Arcana): A bloody avenue is hard to escape\u2014it mires those around it in rubble. It can also alert other beings, such as the city watch.",
+  "Information Sections": [
+    {
+      "Title": "Bloody Avenue",
+      "Text": "*\u201CThe rulers of this city hold supreme power over its population, crushing rebels in the streets. Or sometimes crushing rebels with the streets.\u201D*\n\n**Grisly Masonry.** The lengths to which evil dictators go to maintain power beggars the imagination. Wicked minions, obedient thralls, and greedy mercenaries are all tools to hold sway over a population. One of the most horrifying and imaginative instruments, however, is the bloody avenue.\n\nArcanists mix the blood and bones of slain foes with the masonry of city streets, making them weapons of subjugation. The ritual connects the senses of the bloody avenue to other servants of the city\u2019s overlord. Using this bond, bloody avenues deliver information to other agents in the city.\n\n**Stone and Bone.** When a bloody avenue attacks, dirt, stone, and bone coalesce into a malleable snakelike form. It can mire anyone standing on it when it activates, and it can slam nearby enemies or hurl rubble at them.\n\n**Lore.** DC 15 Intelligence (History): Rulers with few scruples and access to powerful arcane rituals have turned streets into guardian constructs. The telltale signs of this ritual are blood and bone in the masonry and tiny runes on the cobbles.\n\nDC 20 Intelligence (Arcana): A bloody avenue is hard to escape\u2014it mires those around it in rubble. It can also alert other beings, such as the city watch."
+    }
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "bloody-avenue",
+      "section_type": "Stat Block",
+      "title": "Bloody Avenue",
+      "creature": {
+        "size": "Huge",
+        "type": "construct",
+        "alignment": "unaligned"
+      },
+      "armor_class": "17 (natural armor)",
+      "hit_points": "184 (16d12 \u002B 80)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 23,
+          "check": "\u002B6"
+        },
+        "DEX": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "INT": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "skills": [
+        "Perception \u002B5"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "unconscious"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "tremorsense 60 ft.",
+        "passive Perception 15"
+      ],
+      "languages": "understands one language but can\u2019t speak",
+      "challenge_rating": "10 (5,900 XP)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Disguised Appearance",
+          "name_format": "bold_italic",
+          "description": "While the bloody avenue remains motionless, it is indistinguishable from a normal roadway. Other creatures can occupy the avenue\u2019s space while it remains motionless. A creature who uses an action to examine the roadway and succeeds on a DC 15 Intelligence (Arcana or Investigation) check spots the blood-tinged mortar with bits of bone and tiny runes on the cobbles, which can give the nature of the avenue away."
+        },
+        {
+          "name": "Mire",
+          "name_format": "bold_italic",
+          "description": "The ground within 40 feet of the bloody avenue is difficult terrain for creatures of the avenue\u2019s choice. Such a creature that enters that area for the first time on a turn or starts its turn there must succeed on a DC 17 Strength saving throw or become grappled by the ground (escape DC 17). A creature that fails by 5 or more is restrained while grappled in this way."
+        },
+        {
+          "name": "Rise",
+          "name_format": "bold_italic",
+          "description": "On the bloody avenue\u2019s first turn, as it acts, it takes a serpentine form. When it does, each other creature in its space must make a DC 18 Dexterity saving throw. On a failure, the creature is pushed to an unoccupied space within 5 feet of the avenue and knocked prone. If the save succeeds, the creature can choose the space it is pushed into and doesn\u2019t fall prone."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The bloody avenue makes two attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B10 to hit, reach 10 ft., one target. Hit: 28 (4d10 \u002B 6) bludgeoning damage."
+        },
+        {
+          "name": "Hurl Rubble",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B10 to hit, range 60/120 ft., one target. Hit: 24 (4d8 \u002B 6) bludgeoning damage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Alarm (Recharges after a Short or Long Rest)",
+          "name_format": "bold_italic",
+          "description": "When trigger conditions are met, such as specific, identifiable creatures arriving on or near the bloody avenue, the avenue can alert another creature within 1 mile. That creature receives a telepathic image of the reason the avenue sent the alert."
+        }
+      ],
+      "initiative": "-1 (9)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Part of the ritual to create a bloody avenue requires jet gems and diamonds. Among the rubble of the construct, gems worth 500 gp can be found with a 10-minute search. Each successful DC 15 Intelligence (Investigation) or Wisdom (Perception) check made during this search cuts the time in half, to a minimum of 1 minute.",
+    "items": [
+      {
+        "name": "Salvage gems",
+        "description": "Gems worth 500 gp found among the rubble of the construct.",
+        "image_url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/items/monster-loot/CR10/Bloody%20Avenue/Bloody_Avenue_Treasure.jpg"
+      }
+    ]
+  }
+}
