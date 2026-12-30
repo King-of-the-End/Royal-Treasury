@@ -1,0 +1,128 @@
+{
+  "Name": "Incensed Mob",
+  "Source": "Depths of Charity",
+  "Information": "An Incensed Mob is a group of hostile individuals all fighting together in an irate state. This stat block represents anything from irritated townsfolk to groups of trained combatants. The mob\u2019s statistics change based on its size.",
+  "Information Sections": [
+    {
+      "Title": "Incensed Mob",
+      "Text": "An Incensed Mob is a group of hostile individuals all fighting together in an irate state. This stat block represents anything from irritated townsfolk to groups of trained combatants. The mob\u2019s statistics change based on its size."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR7/Incencesed%20Crowd.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR7/Incencesed%20Crowd.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "incensed_mob_gargantuan",
+      "section_type": "Stat Block",
+      "title": "Incensed Mob",
+      "tag": "Gargantuan",
+      "creature": {
+        "size": "Gargantuan",
+        "type": "swarm of Medium humanoids"
+      },
+      "armor_class": "15 (scale bonus)",
+      "hit_points": "165 (30d8 \u002B 30)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "quality_traits": [
+        "Swarm (Medium)"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 24,
+          "check": "\u002B7"
+        },
+        "DEX": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 10
+        }
+      },
+      "skills": [
+        "Athletics \u002B11"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "grappled",
+        "paralyzed",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "passive Perception 11"
+      ],
+      "languages": [
+        "each member knows languages separately"
+      ],
+      "challenge_rating": "10 (5,900 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Bloodied Consequences",
+          "name_format": "bold_italic",
+          "description": "When the mob is [[Status|Bloodied]] (reduced to half its total hit points or fewer), it loses its Grappling Mob trait and its attacks deal half as much damage."
+        },
+        {
+          "name": "Grappling Mob",
+          "name_format": "bold_italic",
+          "description": "The mob has advantage on checks made to grapple others. A creature grappled by it who is smaller than the mob is [[Status|Restrained]] while grappled by it. The mob can grapple creatures of one size larger or smaller than it."
+        },
+        {
+          "name": "Great Reactions",
+          "name_format": "bold_italic",
+          "description": "The mob regains its reaction at the start of each creature\u2019s turn, and it can make an opportunity attack against any creature that moves into or out of one of the spaces it is occupying."
+        },
+        {
+          "name": "Mass Vulnerability",
+          "name_format": "bold_italic",
+          "description": "If the mob is targeted by an attack or effect that affects every space it is in (such as the sphere of a fireball), it takes double damage from it."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Collective Attack",
+          "name_format": "bold_italic",
+          "description": "The mob can either make a Mob Attack against each creature within its reach, or can make a grapple attempt against them\u2014it chooses which for each target."
+        },
+        {
+          "name": "Focused Attack",
+          "name_format": "bold_italic",
+          "description": "The mob makes three Mob Attacks."
+        },
+        {
+          "name": "Mob Attack",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B11 to hit, reach 5 ft., one target. Hit: 35 (8d6 \u002B 7) bludgeoning, piercing, or slashing damage."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Manipulation",
+          "name_format": "bold_italic",
+          "description": "Each creature grappled by the mob must make a DC 19 Strength saving throw. On a failure, they are moved to any space the mob chooses within its own space."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Tables": []
+}

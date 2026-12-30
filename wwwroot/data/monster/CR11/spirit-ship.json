@@ -1,0 +1,194 @@
+{
+  "Name": "Spirit Ship",
+  "Group": "Ghost Pirates",
+  "Source": "Depths of Charity",
+  "Information": "A spirit ship is a living vessel, haunted by a history of use. Spirit ships are generally created when a ship\u2019s crew goes down with a pirate ship or other vessel, and they collectively become a spiritual phenomenon bound to it. The most common example ends up being pirate crews who rise again with their ship, and continue to attack seafarers even in death. In these cases, the ship or captain is usually the \u201Csource\u201D of the spirits, and the destruction of one or the other may weaken or exorcise the entire crew.\n\n**Aquatic Ambusher.** A ghost pirate crew and their ship can exist underwater, unbound by the limitations of flesh and blood. As such, it is common for these ships to travel below the waves, rising like a beast from below to ambush and attack other ships. Similarly, they can dive underwater mid-combat as a means to escape or reposition.\n\nIf they wish to, a spirit ship can drag a bubble of air with it to allow captives to breathe, so they might flee with those they find valuable. On the other hand, if they are boarded, they may dive underwater without such a bubble to drown and disperse those who have invaded their ship, as their own crew will remain unaffected.",
+  "Information Sections": [
+    {
+      "Title": "Spirit Ship",
+      "Text": "A spirit ship is a living vessel, haunted by a history of use. Spirit ships are generally created when a ship\u2019s crew goes down with a pirate ship or other vessel, and they collectively become a spiritual phenomenon bound to it. The most common example ends up being pirate crews who rise again with their ship, and continue to attack seafarers even in death. In these cases, the ship or captain is usually the \u201Csource\u201D of the spirits, and the destruction of one or the other may weaken or exorcise the entire crew.\n\n**Aquatic Ambusher.** A ghost pirate crew and their ship can exist underwater, unbound by the limitations of flesh and blood. As such, it is common for these ships to travel below the waves, rising like a beast from below to ambush and attack other ships. Similarly, they can dive underwater mid-combat as a means to escape or reposition.\n\nIf they wish to, a spirit ship can drag a bubble of air with it to allow captives to breathe, so they might flee with those they find valuable. On the other hand, if they are boarded, they may dive underwater without such a bubble to drown and disperse those who have invaded their ship, as their own crew will remain unaffected."
+    },
+    {
+      "Title": "Legendary Breakage",
+      "Text": "The following is a list of part break consequences specific to this monster."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Spirit%20Ship.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Spirit%20Ship.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "spirit_ship",
+      "section_type": "Stat Block",
+      "title": "Spirit Ship",
+      "creature": {
+        "size": "Gargantuan",
+        "type": "spirit (construct, vehicle)",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "248 (16d20 \u002B 80)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "(hover) 30 ft.",
+        "swim": "30 ft.",
+        "water tread": "50 ft."
+      },
+      "quality_traits": [
+        "Capacity (60 units)",
+        "massive (M/10 feet/DC 18)"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 23,
+          "check": "\u002B6"
+        },
+        "DEX": {
+          "score": 7,
+          "check": "\u22122",
+          "save": "\u002B2"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "INT": {
+          "score": 7,
+          "check": "\u22122",
+          "save": "\u002B2"
+        },
+        "WIS": {
+          "score": 7,
+          "check": "\u22122",
+          "save": "\u002B2"
+        },
+        "CHA": {
+          "score": 16,
+          "check": "\u002B3"
+        }
+      },
+      "skills": [
+        "Perception \u002B6",
+        "Stealth \u002B2"
+      ],
+      "resistances": [
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "cold",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 60 ft.",
+        "darkvision 120 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "understands the languages of its crew"
+      ],
+      "challenge_rating": "11 (7,200 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "legendary_resistances": "2/Day",
+      "traits": [
+        {
+          "name": "Crew Actions",
+          "name_format": "bold_italic",
+          "description": "Creatures that the ship allows to control it can, while on the ship, use one of its \u201CCrew Actions\u201D instead of their own, using the ship\u2019s statistics, but choosing their own targets for those actions, and requiring the same action type as it is listed on this stat block."
+        },
+        {
+          "name": "Ghost Fog",
+          "name_format": "bold_italic",
+          "description": "The ship is surrounded by an effect identical to the *fog cloud* spell, which spreads 20 feet around it on each side. The ship and its crew are heavily obscured while within, but their own vision is unaffected. If blown away or dispersed, this fog reappears next time the ship uses its Teleport action."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Crash",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B10 to hit, reach 10 ft., one target. Hit: 61 (10d10 \u002B 6) bludgeoning damage. If its target is Gargantuan or smaller, it must make a DC 18 Strength saving throw or be knocked [[Status|Prone]] (if it is immune to being knocked prone or is a vehicle, its speed is reduced to half until the end of its next turn)."
+        },
+        {
+          "name": "Spirit Bombardment",
+          "name_format": "bold_italic",
+          "description": "The ship fires a bombardment of cannons at two targets within 300 feet, each made as a Ranged Weapon Attack: \u002B10 to hit, one target. Hit: 20 (4d6 \u002B 6) bludgeoning damage plus 14 (4d6) psychic damage. It can fire at the same target twice if it wishes to."
+        },
+        {
+          "name": "Teleport (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "The ship and its crew/passengers teleport to an unoccupied space within 500 feet, vanishing in a thick cloud of fog and reappearing in the same manner."
+        },
+        {
+          "name": "Crew Action: Cannonfire (2/Round)",
+          "name_format": "bold_italic",
+          "description": "The ship uses its Spirit Bombardment, but only targeting one creature, and ignoring its own Massive trait."
+        },
+        {
+          "name": "Crew Action: Ship Tether (2/Round)",
+          "name_format": "bold_italic",
+          "description": "The ship fires an ethereal tether at another vehicle or creature within 40 feet of the ship, which must be Gargantuan, Titanic, or Tremendous. That target must make a DC 18 Dexterity saving throw, or else is [[Status|Grappled]] by this ship as the tether digs into it. While [[Status|Grappled]] this way, the target cannot move further away from the ship, and the tether\u2019s length shortens as the space between it and its target shrinks. Creatures on the ship can spend movement equal to half the length of the tether to slide along it to board or reach the target, either ending their movement at the tether or in an unoccupied space adjacent to it. This effect ends if the grapple is broken."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Crew Action: Command Teleport (1/Round)",
+          "name_format": "bold_italic",
+          "description": "The highest-ranking crew member must use their action to command this bonus action. When taken, the ship uses its Teleport action as long as it is charged."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Crew Action: Repel (3/Round)",
+          "name_format": "bold_italic",
+          "description": "If a creature attempts to board the ship, the crew member makes an Athletics check against them to attempt to shove them back 5 feet. If they win, the creature boarding the ship cannot enter the ship\u2019s space this turn. Only one creature can take this reaction per turn."
+        }
+      ],
+      "initiative": "-2 (8)"
+    }
+  ],
+  "Tables": [
+    {
+      "Title": "",
+      "Columns": [
+        "Result",
+        "Breakage"
+      ],
+      "Rows": [
+        [
+          "1",
+          "Crew Damage. Each of the ship\u2019s Crew Actions can only be taken once per round."
+        ],
+        [
+          "2",
+          "Disrupted Momentum. The ship no longer benefits from its Massive trait."
+        ],
+        [
+          "3",
+          "Waterlogged. The ship\u2019s movement speeds each decrease by 15."
+        ],
+        [
+          "4",
+          "Vulnerable. All attacks made against the ship have advantage for 1 minute."
+        ],
+        [
+          "5",
+          "Enervated. All save DCs for the ship\u2019s spells, attacks, and traits are reduced by 1d3."
+        ],
+        [
+          "6",
+          "Exhausted. The ship suffers a \u22122 penalty to all attack rolls, ability checks, and saving throws."
+        ]
+      ]
+    }
+  ]
+}

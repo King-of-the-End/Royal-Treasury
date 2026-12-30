@@ -1,0 +1,214 @@
+{
+  "Name": "Scatter Drone",
+  "Source": "Depths of Charity",
+  "Information": "Scatter drones are hovering mechanisms that are powered by an arcane core. They are calibrated to follow the commands of a single creature at a time, and can circle them to support as needed. Their body functions as a cannon that can fire intense bolts of heat and light that can hurt or shock targets, either as suppressive fire or to make an opening for their allies.\n\n**Exolunar Origin.** The technology used to create scatter drones originates from an unknown inventor in High Wave, who refused to speak about their process. With the emergence of exolunar technology in the country, it has come to be suspected that the inventor found a downed astradeck and reverse-engineered some of its defense systems to create these drones.",
+  "Information Sections": [
+    {
+      "Title": "Scatter Drones",
+      "Text": "Scatter drones are hovering mechanisms that are powered by an arcane core. They are calibrated to follow the commands of a single creature at a time, and can circle them to support as needed. Their body functions as a cannon that can fire intense bolts of heat and light that can hurt or shock targets, either as suppressive fire or to make an opening for their allies.\n\n**Exolunar Origin.** The technology used to create scatter drones originates from an unknown inventor in High Wave, who refused to speak about their process. With the emergence of exolunar technology in the country, it has come to be suspected that the inventor found a downed astradeck and reverse-engineered some of its defense systems to create these drones."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Scatter%20Drone.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Scatter%20Drone.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "section_type": "Stat Block",
+      "creature": {
+        "size": "Small",
+        "type": "construct"
+      },
+      "armor_class": "15",
+      "hit_points": "18 (4d6 \u002B 4)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "(hover) 30 ft.",
+        "0-G acceleration": "50 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 6,
+          "check": "\u22122"
+        },
+        "DEX": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "CON": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "WIS": {
+          "score": 16,
+          "check": "\u002B4"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "enraged",
+        "exhaustion",
+        "paralyzed",
+        "poisoned",
+        "unconscious"
+      ],
+      "senses": [
+        "blindsight 20 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "understands the languages of its creator"
+      ],
+      "challenge_rating": "1 (200 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Disengaging Fire",
+          "name_format": "bold_italic",
+          "description": "When the drone attacks any creature, it does not provoke opportunity attacks against them until the end of the turn."
+        },
+        {
+          "name": "Proficiency Match",
+          "name_format": "bold_italic",
+          "description": "A scatter drone adds the difference between its proficiency bonus and that of the creature it is assigned to as a bonus to its attack and damage rolls."
+        },
+        {
+          "name": "Sympathetic Warp",
+          "name_format": "bold_italic",
+          "description": "If an allied creature within 20 feet of the drone teleports, the drone can choose to teleport with them. When they do, they emerge in any unoccupied space they choose within 20 feet of the ally who teleported."
+        }
+      ],
+      "id": "scatter_drone_assault",
+      "title": "Scatter Drone (Assault)",
+      "tag": "Assault",
+      "actions": [
+        {
+          "name": "Blast Wave Bolt",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B7 to hit, range 20 ft., one target. Hit: 16 (1d10 \u002B 5) thunder damage. If the target of this attack is Large or smaller, they are pushed back from the drone by a number of feet equal to the damage they took, rounded up to the nearest increment of 5. If the attack exceeded their Armor Class by 5 or more, they are also knocked [[Status|Prone]] if they\u2019re pushed."
+        },
+        {
+          "name": "Light Bolt",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B7 to hit, range 20 ft., one target. Hit: 14 (2d8 \u002B 5) radiant damage."
+        }
+      ],
+      "initiative": "\u002B5 (15)"
+    },
+    {
+      "section_type": "Stat Block",
+      "creature": {
+        "size": "Small",
+        "type": "construct"
+      },
+      "armor_class": "15",
+      "hit_points": "18 (4d6 \u002B 4)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "(hover) 30 ft.",
+        "0-G acceleration": "50 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 6,
+          "check": "\u22122"
+        },
+        "DEX": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "CON": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "WIS": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "enraged",
+        "exhaustion",
+        "paralyzed",
+        "poisoned",
+        "unconscious"
+      ],
+      "senses": [
+        "blindsight 20 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "understands the languages of its creator"
+      ],
+      "challenge_rating": "1 (200 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Disengaging Fire",
+          "name_format": "bold_italic",
+          "description": "When the drone attacks any creature, it does not provoke opportunity attacks against them until the end of the turn."
+        },
+        {
+          "name": "Proficiency Match",
+          "name_format": "bold_italic",
+          "description": "A scatter drone adds the difference between its proficiency bonus and that of the creature it is assigned to as a bonus to its attack and damage rolls."
+        },
+        {
+          "name": "Sympathetic Warp",
+          "name_format": "bold_italic",
+          "description": "If an allied creature within 20 feet of the drone teleports, the drone can choose to teleport with them. When they do, they emerge in any unoccupied space they choose within 20 feet of the ally who teleported."
+        }
+      ],
+      "id": "scatter_drone_sentry",
+      "title": "Scatter Drone (Sentry)",
+      "tag": "Sentry",
+      "actions": [
+        {
+          "name": "Blue Flare Bolt",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B7 to hit, range 20 ft., one target. Hit: 9 (1d6 \u002B 5) lightning damage. Unless the target is immune to this attack\u2019s damage, the next attack made against them before the drone\u2019s next turn has advantage."
+        },
+        {
+          "name": "Light Bolt",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B7 to hit, range 20 ft., one target. Hit: 12 (2d6 \u002B 5) radiant damage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Sabotage Shield",
+          "name_format": "bold_italic",
+          "description": "When an ally within 20 feet of the drone would take damage from an attack, the drone can move into a space adjacent to that creature and become the target of the attack instead. If the attack reduces the drone to 0 hit points, half of the damage that exceeds the drone\u2019s remaining hit points is dealt to the original target."
+        }
+      ],
+      "initiative": "\u002B5 (15)"
+    }
+  ],
+  "Tables": []
+}

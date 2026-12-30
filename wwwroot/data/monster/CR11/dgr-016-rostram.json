@@ -1,0 +1,135 @@
+{
+  "Name": "DGR 016 - ROSTRAM",
+  "Group": "DGR Frame Units",
+  "Source": "Depths of Charity",
+  "Information": "ROSTRAM is a glacial DGR designed for environmental control. It is capable of producing huge, freezing chunks of ice to block off chunks of the battlefield, which it can also manipulate with ease. It was constructed with technology that allows it to phase through ice and snow briefly, as though gliding in and out of their own disastrous terrain.",
+  "Information Sections": [
+    {
+      "Title": "DGR 016 - ROSTRAM",
+      "Text": "ROSTRAM is a glacial DGR designed for environmental control. It is capable of producing huge, freezing chunks of ice to block off chunks of the battlefield, which it can also manipulate with ease. It was constructed with technology that allows it to phase through ice and snow briefly, as though gliding in and out of their own disastrous terrain."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/DGR%20016%20-%20ROSTRAM.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/DGR%20016%20-%20ROSTRAM.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "dgr_016_rostram",
+      "section_type": "Stat Block",
+      "title": "DGR 016 - ROSTRAM",
+      "creature": {
+        "size": "Huge",
+        "type": "construct (DGR) [footprint 3]"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "161 (14d12 \u002B 70)",
+      "threshold": "10",
+      "speed": {
+        "walk": "30 ft.",
+        "fly": "(hover) 30 ft.",
+        "swim": "50 ft.",
+        "0-G acceleration": "140 ft."
+      },
+      "quality_traits": [
+        "Immutable",
+        "magical"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 26,
+          "check": "\u002B8"
+        },
+        "DEX": {
+          "score": 7,
+          "check": "\u22122",
+          "save": "\u002B2"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5",
+          "save": "\u002B9"
+        },
+        "INT": {
+          "score": 8,
+          "check": "\u22121",
+          "save": "\u002B3"
+        },
+        "WIS": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CHA": {
+          "score": 8,
+          "check": "\u22121"
+        }
+      },
+      "skills": [
+        "Perception \u002B7"
+      ],
+      "resistances": [
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "cold",
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "poisoned",
+        "unconscious"
+      ],
+      "senses": [
+        "tremorsense 60 ft.",
+        "blindsight 60 ft.",
+        "passive Perception 17"
+      ],
+      "languages": [
+        "understands all, but doesn\u2019t speak"
+      ],
+      "challenge_rating": "11 (7,200 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Cold Burrow",
+          "name_format": "bold_italic",
+          "description": "The DGR can use its swim speed as a burrow speed when it is moving through ice and snow. It slides through them without disturbing the material, as though passing through them ethereally. If it ends its turn within snow or ice, only then does it leave an impression within and offset the material."
+        },
+        {
+          "name": "Freezing Debris",
+          "name_format": "bold_italic",
+          "description": "At the start of each of its turns, as long as the DGR is not [[Status|Incapacitated]], it can create two large pieces of ice in one of two forms, which remain for 1 minute or until destroyed; these ice chunks appear in unoccupied spaces within 60 feet of the DGR: they can appear as a 10-foot-radius, 30-foot-high cylinder of ice centered on a point the DGR chooses, or in an underwater or zero-gravity environment as a 15-foot-radius sphere of ice. If these ice chunks are created within a space too small to fit them, they fill the space available and then stop. If they do not have at least four 5-foot cubes to fill, they cannot appear in that space.\n\nEach of these pieces of debris is a Huge object that has 15 AC, 30 hit points, resistance to bludgeoning, piercing, and slashing damage, immunity to cold, necrotic, and poison damage, and vulnerability to thunder damage. Any creature that starts their turn in contact with one or makes an attack against them from within 10 feet takes 10 cold damage. If the DGR attacks a creature that is within 10 feet of one of its stationary Freezing Debris chunks, it adds a d4 to the attack roll."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The DGR makes two Tundral Strike attacks."
+        },
+        {
+          "name": "Tundral Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B12 to hit, reach 10 ft., one target. Hit: 19 (2d10 \u002B 8) bludgeoning damage plus 14 (4d6) cold damage."
+        },
+        {
+          "name": "Ice Spines",
+          "name_format": "bold_italic",
+          "description": "The DGR causes each of the Freezing Debris chunks it has created to produce a burst of frost and spit out spears of ice, targeting any creature the DGR wishes within 20 feet of any of them. Each target must make a DC 14 Dexterity saving throw, taking 18 (4d8) piercing damage and 18 (4d8) cold damage on a failure, or half as much damage on a success. Creatures who fail by 5 points or more are also [[Status|Restrained]] by ice until the end of their next turn."
+        },
+        {
+          "name": "Hurl Debris",
+          "name_format": "bold_italic",
+          "description": "The DGR picks up and hurls one of its Freezing Debris chunks within 10 feet of it at a target within 60 feet (120 feet in a zero-gravity environment) as a Ranged Weapon Attack: \u002B12 to hit. Whether it deals damage or not, this destroys the Freezing Debris chunk. Hit: 30 (4d10 \u002B 8) bludgeoning damage plus 22 (4d10) cold damage."
+        }
+      ],
+      "initiative": "-2 (8)"
+    }
+  ],
+  "Tables": []
+}

@@ -1,0 +1,130 @@
+{
+  "Name": "Sea Giant",
+  "Source": "Depths of Charity",
+  "Information": "Sea giants are massive subnautical giantkin who can breathe water and air, but spend almost all of their time in the water. They have standing equal to fire giants, and feature a marshy green hue to their skin, which also develops hard mollusk-like patches.\n\n**Cave Depths.** Sea giant tribes will usually consist of several dozen members, forming a loose community that occupies porous, expansive cave systems below the sea. Usually they are spread out enough to keep to themselves, but do have a sense of community and an internal hierarchy they adhere to. Sea giants are hostile toward those from outside their homes if found within.\n\n**Coral Armor.** Sea giants create weapons and armor out of specially grown coral that can be shaped and compressed to be much less brittle than natural coral. Their armor is hard enough to deflect most metal, and can regenerate from chipping and breakage over time.\n\n**Israbae\u2019s Current Stone.** Groups of sea giants know how to construct a house-sized monolith called a Current Stone, which is thought to use a blessing from the sea goddess Israbae to achieve its supernatural effects: control over tides and ocean weather within 1 mile of the stone. This is held within the deepest pit of their communal homes, and is used to repel or trap prey, invaders, captives, or generally create favorable living conditions.",
+  "Information Sections": [
+    {
+      "Title": "Sea Giant",
+      "Text": "Sea giants are massive subnautical giantkin who can breathe water and air, but spend almost all of their time in the water. They have standing equal to fire giants, and feature a marshy green hue to their skin, which also develops hard mollusk-like patches.\n\n**Cave Depths.** Sea giant tribes will usually consist of several dozen members, forming a loose community that occupies porous, expansive cave systems below the sea. Usually they are spread out enough to keep to themselves, but do have a sense of community and an internal hierarchy they adhere to. Sea giants are hostile toward those from outside their homes if found within.\n\n**Coral Armor.** Sea giants create weapons and armor out of specially grown coral that can be shaped and compressed to be much less brittle than natural coral. Their armor is hard enough to deflect most metal, and can regenerate from chipping and breakage over time.\n\n**Israbae\u2019s Current Stone.** Groups of sea giants know how to construct a house-sized monolith called a Current Stone, which is thought to use a blessing from the sea goddess Israbae to achieve its supernatural effects: control over tides and ocean weather within 1 mile of the stone. This is held within the deepest pit of their communal homes, and is used to repel or trap prey, invaders, captives, or generally create favorable living conditions."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/Giant%2C%20Sea.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/Giant%2C%20Sea.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "sea_giant",
+      "section_type": "Stat Block",
+      "title": "Sea Giant",
+      "creature": {
+        "size": "Huge",
+        "type": "giant",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "115 (10d10 \u002B 50)",
+      "speed": {
+        "walk": "30 ft.",
+        "swim": "40 ft."
+      },
+      "quality_traits": [
+        "Amphibious"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 18,
+          "check": "\u002B4"
+        },
+        "DEX": {
+          "score": 20,
+          "check": "\u002B5",
+          "save": "\u002B9"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5",
+          "save": "\u002B9"
+        },
+        "INT": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "WIS": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CHA": {
+          "score": 12,
+          "check": "\u002B1",
+          "save": "\u002B5"
+        }
+      },
+      "skills": [
+        "Athletics \u002B8",
+        "Perception \u002B6",
+        "Stealth \u002B9",
+        "Survival \u002B6"
+      ],
+      "resistances": [
+        "acid"
+      ],
+      "immunities": [
+        "cold"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "Giant"
+      ],
+      "challenge_rating": "9 (5,000 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Refined Coral Armor",
+          "name_format": "bold_italic",
+          "description": "Each instance of bludgeoning, piercing, and slashing damage the giant takes from any attack or effect is reduced by 5."
+        },
+        {
+          "name": "Underwater Camouflage",
+          "name_format": "bold_italic",
+          "description": "While underwater, the giant has advantage on Stealth checks."
+        },
+        {
+          "name": "Water Adept",
+          "name_format": "bold_italic",
+          "description": "The giant\u2019s ranged attacks can use their long range as their normal range while underwater, and their attacks never suffer disadvantage as a result of being submerged."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The giant makes two weapon attacks."
+        },
+        {
+          "name": "Coral Spear",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B9 to hit, reach 15 ft., one target, or a Ranged Weapon Attack: \u002B9 to hit, range 30/120 ft., one target. Hit: 23 (4d8 \u002B 5) piercing damage. The giant carries two coral spears. If it is underwater, after throwing it, the giant can recall its spears to its hand automatically."
+        },
+        {
+          "name": "Hydroburst Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B8 to hit, reach 10 ft., one target. Hit: 15 (2d10 \u002B 4) bludgeoning damage. If this attack is made against a swimming creature that does not have a swim speed, it has advantage."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Recall Spears",
+          "name_format": "bold_italic",
+          "description": "If the giant and its spears are at least partially submerged in water, the giant recalls its spears to it as long as they are within 120 feet."
+        }
+      ],
+      "initiative": "\u002B5 (15)"
+    }
+  ],
+  "Tables": []
+}

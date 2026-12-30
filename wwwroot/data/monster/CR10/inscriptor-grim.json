@@ -1,0 +1,116 @@
+{
+  "Name": "Inscriptor, Grim",
+  "Group": "Inscriptor",
+  "Source": "Depths of Charity",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR10/The%20Author.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR10/The%20Author.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "inscriptor_grim",
+      "section_type": "Stat Block",
+      "title": "Inscriptor, Grim",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any)",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "15 (pre-written defenses)",
+      "hit_points": "117 (18d8 \u002B 36)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 10
+        },
+        "DEX": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2",
+          "save": "\u002B6"
+        },
+        "INT": {
+          "score": 18,
+          "check": "\u002B4",
+          "save": "\u002B8"
+        },
+        "WIS": {
+          "score": 14,
+          "check": "\u002B2",
+          "save": "\u002B6"
+        },
+        "CHA": {
+          "score": 15,
+          "check": "\u002B2"
+        }
+      },
+      "skills": [
+        "History \u002B8",
+        "Insight \u002B6",
+        "Perception \u002B6"
+      ],
+      "resistances": [
+        "psychic"
+      ],
+      "senses": [
+        "devilsight 60 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "Common",
+        "understands all written languages"
+      ],
+      "challenge_rating": "10 (5,900 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Comes the Dawn",
+          "name_format": "bold_italic",
+          "description": "At the beginning of the inscriptor\u2019s turn, they can choose another creature within 60 feet of themself to write a damning or empowering passage about.\n\u2022 Damning. The target must make a DC 16 Intelligence saving throw. On a failure, each time they make an attack roll, ability check, or saving throw, they roll a d4 and subtract it from the result until the start of the inscriptor\u2019s next turn.\n\u2022 Empowering. Until the start of the inscriptor\u2019s next turn, each time the target makes an attack roll, ability check, or saving throw, they roll a d4 and add it to the result."
+        },
+        {
+          "name": "Pact Magic (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "The inscriptor has a reserve of magic energy that is required for any of its \u201CPact Spell\u201D actions. When it uses one of those actions, this trait is spent, and they cannot use another of those actions until it recharges."
+        },
+        {
+          "name": "Pre-written Defenses",
+          "name_format": "bold_italic",
+          "description": "The inscriptor has written a series of contingencies around themselves that prevent harm by conventional weapons. As long as they are not [[Status|Incapacitated]], they have a supernatural immunity to nonmagical bludgeoning, piercing, and slashing damage, and resistance to magical damage of those types. Also, while they aren\u2019t [[Status|Incapacitated]], the inscriptor may add their Intelligence modifier to their Armor Class as long as they aren\u2019t wearing armor."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Written Turmoil",
+          "name_format": "bold_italic",
+          "description": "The inscriptor chooses three targets within 60 feet who are inflicted with intense psychic pain. The targets must make a DC 16 Intelligence saving throw, taking 22 (4d10) psychic damage on a failure. Creatures who fail by 5 points or more become sluggish until the start of the inscriptor\u2019s next turn."
+        },
+        {
+          "name": "Pact Spell: Phantasmal Pen",
+          "name_format": "bold_italic",
+          "description": "The inscriptor writes a passage about a hostile attack that strikes at any one target they choose within 120 feet. The target is assailed by a living fantasy brought to life by the inscriptor and must make a DC 16 saving throw (corresponding to the damage type they choose). On a failure, they take 55 (10d10) damage of any type the inscriptor chooses. The following damage types require the following saves:\n\u2022 Bludgeoning, piercing, slashing, fire, lightning, radiant: Dexterity.\n\u2022 Acid, cold, force, necrotic, poison, thunder: Constitution.\n\u2022 Psychic: Intelligence."
+        },
+        {
+          "name": "Pact Spell: Nightmare Chapter",
+          "name_format": "bold_italic",
+          "description": "One target the inscriptor chooses within 60 feet is exposed to a lifelike illusion resembling a nightmare scenario written by the inscriptor, and must make a DC 16 Wisdom saving throw. On a failure, they take 33 (6d10) psychic damage and are [[Status|Stunned]] for 1 minute. During that minute, they take 6 (1d10) psychic damage at the start of each of their turns, and repeat the saving throw at the end of their turn, ending the effect on a success. A creature who succeeds takes half as much psychic damage. A creature who succeeds either save becomes immune to this effect from the inscriptor for 24 hours."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Darkest Hour",
+          "name_format": "bold_italic",
+          "description": "When a creature allied to the inscriptor is reduced to 0 hit points or killed outright while within 60 feet of them, the inscriptor can target another creature within 60 feet of themselves and attempt to replicate the effect that did so. The new target must make a DC 16 Intelligence saving throw, and on a failure they suffer the damage or effects that triggered this reaction (taking the same damage as the inciting effect)."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Tables": []
+}

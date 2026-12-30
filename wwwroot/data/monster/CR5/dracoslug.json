@@ -1,0 +1,111 @@
+{
+  "Name": "Dracoslug",
+  "Source": "Depths of Charity",
+  "Information": "The dracoslug is a creature made of thick, congealed slime and ichor, formed from the blood of dragons. The supernatural blood of these great beasts can spring to life, taking a disgusting form resembling the proud wyrms they once were, made of a thick, scabbed-over ooze. Their bodies absorb elements commonly associated with dragons, and channel them for a time\u2014and until they expel them, they can slowly generate more of those elements within their bodies.\n\n**Alchemic Servants.** A dracoslug may be fashioned by an alchemist or necromancer using the corpse or blood of a dragon to do their bidding, raising them with a bond to their creator, ensuring they are faithful servants, and are used much like an animated gargoyle. Dragons may do the same, using their own blood or bile to create these beasts in their service. However, creating too many too quickly can lead to a dragon becoming sick, and they have been known to turn on their own source if too many exist, as though sensing weakness and seeking to drink from the font of their origin.\n\n**Natural Formation.** The old, withering corpses of dragons (or freshly exsanguinated ones if they are particularly powerful) can slowly give rise to these creatures, which may rip themselves from the bodies of their former host. Sometimes when they come into being naturally, a dracoslug is also an Undead in addition to being an Ooze and seeks more dragon blood to consume and grow fat upon.",
+  "Information Sections": [
+    {
+      "Title": "Dracoslug",
+      "Text": "The dracoslug is a creature made of thick, congealed slime and ichor, formed from the blood of dragons. The supernatural blood of these great beasts can spring to life, taking a disgusting form resembling the proud wyrms they once were, made of a thick, scabbed-over ooze. Their bodies absorb elements commonly associated with dragons, and channel them for a time\u2014and until they expel them, they can slowly generate more of those elements within their bodies.\n\n**Alchemic Servants.** A dracoslug may be fashioned by an alchemist or necromancer using the corpse or blood of a dragon to do their bidding, raising them with a bond to their creator, ensuring they are faithful servants, and are used much like an animated gargoyle. Dragons may do the same, using their own blood or bile to create these beasts in their service. However, creating too many too quickly can lead to a dragon becoming sick, and they have been known to turn on their own source if too many exist, as though sensing weakness and seeking to drink from the font of their origin.\n\n**Natural Formation.** The old, withering corpses of dragons (or freshly exsanguinated ones if they are particularly powerful) can slowly give rise to these creatures, which may rip themselves from the bodies of their former host. Sometimes when they come into being naturally, a dracoslug is also an Undead in addition to being an Ooze and seeks more dragon blood to consume and grow fat upon."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR5/Dracoslug.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR5/Dracoslug.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "dracoslug",
+      "section_type": "Stat Block",
+      "title": "Dracoslug",
+      "creature": {
+        "size": "Large",
+        "type": "ooze"
+      },
+      "armor_class": "12",
+      "hit_points": "95 (10d10 \u002B 40)",
+      "speed": {
+        "walk": "30 ft.",
+        "belabored_flight": "40 ft."
+      },
+      "quality_traits": [
+        "Amorphous (1 inch)"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 17,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 20,
+          "check": "\u002B5"
+        },
+        "INT": {
+          "score": 3,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "CHA": {
+          "score": 8,
+          "check": "\u22121"
+        }
+      },
+      "skills": [
+        "Perception \u002B3"
+      ],
+      "resistances": [
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "acid"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 13"
+      ],
+      "challenge_rating": "5 (1,800 XP; PB \u002B3)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Chromatic Adaptation",
+          "name_format": "bold_italic",
+          "description": "When the ooze takes cold, fire, lightning, necrotic, poison, psychic, or radiant damage, it becomes immune to that damage type for 1 hour."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The ooze makes two Chemical Strike attacks."
+        },
+        {
+          "name": "Chemical Strike",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 8 (1d8 \u002B 3) acid damage plus 3 (1d4) of each damage type it has become immune to through its Chromatic Adaptation trait."
+        },
+        {
+          "name": "Chemical Spray",
+          "name_format": "bold_italic",
+          "description": "The ooze breathes a chemical spray in a 15-foot cone, forcing each creature in that space to make a DC 16 Constitution saving throw. Each creature that fails takes 9 (2d8) acid damage, as well as 7 (2d6) damage of each type it has become immune to through its Chromatic Adaptation trait. Then, it loses its immunity to each of those damage types."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": []
+}

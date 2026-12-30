@@ -1,0 +1,174 @@
+{
+  "Name": "Ghost Pirate Captain",
+  "Group": "Ghost Pirates",
+  "Source": "Depths of Charity",
+  "Information Sections": [
+    {
+      "Title": "Legendary Breakage",
+      "Text": "The following is a list of part break consequences specific to this monster."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/Ghost%20Pirate.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/Ghost%20Pirate.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "ghost_pirate_captain",
+      "section_type": "Stat Block",
+      "title": "Ghost Pirate Captain",
+      "creature": {
+        "size": "Medium",
+        "type": "spirit",
+        "alignment": "chaotic good"
+      },
+      "armor_class": "17 (natural armor)",
+      "hit_points": "135 (18d8 \u002B 54)",
+      "speed": {
+        "walk": "30 ft.",
+        "fly": "(hover) 30 ft.",
+        "swim": "30 ft."
+      },
+      "quality_traits": [
+        "Ethereal",
+        "magical"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 18,
+          "check": "\u002B4"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3",
+          "save": "\u002B7"
+        },
+        "CON": {
+          "score": 17,
+          "check": "\u002B3"
+        },
+        "INT": {
+          "score": 10,
+          "save": "\u002B4"
+        },
+        "WIS": {
+          "score": 14,
+          "check": "\u002B2",
+          "save": "\u002B6"
+        },
+        "CHA": {
+          "score": 16,
+          "check": "\u002B3"
+        }
+      },
+      "skills": [
+        "Athletics \u002B8",
+        "Intimidation \u002B7",
+        "Perception \u002B6"
+      ],
+      "resistances": [
+        "acid",
+        "fire",
+        "lightning",
+        "thunder",
+        "B/P/S (magical)"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "the languages it spoke in life"
+      ],
+      "challenge_rating": "9 (5,000 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "legendary_resistances": "2/Day",
+      "traits": [
+        {
+          "name": "Commander\u2019s Sense",
+          "name_format": "bold_italic",
+          "description": "While the spirit is aboard its own vessel, it is aware of the location and activities of every creature aboard, and can hear anything they say. No creature can remain hidden from or benefit from invisibility against the spirit aboard its vessel."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The spirit makes two weapon attacks."
+        },
+        {
+          "name": "Rending Cutlass",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B8 to hit, reach 5 ft., one target. Hit: 9 (1d8 \u002B 4) slashing damage plus 9 (2d8) psychic damage. The first time each turn this attack hits, its target must make a DC 16 Constitution saving throw, taking 27 (6d8) thunder damage on a failure from an eruption of sound like a cannon blast striking them."
+        },
+        {
+          "name": "Spirit Rifle",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B7 to hit, range 40/120 ft., one target. Hit: 12 (2d8 \u002B 3) piercing damage plus 6 (1d10) psychic damage."
+        }
+      ],
+      "bonus_actions": [
+        {
+          "name": "Captain\u2019s Walk",
+          "name_format": "bold_italic",
+          "description": "The spirit teleports to an unoccupied space it can see within 30 feet. If it is aboard its own ship, it can teleport to any unoccupied space on its ship instead. After using this bonus action, its next attack this turn has advantage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Plunder Shield",
+          "name_format": "bold_italic",
+          "description": "When targeted by a weapon attack or effect, the spirit can pull one of its spirit allies through space into a space adjacent to it, where they are targeted by the attack in place of the spirit. This attack either automatically hits, or the spirit automatically fails their saves against it (though the attack is still rolled to determine critical hits or failures)."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Tables": [
+    {
+      "Title": "",
+      "Columns": [
+        "Result",
+        "Breakage"
+      ],
+      "Rows": [
+        [
+          "1",
+          "Exposed. The spirit\u2019s Armor Class is reduced by 1d6."
+        ],
+        [
+          "2",
+          "Concussed. The spirit cannot take reactions, except those taken by spells."
+        ],
+        [
+          "3",
+          "Understood. You have advantage on attack rolls and saving throws made against the captain."
+        ],
+        [
+          "4",
+          "Limited. The spirit cannot use its Captain\u2019s Walk action."
+        ],
+        [
+          "5",
+          "Misfire. The spirit\u2019s additional saving throw against damage when it hits with its Rending Cutlass becomes a DC 10 save."
+        ],
+        [
+          "6",
+          "Dispersal. Each of the spirit\u2019s spirit allies within 30 feet of it are [[Status|Stunned]] until the end of their next turn (the captain isn\u2019t stunned as long as at least one other creature is stunned this way)."
+        ]
+      ]
+    }
+  ]
+}

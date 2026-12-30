@@ -1,0 +1,118 @@
+{
+  "Name": "Elevated Noble",
+  "Source": "Depths of Charity",
+  "Information": "An elevated noble is someone who has experience managing adventurers, is used to attempts on their life, or is a conniving mastermind relying on the image of a weak aristocrat to protect them. They are cunning and can command others as though it were second nature, as well as dig into others using cutting insults and jabs easily. These nobles have basic self-defense training, making them capable fighters when needed, but in a battle against a true, well-trained warrior, they are likely to come up short.",
+  "Information Sections": [
+    {
+      "Title": "Elevated Noble",
+      "Text": "An elevated noble is someone who has experience managing adventurers, is used to attempts on their life, or is a conniving mastermind relying on the image of a weak aristocrat to protect them. They are cunning and can command others as though it were second nature, as well as dig into others using cutting insults and jabs easily. These nobles have basic self-defense training, making them capable fighters when needed, but in a battle against a true, well-trained warrior, they are likely to come up short."
+    }
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "elevated_noble",
+      "section_type": "Stat Block",
+      "title": "Elevated Noble",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any)",
+        "alignment": "lawful neutral"
+      },
+      "armor_class": "15 (Meiser\u2019s Luck)",
+      "hit_points": "55 (10d8 \u002B 10)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "DEX": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "WIS": {
+          "score": 15,
+          "check": "\u002B2",
+          "save": "\u002B6"
+        },
+        "CHA": {
+          "score": 17,
+          "check": "\u002B3",
+          "save": "\u002B7"
+        }
+      },
+      "skills": [
+        "Deception \u002B7",
+        "History \u002B5",
+        "Perception \u002B6",
+        "Persuasion \u002B7"
+      ],
+      "senses": [
+        "passive Perception 16"
+      ],
+      "languages": [
+        "Common",
+        "two other languages based on their community"
+      ],
+      "challenge_rating": "3 (700 XP; PB \u002B4)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Meiser\u2019s Luck",
+          "name_format": "bold_italic",
+          "description": "As long as they aren\u2019t wearing armor, the noble can add their Charisma modifier to their Armor Class."
+        },
+        {
+          "name": "Proficiency Alteration \u002B4",
+          "name_format": "bold_italic",
+          "description": "Though this creature has a challenge rating of 3 and grants 700 experience upon defeat, its proficiency bonus is \u002B4."
+        },
+        {
+          "name": "Tempered Mind",
+          "name_format": "bold_italic",
+          "description": "The noble has advantage on saving throws made to resist being [[Status|Charmed]] or enraged."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiaction",
+          "name_format": "bold_italic",
+          "description": "The noble makes one weapon attack, then uses either its Deriding Comment or Devoted Command."
+        },
+        {
+          "name": "Reinforced Cane",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 2) bludgeoning damage."
+        },
+        {
+          "name": "Light Revolver",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B6 to hit, range 20/60 ft., one target. Hit: 8 (1d10 \u002B 2) piercing damage."
+        },
+        {
+          "name": "Deriding Comment",
+          "name_format": "bold_italic",
+          "description": "The noble berates up to two creatures who can hear and understand it. Those creatures must make a DC 15 Wisdom saving throw. On a failure, they take 8 (1d8 \u002B 3) psychic damage and become sluggish until the start of the noble\u2019s next turn."
+        },
+        {
+          "name": "Devoted Command",
+          "name_format": "bold_italic",
+          "description": "The noble barks a command at up to two creatures who can hear and understand it. This command must be a simple order, such as \u201Cattack,\u201D \u201Cstop them,\u201D or \u201Cdefend me\u201D. Those creatures can use their reaction to move up to half their movement speed and take a single action (which cannot be a Multiattack or Multiaction) in an attempt to follow those commands."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": []
+}

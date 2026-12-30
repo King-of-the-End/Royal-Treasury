@@ -1,0 +1,119 @@
+{
+  "Name": "Deranged Phantom",
+  "Group": "Haunted Spirits",
+  "Source": "Depths of Charity",
+  "Information": "A deranged phantom is a corrupt spirit that has completely lost itself and reacts to other forms of life like a wild animal. They are bound to a subject (a place, person, or thing) that carries some importance to it, but why it is bound to it remains unknown to the phantom, and this subject may change over time. Deranged phantoms often exist by self-imposed limitations relating to their origins, such as those who died during the night only appearing during it, but these are inconsistent across all phantoms.",
+  "Information Sections": [
+    {
+      "Title": "Deranged Phantom",
+      "Text": "A deranged phantom is a corrupt spirit that has completely lost itself and reacts to other forms of life like a wild animal. They are bound to a subject (a place, person, or thing) that carries some importance to it, but why it is bound to it remains unknown to the phantom, and this subject may change over time. Deranged phantoms often exist by self-imposed limitations relating to their origins, such as those who died during the night only appearing during it, but these are inconsistent across all phantoms."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Deranged%20Phantom.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Deranged%20Phantom.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "deranged_phantom",
+      "section_type": "Stat Block",
+      "title": "Deranged Phantom",
+      "creature": {
+        "size": "Medium",
+        "type": "spirit",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "13 (natural armor)",
+      "hit_points": "52 (8d8 \u002B 16)",
+      "speed": {
+        "walk": "30 ft.",
+        "fly": "(hover) 30 ft."
+      },
+      "quality_traits": [
+        "Ethereal",
+        "magic resist"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 7,
+          "check": "\u22122"
+        },
+        "WIS": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "CHA": {
+          "score": 18,
+          "check": "\u002B4"
+        }
+      },
+      "resistances": [
+        "acid",
+        "fire",
+        "lightning",
+        "thunder",
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "necrotic",
+        "psychic"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 12"
+      ],
+      "challenge_rating": "3 (700 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Spiritual Reconstitution",
+          "name_format": "bold_italic",
+          "description": "When the phantom is reduced to 0 hit points, it must make a Charisma saving throw with a DC of 10, or equal to the damage it took that exceeded its remaining hit points (whichever is higher). On a success, it is reduced to 0 hit points and becomes invisible until the end of its next turn. On a failure, it is destroyed. This trait is ignored if the damage that destroyed it originated from a critical hit."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The phantom uses its Otherworldly Scream and Phantom Rend once each."
+        },
+        {
+          "name": "Otherworldly Scream",
+          "name_format": "bold_italic",
+          "description": "The phantom unleashes a disruptive scream, forcing one creature within 30 feet of the spirit who can hear it to make a DC 14 Wisdom saving throw, taking 17 (3d10) thunder damage on a failure."
+        },
+        {
+          "name": "Phantom Rend",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 9 (1d8 \u002B 4) slashing damage plus 5 (1d8) psychic damage."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Tables": []
+}

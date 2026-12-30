@@ -1,0 +1,201 @@
+{
+  "Name": "Spirit Dragon",
+  "Source": "Depths of Charity",
+  "Information": "A spirit dragon can come into being through various means, but the most common is when a powerful dragon knows its life is coming to an end and so returns to the Arthen\u00E6erie and enters a deep, meditative sleep. By binding their essence to the plane of dragons as their life ebbs away, they anchor themselves to its essence and become a spiritual being, bound to the realm itself, similar to the state of a petitioner but with greater freedom. A spirit dragon may still have the capability of moving between the Arthen\u00E6erie and the Material Plane, haunting its old lair and surrounding area until banished or properly laid to rest.\n\n**Anchored Beings.** Due to being spirits, these dragons are anchored to the Arthen\u00E6erie. Powerful rituals (requiring magic on par with that of a *wish* spell) may banish them there permanently, but the most absolute method of laying one of these beasts to rest is to find and destroy it in the Arthen\u00E6erie, destroying it as one might destroy a devil in the Hells.\n\n**Undead Beasts.** A spirit dragon created through malicious purposes, such as those who die with great hatred in their hearts, becomes a cursed being that is also an undead in addition to being a spirit and dragon. These phantoms take the form of living curses, following a wrathful pattern of behavior until it becomes impossible, at which point the spirit will often dissolve, vanishing entirely.",
+  "Information Sections": [
+    {
+      "Title": "Spirit Dragon",
+      "Text": "A spirit dragon can come into being through various means, but the most common is when a powerful dragon knows its life is coming to an end and so returns to the Arthen\u00E6erie and enters a deep, meditative sleep. By binding their essence to the plane of dragons as their life ebbs away, they anchor themselves to its essence and become a spiritual being, bound to the realm itself, similar to the state of a petitioner but with greater freedom. A spirit dragon may still have the capability of moving between the Arthen\u00E6erie and the Material Plane, haunting its old lair and surrounding area until banished or properly laid to rest.\n\n**Anchored Beings.** Due to being spirits, these dragons are anchored to the Arthen\u00E6erie. Powerful rituals (requiring magic on par with that of a *wish* spell) may banish them there permanently, but the most absolute method of laying one of these beasts to rest is to find and destroy it in the Arthen\u00E6erie, destroying it as one might destroy a devil in the Hells.\n\n**Undead Beasts.** A spirit dragon created through malicious purposes, such as those who die with great hatred in their hearts, becomes a cursed being that is also an undead in addition to being a spirit and dragon. These phantoms take the form of living curses, following a wrathful pattern of behavior until it becomes impossible, at which point the spirit will often dissolve, vanishing entirely."
+    },
+    {
+      "Title": "Legendary Breakage",
+      "Text": "The following is a list of part break consequences specific to this monster."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR23/Spirit%20Dragon.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR23/Spirit%20Dragon.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "spirit_dragon",
+      "section_type": "Stat Block",
+      "title": "Spirit Dragon",
+      "creature": {
+        "size": "Tremendous",
+        "type": "spirit (dragon, sometimes undead)",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "22 (natural armor)",
+      "hit_points": "367 (21d20 \u002B 147)",
+      "speed": {
+        "walk": "40 ft.",
+        "fly": "80 ft.",
+        "swim": "40 ft."
+      },
+      "quality_traits": [
+        "Anchored",
+        "ethereal",
+        "massive (M/5 feet/DC 22)",
+        "undead fortitude"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 27,
+          "check": "\u002B8",
+          "save": "\u002B15"
+        },
+        "DEX": {
+          "score": 14,
+          "check": "\u002B2",
+          "save": "\u002B9"
+        },
+        "CON": {
+          "score": 25,
+          "check": "\u002B7",
+          "save": "\u002B14"
+        },
+        "INT": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "WIS": {
+          "score": 15,
+          "check": "\u002B2",
+          "save": "\u002B9"
+        },
+        "CHA": {
+          "score": 19,
+          "check": "\u002B4",
+          "save": "\u002B11"
+        }
+      },
+      "skills": [
+        "Perception \u002B16",
+        "Stealth \u002B9"
+      ],
+      "resistances": [
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "grappled",
+        "poisoned",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 60 ft.",
+        "darkvision 120 ft.",
+        "passive Perception 26"
+      ],
+      "languages": [
+        "Draconic"
+      ],
+      "challenge_rating": "23 (50,000 XP; PB \u002B7)",
+      "proficiency_bonus": "\u002B7",
+      "legendary_resistances": "3/Day",
+      "traits": [
+        {
+          "name": "Erosive Revival",
+          "name_format": "bold_italic",
+          "description": "Each time the dragon makes a saving throw for its Undead Fortitude trait, subsequent saves for it suffer a \u22121 penalty."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 15 ft., one target. Hit: 19 (2d10 \u002B 8) piercing damage plus 9 (2d8) psychic damage."
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 10 ft., one target. Hit: 15 (2d6 \u002B 8) slashing damage."
+        },
+        {
+          "name": "Tail",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B15 to hit, reach 20 ft., one target. Hit: 17 (2d8 \u002B 8) bludgeoning damage."
+        },
+        {
+          "name": "Phantom Bite",
+          "name_format": "bold_italic",
+          "description": "The dragon teleports to a space it can see within 60 feet, then makes a Bite attack. This attack is made as though it were invisible, which it is briefly before making that attack and becoming visible."
+        },
+        {
+          "name": "Spectral Breath (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "The dragon creates and fires a burst of destructive spiritual energy at a point it can see within 120 feet, where it explodes in a 20-foot-radius sphere. Each creature in that sphere must make a DC 22 Dexterity saving throw, taking 67 (15d8) necrotic damage on a failed save, or half as much damage on a successful one."
+        }
+      ],
+      "legendary_actions": {
+        "header": "Legendary Actions",
+        "actions_per_round": 3,
+        "options": [
+          {
+            "name": "Detect",
+            "name_format": "bold_italic",
+            "description": "The dragon makes a Wisdom (Perception) check."
+          },
+          {
+            "name": "Tail Attack",
+            "name_format": "bold_italic",
+            "description": "The dragon makes a tail attack."
+          },
+          {
+            "name": "Passing Haunt (Costs 2 Actions)",
+            "name_format": "bold_italic",
+            "description": "The dragon creates a wave of spectral terror that envelopes each creature within 10 feet of it, all of whom must each succeed a DC 23 Charisma saving throw or take 15 (2d6 \u002B 8) psychic damage and become sluggish until the end of their next turn."
+          }
+        ]
+      },
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [
+    {
+      "Title": "",
+      "Columns": [
+        "Result",
+        "Breakage"
+      ],
+      "Rows": [
+        [
+          "1",
+          "Jawstruck. The dragon\u2019s Bite attack has disadvantage."
+        ],
+        [
+          "2",
+          "Flightless. The dragon\u2019s fly speed is removed and replaced with 40 feet of belabored flight."
+        ],
+        [
+          "3",
+          "Shuddering Might. The dragon\u2019s Massive trait\u2019s DC is reduced to 15, and it loses its resistance to damage from that trait."
+        ],
+        [
+          "4",
+          "Disrupted Core. The dragon\u2019s Spectral Breath now only recharges on a d6 result of 6, and its DC is reduced to 18."
+        ],
+        [
+          "5",
+          "Hide Break. The dragon\u2019s Armor Class is reduced by 2d4."
+        ],
+        [
+          "6",
+          "Enervation. The dragon does not add its proficiency bonus to saving throws."
+        ]
+      ]
+    }
+  ]
+}

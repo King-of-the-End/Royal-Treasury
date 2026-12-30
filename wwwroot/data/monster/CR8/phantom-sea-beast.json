@@ -1,0 +1,125 @@
+{
+  "Name": "Phantom Sea Beast",
+  "Source": "Depths of Charity",
+  "Information": "The sea, already connected closely to the world of spirits, can give way to phantom beasts that serve as emotional echoes of creatures who died within it. These creatures vary greatly in nature, and will usually remain docile so long as the environment around them remains undisturbed. However, if their home in the sea is threatened or interfered with, they have been known to become very suddenly enraged and strike out at mortals who trespass.\n\n**Common Phantoms.** Within the Phantom Sea, these spirits are relatively naturally occurring and very common. Many who exist in the Material Plane are outliers who have either bled through to the living world or formed outside on their own.",
+  "Information Sections": [
+    {
+      "Title": "Phantom Sea Beast",
+      "Text": "The sea, already connected closely to the world of spirits, can give way to phantom beasts that serve as emotional echoes of creatures who died within it. These creatures vary greatly in nature, and will usually remain docile so long as the environment around them remains undisturbed. However, if their home in the sea is threatened or interfered with, they have been known to become very suddenly enraged and strike out at mortals who trespass.\n\n**Common Phantoms.** Within the Phantom Sea, these spirits are relatively naturally occurring and very common. Many who exist in the Material Plane are outliers who have either bled through to the living world or formed outside on their own."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR8/Phantom%20Sea%20Beast.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR8/Phantom%20Sea%20Beast.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "phantom_sea_beast",
+      "section_type": "Stat Block",
+      "title": "Phantom Sea Beast",
+      "creature": {
+        "size": "Large",
+        "type": "spirit (beast)"
+      },
+      "armor_class": "13 (natural armor)",
+      "hit_points": "113 (15d10 \u002B 30)",
+      "speed": {
+        "walk": "30 ft.",
+        "swim": "60 ft."
+      },
+      "quality_traits": [
+        "Avoidance",
+        "ethereal",
+        "siege"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 18,
+          "check": "\u002B4"
+        },
+        "DEX": {
+          "score": 9,
+          "check": "\u22121",
+          "save": "\u002B2"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 7,
+          "check": "\u22122"
+        },
+        "WIS": {
+          "score": 16,
+          "check": "\u002B3",
+          "save": "\u002B6"
+        },
+        "CHA": {
+          "score": 13,
+          "check": "\u002B1"
+        }
+      },
+      "skills": [
+        "Perception \u002B6",
+        "Survival \u002B6"
+      ],
+      "resistances": [
+        "acid",
+        "fire",
+        "lightning",
+        "thunder",
+        "B/P/S (magical)"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 16"
+      ],
+      "challenge_rating": "8 (3,900 XP; PB \u002B3)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Swimming Glide",
+          "name_format": "bold_italic",
+          "description": "The spirit may treat air as though it were water, and swim through it just as easily using its swim speed."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The spirit uses its Baleful Presence, then makes two Phantom Claw attacks."
+        },
+        {
+          "name": "Phantom Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B7 to hit, reach 10 ft., one target. Hit: 15 (2d10 \u002B 4) slashing damage plus 7 (2d6) cold damage."
+        },
+        {
+          "name": "Baleful Presence",
+          "name_format": "bold_italic",
+          "description": "The spirit unleashes a burst of psychic torment on up to three targets that can see it within 60 feet, who each must make a DC 12 Wisdom saving throw. On a failure, they take 11 (2d10) psychic damage and become [[Status|Frightened]] of the spirit until the start of the spirit\u2019s next turn."
+        },
+        {
+          "name": "Nightmare Wave (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "The sea beast conjures a torrential burst of spiritual energy shaped like a tidal wave, which crashes in a 30-foot-long, 15-foot-wide line originating from it. Each creature in that space must make a DC 14 Constitution saving throw, taking 23 (5d8) cold damage and 23 (5d8) psychic damage on a failure, or half as much damage on a success."
+        }
+      ],
+      "initiative": "-1 (9)"
+    }
+  ],
+  "Tables": []
+}

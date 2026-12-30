@@ -1,0 +1,121 @@
+{
+  "Name": "Haunted Soul",
+  "Group": "Haunted Spirits",
+  "Source": "Depths of Charity",
+  "Information": "Haunted Souls are the ghosts of creatures that have passed away, but their attachments to life leave them tethered to a person, place, or thing. They remain close to the source of their attachment, and either guard or antagonize it and the land around it. A Haunted Soul may be destroyed, but usually will reappear if what binds them remains. On occasion, creatures whose lives end traumatically may haunt their site of death for no reason other than the trauma of the event, and often the destruction of their spirit form is enough to exorcise them.\n\n**Passive Sentence.** Some Haunted Souls may retain enough of themself to converse or speak, and are not immediately hostile to others. These spirits are usually heavily prone to unusual behavior, but may prove cordial or polite. However, many who seem safe may fly into a rage if the source of their attachment is threatened or touched.",
+  "Information Sections": [
+    {
+      "Title": "Haunted Soul",
+      "Text": "Haunted Souls are the ghosts of creatures that have passed away, but their attachments to life leave them tethered to a person, place, or thing. They remain close to the source of their attachment, and either guard or antagonize it and the land around it. A Haunted Soul may be destroyed, but usually will reappear if what binds them remains. On occasion, creatures whose lives end traumatically may haunt their site of death for no reason other than the trauma of the event, and often the destruction of their spirit form is enough to exorcise them.\n\n**Passive Sentence.** Some Haunted Souls may retain enough of themself to converse or speak, and are not immediately hostile to others. These spirits are usually heavily prone to unusual behavior, but may prove cordial or polite. However, many who seem safe may fly into a rage if the source of their attachment is threatened or touched."
+    }
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "haunted_soul",
+      "section_type": "Stat Block",
+      "title": "Haunted Soul",
+      "creature": {
+        "size": "Medium",
+        "type": "spirit",
+        "alignment": "any"
+      },
+      "armor_class": "11",
+      "hit_points": "45 (10d8)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "(hover) 40 ft."
+      },
+      "quality_traits": [
+        "Ethereal"
+      ],
+      "ability_scores": {
+        "STR": {
+          "score": 7,
+          "check": "\u22122"
+        },
+        "DEX": {
+          "score": 13,
+          "check": "\u002B1"
+        },
+        "CON": {
+          "score": 10
+        },
+        "INT": {
+          "score": 10
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 17,
+          "check": "\u002B3"
+        }
+      },
+      "resistances": [
+        "acid",
+        "fire",
+        "lightning",
+        "thunder",
+        "B/P/S (magical)"
+      ],
+      "immunities": [
+        "cold",
+        "necrotic",
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 11"
+      ],
+      "languages": [
+        "any languages it knew in life"
+      ],
+      "challenge_rating": "4 (1,100 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Ethereal Sight",
+          "name_format": "bold_italic",
+          "description": "The spirit can see 60 feet into the Ethereal Plane when it is on the Material Plane, and vice versa."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Spirit Touch",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one target. Hit: 17 (4d6 \u002B 3) psychic damage."
+        },
+        {
+          "name": "Etherealness",
+          "name_format": "bold_italic",
+          "description": "The spirit moves from the Ethereal Plane to the Material Plane, or vice versa."
+        },
+        {
+          "name": "Forced Possession",
+          "name_format": "bold_italic",
+          "description": "One humanoid within 15 feet of the spirit, which it can see, must make and succeed a DC 13 Charisma saving throw or become possessed (as per the condition) by the spirit, whose body disappears and merges with the target until the condition ends. The spirit can end the condition as an action, and the condition automatically ends if the target is reduced to 0 hit points. When the effect ends, the spirit reappears in an unoccupied space adjacent to the target. A target who succeeds their Charisma saving throw to resist this effect becomes immune to possession from CR 4 or lower creatures for 24 hours."
+        },
+        {
+          "name": "Visage of Terror",
+          "name_format": "bold_italic",
+          "description": "Each creature within 60 feet of the spirit (except spirits and undead) who can see it must make a DC 13 Wisdom saving throw or be [[Status|Frightened]] indefinitely on a failure. A creature [[Status|Frightened]] this way repeats the save at the end of each of its turns, ending the effect on a success. A creature who succeeds either save by 5 points or more becomes immune to this effect from this and any other Haunted Soul for 24 hours."
+        }
+      ],
+      "initiative": "\u002B1 (11)"
+    }
+  ],
+  "Tables": []
+}
