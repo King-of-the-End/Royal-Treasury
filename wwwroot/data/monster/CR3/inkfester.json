@@ -1,0 +1,130 @@
+{
+  "Name": "Inkfester",
+  "Group": "Arcane Anomalies",
+  "Groups": [
+    "Arcane Anomalies"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "**Inkfester.** Woe to any wizard who fails to pay attention to the expiration of their magical inks. If left untreated, old ink coalesces into bizarre two-dimensional creatures that masquerade as graffiti and psychically hurt victims through disturbing glyphs and imagery. These creatures can detach from walls, transforming into clouds of liquid ink to dissolve and drown unwary victims.",
+  "Information Sections": [
+    {
+      "Title": "Inkfester",
+      "Text": "**Inkfester.** Woe to any wizard who fails to pay attention to the expiration of their magical inks. If left untreated, old ink coalesces into bizarre two-dimensional creatures that masquerade as graffiti and psychically hurt victims through disturbing glyphs and imagery. These creatures can detach from walls, transforming into clouds of liquid ink to dissolve and drown unwary victims."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Inkfester.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Inkfester.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "inkfester",
+      "section_type": "Stat Block",
+      "title": "Inkfester",
+      "creature": {
+        "size": "Large",
+        "type": "construct (shapechanger)",
+        "alignment": "unaligned"
+      },
+      "armor_class": "12",
+      "hit_points": "60 (8d10 \u002B 16)",
+      "speed": {
+        "walk": "30 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 11,
+          "check": "\u002B0"
+        },
+        "DEX": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 12,
+          "check": "\u002B1"
+        }
+      },
+      "skills": [
+        "Stealth \u002B4"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 10"
+      ],
+      "languages": [],
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Death Burst",
+          "name_format": "bold_italic",
+          "description": "When an inkfester dies, it explodes in a burst of ink. Any creature within 5 feet of the inkfester must succeed on a DC 12 Constitution saving throw or be blinded until the end of its next turn."
+        },
+        {
+          "name": "Shapechanger",
+          "name_format": "bold_italic",
+          "description": "The inkfester\u2019s normal form is a two-dimensional pattern of runes on a flat surface. Until it takes an action or moves, the inkfester is indistinguishable from ink on that surface. As part of its action to attack, the inkfester can change form."
+        },
+        {
+          "name": "Spider Climb",
+          "name_format": "bold_italic",
+          "description": "The inkfester can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+        },
+        {
+          "name": "Water Weakness",
+          "name_format": "bold_italic",
+          "description": "If the inkfester is doused in water or ends its turn submerged in water, the inkfester takes 3 (1d6) acid damage. Maximize this damage if the water is soapy."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Fearful Glyphs",
+          "name_format": "bold_italic",
+          "description": "The inkfester chooses up to two creatures within 30 feet of and able to see it. Each target must succeed on a DC 12 Wisdom saving throw or take 8 (2d6 \u002B 1) psychic damage from disturbing symbolism and imagery."
+        },
+        {
+          "name": "Consuming Mist",
+          "name_format": "bold_italic",
+          "description": "The inkfester takes on the form of a cloud of dark ink. In this form the inkfester has a fly speed of 20 feet and can hover, and it can occupy a hostile creature\u2019s space. In this form, the inkfester has advantage on Strength, Dexterity, and Constitution saving throws, and it\u2019s immune to nonmagical damage other than from acid or water. Each creature that starts its turn in the inkfester\u2019s space must make a DC 12 Strength or Dexterity saving throw (target\u2019s choice). On a failure, a target takes 9 (2d6 \u002B 2) acid damage. A Large or smaller creature is also grappled (escape DC 12). On a successful save, the target takes half the damage and isn\u2019t grappled. Any creature that remains in the inkfester\u2019s space can\u2019t breathe. A creature within 5 feet of the inkfester can pull a creature or object out of it by taking an action and succeeding on a DC 12 Strength (Athletics) check. However, the rescuer takes 3 (1d6) acid damage."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The residue an inkfester leaves behind can be turned into a tarry liquid that mimics the effect of a darkness spell but requires no concentration. The brewer must have proficiency with alchemist\u2019s supplies and succeed on a DC 15 Intelligence check with 1 hour of brewing. Success produces a vial of the tar, which activates upon exposure to air. Failure by 5 or more causes an effect mimicking an inkfester\u2019s death burst ability."
+  }
+}

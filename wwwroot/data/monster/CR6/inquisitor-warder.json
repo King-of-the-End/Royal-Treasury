@@ -1,0 +1,98 @@
+{
+  "Name": "Inquisitor Warder",
+  "Group": "Arcanist Inquisitors",
+  "Groups": [
+    "Arcanist Inquisitors"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "",
+  "Information Sections": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "inquisitor_warder",
+      "section_type": "Stat Block",
+      "title": "Inquisitor Warder",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any race)",
+        "alignment": "any alignment"
+      },
+      "armor_class": "18 (chain mail, shield)",
+      "hit_points": "78 (12d8 \u002B 24)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "WIS": {
+          "score": 18,
+          "check": "\u002B4"
+        },
+        "CHA": {
+          "score": 13,
+          "check": "\u002B1"
+        }
+      },
+      "challenge_rating": "6 (2,300 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Spellcasting",
+          "name_format": "bold_italic",
+          "description": "The inquisitor warder is a 12th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 15, \u002B7 to hit with spell attacks). It has the following cleric spells prepared:\nCantrips (at will): light, sacred flame, spare the dying, thaumaturgy\n1st level (4 slots): cure wounds, detect magic, guiding bolt, healing word, identify, protection from evil and good\n2nd level (3 slots): lesser restoration, see invisibility, silence, spiritual weapon, zone of truth\n3rd level (3 slots): dispel magic, remove curse\n4th level (3 slots): arcane eye, locate creature\n5th level (2 slots): greater restoration, mass cure wounds\n6th level (1 slot): true seeing."
+        },
+        {
+          "name": "Ward",
+          "name_format": "bold_italic",
+          "description": "If the inquisitor warder casts a spell that causes creatures to regain hit points, the warder can also end the effects of one spell affecting one creature that regained hit points. The ended effects must be from a spell of a level equal to or lower than the spell slot the warder used to cast the healing spell."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The inquisitor warder makes two warhammer attacks."
+        },
+        {
+          "name": "Warhammer",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 3) bludgeoning damage and 9 (2d8) force damage, or 13 (3d8) force damage if the target is concentrating on a spell."
+        }
+      ],
+      "skills": [
+        "Insight \u002B7",
+        "Investigation \u002B4",
+        "Religion \u002B4",
+        "Perception \u002B7"
+      ],
+      "senses": [
+        "passive Perception 17"
+      ],
+      "languages": [
+        "any two languages"
+      ],
+      "initiative": "0 (10)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Inquisitors carry fine armaments and religious trappings. Seraph iconography is common, as is holy water. Some members carry trinkets of religious significance such as angel feathers or silver boxes holding the ashes of martyrs. Some carry magical arms and armor, such as armor of resistance and vicious weapons. Traveling inquisitors carry the book of Arcanist Inquisition dogma."
+  }
+}

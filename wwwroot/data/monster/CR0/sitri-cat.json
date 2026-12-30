@@ -1,0 +1,96 @@
+{
+  "Name": "Sitri Cat",
+  "Group": "Beast Blights",
+  "Groups": [
+    "Beast Blights"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "If a cat is hardier and more aggressive than a regular cat, it might carry the disease called Seven Shades of Sitri. Such cats otherwise show no signs of illness. A rub against the leg, a pet on the head, or a claw can all transmit the sickness.",
+  "Information Sections": [
+    {
+      "Title": "Sitri Cat",
+      "Text": "If a cat is hardier and more aggressive than a regular cat, it might carry the disease called Seven Shades of Sitri. Such cats otherwise show no signs of illness. A rub against the leg, a pet on the head, or a claw can all transmit the sickness."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/0/Beast_Blights.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/0/Beast_Blights.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "sitri-cat",
+      "section_type": "Stat Block",
+      "title": "Sitri Cat",
+      "creature": {
+        "size": "Tiny",
+        "type": "monstrosity",
+        "alignment": "unaligned"
+      },
+      "armor_class": "13",
+      "hit_points": "5 (2d4)",
+      "speed": {
+        "walk": "40 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 3,
+          "check": "\u22124"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CON": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "INT": {
+          "score": 3,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 7,
+          "check": "\u22122"
+        }
+      },
+      "skills": [
+        "Perception \u002B3",
+        "Stealth \u002B5"
+      ],
+      "senses": "passive Perception 13",
+      "challenge_rating": "0 (10 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Keen Smell",
+          "name_format": "bold_italic",
+          "description": "The sitri cat has advantage on Wisdom (Perception) checks that rely on smell."
+        },
+        {
+          "name": "Seven Shades of Sitri",
+          "name_format": "bold_italic",
+          "description": "A humanoid who touches a sitri cat must succeed on a DC 13 Constitution saving throw or become infected with the Seven Shades of Sitri. If a humanoid succeeds on the saving throw, they\u2019re immune to the disease for 24 hours. Carnal urges overwhelm an infected humanoid. When the infected interacts with another non-hostile humanoid, the infected becomes charmed by that humanoid until the subject of the infatuation or their friends harm the infected. The infected can repeat the saving throw once every 24 hours. Current infatuations end when one of these saves succeeds. The disease ends for the infected when they have succeeded on five saving throws."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Claws",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one target. Hit: 1 slashing damage and Seven Shades of Sitri."
+        }
+      ],
+      "languages": "\u2014",
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "No specific salvage is described for the sitri cat."
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "Name": "Chalk Chatterling",
+  "Group": "Arcane Anomalies",
+  "Groups": [
+    "Arcane Anomalies"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "**Chalk Chatterling.** Chalk pentagrams and runes must be scrubbed after use, for even faint traces can birth a chalk chatterling, a tiny whirlwind of colored chalk dust that incessantly squeals the sounds its original markings were meant to signify.",
+  "Information Sections": [
+    {
+      "Title": "Chalk Chatterling",
+      "Text": "**Chalk Chatterling.** Chalk pentagrams and runes must be scrubbed after use, for even faint traces can birth a chalk chatterling, a tiny whirlwind of colored chalk dust that incessantly squeals the sounds its original markings were meant to signify."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Chalk_Chatterling.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Chalk_Chatterling.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "chalk_chatterling",
+      "section_type": "Stat Block",
+      "title": "Chalk Chatterling",
+      "creature": {
+        "size": "Small",
+        "type": "construct",
+        "alignment": "unaligned"
+      },
+      "armor_class": "12",
+      "hit_points": "22 (5d6 \u002B 5)",
+      "speed": {
+        "walk": "25 ft.",
+        "fly": "25 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "DEX": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 4,
+          "check": "\u22123"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 7,
+          "check": "\u22122"
+        }
+      },
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 10"
+      ],
+      "languages": [
+        "\u2014 (seems to speak, but it\u2019s gibberish)"
+      ],
+      "challenge_rating": "1/2 (100 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Death Burst",
+          "name_format": "bold_italic",
+          "description": "When the chalk chatterling dies, it explodes in a burst of dust. Any creature within 5 feet of the chalk chatterling must succeed on a DC 11 Constitution saving throw or be blinded until the end of its next turn."
+        },
+        {
+          "name": "Distracting Chatter",
+          "name_format": "bold_italic",
+          "description": "Any creature that starts its turn within 30 feet of and able to hear the chalk chatterling must succeed on a DC 11 Wisdom saving throw or be unable to cast or maintain concentration on a spell. Constructs and undead are immune. A creature that intended to cast a spell can choose another course of action."
+        },
+        {
+          "name": "Water Weakness",
+          "name_format": "bold_italic",
+          "description": "If the chalk chatterling is doused in water or ends its turn submerged in water, the chalk chatterling takes 3 (1d6) acid damage. Maximize this damage if the water is soapy."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Dust Whip",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B4 to hit, reach 5 ft., one target. Hit: 7 (2d4 \u002B 2) slashing damage."
+        },
+        {
+          "name": "Maddening Chatter (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Each creature within 30 feet of and able to hear the chalk chatterling must make a DC 11 Wisdom saving throw, taking 7 (2d6) psychic damage on a failed save, and half as much damage on a successful one. Constructs and undead are immune. A creature that fails the saving throw can\u2019t take reactions until the end of the chalk chatterling\u2019s next turn."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Dust collected from a chalk chatterling can be incorporated into a ritual spell to halve its casting time. The caster uses some of the magic imbued in the chalk."
+  }
+}

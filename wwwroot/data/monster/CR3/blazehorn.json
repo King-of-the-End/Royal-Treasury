@@ -1,0 +1,99 @@
+{
+  "Name": "Blazehorn",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CI\u2019m sure some alchemist\u2019s to blame for this.\u201D*\n\n**Flame Throwers.** Blazehorns are hulking, hoofed mammals whose bodies produce a substance like alchemist\u2019s fire. A blazehorn can launch this volatile material from a hump on its back. With an unending supply of fire, blazehorns love spreading destruction. Their young thrive in burned areas, feeding on scorched plant material, burnt resinous trees, and ash.\n\n**Destruction Untamed.** Numerous alchemists have sought to tame blazehorns to simplify the creation of their volatile elixirs. Every attempt has ended in failure. The fiery nature of a blazehorn has proven impossible to curb for long.\n\n**Lore.** DC 10 Intelligence (Nature): Blazehorns are hulking ruminants that produce a tar like alchemist\u2019s fire. They prefer scorched plants and ash for food.\n\nDC 15 Intelligence (Arcana): A blazehorn is immune to fire damage.\n\nDC 20 Intelligence (Nature): When wounded, a blazehorn can emit a retaliatory firebomb.",
+  "Information Sections": [
+    {
+      "Title": "Blazehorn",
+      "Text": "*\u201CI\u2019m sure some alchemist\u2019s to blame for this.\u201D*\n\n**Flame Throwers.** Blazehorns are hulking, hoofed mammals whose bodies produce a substance like alchemist\u2019s fire. A blazehorn can launch this volatile material from a hump on its back. With an unending supply of fire, blazehorns love spreading destruction. Their young thrive in burned areas, feeding on scorched plant material, burnt resinous trees, and ash.\n\n**Destruction Untamed.** Numerous alchemists have sought to tame blazehorns to simplify the creation of their volatile elixirs. Every attempt has ended in failure. The fiery nature of a blazehorn has proven impossible to curb for long.\n\n**Lore.** DC 10 Intelligence (Nature): Blazehorns are hulking ruminants that produce a tar like alchemist\u2019s fire. They prefer scorched plants and ash for food.\n\nDC 15 Intelligence (Arcana): A blazehorn is immune to fire damage.\n\nDC 20 Intelligence (Nature): When wounded, a blazehorn can emit a retaliatory firebomb."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blazehorn.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR3/Blazehorn.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "blazehorn",
+      "section_type": "Stat Block",
+      "title": "Blazehorn",
+      "creature": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "unaligned"
+      },
+      "armor_class": "13 (natural armor)",
+      "hit_points": "45 (6d10 \u002B 12)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 18,
+          "check": "\u002B4"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 2,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "immunities": [
+        "fire"
+      ],
+      "senses": "passive Perception 11",
+      "languages": "\u2014",
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Charge",
+          "name_format": "bold_italic",
+          "description": "If the blazehorn moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 7 (2d6) bludgeoning damage. If the target is a creature, it must succeed on a DC 15 Strength saving throw or fall prone."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Ram",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 11 (2d6 \u002B 4) bludgeoning damage."
+        },
+        {
+          "name": "Firebomb (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "The blazehorn launches a ball of flaming tar at a point it can see within 60 feet of it. Each creature within 5 feet of that point must make a DC 12 Dexterity saving throw. On a failure, the target takes 7 (3d4) fire damage and ignites. If the save is successful, the target takes half as much fire damage and doesn\u2019t catch fire. An ignited creature takes 2 (1d4) fire damage at the start of each of its turns. A creature can use its action to repeat the save, extinguishing the flames on a success. Flammable objects in the area also catch fire."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Defensive Launch",
+          "name_format": "bold_italic",
+          "description": "When the blazehorn drops to fewer than half its hit points, it recharges Firebomb and uses it immediately. It targets the source of the damage that triggered this reaction if possible."
+        }
+      ],
+      "initiative": "0 (10)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "From one dead blazehorn, someone who succeeds at a DC 13 Intelligence (Arcana or Nature) or Wisdom (Animal Handling or Medicine) check can harvest enough tar to create three flasks of alchemist\u2019s fire. However, if the check to harvest the material fails by 5 or more, treat it as if the blazehorn\u2019s Firebomb action went off at a point on the edge of the blazehorn\u2019s space closest to the harvester. This event destroys all the tar that could have been harvested from that blazehorn."
+  }
+}

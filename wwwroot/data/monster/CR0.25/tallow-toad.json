@@ -1,0 +1,116 @@
+{
+  "Name": "Tallow Toad",
+  "Group": "Arcane Anomalies",
+  "Groups": [
+    "Arcane Anomalies"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "**Tallow Toad.** Candles for ritual purposes are often made of strange waxes mixed with rare oils and herbs. Once a ritual is complete, unless ground up or melted down, these candles can transform into toad-like lumps of wax that wield tongues of flame and have an unquenchable desire to burn.",
+  "Information Sections": [
+    {
+      "Title": "Tallow Toad",
+      "Text": "**Tallow Toad.** Candles for ritual purposes are often made of strange waxes mixed with rare oils and herbs. Once a ritual is complete, unless ground up or melted down, these candles can transform into toad-like lumps of wax that wield tongues of flame and have an unquenchable desire to burn."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Tallow_Toad.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Tallow_Toad.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "tallow_toad",
+      "section_type": "Stat Block",
+      "title": "Tallow Toad",
+      "creature": {
+        "size": "Tiny",
+        "type": "construct",
+        "alignment": "unaligned"
+      },
+      "armor_class": "12",
+      "hit_points": "17 (5d4 \u002B 5)",
+      "speed": {
+        "walk": "25 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "DEX": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "INT": {
+          "score": 2,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 9,
+          "check": "\u22121"
+        },
+        "CHA": {
+          "score": 5,
+          "check": "\u22123"
+        }
+      },
+      "resistances": [
+        "cold"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 9"
+      ],
+      "languages": [],
+      "challenge_rating": "1/4 (50 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Death Burst",
+          "name_format": "bold_italic",
+          "description": "When the tallow toad dies, it explodes in a shower of hot wax. Each creature within 5 feet of the toad must succeed on a DC 11 Dexterity saving throw or take 3 (1d6) fire damage."
+        },
+        {
+          "name": "Illumination",
+          "name_format": "bold_italic",
+          "description": "The tallow toad sheds dim light in a 10-foot radius."
+        },
+        {
+          "name": "Water Weakness",
+          "name_format": "bold_italic",
+          "description": "If the tallow toad is doused in water or ends its turn submerged in water, the toad takes 3 (1d6) acid damage. Maximize this damage if the water is soapy."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Fire Tongue",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B4 to hit, reach 5 ft., one target. Hit: 7 (2d4 \u002B 2) fire damage."
+        },
+        {
+          "name": "Spit",
+          "name_format": "bold_italic",
+          "description": "Ranged Weapon Attack: \u002B4 to hit, range 20/60 ft., one target. Hit: 7 (2d4 \u002B 2) fire damage. The target takes half the original damage again at the end of its next turn. Any creature can use an action to remove the hot wax, preventing the extra damage."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "A tallow toad leaves behind a lump of warming wax. One lump can be rubbed onto a single Small or Medium creature\u2019s skin to provide cold resistance for 1 hour."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "Name": "Faith Finch",
+  "Group": "Beast Blights",
+  "Groups": [
+    "Beast Blights"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Seeing a silver faith finch is considered a sign of good luck. If one of these friendly birds lands on a shoulder or hand, it can be thought of as a blessing from the Divine Arch Seraphs. But some of these birds carry and spread the Faith Cough.",
+  "Information Sections": [
+    {
+      "Title": "Faith Finch",
+      "Text": "Seeing a silver faith finch is considered a sign of good luck. If one of these friendly birds lands on a shoulder or hand, it can be thought of as a blessing from the Divine Arch Seraphs. But some of these birds carry and spread the Faith Cough."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/0/Beast_Blights.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/0/Beast_Blights.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "faith-finch",
+      "section_type": "Stat Block",
+      "title": "Faith Finch",
+      "creature": {
+        "size": "Tiny",
+        "type": "monstrosity",
+        "alignment": "unaligned"
+      },
+      "armor_class": "13",
+      "hit_points": "1 (1d4 \u2212 1)",
+      "speed": {
+        "walk": "10 ft.",
+        "fly": "60 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 1,
+          "check": "\u22125"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "CON": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "INT": {
+          "score": 2,
+          "check": "\u22124"
+        },
+        "WIS": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CHA": {
+          "score": 6,
+          "check": "\u22122"
+        }
+      },
+      "skills": [
+        "Perception \u002B4"
+      ],
+      "senses": "passive Perception 14",
+      "challenge_rating": "0 (10 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Faith Cough",
+          "name_format": "bold_italic",
+          "description": "A humanoid who touches a faith finch must succeed on a DC 13 Constitution saving throw or become infected with Faith Cough. If a humanoid succeeds on the saving throw, they\u2019re immune to the disease for 24 hours. Those infected with Faith Cough have disadvantage on Dexterity (Stealth) checks and Constitution checks. The infected can repeat the saving throw once every 24 hours. The disease ends for the infected when they have succeeded on seven saving throws."
+        },
+        {
+          "name": "Keen Sight",
+          "name_format": "bold_italic",
+          "description": "The faith finch has advantage on Wisdom (Perception) checks that rely on sight."
+        },
+        {
+          "name": "Inspired Presence",
+          "name_format": "bold_italic",
+          "description": "A creature that succeeds on a DC 15 Wisdom (Animal Handling) check can coax a faith finch to land on them. A person a faith finch lands on gains inspiration."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Talons",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one target. Hit: 1 slashing damage and Faith Cough."
+        }
+      ],
+      "languages": "\u2014",
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The beautiful silver feathers of a faith finch can fetch 5 gp per finch from a costume maker or other clothier."
+  }
+}

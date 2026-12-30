@@ -1,0 +1,131 @@
+{
+  "Name": "Animated Flame Tongue",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CA sword that flies around by itself is already quite frightening. Adding fire to the mix sure doesn\u2019t make it better.\u201D*\n\n**Flourishing Blades.** Infused with arcane life, animated flame tongues dance through the air leaving trails of embers behind them as they seek foes to slay. Animated flame tongues fight with the skill of a seasoned duelist.\n\n**Honorbound.** Animated flame tongues can be created in many ways, but the most common way is when a magical sword\u2019s attuned wielder is killed with magical fire. The sword becomes mobile and semi-sentient, seeking to defeat those who killed its master, and anyone who uses magic to destroy life. This makes animated flame tongues a particular risk to those who wield magic.\n\n**Constructed Nature.** An animated flame tongue doesn\u2019t require air, food, drink, or sleep. The magic that animates an animated flame tongue is dispelled when the construct drops to 0 hit points. An animated flame tongue reduced to 0 hit points becomes inanimate and is too damaged to be of much use or value to anyone.\n\n**Lore.** DC 10 Intelligence (Nature): The animated flame tongue is resistant to fire damage.\n\nDC 15 Intelligence (History): An animated flame tongue\u2019s attacks are magical.\n\nDC 20 Intelligence (Arcana): An animated flame tongue can be rendered incapacitated by the *dispel magic* spell.",
+  "Information Sections": [
+    {
+      "Title": "Animated Flame Tongue",
+      "Text": "*\u201CA sword that flies around by itself is already quite frightening. Adding fire to the mix sure doesn\u2019t make it better.\u201D*\n\n**Flourishing Blades.** Infused with arcane life, animated flame tongues dance through the air leaving trails of embers behind them as they seek foes to slay. Animated flame tongues fight with the skill of a seasoned duelist.\n\n**Honorbound.** Animated flame tongues can be created in many ways, but the most common way is when a magical sword\u2019s attuned wielder is killed with magical fire. The sword becomes mobile and semi-sentient, seeking to defeat those who killed its master, and anyone who uses magic to destroy life. This makes animated flame tongues a particular risk to those who wield magic.\n\n**Constructed Nature.** An animated flame tongue doesn\u2019t require air, food, drink, or sleep. The magic that animates an animated flame tongue is dispelled when the construct drops to 0 hit points. An animated flame tongue reduced to 0 hit points becomes inanimate and is too damaged to be of much use or value to anyone.\n\n**Lore.** DC 10 Intelligence (Nature): The animated flame tongue is resistant to fire damage.\n\nDC 15 Intelligence (History): An animated flame tongue\u2019s attacks are magical.\n\nDC 20 Intelligence (Arcana): An animated flame tongue can be rendered incapacitated by the *dispel magic* spell."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Animated_Flame_Tongue.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Animated_Flame_Tongue.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "animated_flame_tongue",
+      "section_type": "Stat Block",
+      "title": "Animated Flame Tongue",
+      "creature": {
+        "size": "Small",
+        "type": "construct",
+        "alignment": "unaligned"
+      },
+      "armor_class": "18 (natural armor)",
+      "hit_points": "31 (9d6)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "50 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "DEX": {
+          "score": 16,
+          "check": "\u002B3",
+          "save": "\u002B5"
+        },
+        "CON": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "INT": {
+          "score": 1,
+          "check": "\u22125"
+        },
+        "WIS": {
+          "score": 5,
+          "check": "\u22123"
+        },
+        "CHA": {
+          "score": 1,
+          "check": "\u22125"
+        }
+      },
+      "saving_throws": [
+        "Dex \u002B5"
+      ],
+      "resistances": [
+        "fire"
+      ],
+      "immunities": [
+        "poison",
+        "psychic"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 7"
+      ],
+      "languages": [],
+      "challenge_rating": "2 (450 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Antimagic Susceptibility",
+          "name_format": "bold_italic",
+          "description": "The flame tongue is incapacitated while in the area of an antimagic field. If targeted by dispel magic, the flame tongue must succeed on a Constitution saving throw against the caster\u2019s spell save DC or fall unconscious for 1 minute."
+        },
+        {
+          "name": "False Appearance",
+          "name_format": "bold_italic",
+          "description": "While the flame tongue remains motionless and isn\u2019t flying, it is indistinguishable from a normal sword."
+        },
+        {
+          "name": "Magic Weapons",
+          "name_format": "bold_italic",
+          "description": "The flame tongue\u2019s weapon attacks are magical."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Longsword",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 3) slashing damage and 7 (2d6) fire damage."
+        },
+        {
+          "name": "Frenzy (1/Day)",
+          "name_format": "bold_italic",
+          "description": "The animated flame tongue strikes out in a series of wild attacks against a single creature. The animated flame tongue makes three longsword attacks against a single target."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Parry and Riposte",
+          "name_format": "bold_italic",
+          "description": "The animated flame tongue adds 3 to its AC against one melee attack that would hit it. If the attack misses, the animated flame tongue can make one melee attack against the attacker if it is within reach."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The animated flame tongue is made from an enchanted metal. Someone who collects four animated flame tongues can craft a \u002B1 longsword. This requires a proficient weaponsmith to succeed on a DC 10 Strength (Athletics) check after working for 24 hours and using 250 gp of components. It\u2019s rumored that the longswords can be turned into flame tongues again with the proper ritual, but no one has confirmed those rumors yet."
+  }
+}

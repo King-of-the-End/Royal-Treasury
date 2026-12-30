@@ -1,0 +1,114 @@
+{
+  "Name": "Inquisitor Knight",
+  "Group": "Arcanist Inquisitors",
+  "Groups": [
+    "Arcanist Inquisitors"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "",
+  "Information Sections": [],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "inquisitor_knight",
+      "section_type": "Stat Block",
+      "title": "Inquisitor Knight",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any race)",
+        "alignment": "any alignment"
+      },
+      "armor_class": "18 (chain mail, shield)",
+      "hit_points": "65 (10d8 \u002B 20)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 11,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 12,
+          "check": "\u002B1"
+        },
+        "WIS": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "CHA": {
+          "score": 13,
+          "check": "\u002B1"
+        }
+      },
+      "challenge_rating": "3 (700 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Brave",
+          "name_format": "bold_italic",
+          "description": "The inquisitor knight has advantage on saving throws against being frightened."
+        },
+        {
+          "name": "Discerning",
+          "name_format": "bold_italic",
+          "description": "The inquisitor knight has advantage on saving throws against illusions."
+        },
+        {
+          "name": "Mark",
+          "name_format": "bold_italic",
+          "description": "When the inquisitor knight hits a creature with a melee weapon attack, the knight marks that creature until the end of the knight\u2019s next turn. The mark ends early if the knight becomes incapacitated or dies, or someone else marks the same creature. While the marked creature is within the knight\u2019s reach, it has disadvantage on attack rolls against creatures other than the knight."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The inquisitor knight makes two attacks."
+        },
+        {
+          "name": "Longsword",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 3) slashing damage, or 8 (1d10 \u002B 3) slashing damage if used with two hands to make a melee attack, and Mark."
+        },
+        {
+          "name": "Javelin",
+          "name_format": "bold_italic",
+          "description": "Melee or Ranged Weapon Attack: \u002B5 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 6 (1d6 \u002B 3) piercing damage and, if used to make a melee attack, Mark."
+        }
+      ],
+      "skills": [
+        "Insight \u002B4",
+        "Investigation \u002B3",
+        "Perception \u002B4"
+      ],
+      "senses": [
+        "passive Perception 14"
+      ],
+      "languages": [
+        "any two languages"
+      ],
+      "reactions": [
+        {
+          "name": "Marked Control",
+          "name_format": "bold_italic",
+          "description": "If a creature subjected to the inquisitor knight\u2019s Mark moves while within 5 feet of the knight, the knight can make a melee attack against that creature. On a hit, the creature\u2019s speed drops to 0 until the end of their current turn."
+        }
+      ],
+      "initiative": "0 (10)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Inquisitors carry fine armaments and religious trappings. Seraph iconography is common, as is holy water. Some members carry trinkets of religious significance such as angel feathers or silver boxes holding the ashes of martyrs. Some carry magical arms and armor, such as armor of resistance and vicious weapons. Traveling inquisitors carry the book of Arcanist Inquisition dogma."
+  }
+}

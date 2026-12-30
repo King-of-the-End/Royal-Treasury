@@ -1,0 +1,135 @@
+{
+  "Name": "Anguisher",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CSome suffering never ends. It coalesces in cold darkness, gaining alien sapience.\u201D*\n\n**Aberrant Torment.** Mental suffering can last far longer than physical damage. Psychic energy from those who die in extreme anguish might open a portal, allowing consciousness from beyond the veil to meld with psychic residue.\n\n**Old Wounds.** The touch or aura of an anguisher calls old wounds and tormentors to mind. The creature uses invisibility and stealth to lurk around potential victims, slowly draining them of life through this recalled suffering.\n\n**Lore.** DC 10 Intelligence (History): Anguishers are semisolid horrors from beyond reality.\n\nDC 15 Intelligence (Arcana): An anguisher shares many traits and immunities with semicorporeal undead, such as shadows. If an anguisher slays a sapient creature, a new anguisher emerges into the world near the corpse 3 days later.\n\nDC 15 Intelligence (Religion): Effects that prevent a corpse from becoming undead can also prevent it from bearing a new anguisher.",
+  "Information Sections": [
+    {
+      "Title": "Anguisher",
+      "Text": "*\u201CSome suffering never ends. It coalesces in cold darkness, gaining alien sapience.\u201D*\n\n**Aberrant Torment.** Mental suffering can last far longer than physical damage. Psychic energy from those who die in extreme anguish might open a portal, allowing consciousness from beyond the veil to meld with psychic residue.\n\n**Old Wounds.** The touch or aura of an anguisher calls old wounds and tormentors to mind. The creature uses invisibility and stealth to lurk around potential victims, slowly draining them of life through this recalled suffering.\n\n**Lore.** DC 10 Intelligence (History): Anguishers are semisolid horrors from beyond reality.\n\nDC 15 Intelligence (Arcana): An anguisher shares many traits and immunities with semicorporeal undead, such as shadows. If an anguisher slays a sapient creature, a new anguisher emerges into the world near the corpse 3 days later.\n\nDC 15 Intelligence (Religion): Effects that prevent a corpse from becoming undead can also prevent it from bearing a new anguisher."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR4/Anguisher.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR4/Anguisher.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "anguisher",
+      "section_type": "Stat Block",
+      "title": "Anguisher",
+      "creature": {
+        "size": "Medium",
+        "type": "aberration",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "13 (natural armor)",
+      "hit_points": "65 (10d8 \u002B 20)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "DEX": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "INT": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "WIS": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CHA": {
+          "score": 17,
+          "check": "\u002B3"
+        }
+      },
+      "skills": [
+        "Insight \u002B2",
+        "Perception \u002B2",
+        "Stealth \u002B4"
+      ],
+      "resistances": [
+        "psychic",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "condition_immunities": [
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 12"
+      ],
+      "languages": [
+        "understands all languages but can\u2019t speak",
+        "telepathy 60 ft."
+      ],
+      "challenge_rating": "4 (1,100 XP; PB \u002B2)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Amorphous",
+          "name_format": "bold_italic",
+          "description": "The anguisher can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Continued Suffering",
+          "name_format": "bold_italic",
+          "description": "A creature that has an Intelligence score of 4 or higher and dies from an anguisher\u2019s attacks spawns a new anguisher in 3 days. Any effect that prevents the body from becoming undead also prevents the emergence of the new anguisher."
+        },
+        {
+          "name": "Frightening Advantage",
+          "name_format": "bold_italic",
+          "description": "The anguisher has advantage on attack rolls against creatures that are frightened. Against such targets, the anguisher scores a critical hit on a roll of 18 to 20."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The anguisher uses anguish twice."
+        },
+        {
+          "name": "Anguish",
+          "name_format": "bold_italic",
+          "description": "Melee or Ranged Spell Attack: \u002B5 to hit, reach 5 ft. or range 60 ft., one creature. Hit: 13 (3d6 \u002B 3) psychic damage, and the target is frightened of the anguisher and must use its reaction to move its speed away by the safest possible route. Movement used during this reaction can\u2019t be used during the target\u2019s turn."
+        },
+        {
+          "name": "Harrow (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "Each creature of the anguisher\u2019s choice within 60 feet and aware of the anguisher must make a DC 13 Wisdom saving throw. On a failure, a creature takes 17 (5d6) psychic damage and becomes frightened for 1 minute. If the save succeeds, the creature takes half the damage and isn\u2019t frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the condition on itself on a success."
+        },
+        {
+          "name": "Invisibility",
+          "name_format": "bold_italic",
+          "description": "The anguisher magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell)."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "An anguisher discorporates into thick, black goo when slain. Someone who has proficiency with alchemist\u2019s supplies can refine and dehydrate this goo in a process that takes 1 day of work and a successful DC 10 Intelligence or Wisdom check. If it succeeds, the process creates *dust of disappearance*."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "Name": "Amorphous Horror",
+  "Group": "Aberrant Horror",
+  "Source": "Grim Hollow",
+  "Information": "",
+  "Information Sections": [],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR5/Grim%20Hollow%20Monster%20Grimoire-p010-1.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR5/Grim%20Hollow%20Monster%20Grimoire-p010-1.png"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "amorphous_horror",
+      "section_type": "Stat Block",
+      "title": "Amorphous Horror",
+      "creature": {
+        "size": "Medium",
+        "type": "aberration",
+        "alignment": "any alignment"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "127 (15d8 \u002B 60)",
+      "speed": {
+        "walk": "30 ft.",
+        "climb": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "check": "\u002B3"
+        },
+        "DEX": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "CON": {
+          "score": 19,
+          "check": "\u002B4"
+        },
+        "INT": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "WIS": {
+          "score": 11,
+          "check": "\u002B0",
+          "save": "\u002B3"
+        },
+        "CHA": {
+          "score": 7,
+          "check": "\u22122"
+        }
+      },
+      "saving_throws": [
+        "Wis \u002B3"
+      ],
+      "skills": [
+        "Perception \u002B3"
+      ],
+      "immunities": [
+        "acid"
+      ],
+      "condition_immunities": [
+        "prone"
+      ],
+      "senses": [
+        "blindsight 30 ft.",
+        "passive Perception 13"
+      ],
+      "languages": [
+        "any two languages"
+      ],
+      "challenge_rating": "5 (1,800 XP; PB \u002B3)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Amorphous",
+          "name_format": "bold_italic",
+          "description": "The amorphous horror can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Shapechanger",
+          "name_format": "bold_italic",
+          "description": "The amorphous horror can use an action or a bonus action to polymorph into a form that resembles its Small or Medium humanoid appearance before it became a horror. Its statistics are the same in each form. Any equipment it is wearing or carrying isn\u2019t transformed. It reverts to its true Medium form if it dies."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The amorphous horror makes two slam attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 7 (1d8 \u002B 3) bludgeoning damage and 9 (2d8) acid damage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Split",
+          "name_format": "bold_italic",
+          "description": "When an amorphous horror that is Medium or larger drops below half its hit points but has at least 10 hit points, it splits into two new horrors. Each new horror has hit points equal to half the original horror\u2019s, rounded down. New horrors are one size smaller than the original horror."
+        }
+      ],
+      "initiative": "0 (10)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Aberrant horrors have been saturated in eldritch energies. Each horror\u2019s body can provide a number of material components for arcane necromancy or transmutation spells equal to half the horror\u2019s challenge rating. Each component is consumed when used to cast, but the spell is cast as if the caster used a spell slot one level higher, up to a maximum of a 5th-level slot."
+  }
+}

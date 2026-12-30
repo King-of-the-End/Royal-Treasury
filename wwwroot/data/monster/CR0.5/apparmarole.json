@@ -1,0 +1,121 @@
+{
+  "Name": "Apparmarole",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "*\u201CBe properly attired, lest ye be mistaken for a thrall of the apparmarole.\u201D*\n\n**Dominating Clothes.** No one knows who constructed the first apparmarole, but now they are a plague on the world. The apparmarole looks to be a set of clothing that flies into the air and wraps around a humanoid victim, taking control of their actions.\n\n**Driven to Replicate.** Once in control of a host and not threatened, the apparmarole directs it to create more apparmaroles, a process that takes 100 days and requires 500 gp of rare threads and textiles. If the host does not have the funds or materials, the apparmarole attempts to steal them.\n\n**Mine or No One Else\u2019s.** The apparmarole can constrict any creature it grapples; a slow crushing death is the fate of any humanoid that resists the apparmarole\u2019s charm.\n\n**Lore.** DC 10 Intelligence (History): Some foolish arcanist created a set of killer clothes, and now whole towns suffer.\n\nDC 15 Intelligence (Arcana): Apparmaroles can dominate victims to construct more apparmaroles: a self-replicating plague.\n\nDC 20 Intelligence (Arcana): As cloth constructs, apparmaroles are immune to poison and psychic damage but vulnerable to fire.",
+  "Information Sections": [
+    {
+      "Title": "Apparmarole",
+      "Text": "*\u201CBe properly attired, lest ye be mistaken for a thrall of the apparmarole.\u201D*\n\n**Dominating Clothes.** No one knows who constructed the first apparmarole, but now they are a plague on the world. The apparmarole looks to be a set of clothing that flies into the air and wraps around a humanoid victim, taking control of their actions.\n\n**Driven to Replicate.** Once in control of a host and not threatened, the apparmarole directs it to create more apparmaroles, a process that takes 100 days and requires 500 gp of rare threads and textiles. If the host does not have the funds or materials, the apparmarole attempts to steal them.\n\n**Mine or No One Else\u2019s.** The apparmarole can constrict any creature it grapples; a slow crushing death is the fate of any humanoid that resists the apparmarole\u2019s charm.\n\n**Lore.** DC 10 Intelligence (History): Some foolish arcanist created a set of killer clothes, and now whole towns suffer.\n\nDC 15 Intelligence (Arcana): Apparmaroles can dominate victims to construct more apparmaroles: a self-replicating plague.\n\nDC 20 Intelligence (Arcana): As cloth constructs, apparmaroles are immune to poison and psychic damage but vulnerable to fire."
+    }
+  ],
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Apparmarole.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Apparmarole.jpg"
+  ],
+  "Image Tabs": [],
+  "Stat Blocks": [
+    {
+      "id": "apparmarole",
+      "section_type": "Stat Block",
+      "title": "Apparmarole",
+      "creature": {
+        "size": "Medium",
+        "type": "construct",
+        "alignment": "unaligned"
+      },
+      "armor_class": "12",
+      "hit_points": "14 (4d6)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "40 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 14,
+          "check": "\u002B2"
+        },
+        "DEX": {
+          "score": 15,
+          "check": "\u002B2"
+        },
+        "CON": {
+          "score": 10,
+          "check": "\u002B0"
+        },
+        "INT": {
+          "score": 8,
+          "check": "\u22121"
+        },
+        "WIS": {
+          "score": 4,
+          "check": "\u22123"
+        },
+        "CHA": {
+          "score": 2,
+          "check": "\u22124"
+        }
+      },
+      "vulnerabilities": [
+        "fire"
+      ],
+      "immunities": [
+        "poison",
+        "psychic"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 7"
+      ],
+      "languages": [],
+      "challenge_rating": "1/2 (100 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Antimagic Susceptibility",
+          "name_format": "bold_italic",
+          "description": "The apparmarole is incapacitated while in the area of an antimagic field. If targeted by dispel magic, the apparmarole must succeed on a Constitution saving throw against the caster\u2019s spell save DC or fall unconscious for 1 minute."
+        },
+        {
+          "name": "Damage Transfer",
+          "name_format": "bold_italic",
+          "description": "While grappling a creature, the apparmarole is resistant to all damage and the creature grappled by the apparmarole takes damage equal to that taken by the apparmarole."
+        },
+        {
+          "name": "False Appearance",
+          "name_format": "bold_italic",
+          "description": "While the apparmarole remains motionless, it is indistinguishable from normal clothing."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Constrict",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one Medium or smaller creature. Hit: The creature is grappled (escape DC 12). Until this grapple ends, the target is restrained, blinded, and the apparmarole can\u2019t constrict another target. In addition, at the start of the target\u2019s turns, the target takes 4 (1d4 \u002B 2) bludgeoning damage if the target is not charmed."
+        },
+        {
+          "name": "Puppeteer",
+          "name_format": "bold_italic",
+          "description": "A creature grappled by the apparmarole must succeed on a DC 13 Wisdom saving throw or be charmed for 8 hours. While charmed, a telepathic link with the apparmarole is established. The apparmarole can issue commands without an action, which the creature does its best to obey. Each time the target takes damage, it makes a new Wisdom saving throw, ending the effect on a success."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Tables": [],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The threads of an apparmarole contain trace amounts of magic and are valuable as components for the construction of several magical items. They can be sold for 50 gp if the apparmarole was not consumed by flame. Someone who collects the remains of ten apparmaroles can craft a *cloak of protection* with a successful DC 15 Intelligence (Arcana) check by someone proficient with weaver\u2019s tools. Crafting this item takes 5 days and costs 200 gp."
+  }
+}
