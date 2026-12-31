@@ -1,0 +1,99 @@
+{
+  "Name": "Tormach Cultist",
+  "Group": "Cult of Tormach",
+  "Groups": [
+    "Cult of Tormach"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "",
+  "Stat Blocks": [
+    {
+      "id": "tormach-cultist",
+      "section_type": "Stat Block",
+      "title": "Tormach Cultist",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any race)",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "13 (studded leather armor)",
+      "hit_points": "16 (3d8 \u002B 3)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 13,
+          "modifier": "\u002B1"
+        },
+        "DEX": {
+          "score": 12,
+          "modifier": "\u002B1"
+        },
+        "CON": {
+          "score": 13,
+          "modifier": "\u002B1"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "WIS": {
+          "score": 11,
+          "modifier": "\u002B0"
+        },
+        "CHA": {
+          "score": 10,
+          "modifier": "\u002B0"
+        }
+      },
+      "skills": [
+        "Intimidation \u002B2"
+      ],
+      "vulnerabilities": [],
+      "immunities": [],
+      "resistances": [],
+      "condition_immunities": [],
+      "senses": [
+        "passive Perception 10"
+      ],
+      "languages": [
+        "one national language"
+      ],
+      "challenge_rating": "1/2 (100 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Rampage",
+          "name_format": "bold_italic",
+          "description": "When the Tormach cultist reduces a creature to 0 hit points with a melee attack on its turn, the cultist can take a bonus action to move up to half its speed and make a melee attack."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The Tormach cultist uses Frightening Scream and makes two handaxe attacks."
+        },
+        {
+          "name": "Handaxe",
+          "name_format": "bold_italic",
+          "description": "Melee or Ranged Weapon Attack: \u002B4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 \u002B 1) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Melee or Ranged Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Frightening Scream",
+          "name_format": "bold_italic",
+          "description": "Each creature of the Tormach cultist\u2019s choice within 20 feet of it and able to hear it must succeed on a DC 10 Wisdom saving throw or become [[Status|frightened]] until the end of the cultist\u2019s next turn. If a creature\u2019s saving throw is successful, it is immune to the Frightening Scream of all Tormach cultists for the next 24 hours."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "\u002B1 (11)"
+    }
+  ]
+}

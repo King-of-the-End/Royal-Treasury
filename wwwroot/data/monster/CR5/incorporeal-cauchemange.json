@@ -1,0 +1,158 @@
+{
+  "Name": "Cauchemange",
+  "Group": "Cauchemanges",
+  "Groups": [
+    "Cauchemanges"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Incorporeal cauchemanges are ghostly adult forms that can shift among nightmare forms. Their thought location sense detects minds nearby, and they use amplified horror to prey on frightened creatures. A DC 15 Intelligence (Arcana) check reveals that adult cauchemanges can cause magical fear and are weakened by expressions of happiness, such as songs or stories of hope.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Incorporeal Cauchemange",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "incorporeal-cauchemange",
+      "section_type": "Stat Block",
+      "title": "Incorporeal Cauchemange",
+      "creature": {
+        "size": "Medium",
+        "type": "aberration",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "13",
+      "hit_points": "77 (14d8 \u002B 14)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "40 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 6,
+          "modifier": "-2"
+        },
+        "DEX": {
+          "score": 16,
+          "modifier": "\u002B3"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "\u002B1"
+        },
+        "INT": {
+          "score": 13,
+          "modifier": "\u002B1"
+        },
+        "WIS": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CHA": {
+          "score": 17,
+          "modifier": "\u002B3"
+        }
+      },
+      "skills": [
+        "Intimidation \u002B6",
+        "Perception \u002B5"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "resistances": [
+        "acid",
+        "cold",
+        "fire",
+        "thunder",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "deafened",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 15"
+      ],
+      "languages": [
+        "the languages of its host",
+        "telepathy 60 ft."
+      ],
+      "challenge_rating": "5 (1,800 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Happiness Susceptibility",
+          "name_format": "bold_italic",
+          "description": "If a creature within 30 feet of the incorporeal cauchemange uses an action to make a DC 14 Charisma (Performance) check and succeeds, creating a presentation that inspires happiness or hope, the cauchemange has disadvantage on attack rolls until the end of the performing creature\u2019s next turn."
+        },
+        {
+          "name": "Implant Larva",
+          "name_format": "bold_italic",
+          "description": "If a humanoid dies due to damage the incorporeal cauchemange deals, a cauchemange larva emerges from the corpse 8 hours later."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "name_format": "bold_italic",
+          "description": "The cauchemange can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object."
+        },
+        {
+          "name": "Nightmare Aura",
+          "name_format": "bold_italic",
+          "description": "Each creature of the incorporeal cauchemange\u2019s choice that starts its turn within 60 feet of the cauchemange must succeed on a DC 14 Wisdom saving throw or sense the cauchemange as something to be feared, becoming [[Status|frightened]] until the start of the creature\u2019s next turn. On a successful saving throw, the creature is immune to the Nightmare Aura of all cauchemanges for 1 hour."
+        },
+        {
+          "name": "Psychic Teleport (Recharge 4\u20136)",
+          "name_format": "bold_italic",
+          "description": "As its movement, the cauchemange can teleport to an unoccupied space within 40 feet of it, provided that the space is within 10 feet of a creature with an Intelligence score of 3 or higher. The cauchemange doesn\u2019t need to see the destination."
+        },
+        {
+          "name": "Thought Location",
+          "name_format": "bold_italic",
+          "description": "The incorporeal cauchemange can detect creatures within 60 feet that have an Intelligence of 2 or higher, provided they aren\u2019t constructs or undead. Effects that prevent divination from working on a creature thwart this sense. This sense penetrates barriers, but 2 feet of rock, 2 inches of any metal other than lead, or a thin sheet of lead blocks it. The cauchemange can\u2019t be surprised by a creature it can sense."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Touch",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B6 to hit, reach 5 ft., one target. Hit: 16 (3d8 \u002B 3) psychic damage. The target must succeed on a DC 14 Charisma saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Killing Nightmare (Recharges after a Short or Long Rest)",
+          "name_format": "bold_italic",
+          "description": "The incorporeal cauchemange releases a telepathic wave of amplified horror. Each [[Status|frightened]] creature of the cauchemange\u2019s choice within 30 feet of it must make a DC 14 Charisma saving throw. On a failure by 5 or more, a creature drops to 0 hit points. If the save fails, the creature takes 25 (4d10 \u002B 3) psychic damage."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**INCORPOREAL CAUCHEMANGE**\n*Medium aberration, neutral evil*\n**Armor Class** 13\n**Hit Points** 77 (14d8 \u002B 14)\n**Speed** 0 ft., fly 40 ft. (hover)\n**STR** 6 (-2) | **DEX** 16 (\u002B3) | **CON** 12 (\u002B1) | **INT** 13 (\u002B1) | **WIS** 15 (\u002B2) | **CHA** 17 (\u002B3)\n**Skills** Intimidation \u002B6, Perception \u002B5\n**Damage Immunities** poison\n**Damage Resistances** acid, cold, fire, thunder; bludgeoning, piercing, and slashing from nonmagical attacks\n**Condition Immunities** charmed, deafened, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained\n**Senses** darkvision 120 ft., passive Perception 15\n**Languages** the languages of its host, telepathy 60 ft.\n**Challenge** 5 (1,800 XP) **Proficiency Bonus** \u002B3",
+      "personal_lore": [
+        {
+          "dc": 15,
+          "ability": "Intelligence",
+          "skill": "Arcana",
+          "text": "An adult cauchemange can cause magical fear. Expressions of happiness, such as songs or stories of hope, can debilitate cauchemanges."
+        }
+      ],
+      "initiative": "\u002B3 (13)"
+    }
+  ]
+}

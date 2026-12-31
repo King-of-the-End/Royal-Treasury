@@ -1,0 +1,123 @@
+{
+  "Source": "Grim Hollow",
+  "Group": "College of Requiems",
+  "Groups": [
+    "College of Requiems"
+  ],
+  "Name": "Dirgemaster",
+  "Information": "",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR8/Dirgemaster.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR8/Dirgemaster.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Dirgemaster",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR8/Dirgemaster.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "dirgemaster",
+      "section_type": "Stat Block",
+      "title": "Dirgemaster",
+      "creature": {
+        "size": "Medium",
+        "type": "humanoid (any race)",
+        "alignment": "any alignment"
+      },
+      "armor_class": "16 (breastplate)",
+      "hit_points": "93 (17d8 \u002B 17)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CON": {
+          "score": 13,
+          "modifier": "\u002B1"
+        },
+        "INT": {
+          "score": 14,
+          "modifier": "\u002B2"
+        },
+        "WIS": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CHA": {
+          "score": 18,
+          "modifier": "\u002B4"
+        }
+      },
+      "skills": [
+        "Deception \u002B7",
+        "Perception \u002B5",
+        "Performance \u002B7"
+      ],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "passive Perception 15"
+      ],
+      "languages": [
+        "any three languages"
+      ],
+      "challenge_rating": "8 (3,900 XP)",
+      "proficiency_bonus": "\u002B3",
+      "traits": [
+        {
+          "name": "Death Marked",
+          "name_format": "bold_italic",
+          "description": "A creature that takes damage from a dirgemaster\u2019s attacks or spells can\u2019t regain hit points until the end of the dirgemaster\u2019s next turn."
+        },
+        {
+          "name": "Macabre Dirge (Recharges after a Short or Long Rest)",
+          "name_format": "bold_italic",
+          "description": "As a bonus action on each of its turns, the dirgemaster can perform a magical lamentation for 1 minute. Each undead or construct of the dirgemaster\u2019s choice within 30 feet of it and able to see or hear it rolls 1d4 and adds the number rolled to any ability check or saving throw. Each other creature of the dirgemaster\u2019s choice within 30 feet of it and able to see or hear it rolls 1d4 and subtracts the number rolled from the result. The dirge can\u2019t negatively affect creatures that can\u2019t be [[Status|frightened]]. A creature can be affected by only one effect of this type, including bless and bane."
+        },
+        {
+          "name": "Spellcasting",
+          "name_format": "bold_italic",
+          "description": "The dirgemaster is an 11th-level spellcaster. Its spellcasting ability is Charisma (spell save DC 15, \u002B7 to hit with spell attacks). It knows the following bard spells: Cantrips (at will): dancing lights, minor illusion; 1st level (4 slots): faerie fire, hideous laughter, silent image; 2nd level (3 slots): blindness/deafness, enthrall, shatter; 3rd level (3 slots): animate dead, counterspell, major image, speak with dead; 4th level (3 slots): confusion, greater invisibility; 5th level (2 slots): animate objects, insect plague; 6th level (1 slot): eyebite."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Rapier",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 \u002B 2) piercing damage, 13 (3d8) necrotic damage, and Death Marked.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Ranged Spell Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Death Knell",
+          "name_format": "bold_italic",
+          "description": "Ranged Spell Attack: \u002B7 to hit, range 60 ft., one creature. Hit: 13 (3d8) psychic damage, or 19 (3d12) psychic damage if the creature has half its hit points or fewer, and Death Marked.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Ranged Spell Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Performers from the College of Requiems use masterwork instruments of bone and ivory. Each instrument has a distinctly sorrowful sound. Someone proficient with the instrument has advantage on Charisma checks to use it to play a dirge or similar mournful tune. Each instrument is worth 25 gp times the Challenge of the performer it belonged to, but only an expert in instruments is likely to recognize the value."
+  }
+}

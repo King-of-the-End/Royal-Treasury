@@ -280,7 +280,7 @@
         {
           "name": "Charge",
           "name_format": "bold_italic",
-          "description": "If the dragon moves at least 30 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 18 (4d8) damage. If the target is a creature, it must succeed on a DC 26 Strength saving throw or be knocked prone."
+          "description": "If the dragon moves at least 30 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 18 (4d8) damage. If the target is a creature, it must succeed on a DC 26 Strength saving throw or be knocked [[Status|prone]]."
         }
       ],
       "actions": [
@@ -310,17 +310,17 @@
         {
           "name": "Protective Floral Presence (2/Day)",
           "name_format": "bold_italic",
-          "description": "The dragon extends a protective force over any number of creatures of its choice it is aware of within 300 feet, not including itself. Targets gain resistance to the dragon\u2019s choice of either fire, cold, lightning, necrotic, poison, psychic, or thunder damage. Additionally, whenever a target regains hit points from spells or potions, it regains the highest number possible for each die rolled. These effects last for 1 minute or until the dragon is incapacitated."
+          "description": "The dragon extends a protective force over any number of creatures of its choice it is aware of within 300 feet, not including itself. Targets gain resistance to the dragon\u2019s choice of either fire, cold, lightning, necrotic, poison, psychic, or thunder damage. Additionally, whenever a target regains hit points from spells or potions, it regains the highest number possible for each die rolled. These effects last for 1 minute or until the dragon is [[Status|incapacitated]]."
         },
         {
           "name": "Healing Light (3/Day)",
           "name_format": "bold_italic",
-          "description": "Light filtering through the dragon\u2019s leaves takes on magical healing power. Each creature within a 20-foot radius of the dragon, including itself, regains 27 (6d8) hit points and is cured of the frightened and poisoned conditions. The dragon can\u2019t use this action in darkness."
+          "description": "Light filtering through the dragon\u2019s leaves takes on magical healing power. Each creature within a 20-foot radius of the dragon, including itself, regains 27 (6d8) hit points and is cured of the [[Status|frightened]] and [[Status|poisoned]] conditions. The dragon can\u2019t use this action in darkness."
         },
         {
           "name": "Sunlight Breath (Recharge 5\u20136)",
           "name_format": "bold_italic",
-          "description": "The dragon exhales brilliant sunlight in a 90-foot cone. Each creature in that area must make a DC 24 Constitution saving throw. On a failed save, a creature takes 66 (12d10) radiant damage and is blinded for 1 minute. On a successful save, it takes half as much damage and isn\u2019t blinded."
+          "description": "The dragon exhales brilliant sunlight in a 90-foot cone. Each creature in that area must make a DC 24 Constitution saving throw. On a failed save, a creature takes 66 (12d10) radiant damage and is [[Status|blinded]] for 1 minute. On a successful save, it takes half as much damage and isn\u2019t [[Status|blinded]]."
         }
       ],
       "reactions": [
@@ -344,7 +344,7 @@
         {
           "name": "Reroot (Costs 2 Actions)",
           "name_format": "bold_italic",
-          "description": "The dragon digs its roots into the soil, regaining 27 (6d8) hit points and removing all levels of exhaustion affecting it. Once it uses this ability, the dragon\u2019s speed becomes 0 until the end of its next turn."
+          "description": "The dragon digs its roots into the soil, regaining 27 (6d8) hit points and removing all levels of [[Status|exhaustion]] affecting it. Once it uses this ability, the dragon\u2019s speed becomes 0 until the end of its next turn."
         }
       ],
       "legendary_action_count": 3,
@@ -372,6 +372,7 @@
       "quality_traits": [
         "Magical"
       ],
+      "initiative": "\u002B2 (12)",
       "legendary_reactions": {
         "header": "Legendary Reactions",
         "uses": 3,
@@ -383,8 +384,7 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
-      },
-      "initiative": "\u002B2 (12)"
+      }
     }
   ]
 }

@@ -274,7 +274,7 @@
         {
           "name": "Deadly Chemicals",
           "name_format": "bold_italic",
-          "description": "When the dragon takes fire damage, the flames ignite the toxins coating its scales, creating a 40-foot-radius sphere of poisonous smoke centered on the dragon that remains until the end of the dragon\u2019s next turn. Each creature in that area must make a DC 25 Constitution saving throw. On a failure, that creature is poisoned and blinded for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+          "description": "When the dragon takes fire damage, the flames ignite the toxins coating its scales, creating a 40-foot-radius sphere of poisonous smoke centered on the dragon that remains until the end of the dragon\u2019s next turn. Each creature in that area must make a DC 25 Constitution saving throw. On a failure, that creature is [[Status|poisoned]] and [[Status|blinded]] for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
         },
         {
           "name": "Toxic Sap",
@@ -326,7 +326,7 @@
         {
           "name": "Lock Horns",
           "name_format": "bold_italic",
-          "description": "The dragon chooses one creature within 15 feet of it that it can see. The target must make a contested Strength (Athletics) check against the dragon\u2019s Strength (Athletics) check. If the dragon wins the contest, the target is pushed back up to 15 feet away from it to an unoccupied space. If the dragon wins the contest by 10 or more, the creature is sent flying and lands prone in the unoccupied space. If the target wins the contest, it can push the dragon up to 15 feet away from it to an unoccupied space."
+          "description": "The dragon chooses one creature within 15 feet of it that it can see. The target must make a contested Strength (Athletics) check against the dragon\u2019s Strength (Athletics) check. If the dragon wins the contest, the target is pushed back up to 15 feet away from it to an unoccupied space. If the dragon wins the contest by 10 or more, the creature is sent flying and lands [[Status|prone]] in the unoccupied space. If the target wins the contest, it can push the dragon up to 15 feet away from it to an unoccupied space."
         },
         {
           "name": "Tail",
@@ -336,7 +336,7 @@
         {
           "name": "Rampage (Costs 2 Actions)",
           "name_format": "bold_italic",
-          "description": "The dragon moves up to its speed in a straight line without provoking opportunity attacks. Each creature in its path must succeed on a DC 26 Dexterity saving throw or take 19 (3d12) bludgeoning damage and be stunned until the start of the dragon\u2019s next turn."
+          "description": "The dragon moves up to its speed in a straight line without provoking opportunity attacks. Each creature in its path must succeed on a DC 26 Dexterity saving throw or take 19 (3d12) bludgeoning damage and be [[Status|stunned]] until the start of the dragon\u2019s next turn."
         }
       ],
       "legendary_action_count": 3,
@@ -361,6 +361,7 @@
           }
         ]
       },
+      "initiative": "0 (10)",
       "legendary_reactions": {
         "header": "Legendary Reactions",
         "uses": 3,
@@ -372,8 +373,7 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
-      },
-      "initiative": "0 (10)"
+      }
     }
   ]
 }

@@ -89,12 +89,12 @@
         {
           "name": "Bioluminescent Floral Presence",
           "name_format": "bold_italic",
-          "description": "The dragon\u2019s lure glows with an enticing light. Each creature that can see the lure must make a DC 15 Wisdom saving throw. A creature unaware that the lure is part of the dragon makes this saving throw at disadvantage. On a failure, the target is charmed by the dragon until it takes damage. A charmed target must move on its turn toward the dragon by the most direct route. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature\u2019s saving throw is successful or the effect ends for it, the creature is immune to the dragon\u2019s Bioluminescent Floral Presence for the next 24 hours."
+          "description": "The dragon\u2019s lure glows with an enticing light. Each creature that can see the lure must make a DC 15 Wisdom saving throw. A creature unaware that the lure is part of the dragon makes this saving throw at disadvantage. On a failure, the target is [[Status|charmed]] by the dragon until it takes damage. A [[Status|charmed]] target must move on its turn toward the dragon by the most direct route. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature\u2019s saving throw is successful or the effect ends for it, the creature is immune to the dragon\u2019s Bioluminescent Floral Presence for the next 24 hours."
         },
         {
           "name": "Spit",
           "name_format": "bold_italic",
-          "description": "The dragon spits its toxic drool in a 30-foot cone originating from itself. Each creature in that area must make a DC 15 Constitution saving throw. On a failed save, a target takes 7 (2d6) poison damage and is paralyzed until the start of its next turn."
+          "description": "The dragon spits its toxic drool in a 30-foot cone originating from itself. Each creature in that area must make a DC 15 Constitution saving throw. On a failed save, a target takes 7 (2d6) poison damage and is [[Status|paralyzed]] until the start of its next turn."
         }
       ],
       "legendary_actions": [
@@ -133,12 +133,12 @@
         {
           "name": "Foul Bog Water",
           "name_format": "bold_italic",
-          "description": "The dragon targets any number of creatures it sees in swamp water within 90 feet. A target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage and be poisoned until the end of its next turn. A target in a boat or otherwise not in direct contact with the water has advantage on this saving throw."
+          "description": "The dragon targets any number of creatures it sees in swamp water within 90 feet. A target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage and be [[Status|poisoned]] until the end of its next turn. A target in a boat or otherwise not in direct contact with the water has advantage on this saving throw."
         },
         {
           "name": "Corrupt Vegetation",
           "name_format": "bold_italic",
-          "description": "Corrupt vegetation in a 20-foot cube within 60 feet of the dragon that it can see grasps all creatures in the area. Each creature must succeed on a DC 17 Strength saving throw or be pulled up to 20 feet into the water and knocked prone. A target in a boat or otherwise not in direct contact with water has advantage on this saving throw."
+          "description": "Corrupt vegetation in a 20-foot cube within 60 feet of the dragon that it can see grasps all creatures in the area. Each creature must succeed on a DC 17 Strength saving throw or be pulled up to 20 feet into the water and knocked [[Status|prone]]. A target in a boat or otherwise not in direct contact with water has advantage on this saving throw."
         }
       ],
       "regional_effects": [
@@ -171,6 +171,7 @@
       "quality_traits": [
         "Spider Climb"
       ],
+      "initiative": "\u002B2 (12)",
       "legendary_reactions": {
         "header": "Legendary Reactions",
         "uses": 3,
@@ -182,8 +183,7 @@
           }
         ],
         "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
-      },
-      "initiative": "\u002B2 (12)"
+      }
     }
   ],
   "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR9/FGFD_HandoutDragon_Cards-01PNP-p02-5.png",

@@ -1,0 +1,187 @@
+{
+  "Name": "Chiropteran Behemoth",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "Rumors say the chiropteran behemoth is a house-sized batlike monster that flies silently and cannot be killed. The only verified account describes one serving Grand Duke Koshevek of Soma beneath the dome of the Vonsantra Cathedral; sages believe that if one can be created, others can be. Chiropteran behemoths serve their creators with undying devotion, following orders to completion. The ritual that creates one lets its creator know its location at all times. Its shriek and darkness are especially dangerous. Though it returns to life unless exposed to an undoing elixir made with its own guano, the elixir is difficult to produce. Lore: DC 10 Intelligence (History): A chiropteran behemoth serves Grand Duke Koshevek of Soma and is the only one whose existence has been verified. DC 20 Intelligence (Arcana): Its creation ritual makes it regenerate even when it should die, though mortal magic can undo it. Its skin, fur, broken teeth, and guano found in its lair can be studied to learn its weakness. DC 25 Intelligence (Arcana): The elixir that makes it vulnerable to death requires its guano (see Salvage).",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR20/Chiropteran%20Behemoth.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR20/Chiropteran%20Behemoth.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Chiropteran Behemoth",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR20/Chiropteran%20Behemoth.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "chiropteran-behemoth",
+      "section_type": "Stat Block",
+      "title": "Chiropteran Behemoth",
+      "creature": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "19 (natural armor)",
+      "hit_points": "287 (25d12 + 125)",
+      "speed": {
+        "walk": "40 ft.",
+        "fly": "120 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 22,
+          "modifier": "+6"
+        },
+        "DEX": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "CON": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "INT": {
+          "score": 5,
+          "modifier": "-3"
+        },
+        "WIS": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "CHA": {
+          "score": 7,
+          "modifier": "-2"
+        }
+      },
+      "skills": [
+        "Perception +11",
+        "Stealth +11"
+      ],
+      "immunities": [],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "frightened"
+      ],
+      "senses": [
+        "truesight 120 ft.",
+        "passive Perception 21"
+      ],
+      "languages": [
+        "understands one language but can’t speak"
+      ],
+      "challenge_rating": "20 (25,000 XP)",
+      "proficiency_bonus": "+6",
+      "traits": [
+        {
+          "name": "Darkness Aura",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth can use a bonus action to create darkness in a 40-foot radius centered on itself. This darkness moves with the behemoth. A creature with darkvision can’t see through this magical darkness, and nonmagical light can’t illuminate it. A light-producing spell of 2nd level or lower is dispelled if its area overlaps the darkness’s area. This darkness lasts until the start of the behemoth’s next turn or until the behemoth dies."
+        },
+        {
+          "name": "Regeneration",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth regains 20 hit points at the start of its turn. If the behemoth is exposed to an undoing elixir, this trait doesn’t function at the start of the behemoth’s next turn. The behemoth dies only if it starts its turn with 0 hit points and doesn’t regenerate."
+        },
+        {
+          "name": "Keen Hearing",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth has advantage on Wisdom (Perception) checks that rely on hearing."
+        },
+        {
+          "name": "Potent Weapons",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth’s weapon attacks are magical and ignore any resistance to their damage types."
+        },
+        {
+          "name": "Swoop",
+          "name_format": "bold_italic",
+          "description": "If the chiropteran behemoth flies at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 20 Strength saving throw or fall [[Status|prone]]."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth makes a bite attack and two claw attacks."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 33 (6d8 + 6) piercing damage. If the chiropteran behemoth has advantage on the attack roll against a creature, that target takes an extra 17 (5d6) necrotic damage. The target’s hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 20 (4d6 + 6) slashing damage. If the chiropteran behemoth scores a critical hit against a target, the target takes 48 (12d6 + 6) slashing damage. If a creature dies due to damage from such a critical hit, its head or another vital body part is severed or destroyed.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Shriek (Recharge 6)",
+          "name_format": "bold_italic",
+          "description": "The chiropteran behemoth emits a shriek in a 60-foot cone. Each creature in that area must succeed on a DC 19 Intelligence saving throw or take 45 (7d12) psychic damage and be [[Status|paralyzed]] for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "legendary_actions": {
+        "header": "Legendary Actions",
+        "actions_per_round": 3,
+        "description": "The chiropteran behemoth can take 3 legendary actions, choosing from the options here. Only one legendary action option can be used at a time and only at the end of another creature’s turn. The behemoth regains spent legendary actions at the start of its turn.",
+        "options": [
+          {
+            "name": "Detect",
+            "name_format": "bold_italic",
+            "description": "The chiropteran behemoth makes a Wisdom (Perception) check."
+          },
+          {
+            "name": "Claw",
+            "name_format": "bold_italic",
+            "description": "The chiropteran behemoth makes a claw attack."
+          },
+          {
+            "name": "Swoop (Costs 2 Actions)",
+            "name_format": "bold_italic",
+            "description": "The chiropteran behemoth moves up to half its speed and makes a claw attack."
+          },
+          {
+            "name": "Wing Buffet (Costs 2 Actions)",
+            "name_format": "bold_italic",
+            "description": "The chiropteran behemoth beats its wings. Each creature within 15 feet of it must succeed on a DC 20 Strength saving throw or take 20 (4d6 + 6) bludgeoning damage and be pushed up to 10 feet away. If the save fails by 5 or more, the creature also falls prone. The behemoth can then fly up to half its flying speed."
+          }
+        ]
+      },
+      "legendary_reactions": {
+        "header": "Legendary Reactions",
+        "uses": 3,
+        "options": [
+          {
+            "name": "TBA",
+            "name_format": "plain",
+            "description": ""
+          }
+        ],
+        "source_conversion_note": "Converted from Legendary Resistance (3/Day) per standing formatting rule."
+      },
+      "initiative": "+5 (15)",
+      "quality_traits": [
+        "Fly-By",
+        "Magic Resist"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "To make one dose of an undoing elixir that can render a chiropteran behemoth vulnerable to death, its guano must be mixed with other reagents worth 250 gp. Someone proficient with alchemist’s supplies must brew the mixture for 3 days. As an action, someone can splash a dose onto a behemoth within 5 feet or throw a vial of it up to 20 feet, the vial shattering on impact. In either case, the attacker makes a ranged attack against the behemoth, treating the vial as an improvised weapon. On a hit, the behemoth takes 7 (2d6) radiant damage and its regeneration temporarily ceases. The behemoth’s two upper canines can be fashioned into a rapier or shortsword of life stealing. Someone proficient with smith’s tools must work for 7 days and use materials worth 1,500 gp along with the canines. Someone must cast vampiric touch on the fangs three times during the process. Its claws can be used to make a unique vorpal sword. Crafting requires the behemoth’s remains and other rare components worth 25,000 gp. Someone proficient with smith’s tools must work with someone proficient with alchemist’s supplies to create the weapon over 30 days. Someone must also cast power word kill on the weapon each day of its making."
+  }
+}

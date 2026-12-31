@@ -1,0 +1,111 @@
+{
+  "Name": "Cauchemange Larva",
+  "Group": "Cauchemanges",
+  "Groups": [
+    "Cauchemanges"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Cauchemange larvae resemble monstrous maggots about the size of a human forearm. They seek host bodies and prefer sleeping victims, since the entry wound heals quickly and the host may not notice the parasite. DC 10 Wisdom (Medicine): A larva can burrow into a host and pupate inside its body, emerging after several days as an adult that resembles the host’s worst nightmare. This infection can be treated much like a disease.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Cauchemange%20Larva.png",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Cauchemange%20Larva.png"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Cauchemange Larva",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.25/Cauchemange%20Larva.png"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "cauchemange-larva",
+      "section_type": "Stat Block",
+      "title": "Cauchemange Larva",
+      "creature": {
+        "size": "Tiny",
+        "type": "aberration",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "13",
+      "hit_points": "10 (4d4)",
+      "speed": {
+        "walk": "20 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "DEX": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 7,
+          "modifier": "-2"
+        },
+        "CHA": {
+          "score": 3,
+          "modifier": "-4"
+        }
+      },
+      "skills": [
+        "Stealth +5"
+      ],
+      "resistances": [
+        "poison",
+        "psychic"
+      ],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "blindsight 30 ft. (blind beyond this radius)",
+        "passive Perception 8"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1/4 (50 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [],
+      "actions": [
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 2 (1d4) piercing damage. If the cauchemange larva scores a critical hit against a creature not infected by another cauchemange larva, the larva burrows into the target. Once inside a target, the larva is a disease. For seven days, each time the host finishes a long rest, the host must make a DC 10 Wisdom saving throw. On a failure, the host gains no benefit from that rest. After seven days, the cauchemange erupts from its host’s body as an adult cauchemange that is either corporeal or incorporeal. This exit deals the host 20 (4d8 + 2) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**CAUCHEMANGE LARVA**\n*Tiny aberration, neutral evil*\n**Armor Class** 13\n**Hit Points** 10 (4d4)\n**Speed** 20 ft.\n**STR** 2 (-4) | **DEX** 16 (+3) | **CON** 10 (+0) | **INT** 3 (-4) | **WIS** 7 (-2) | **CHA** 3 (-4)\n**Skills** Stealth +5\n**Damage Resistances** poison, psychic\n**Senses** blindsight 30 ft. (blind beyond this radius), passive Perception 8\n**Languages** —\n**Challenge** 1/4 (50 XP) **Proficiency Bonus** +2",
+      "personal_lore": [
+        {
+          "dc": 10,
+          "ability": "Wisdom",
+          "skill": "Medicine",
+          "text": "The larval form can burrow into a host and pupate inside its body, emerging after several days as an adult that resembles the host’s worst nightmare. This infection can be treated much like a disease."
+        }
+      ],
+      "initiative": "+3 (13)",
+      "quality_traits": [
+        "Magic Resist"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone proficient with an herbalism kit can prepare a treatment for cauchemange larva infestation by pulverizing another larva’s corpse with herbs worth 25 gp. Creating the concoction takes 1 hour of work and a successful DC 10 Wisdom (Medicine) check. If someone infected by a cauchemange larva takes the treatment, they throw off the infection with a successful DC 10 Constitution saving throw. This cure kills the larva."
+  }
+}

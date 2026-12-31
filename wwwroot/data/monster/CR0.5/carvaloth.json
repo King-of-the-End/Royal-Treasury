@@ -1,0 +1,116 @@
+{
+  "Name": "Carvaloth",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "Carvaloths are ancient predators that can change their skin color like chameleons. They use this trait as camouflage while stalking prey or hiding from predators, and to display dominance toward other packs. Their fanged maws are filled with caustic spittle that eats through stone, metal, and flesh. A lone carvaloth is fierce and dangerous; in packs, they can quickly outnumber and overwhelm larger creatures. Lore: DC 10 Intelligence (Nature): Carvaloths are pack hunters. A carvaloth uses chameleonlike camouflage to hide and stalk prey.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Carvaloth.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Carvaloth.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Carvaloth",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR0.5/Carvaloth.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "carvaloth",
+      "section_type": "Stat Block",
+      "title": "Carvaloth",
+      "creature": {
+        "size": "Small",
+        "type": "beast",
+        "alignment": "unaligned"
+      },
+      "armor_class": "13 (natural armor)",
+      "hit_points": "18 (4d6 + 4)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 6,
+          "modifier": "-2"
+        },
+        "DEX": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CON": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "CHA": {
+          "score": 5,
+          "modifier": "-3"
+        }
+      },
+      "skills": [
+        "Stealth +4"
+      ],
+      "immunities": [],
+      "condition_immunities": [],
+      "senses": [
+        "passive Perception 11"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "1/2 (100 XP)",
+      "proficiency_bonus": "+2",
+      "traits": [
+        {
+          "name": "Chameleon",
+          "name_format": "bold_italic",
+          "description": "The carvaloth has advantage on Dexterity (Stealth) checks made to hide."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The carvaloth makes one attack with its bite and one with its claws."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage plus 2 (1d4) acid damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Claws",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**CARVALOTH**\n*Small beast, unaligned*\n**Armor Class** 13 (natural armor)\n**Hit Points** 18 (4d6 + 4)\n**Speed** 30 ft.\n**STR** 6 (-2) | **DEX** 14 (+2) | **CON** 13 (+1) | **INT** 3 (-4) | **WIS** 12 (+1) | **CHA** 5 (-3)\n**Skills** Stealth +4\n**Senses** passive Perception 11\n**Languages** —\n**Challenge** 1/2 (100 XP) **Proficiency Bonus** +2\n\n***Chameleon.*** The carvaloth has advantage on Dexterity (Stealth) checks made to hide.\n\n***Pack Tactics.*** The carvaloth has advantage on an attack roll against a creature if at least one of the carvaloth’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n\n**ACTIONS**\n***Multiattack.*** The carvaloth makes one attack with its bite and one with its claws.\n\n***Bite.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 4 (1d4 + 2) piercing damage plus 2 (1d4) acid damage.\n\n***Claws.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 4 (1d4 + 2) slashing damage.",
+      "initiative": "+2 (12)",
+      "quality_traits": [
+        "Pack Tactics"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone proficient with leatherworker’s tools can use five hides to produce carvaloth scale armor. The process takes 6 days and requires other materials worth 50 gp."
+  }
+}

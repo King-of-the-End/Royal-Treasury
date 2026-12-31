@@ -1,0 +1,171 @@
+{
+  "Name": "Candlelight Daemon",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "A candlelight daemon can be summoned only by lighting a specially prepared candle, and then only at night. Once the candle is snuffed or burns out, the daemon must return to the Netherworld. To create a summoning candle, a spellcaster must make it during the new moon using the rendered fat of one murderer, the ashes of three humanoids who burned alive, and the blood of thirteen cats, and expend a 6th-level spell slot. Lore: DC 10 Intelligence (Religion): Candlelight daemons return to the Netherworld if their candle goes out. DC 15 Intelligence (Arcana): Candlelight daemons have fiendish immunities and resistances, including immunity to poison and resistance to cold, fire, lightning, and nonmagical weapon attacks. The daemon is also resistant to magic and capable of countering spells. DC 20 Intelligence (Arcana): A candlelight daemon is most effective in shadows or darkness, which allow the fiend to hide easily and bring its murderous talents to bear.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Candlelight%20Daemon.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Candlelight%20Daemon.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Candlelight Daemon",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Candlelight%20Daemon.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "candlelight-daemon",
+      "section_type": "Stat Block",
+      "title": "Candlelight Daemon",
+      "creature": {
+        "size": "Medium",
+        "type": "fiend",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "17 (natural armor)",
+      "hit_points": "170 (20d8 + 80)",
+      "speed": {
+        "walk": "50 ft.",
+        "fly": "50 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "CON": {
+          "score": 18,
+          "modifier": "+4"
+        },
+        "INT": {
+          "score": 12,
+          "modifier": "+1"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 17,
+          "modifier": "+3"
+        }
+      },
+      "skills": [
+        "Deception +7",
+        "Insight +6",
+        "Investigation +5",
+        "Perception +6",
+        "Stealth +7"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "resistances": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "condition_immunities": [
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "Infernal"
+      ],
+      "challenge_rating": "11 (7,200 XP)",
+      "proficiency_bonus": "+4",
+      "traits": [
+        {
+          "name": "Candle Dependence",
+          "name_format": "bold_italic",
+          "description": "The daemon remains on the Material Plane only while the candle that summoned it burns."
+        },
+        {
+          "name": "Innate Spellcasting",
+          "name_format": "bold_italic",
+          "description": "The daemon’s spellcasting ability is Charisma (spell save DC 15, +7 to hit with spell attacks). The daemon can innately cast the following spells, requiring no components: At will: detect magic, hunter sense, knock. 1/day each: counterspell, darkness, dispel magic, shield, suffocate."
+        },
+        {
+          "name": "Nether Step",
+          "name_format": "bold_italic",
+          "description": "As its movement for its turn, the candlelight daemon can teleport to an unoccupied space within 30 feet of it, provided the space it’s teleporting to and from are both in dim light or darkness. The daemon doesn’t need to see the destination."
+        },
+        {
+          "name": "Shadow Stealth",
+          "name_format": "bold_italic",
+          "description": "While in dim light or darkness, the daemon can take the Hide action as a bonus action."
+        },
+        {
+          "name": "Slayer’s Advantage",
+          "name_format": "bold_italic",
+          "description": "The candlelight daemon has advantage on attack rolls against any creature that hasn’t had a turn in combat."
+        },
+        {
+          "name": "Slayer’s Attack (1/Turn)",
+          "name_format": "bold_italic",
+          "description": "The candlelight daemon deals an extra 35 (10d6) damage when it hits a target with an attack and has advantage on the attack roll. With the suffocate spell, the daemon deals this damage as extra bludgeoning damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The daemon makes two claw attacks and one gore attack. It can use hurl fire in place of any of these attacks."
+        },
+        {
+          "name": "Claw",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage and 4 (1d8) fire damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Gore",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage and 4 (1d8) fire damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Hurl Fire",
+          "name_format": "bold_italic",
+          "description": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 13 (3d8) fire damage.",
+          "inline_formatting": {
+            "Ranged Spell Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**CANDLELIGHT DAEMON**\n*Medium fiend, neutral evil*\n**Armor Class** 17 (natural armor)\n**Hit Points** 170 (20d8 + 80)\n**Speed** 50 ft., fly 50 ft.\n**STR** 16 (+3) | **DEX** 17 (+3) | **CON** 18 (+4) | **INT** 12 (+1) | **WIS** 14 (+2) | **CHA** 17 (+3)\n**Skills** Deception +7, Insight +6, Investigation +5, Perception +6, Stealth +7\n**Damage Immunities** poison\n**Damage Resistances** cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks\n**Condition Immunities** poisoned\n**Senses** darkvision 120 ft., passive Perception 16\n**Languages** Infernal\n**Challenge** 11 (7,200 XP) **Proficiency Bonus** +4\n\n***Candle Dependence.*** The daemon remains on the Material Plane only while the candle that summoned it burns.\n\n***Innate Spellcasting.*** The daemon’s spellcasting ability is Charisma (spell save DC 15, +7 to hit with spell attacks). The daemon can innately cast the following spells, requiring no components: At will: *detect magic, hunter sense, knock*. 1/day each: *counterspell, darkness, dispel magic, shield, suffocate*.\n\n***Magic Resistance.*** The daemon has advantage on saving throws against spells and other magical effects.\n\n***Nether Step.*** As its movement for its turn, the candlelight daemon can teleport to an unoccupied space within 30 feet of it, provided the space it’s teleporting to and from are both in dim light or darkness. The daemon doesn’t need to see the destination.\n\n***Shadow Stealth.*** While in dim light or darkness, the daemon can take the Hide action as a bonus action.\n\n***Slayer’s Advantage.*** The candlelight daemon has advantage on attack rolls against any creature that hasn’t had a turn in combat.\n\n***Slayer’s Attack (1/Turn).*** The candlelight daemon deals an extra 35 (10d6) damage when it hits a target with an attack and has advantage on the attack roll. With the *suffocate* spell, the daemon deals this damage as extra bludgeoning damage.\n\n**ACTIONS**\n***Multiattack.*** The daemon makes two claw attacks and one gore attack. It can use hurl fire in place of any of these attacks.\n\n***Claw.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 10 (2d6 + 3) slashing damage and 4 (1d8) fire damage.\n\n***Gore.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 12 (2d8 + 3) piercing damage and 4 (1d8) fire damage.\n\n***Hurl Fire.*** *Ranged Spell Attack:* +7 to hit, range 120 ft., one target. *Hit:* 13 (3d8) fire damage.",
+      "mechanics": {
+        "version": 1,
+        "origin": "generated",
+        "effects": []
+      },
+      "initiative": "+3 (13)",
+      "quality_traits": [
+        "Magic Resist"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The melted leavings of a candlelight daemon’s candle act as oil of sharpness against aberrations, celestials, fey, and fiends, as well as against the creature that created the candle."
+  }
+}

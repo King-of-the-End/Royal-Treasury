@@ -4,7 +4,7 @@
   "Information Sections": [
     {
       "Title": "The Ring Corporist Automanikin - Combatant",
-      "Text": "Corporist Automanikins are corpses refined by the Corporist Ring Maestro to accomplish certain tasks in his stead, such as overwhelm an opponent in numbers or quickly destroy crowds and enemy hideouts. These machines are no longer alive, and only search for painful methods of execution. Some of the Maestro\u0027s knowledge of anatomy was imparted onto them so that they could brutally deal with opponents and leave the remaining victims paralyzed with fear."
+      "Text": "Corporist Automanikins are corpses refined by the Corporist Ring Maestro to accomplish certain tasks in his stead, such as overwhelm an opponent in numbers or quickly destroy crowds and enemy hideouts. These machines are no longer alive, and only search for painful methods of execution. Some of the Maestro's knowledge of anatomy was imparted onto them so that they could brutally deal with opponents and leave the remaining victims paralyzed with fear."
     }
   ],
   "Stat Blocks": [
@@ -18,14 +18,14 @@
         "alignment": "unaligned"
       },
       "armor_class": "9",
-      "hit_points": "85 (10d8 \u002B 40)",
+      "hit_points": "85 (10d8 + 40)",
       "speed": {
         "walk": "30 ft."
       },
       "ability_scores": {
         "STR": {
           "score": 19,
-          "modifier": "\u002B4"
+          "modifier": "+4"
         },
         "DEX": {
           "score": 9,
@@ -33,7 +33,7 @@
         },
         "CON": {
           "score": 18,
-          "modifier": "\u002B4"
+          "modifier": "+4"
         },
         "INT": {
           "score": 6,
@@ -41,7 +41,7 @@
         },
         "WIS": {
           "score": 10,
-          "modifier": "\u002B0"
+          "modifier": "+0"
         },
         "CHA": {
           "score": 5,
@@ -66,15 +66,15 @@
         "passive Perception 10"
       ],
       "languages": [
-        "Understands the languages of its creator but can\u0027t speak"
+        "Understands the languages of its creator but can't speak"
       ],
       "challenge_rating": "5 (1,800 XP)",
-      "proficiency_bonus": "\u002B3",
+      "proficiency_bonus": "+3",
       "traits": [
         {
-          "name": "The Ring Nursefather\u0027s Artwork",
+          "name": "The Ring Nursefather's Artwork",
           "name_format": "bold_italic",
-          "description": "Whenever the automanikin hits a creature that is suffering from 3 or more Conditions at once, they gain \u002B1 to their attack and damage rolls."
+          "description": "Whenever the automanikin hits a creature that is suffering from 3 or more Conditions at once, they gain +1 to their attack and damage rolls."
         }
       ],
       "actions": [
@@ -86,7 +86,7 @@
         {
           "name": "Jab",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B7 to hit, reach 5 ft., one target. Hit: 6 (1d8 \u002B 4) piercing damage. Inflict 2 counts of [[Status|Bleed]].",
+          "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 4) piercing damage. Inflict 2 counts of [[Status|Bleed]].",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -95,7 +95,7 @@
         {
           "name": "Vascular Tear",
           "name_format": "bold_italic",
-          "description": "If the target creature is suffering from 4 or more counts of [[Status|Bleed]], add a \u002B1 to the attack and damage rolls. Melee Weapon Attack: \u002B7 to hit, reach 5 ft., one target. Hit: 17 (2d8 \u002B 8) piercing damage. Inflict 1 count of [[Status|Bleed]].",
+          "description": "If the target creature is suffering from 4 or more counts of [[Status|Bleed]], add a +1 to the attack and damage rolls. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (2d8 + 8) piercing damage. Inflict 1 count of [[Status|Bleed]].",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -111,7 +111,7 @@
         {
           "name": "Muscular Contraction",
           "name_format": "bold_italic",
-          "description": "Until the start of your next turn, any attack roll made against you has disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage. You lose this benefit if you are [[Status|incapacitated]] or if your speed drops to 0. Additionally, the next attack you hit after using this action deals an additional damage die of the weapon you\u0027re using. If you were hit while using this action, you gain 2 additional damage dice instead. Once you have used this action, you can\u0027t do so again until the end of your next turn."
+          "description": "Until the start of your next turn, any attack roll made against you has disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage. You lose this benefit if you are [[Status|incapacitated]] or if your speed drops to 0. Additionally, the next attack you hit after using this action deals an additional damage die of the weapon you're using. If you were hit while using this action, you gain 2 additional damage dice instead. Once you have used this action, you can't do so again until the end of your next turn."
         }
       ],
       "formatting": {
@@ -187,7 +187,7 @@
           },
           {
             "id": "trait-the-ring-nursefather-s-artwork",
-            "name": "The Ring Nursefather\u0027s Artwork",
+            "name": "The Ring Nursefather's Artwork",
             "section": "Trait",
             "source_path": [
               "traits",
@@ -220,7 +220,7 @@
         ],
         "multiattack_source": "The automanikin makes two jab attacks.",
         "routine_status": "manual",
-        "review_note": "Multiattack is exactly two Jab attacks. Vascular Tear is a separate one-attack action, not a replacement within Multiattack. Liberation of Bones is a terminal, self-sacrificing action, so it is catalogued as a save effect but excluded from repeatable baseline routines. Muscular Contraction cannot be used on consecutive turns. Its defensive and conditional extra-damage effects, status-dependent bonuses, and status application are preserved in descriptions, not automatically simulated. Supplied Jab damage display (6) is retained despite the 1d8 \u002B 4 expression averaging 8.5.",
+        "review_note": "Multiattack is exactly two Jab attacks. Vascular Tear is a separate one-attack action, not a replacement within Multiattack. Liberation of Bones is a terminal, self-sacrificing action, so it is catalogued as a save effect but excluded from repeatable baseline routines. Muscular Contraction cannot be used on consecutive turns. Its defensive and conditional extra-damage effects, status-dependent bonuses, and status application are preserved in descriptions, not automatically simulated. Supplied Jab damage display (6) is retained despite the 1d8 + 4 expression averaging 8.5.",
         "routines": [
           {
             "slots": [

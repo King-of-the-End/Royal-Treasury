@@ -1,0 +1,113 @@
+{
+  "Name": "Chapped Brute Abomination",
+  "Group": "Chapped Brutes",
+  "Groups": [
+    "Chapped Brutes"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "DC 20 Wisdom (Medicine): The final form of the chapped brute has a life force that fluctuates, so that it randomly gains and loses life force every few seconds.",
+  "Stat Blocks": [
+    {
+      "id": "chapped-brute-abomination",
+      "section_type": "Stat Block",
+      "title": "Chapped Brute Abomination",
+      "creature": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "161 (14d12 \u002B 70)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 23,
+          "modifier": "\u002B6"
+        },
+        "DEX": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "CON": {
+          "score": 20,
+          "modifier": "\u002B5"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "CHA": {
+          "score": 5,
+          "modifier": "-3"
+        }
+      },
+      "skills": [
+        "Athletics \u002B10"
+      ],
+      "immunities": [],
+      "resistances": [
+        "necrotic"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "prone"
+      ],
+      "senses": [
+        "blindsight 90 ft. (blind beyond this radius)",
+        "passive Perception 10"
+      ],
+      "languages": [
+        "\u2014"
+      ],
+      "challenge_rating": "9 (5,000 XP)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Adaptive Hide",
+          "name_format": "bold_italic",
+          "description": "After taking damage, the chapped brute abomination gains resistance to that type of damage until it takes another type of damage."
+        },
+        {
+          "name": "Keen Hearing and Smell",
+          "name_format": "bold_italic",
+          "description": "The chapped brute abomination has advantage on Wisdom (Perception) checks that rely on hearing or smell. While [[Status|deafened]] and unable to smell, the brute can\u2019t use its blindsight."
+        },
+        {
+          "name": "Unstable Life",
+          "name_format": "bold_italic",
+          "description": "At the start of the chapped brute abomination\u2019s turn, roll 1d20. The abomination regains hit points equal to an even result and loses hit points equal to an odd result. The abomination can neither exceed its hit point maximum with a gain nor fall below 1 hit point with a loss."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The chapped brute abomination makes two tentacle attacks."
+        },
+        {
+          "name": "Tentacle",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B10 to hit, reach 20 ft., one target. Hit: 22 (3d10 \u002B 6) bludgeoning damage. If the target is Medium or smaller, it is [[Status|grappled]] (escape DC 18). Until this grapple ends, the target is [[Status|restrained]], and the brute can\u2019t use the tentacle against another target. The chapped brute abomination has four tentacles.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Engulf",
+          "name_format": "bold_italic",
+          "description": "Each creature [[Status|grappled]] by the chapped brute abomination must succeed on a DC 18 Strength saving throw or be pulled into the brute\u2019s body. An engulfed target is [[Status|blinded]], [[Status|restrained]], unable to breathe, and has total cover from effects that originate outside the brute. At the start of each of the brute\u2019s turns, each engulfed creature takes 14 (4d6) acid damage. The brute can hold only one Large creature or up to four Medium or smaller creatures inside it at a time. An engulfed creature can try to escape by taking an action to make its choice of a DC 18 Strength (Athletics) or Dexterity (Acrobatics) check. On a success, the creature escapes and uses 10 feet of movement to enter a space of its choice within 5 feet of the brute. If the brute dies, an engulfed creature is no longer [[Status|restrained]] by it and can escape from the corpse by using 10 feet of movement. If a creature dies inside the brute, the brute doesn\u2019t roll for Unstable Life at the start of its next turn and instead regains 20 hit points. The creature\u2019s body breaks up inside the brute, and the brute expels anything the creature wore or carried."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "0 (10)"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ namespace Website_of_Everything.Services;
 public static class GlossaryContextMarkup
 {
     private static readonly Regex Markup = new(
-        @"\[\[(?<context>Status|Style)\|(?<text>Deathrite \[(?:Venom|Fissure|Haste|Impede|Wane)\]|[^\]\r\n]{1,100})\]\]",
+        @"\[\[(?<context>Status|Style|Quality)\|(?<text>Deathrite \[(?:Venom|Fissure|Haste|Impede|Wane)\]|[^\]\r\n]{1,100})\]\]",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
         TimeSpan.FromMilliseconds(300));
 
@@ -62,9 +62,12 @@ public static class GlossaryContextMarkup
             if (match.Index > cursor)
                 parts.Add(new Part(source[cursor..match.Index], null));
 
-            var context = match.Groups["context"].Value.Equals("Status", StringComparison.OrdinalIgnoreCase)
+            var contextName = match.Groups["context"].Value;
+            var context = contextName.Equals("Status", StringComparison.OrdinalIgnoreCase)
                 ? GlossaryContext.Status
-                : GlossaryContext.Style;
+                : contextName.Equals("Quality", StringComparison.OrdinalIgnoreCase)
+                    ? GlossaryContext.StatBlockQualityTrait
+                    : GlossaryContext.Style;
             parts.Add(new Part(match.Groups["text"].Value, context));
             cursor = match.Index + match.Length;
         }

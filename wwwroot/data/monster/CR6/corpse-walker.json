@@ -1,0 +1,116 @@
+{
+  "Name": "Corpse Walker",
+  "Group": "Corpse Walkers",
+  "Groups": [
+    "Corpse Walkers"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Lore: DC 10 Intelligence (History): It is bad luck for the living to set eyes upon a corpse walker. Its returned gaze imparts a curse. Like a zombie, a corpse walker can take significant wounds and remain standing. DC 15 Intelligence (Religion): A corpse walker has a severe vulnerability to sunlight, which burns and distracts it. Radiant damage is a sure way to ensure the corpse walker stays down when slain.",
+  "Stat Blocks": [
+    {
+      "id": "corpse-walker",
+      "section_type": "Stat Block",
+      "title": "Corpse Walker",
+      "creature": {
+        "size": "Medium",
+        "type": "undead",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "82 (11d8 + 33)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 16,
+          "modifier": "+3"
+        },
+        "DEX": {
+          "score": 13,
+          "modifier": "+1"
+        },
+        "CON": {
+          "score": 17,
+          "modifier": "+3"
+        },
+        "INT": {
+          "score": 6,
+          "modifier": "-2"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 6,
+          "modifier": "-2"
+        }
+      },
+      "saving_throws": [
+        "Con +6",
+        "Wis +3"
+      ],
+      "skills": [],
+      "vulnerabilities": [],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks that aren’t silvered"
+      ],
+      "condition_immunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 60 ft.",
+        "passive Perception 10"
+      ],
+      "languages": [
+        "understands languages it knew in life but can’t speak"
+      ],
+      "challenge_rating": "6 (2,300 XP)",
+      "proficiency_bonus": "+3",
+      "traits": [
+        {
+          "name": "Cursed Gaze",
+          "name_format": "bold_italic",
+          "description": "A humanoid that starts its turn within 30 feet of and able to see the corpse walker must succeed on a DC 14 Charisma saving throw, provided the corpse walker isn’t [[Status|incapacitated]]. On a failure, the humanoid is [[Status|frightened]] for 1 minute. A [[Status|frightened]] target can repeat the saving throw at the end of each of its turns, with disadvantage if it hasn’t averted its eyes from the corpse walker, ending the effect on itself on a success. A creature that fails two of these saving throws becomes cursed with disturbing thoughts. Such a creature can’t benefit from a short or long rest until the curse is removed. On a successful save, the target is immune to any corpse walker’s Cursed Gaze for the next 24 hours. Unless surprised, a creature can avert its eyes to avoid the saving throw. If it does so, it can’t see the corpse walker until the start of its next turn. A creature that looks at the corpse walker in the meantime must immediately make the save."
+        },
+        {
+          "name": "Sunlight Hypersensitivity",
+          "name_format": "bold_italic",
+          "description": "The corpse walker takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The corpse walker makes two slam attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage and 5 (2d4) necrotic damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw, or its hit point maximum is reduced by an amount equal to the necrotic damage taken, and the corpse walker regains hit points equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. An evil humanoid slain this way rises 24 hours later as a corpse walker.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "+1 (11)",
+      "quality_traits": [
+        "Undead Fortitude"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone proficient with alchemist’s supplies can mix mold from a corpse walker’s skin with materials worth 500 gp to produce a potion that grants all the corpse walker’s damage resistances for 10 minutes. Skin from an ancient corpse walker can produce two doses. A humanoid that dies while under the potion’s effects rises as a corpse walker 24 hours later. Creating the potion requires a successful DC 15 Intelligence (Religion) check and 8 hours of brewing. Someone proficient with smith’s tools can fashion the femur of an ancient corpse walker into a one-handed melee weapon; both femurs can make a two-handed weapon. Crafting takes 10 days and materials worth 500 gp. The completed magic weapon prevents a creature it hits from regaining hit points until the start of the attacker’s next turn. If vampiric touch and inflict wounds are each cast on the weapon once per day while it is being made, with another 1,000 gp of materials, the weapon also gains the properties of a sword of life stealing but need not be a sword."
+  }
+}

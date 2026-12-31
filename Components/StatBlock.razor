@@ -1,4 +1,5 @@
 @using System.Text.Json
+@using System.Text.RegularExpressions
 @using Website_of_Everything.Models
 @using Website_of_Everything.Services
 @using Website_of_Everything.Components.Pages
@@ -372,7 +373,7 @@
                                 <dd>
 
                                     <GlossaryText
-                                        Text="@string.Join(", ", Data.Resistances)"
+                                        Text="@FormatResistances(Data.Resistances)"
                                         Context="GlossaryContext.StatBlock" />
 
                                 </dd>
@@ -2705,6 +2706,148 @@
 
 
         return value;
+    }
+
+
+    // =====================================
+    // FORMAT DAMAGE RESISTANCES
+    // =====================================
+
+    private static string FormatResistances(
+        IEnumerable<string> resistances)
+    {
+        var values = resistances
+            .Where(value => !string.IsNullOrWhiteSpace(value))
+            .ToList();
+
+        // Some stat blocks store the three physical damage types as separate
+        // array items. Collapse those only when all three are present alone.
+        var physicalTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "bludgeoning",
+            "piercing",
+            "slashing"
+        };
+
+        var standalonePhysicalIndexes = values
+            .Select((value, index) => new
+            {
+                Value = value.Trim().TrimEnd('.'),
+                Index = index
+            })
+            .Where(item => physicalTypes.Contains(item.Value))
+            .ToArray();
+
+        if (standalonePhysicalIndexes
+                .Select(item => item.Value)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count() == 3)
+        {
+            var firstIndex = standalonePhysicalIndexes.Min(item => item.Index);
+            var physicalIndexSet = standalonePhysicalIndexes
+                .Select(item => item.Index)
+                .ToHashSet();
+
+            values = values
+                .Select((value, index) => new { Value = value, Index = index })
+                .Where(item => !physicalIndexSet.Contains(item.Index) || item.Index == firstIndex)
+                .Select(item => item.Index == firstIndex ? "B/P/S" : item.Value)
+                .ToList();
+        }
+
+        return string.Join(", ", values.Select(FormatPhysicalResistance));
+    }
+
+    private static string FormatPhysicalResistance(string value)
+    {
+        // Keep the existing source notation, but make the type order stable.
+        value = Regex.Replace(
+            value,
+            @"\bB\s*/\s*S\s*/\s*P\b",
+            "B/P/S",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        var matches = Regex.Matches(
+            value,
+            @"\b(bludgeoning|piercing|slashing)\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        var physicalMatches = matches.Cast<Match>().ToArray();
+
+        if (physicalMatches.Length != 3 ||
+            physicalMatches.Select(match => match.Value)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count() != 3)
+        {
+            return value;
+        }
+
+        var separatorsAreValid = true;
+        for (var index = 0; index < physicalMatches.Length - 1; index++)
+        {
+            var current = physicalMatches[index];
+            var next = physicalMatches[index + 1];
+            var separator = value.Substring(
+                current.Index + current.Length,
+                next.Index - current.Index - current.Length);
+
+            if (!Regex.IsMatch(
+                    separator,
+                    @"^\s*(?:,\s*(?:and\s+)?|and\s+)$",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+            {
+                separatorsAreValid = false;
+                break;
+            }
+        }
+
+        if (!separatorsAreValid || !string.IsNullOrWhiteSpace(value[..physicalMatches[0].Index]))
+        {
+            return value;
+        }
+
+        var lastMatch = physicalMatches[^1];
+        var suffix = value[(lastMatch.Index + lastMatch.Length)..].Trim();
+        suffix = Regex.Replace(
+            suffix,
+            @"^damage\b\s*",
+            string.Empty,
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        suffix = Regex.Replace(
+            suffix,
+            @"^from\s+",
+            string.Empty,
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        suffix = suffix.Trim().TrimEnd('.', ';', ',');
+
+        // A resistance phrased as "from nonmagical attacks" is overcome by
+        // magical attacks. Exceptions that exclude a material from that
+        // wording also make that material a bypass source.
+        if (suffix.StartsWith("nonmagical ", StringComparison.OrdinalIgnoreCase))
+        {
+            var bypassSources = new List<string> { "magical" };
+
+            if (Regex.IsMatch(
+                    suffix,
+                    @"\b(?:aren['’]t|are\s+not|not)\s+silvered\b",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+            {
+                bypassSources.Add("silvered");
+            }
+
+            if (Regex.IsMatch(
+                    suffix,
+                    @"\b(?:aren['’]t|are\s+not|not)\s+adamantine\b",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+            {
+                bypassSources.Add("adamantine");
+            }
+
+            suffix = string.Join(" or ", bypassSources);
+        }
+
+        return string.IsNullOrWhiteSpace(suffix)
+            ? "B/P/S"
+            : $"B/P/S ({suffix})";
     }
 
 

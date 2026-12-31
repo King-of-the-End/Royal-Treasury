@@ -1,0 +1,144 @@
+{
+  "Name": "Cauchemange",
+  "Group": "Cauchemanges",
+  "Groups": [
+    "Cauchemanges"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Corporeal cauchemanges are nightmares made flesh. They take forms shaped by a host\u2019s fears or desires, and use glamor to make a target see them as desirable and willing to host a larva. Their touch can deal psychic damage and hold a target by force of presence. A DC 15 Intelligence (Arcana) check reveals that a corporeal cauchemange can appear as someone or something its target desires. Expressions of happiness, such as songs or stories of hope, can debilitate cauchemanges.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Corporeal Cauchemange",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR2/Cauchemange.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "corporeal-cauchemange",
+      "section_type": "Stat Block",
+      "title": "Corporeal Cauchemange",
+      "creature": {
+        "size": "Medium",
+        "type": "aberration",
+        "alignment": "neutral evil"
+      },
+      "armor_class": "14 (natural armor)",
+      "hit_points": "44 (8d8 \u002B 8)",
+      "speed": {
+        "walk": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CON": {
+          "score": 12,
+          "modifier": "\u002B1"
+        },
+        "INT": {
+          "score": 11,
+          "modifier": "\u002B0"
+        },
+        "WIS": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CHA": {
+          "score": 16,
+          "modifier": "\u002B3"
+        }
+      },
+      "skills": [
+        "Intimidation \u002B5",
+        "Perception \u002B4"
+      ],
+      "immunities": [],
+      "condition_immunities": [
+        "frightened"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 14"
+      ],
+      "languages": [
+        "the languages of its host",
+        "telepathy 30 ft."
+      ],
+      "challenge_rating": "2 (450 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Grappler",
+          "name_format": "bold_italic",
+          "description": "The cauchemange has advantage on attack rolls against any creature [[Status|grappled]] by it."
+        },
+        {
+          "name": "Hallucinatory Hold",
+          "name_format": "bold_italic",
+          "description": "The corporeal cauchemange needs only to touch a creature to deal damage, grappling a creature by force of presence rather than physical strength. A creature [[Status|grappled]] by the cauchemange can also use Wisdom (Insight) to escape. The creature believes the damage the cauchemange deals to be of a type appropriate to the nightmare form the cauchemange takes."
+        },
+        {
+          "name": "Happiness Susceptibility",
+          "name_format": "bold_italic",
+          "description": "If a creature within 30 feet of the corporeal cauchemange uses an action to make a DC 13 Charisma (Performance) check and succeeds, creating a presentation that inspires happiness or hope, the cauchemange has disadvantage on attack rolls until the end of the performing creature\u2019s next turn."
+        },
+        {
+          "name": "Nightmare Aura",
+          "name_format": "bold_italic",
+          "description": "Each creature of the corporeal cauchemange\u2019s choice that starts its turn within 30 feet of the cauchemange must succeed on a DC 13 Wisdom saving throw or sense the cauchemange as something to be feared, becoming [[Status|frightened]] until the start of the creature\u2019s next turn. On a successful saving throw, the creature is immune to the Nightmare Aura of all cauchemanges for 1 hour."
+        },
+        {
+          "name": "Psychic Teleport (Recharge 5\u20136)",
+          "name_format": "bold_italic",
+          "description": "As its movement, the cauchemange can teleport to an unoccupied space within 30 feet of it, provided that the space is within 10 feet of a creature with an Intelligence score of 3 or higher. The cauchemange doesn\u2019t need to see the destination."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Touch",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B5 to hit, reach 5 ft., one creature. Hit: 12 (2d8 \u002B 3) psychic damage. If the target is a creature, it is [[Status|grappled]] (escape DC 13).",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Drain",
+          "name_format": "bold_italic",
+          "description": "The cauchemange uses its touch attack on a creature [[Status|grappled]] by it. On a hit, in addition to the damage, the target must succeed on a DC 13 Charisma saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. If this effect kills a humanoid, a cauchemange larva emerges from the corpse 8 hours later."
+        },
+        {
+          "name": "Glamor",
+          "name_format": "bold_italic",
+          "description": "The corporeal cauchemange targets one humanoid it can see within 30 feet of it. If the target can see the cauchemange, the target must succeed on a DC 13 Wisdom saving throw against this magic or be [[Status|charmed]], seeing the cauchemange as something or someone desirable. The [[Status|charmed]] target regards the cauchemange as a trusted friend to be heeded and protected. The target isn\u2019t under the cauchemange\u2019s control, but it takes the cauchemange\u2019s requests and actions in the most favorable light, is a willing target for the cauchemange\u2019s touch, and becomes a willing host for a cauchemange larva, which the target also sees as desirable. Each time the cauchemange or its allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours, or until the cauchemange is destroyed, is on a different plane of existence than the target, or takes a bonus action to end the effect."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "raw_text": "**CORPOREAL CAUCHEMANGE**\n*Medium aberration, neutral evil*\n**Armor Class** 14 (natural armor)\n**Hit Points** 44 (8d8 \u002B 8)\n**Speed** 30 ft.\n**STR** 10 (\u002B0) | **DEX** 15 (\u002B2) | **CON** 12 (\u002B1) | **INT** 11 (\u002B0) | **WIS** 15 (\u002B2) | **CHA** 16 (\u002B3)\n**Skills** Intimidation \u002B5, Perception \u002B4\n**Condition Immunities** frightened\n**Senses** darkvision 120 ft., passive Perception 14\n**Languages** the languages of its host, telepathy 30 ft.\n**Challenge** 2 (450 XP) **Proficiency Bonus** \u002B2",
+      "personal_lore": [
+        {
+          "dc": 15,
+          "ability": "Intelligence",
+          "skill": "Arcana",
+          "text": "A corporeal cauchemange can appear as someone or something you desire. It has a peculiar weakness to expressions of happiness; songs and stories of hope can debilitate it."
+        }
+      ],
+      "initiative": "\u002B2 (12)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Someone proficient with alchemist\u2019s supplies can use powder from the corpse of one corporeal cauchemange with other materials worth 100 gp to produce a divination drug. This takes 4 hours and requires a successful DC 13 Intelligence (Arcana) check. Inhaled while naming a subject before a long rest, the drug induces a nightmare-filled sleep that imparts the effect of the legend lore spell on the named subject. The user wakes with desired information but one level of exhaustion."
+  }
+}

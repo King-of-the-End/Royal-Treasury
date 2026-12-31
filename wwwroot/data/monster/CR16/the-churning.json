@@ -1,0 +1,121 @@
+{
+  "Name": "The Churning",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "The Churning is an enormous wandering ooze resembling a moving hill and smelling of earth and rock. Thought to be unique, it devastates everything it passes over, carving a line of destruction through villages and forests. Rich soil left in its wake allows regrowth. The Churning can be half a mile long and at least 60 feet wide. It stops for nothing and no one. If stopped, its insides seize up and it dies swiftly; if it dies, it or another of its kind reappears somewhere in the world within decades, sometimes sooner or much later. It does not need sleep. Lore: DC 10 Intelligence (Nature): The Churning is easy to follow; look for a wide line of rich, tilled soil. DC 15 Intelligence (History): It has plowed through several cities, but the soil left behind allowed rapid regrowth and larger, more prosperous settlements. DC 20 Intelligence (Arcana): The Churning has poor senses and no volition to hunt or kill creatures, especially those out of its reach. The best way to avoid death from the Churning is to avoid it.",
+  "Stat Blocks": [
+    {
+      "id": "the-churning",
+      "section_type": "Stat Block",
+      "title": "The Churning",
+      "creature": {
+        "size": "Gargantuan",
+        "type": "ooze",
+        "alignment": "neutral"
+      },
+      "armor_class": "10 (natural armor)",
+      "hit_points": "310 (20d20 + 100)",
+      "speed": {
+        "walk": "30 ft.",
+        "climb": "30 ft.",
+        "swim": "30 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 30,
+          "modifier": "+10"
+        },
+        "DEX": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "CON": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "+0"
+        },
+        "CHA": {
+          "score": 3,
+          "modifier": "-4"
+        }
+      },
+      "immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": [
+        "passive Perception 10"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "16 (15,000 XP)",
+      "proficiency_bonus": "+5",
+      "traits": [
+        {
+          "name": "Enormous Space",
+          "name_format": "bold_italic",
+          "description": "The Churning has a space 60 feet on a side and takes up that entire space. Other creatures can enter this space, but a creature that does so is subjected to the Churning’s Engulf."
+        },
+        {
+          "name": "Unstoppable",
+          "name_format": "bold_italic",
+          "description": "The Churning ignores difficult terrain, and nothing can reduce its speed or stop it from moving on its turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Pseudopod",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 24 (4d6 + 10) bludgeoning damage. If the target is a creature, it must succeed on a DC 23 Strength or Dexterity saving throw (target’s choice) or be pulled within 5 feet of the Churning.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Engulf",
+          "name_format": "bold_italic",
+          "description": "The Churning moves up to its speed and can enter creatures’ spaces. A creature must make a DC 23 Strength or Dexterity saving throw (target’s choice). On a successful save, the creature chooses to leave the Churning’s path or it fails the save. On a failed save, the creature takes 40 (10d6 + 5) bludgeoning damage and is engulfed. An engulfed creature can’t breathe, is [[Status|blinded]] and [[Status|restrained]], and has total cover from effects that originate outside the Churning. At the start of each of the Churning’s turns, engulfed creatures take 42 (12d6) bludgeoning damage. When the Churning moves, engulfed creatures move with it. An engulfed creature can escape (DC 23). On a success, the creature escapes and uses 15 feet of movement to enter a space of its choice within 5 feet of the Churning. If the Churning dies, an engulfed creature is no longer [[Status|restrained]] by it. If a creature dies inside the Churning, the creature’s body breaks up. The Churning keeps inside it anything the dead creature wore or carried."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [
+        {
+          "name": "Reactive Grab",
+          "name_format": "bold_italic",
+          "description": "A creature that moves while within the Churning’s reach provokes an opportunity attack. The Churning can make four opportunity attacks each round."
+        }
+      ],
+      "initiative": "-4 (6)",
+      "quality_traits": [
+        "Magic Resist",
+        "Siege"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "Most of the objects the Churning keeps inside it eventually break down to constituents of rich soil. The Churning’s remains contain vast amounts of pulverized material, from wood chips to rubble—more than it seems the Churning could contain, despite its size. Magic items survive longer, and some the Churning can’t break down. More than one tale tells of heroes who temporarily stopped the creature, finding a magic device they needed for further exploits in the remains. It’s as if the Churning, as a bizarre force of balance and rebirth, is an instrument of fate in this way."
+  }
+}

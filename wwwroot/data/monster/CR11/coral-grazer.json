@@ -1,0 +1,119 @@
+{
+  "Name": "Coral Grazer",
+  "Group": "Coral Grazers",
+  "Groups": [
+    "Coral Grazers"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Lore: DC 15 Intelligence (Nature): An adult coral grazer’s presence can cause paralyzing fear. Although it eats little flesh, it may take a chunk from a paralyzed creature to reach its delicious bones. An adult can attract larvae in the area to join it in feasting and fighting.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Coral_Gazer.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Coral_Gazer.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Coral Grazer",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR11/Coral_Gazer.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "coral-grazer",
+      "section_type": "Stat Block",
+      "title": "Coral Grazer",
+      "creature": {
+        "size": "Huge",
+        "type": "aberration",
+        "alignment": "unaligned"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "230 (20d12 + 100)",
+      "speed": {
+        "walk": "20 ft.",
+        "swim": "60 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 23,
+          "modifier": "+6"
+        },
+        "DEX": {
+          "score": 11,
+          "modifier": "+0"
+        },
+        "CON": {
+          "score": 20,
+          "modifier": "+5"
+        },
+        "INT": {
+          "score": 3,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 14,
+          "modifier": "+2"
+        },
+        "CHA": {
+          "score": 5,
+          "modifier": "-3"
+        }
+      },
+      "skills": [
+        "Perception +6"
+      ],
+      "vulnerabilities": [],
+      "immunities": [],
+      "resistances": [],
+      "condition_immunities": [],
+      "senses": [
+        "blindsight 30 ft.",
+        "darkvision 120 ft.",
+        "passive Perception 16"
+      ],
+      "languages": [
+        "—"
+      ],
+      "challenge_rating": "11 (7,200 XP)",
+      "proficiency_bonus": "+4",
+      "traits": [
+        {
+          "name": "Unnatural Presence",
+          "name_format": "bold_italic",
+          "description": "A creature that starts its turn within 30 feet of the coral grazer feels an unnatural vibration. If the creature can otherwise sense the coral grazer, it must succeed on a DC 17 Wisdom saving throw or become [[Status|frightened]] until the end of the coral grazer’s next turn. A creature that fails the saving throw by 5 or more is also [[Status|paralyzed]] while [[Status|frightened]] in this way. A target that succeeds on the saving throw is immune to the Unnatural Presence of all coral grazers for the next 24 hours."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The coral grazer makes three bite attacks and uses Horrid Gaze."
+        },
+        {
+          "name": "Bite",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 19 (3d8 + 6) slashing damage.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Horrid Gaze",
+          "name_format": "bold_italic",
+          "description": "The coral grazer fixes its eye on one creature it can see within 120 feet of it. That creature is affected by the coral grazer’s Unnatural Presence."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "0 (10)",
+      "quality_traits": [
+        "Amphibious",
+        "Siege"
+      ]
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "The beaks of an adult coral grazer can be worth up to 200 gp. Someone proficient in the Medicine skill can extract the adult’s eye in perfect condition with a successful DC 17 Wisdom (Medicine) check. Treated three times with a flesh to stone spell and special oils worth 1,000 gp per casting, the eye shrinks and works like a crystal ball, provided the caster succeeds on a DC 13 Intelligence (Arcana) check with each casting."
+  }
+}

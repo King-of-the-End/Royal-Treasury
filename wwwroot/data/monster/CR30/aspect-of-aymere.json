@@ -18,7 +18,7 @@
         "alignment": "neutral good"
       },
       "armor_class": "20 (natural armor)",
-      "hit_points": "540 (40d12 \u002B 280)",
+      "hit_points": "540 (40d12 + 280)",
       "speed": {
         "walk": "40 ft.",
         "burrow": "80 ft."
@@ -30,38 +30,38 @@
       "ability_scores": {
         "STR": {
           "score": 24,
-          "modifier": "\u002B7"
+          "modifier": "+7"
         },
         "DEX": {
           "score": 14,
-          "modifier": "\u002B2"
+          "modifier": "+2"
         },
         "CON": {
           "score": 24,
-          "modifier": "\u002B7"
+          "modifier": "+7"
         },
         "INT": {
           "score": 16,
-          "modifier": "\u002B3"
+          "modifier": "+3"
         },
         "WIS": {
           "score": 30,
-          "modifier": "\u002B10"
+          "modifier": "+10"
         },
         "CHA": {
           "score": 21,
-          "modifier": "\u002B5"
+          "modifier": "+5"
         }
       },
       "saving_throws": [
-        "Dex \u002B11",
-        "Con \u002B16",
-        "Int \u002B12",
-        "Wis \u002B19"
+        "Dex +11",
+        "Con +16",
+        "Int +12",
+        "Wis +19"
       ],
       "skills": [
-        "Nature \u002B19",
-        "Perception \u002B19"
+        "Nature +19",
+        "Perception +19"
       ],
       "resistances": [
         "B/S/P (eidolic)"
@@ -86,15 +86,15 @@
         "all"
       ],
       "challenge_rating": "30 (150,000 XP)",
-      "mythic_challenge_rating": "30\u002B",
+      "mythic_challenge_rating": "30+",
       "mythic_total_xp": 310000,
       "mythic_xp_basis": "explicit",
-      "proficiency_bonus": "\u002B9",
+      "proficiency_bonus": "+9",
       "traits": [
         {
           "name": "Innate Spellcasting",
           "name_format": "bold_italic",
-          "description": "Aymere\u2019s spellcasting ability is Wisdom. He can innately cast the following spells, requiring no material components:",
+          "description": "Aymere’s spellcasting ability is Wisdom. He can innately cast the following spells, requiring no material components:",
           "spellcasting": {
             "spellcasting_ability": "Wisdom",
             "material_components_required": false,
@@ -155,7 +155,7 @@
         {
           "name": "Horns",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B16 to hit, reach 5 feet, one target. Hit: 40 (6d10 \u002B 7) piercing damage.",
+          "description": "Melee Weapon Attack: +16 to hit, reach 5 feet, one target. Hit: 40 (6d10 + 7) piercing damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -164,7 +164,7 @@
         {
           "name": "Scythe of Bright Harvest",
           "name_format": "bold_italic",
-          "description": "Melee Weapon Attack: \u002B16 to hit, reach 10 feet, one target. Hit: 20 (2d12 \u002B 7) slashing damage plus 11 (2d10) poison damage. If this weapon hits an undead creature it deals an additional 11 (2d10) radiant damage.",
+          "description": "Melee Weapon Attack: +16 to hit, reach 10 feet, one target. Hit: 20 (2d12 + 7) slashing damage plus 11 (2d10) poison damage. If this weapon hits an undead creature it deals an additional 11 (2d10) radiant damage.",
           "inline_formatting": {
             "Melee Weapon Attack": "italic",
             "Hit": "italic"
@@ -185,20 +185,20 @@
         {
           "name": "Tree Possession",
           "name_format": "bold_italic",
-          "description": "Aymere\u2019s body becomes a tree of the same size he currently is, while he possesses a medium or larger tree within 240 feet. The tree twists to become Aymere new body, and he becomes the size of the tree he possessed."
+          "description": "Aymere’s body becomes a tree of the same size he currently is, while he possesses a medium or larger tree within 240 feet. The tree twists to become Aymere new body, and he becomes the size of the tree he possessed."
         }
       ],
       "legendary_reactions": {
         "header": "Legendary Reactions",
         "uses": 4,
-        "source_conversion_note": "Converted from Legendary Reactions (4/Day) per standing formatting rule.",
-        "options": [
+        "entries": [
           {
             "name": "TBA",
             "name_format": "plain",
             "description": ""
           }
-        ]
+        ],
+        "source_conversion_note": "Converted from Legendary Reactions (4/Day) per standing formatting rule."
       },
       "legendary_actions": {
         "header": "Legendary Actions",
@@ -212,12 +212,12 @@
           {
             "name": "Create Nature",
             "name_format": "bold_italic",
-            "description": "Aymere causes up to six trees of Huge to Gargantuan size to appear within 60 feet of him. He chooses a point for each, and each creature that would be in that tree\u2019s space must succeed on a DC 21 Dexterity saving throw or take 15 (3d8) bludgeoning damage. The trees push all creatures in their space into the nearest unoccupied space."
+            "description": "Aymere causes up to six trees of Huge to Gargantuan size to appear within 60 feet of him. He chooses a point for each, and each creature that would be in that tree’s space must succeed on a DC 21 Dexterity saving throw or take 15 (3d8) bludgeoning damage. The trees push all creatures in their space into the nearest unoccupied space."
           },
           {
             "name": "Wild Terrain (Costs 2 Actions)",
             "name_format": "bold_italic",
-            "description": "Harsh winds kick up, water becomes turbulent, and the earth around Aymere becomes rough. Until the start of Aymere\u2019s next turn, all terrain within 60 feet of him is considered difficult terrain, and creatures that enter a space within that range for the first time on their turn must succeed a DC 21 Strength saving throw or be knocked [[Status|prone]]."
+            "description": "Harsh winds kick up, water becomes turbulent, and the earth around Aymere becomes rough. Until the start of Aymere’s next turn, all terrain within 60 feet of him is considered difficult terrain, and creatures that enter a space within that range for the first time on their turn must succeed a DC 21 Strength saving throw or be knocked [[Status|prone]]."
           }
         ]
       },
@@ -233,7 +233,7 @@
           {
             "name": "Sweep",
             "name_format": "bold_italic",
-            "description": "The aspect makes a Scythe of Bright Harvest attack against all creatures within the weapon\u2019s reach, using the result of a single attack roll in place of each individual one."
+            "description": "The aspect makes a Scythe of Bright Harvest attack against all creatures within the weapon’s reach, using the result of a single attack roll in place of each individual one."
           }
         ]
       },
@@ -250,7 +250,7 @@
           "Mythic Actions": "bold"
         }
       },
-      "raw_text": "**ASPECT OF AYMERE**\n*Huge humanoid (minotaur), neutral good*\n**Armor Class** 20 (natural armor)\n**Hit Points** 540 (40d12 \u002B 280)\n**Speed** 40 ft., burrow 80 ft.\n**Quality Traits** Deific, magic resist\n**STR** 24 (\u002B7) | **DEX** 14 (\u002B2) | **CON** 24 (\u002B7) | **INT** 16 (\u002B3) | **WIS** 30 (\u002B10) | **CHA** 21 (\u002B5)\n**Saving Throws** Dex \u002B11, Con \u002B16, Int \u002B12, Wis \u002B19\n**Skills** Nature \u002B19, Perception \u002B19\n**Resistances** B/S/P (eidolic)\n**Immunities** poison; B/S/P (eidolic or magical)\n**Condition Immunities** charmed, exhaustion, paralyzed, poisoned\n**Senses** truesight 60 ft., darkvision 240 ft., tremorsense 1000 ft., passive Perception 29\n**Languages** all\n**Challenge Rating** 30 (150,000 XP) **Prof Bonus** \u002B9\n\n***Innate Spellcasting.*** Aymere\u2019s spellcasting ability is Wisdom. He can innately cast the following spells, requiring no material components:\n\u2022 ***At will:*** gravity bind, greater restoration, plant growth, tree stride\n\u2022 ***1/Day each:*** earthquake, lashing willow, reincarnate, sunburst\n\u2022 ***2/Day each:*** heal\n\u2022 ***3/Day each:*** corrosive smite, flash cure, heal\n\nWhen Aymere casts any spell from the whispering tome with limited uses, he can spend two of its Legendary Actions for that round to cast it at 9th level.\n\n**LEGENDARY REACTIONS (4 USES)**\nTBA.\n\n***Regeneration.*** Aymere regains 20 (3d12) hit points at the start of his turn if he has at least 1 hit point. If he is below half his maximum hit points this increases to 33 (5d12) instead.\n\n***Uninhibited Growth (Mythic Awakening).*** When he is reduced to 0 hit points or killed outright, Aymere instead resets to 400 and it grows to a size of Colossal (or whatever the maximum size he can grow to in this space is), his reach increases by 20 feet with all attacks, and he regains all uses of its Legendary Resistance and Innate Spellcasting. For 1 hour, he can use his Mythic Actions, and any spell he casts that has limited uses is cast at 9th level. For that same hour, his regeneration ceases to function. A party that defeats Aymere after using his Uninhibited Overgrowth is awarded an additional 155,000 XP (310,000 XP total).\n\n**ACTIONS**\n***Multiattack.*** Aymere makes three weapon attacks: one with his Horns, and two with his Scythe of Bright Harvest. He can replace his Horn attack with using Entangle.\n\n***Horns.*** *Melee Weapon Attack:* \u002B16 to hit, reach 5 feet, one target. *Hit:* 40 (6d10 \u002B 7) piercing damage.\n\n***Scythe of Bright Harvest.*** *Melee Weapon Attack:* \u002B16 to hit, reach 10 feet, one target. *Hit:* 20 (2d12 \u002B 7) slashing damage plus 11 (2d10) poison damage. If this weapon hits an undead creature it deals an additional 11 (2d10) radiant damage.\n\n***Entangle.*** Aymere chooses up to three targets he can see within 30 feet of the ground or a plant, each of which can be no further than 20 feet from another target. Vines spring from each, forcing that creature to make a DC 21 Dexterity saving throw. On a failure that creature is restrained, and breaking free requires an action to make a DC 21 Strength check, escaping on a success. The vines can also be attacked - they have an AC of 21, and are immune to all damage except slashing, acid, force, and fire. They will break if 30 or more damage is dealt to them in a single turn. Aymere can only bind up to ten creatures this way.\n\n***Godfelling Miasma (Recharge 5-6).*** A sickening miasma covers the area around Aymere, swirling in a 40-foot-radius sphere centered on him. Aymere can reduce the sphere to as small as a 10-foot-radius, and may exclude fey, beast, and plant creatures of its choice from the effect. Each creature in range must succeed a DC 24 Constitution saving throw, taking 52 (8d12) poison damage on a failed save. Creatures that fail are poisoned permanently, requiring a 9th-level spell or some equivalent to recover. Poisoned creatures also repeat the saving throw at the end of each of their turns for 1 minute, ending the effect on a successful save, and taking 2d10 poison damage on a failure. If they fail these saves for a full minute they stop making these ongoing saving throws.\n\n**BONUS ACTIONS**\n***Tree Possession.*** Aymere\u2019s body becomes a tree of the same size he currently is, while he possesses a medium or larger tree within 240 feet. The tree twists to become Aymere new body, and he becomes the size of the tree he possessed.\n\n**LEGENDARY ACTIONS (3 ACTIONS)**\n***Tree Stride.*** Aymere uses its Tree Possession.\n\n***Create Nature.*** Aymere causes up to six trees of Huge to Gargantuan size to appear within 60 feet of him. He chooses a point for each, and each creature that would be in that tree\u2019s space must succeed on a DC 21 Dexterity saving throw or take 15 (3d8) bludgeoning damage. The trees push all creatures in their space into the nearest unoccupied space.\n\n***Wild Terrain (Costs 2 Actions).*** Harsh winds kick up, water becomes turbulent, and the earth around Aymere becomes rough. Until the start of Aymere\u2019s next turn, all terrain within 60 feet of him is considered difficult terrain, and creatures that enter a space within that range for the first time on their turn must succeed a DC 21 Strength saving throw or be knocked prone.\n\n**MYTHIC ACTIONS**\nAymere can use the following as Legendary Action options for 1 hour after activating his Mythic Awakening.\n\n***Cast Spell (Costs 2 Actions).*** Aymere casts any spell with a casting time of 1 action or faster using his Innate Spellcasting.\n\n***Sweep.*** The aspect makes a Scythe of Bright Harvest attack against all creatures within the weapon\u2019s reach, using the result of a single attack roll in place of each individual one.",
+      "raw_text": "**ASPECT OF AYMERE**\n*Huge humanoid (minotaur), neutral good*\n**Armor Class** 20 (natural armor)\n**Hit Points** 540 (40d12 + 280)\n**Speed** 40 ft., burrow 80 ft.\n**Quality Traits** Deific, magic resist\n**STR** 24 (+7) | **DEX** 14 (+2) | **CON** 24 (+7) | **INT** 16 (+3) | **WIS** 30 (+10) | **CHA** 21 (+5)\n**Saving Throws** Dex +11, Con +16, Int +12, Wis +19\n**Skills** Nature +19, Perception +19\n**Resistances** B/S/P (eidolic)\n**Immunities** poison; B/S/P (eidolic or magical)\n**Condition Immunities** charmed, exhaustion, paralyzed, poisoned\n**Senses** truesight 60 ft., darkvision 240 ft., tremorsense 1000 ft., passive Perception 29\n**Languages** all\n**Challenge Rating** 30 (150,000 XP) **Prof Bonus** +9\n\n***Innate Spellcasting.*** Aymere’s spellcasting ability is Wisdom. He can innately cast the following spells, requiring no material components:\n• ***At will:*** gravity bind, greater restoration, plant growth, tree stride\n• ***1/Day each:*** earthquake, lashing willow, reincarnate, sunburst\n• ***2/Day each:*** heal\n• ***3/Day each:*** corrosive smite, flash cure, heal\n\nWhen Aymere casts any spell from the whispering tome with limited uses, he can spend two of its Legendary Actions for that round to cast it at 9th level.\n\n**LEGENDARY REACTIONS (4 USES)**\nTBA.\n\n***Regeneration.*** Aymere regains 20 (3d12) hit points at the start of his turn if he has at least 1 hit point. If he is below half his maximum hit points this increases to 33 (5d12) instead.\n\n***Uninhibited Growth (Mythic Awakening).*** When he is reduced to 0 hit points or killed outright, Aymere instead resets to 400 and it grows to a size of Colossal (or whatever the maximum size he can grow to in this space is), his reach increases by 20 feet with all attacks, and he regains all uses of its Legendary Resistance and Innate Spellcasting. For 1 hour, he can use his Mythic Actions, and any spell he casts that has limited uses is cast at 9th level. For that same hour, his regeneration ceases to function. A party that defeats Aymere after using his Uninhibited Overgrowth is awarded an additional 155,000 XP (310,000 XP total).\n\n**ACTIONS**\n***Multiattack.*** Aymere makes three weapon attacks: one with his Horns, and two with his Scythe of Bright Harvest. He can replace his Horn attack with using Entangle.\n\n***Horns.*** *Melee Weapon Attack:* +16 to hit, reach 5 feet, one target. *Hit:* 40 (6d10 + 7) piercing damage.\n\n***Scythe of Bright Harvest.*** *Melee Weapon Attack:* +16 to hit, reach 10 feet, one target. *Hit:* 20 (2d12 + 7) slashing damage plus 11 (2d10) poison damage. If this weapon hits an undead creature it deals an additional 11 (2d10) radiant damage.\n\n***Entangle.*** Aymere chooses up to three targets he can see within 30 feet of the ground or a plant, each of which can be no further than 20 feet from another target. Vines spring from each, forcing that creature to make a DC 21 Dexterity saving throw. On a failure that creature is restrained, and breaking free requires an action to make a DC 21 Strength check, escaping on a success. The vines can also be attacked - they have an AC of 21, and are immune to all damage except slashing, acid, force, and fire. They will break if 30 or more damage is dealt to them in a single turn. Aymere can only bind up to ten creatures this way.\n\n***Godfelling Miasma (Recharge 5-6).*** A sickening miasma covers the area around Aymere, swirling in a 40-foot-radius sphere centered on him. Aymere can reduce the sphere to as small as a 10-foot-radius, and may exclude fey, beast, and plant creatures of its choice from the effect. Each creature in range must succeed a DC 24 Constitution saving throw, taking 52 (8d12) poison damage on a failed save. Creatures that fail are poisoned permanently, requiring a 9th-level spell or some equivalent to recover. Poisoned creatures also repeat the saving throw at the end of each of their turns for 1 minute, ending the effect on a successful save, and taking 2d10 poison damage on a failure. If they fail these saves for a full minute they stop making these ongoing saving throws.\n\n**BONUS ACTIONS**\n***Tree Possession.*** Aymere’s body becomes a tree of the same size he currently is, while he possesses a medium or larger tree within 240 feet. The tree twists to become Aymere new body, and he becomes the size of the tree he possessed.\n\n**LEGENDARY ACTIONS (3 ACTIONS)**\n***Tree Stride.*** Aymere uses its Tree Possession.\n\n***Create Nature.*** Aymere causes up to six trees of Huge to Gargantuan size to appear within 60 feet of him. He chooses a point for each, and each creature that would be in that tree’s space must succeed on a DC 21 Dexterity saving throw or take 15 (3d8) bludgeoning damage. The trees push all creatures in their space into the nearest unoccupied space.\n\n***Wild Terrain (Costs 2 Actions).*** Harsh winds kick up, water becomes turbulent, and the earth around Aymere becomes rough. Until the start of Aymere’s next turn, all terrain within 60 feet of him is considered difficult terrain, and creatures that enter a space within that range for the first time on their turn must succeed a DC 21 Strength saving throw or be knocked prone.\n\n**MYTHIC ACTIONS**\nAymere can use the following as Legendary Action options for 1 hour after activating his Mythic Awakening.\n\n***Cast Spell (Costs 2 Actions).*** Aymere casts any spell with a casting time of 1 action or faster using his Innate Spellcasting.\n\n***Sweep.*** The aspect makes a Scythe of Bright Harvest attack against all creatures within the weapon’s reach, using the result of a single attack roll in place of each individual one.",
       "mechanics": {
         "version": 1,
         "origin": "generated",
@@ -536,7 +536,7 @@
         ],
         "review_note": "Baseline attack routine only; conditional, spellcasting, off-turn and resource-dependent options may not be represented."
       },
-      "initiative": "\u002B2 (12)"
+      "initiative": "+2 (12)"
     }
   ],
   "Images": [

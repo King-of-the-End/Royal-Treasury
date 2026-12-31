@@ -1,0 +1,126 @@
+{
+  "Name": "Ancient Corpse Walker",
+  "Group": "Corpse Walkers",
+  "Groups": [
+    "Corpse Walkers"
+  ],
+  "Source": "Grim Hollow",
+  "Information": "Lore: DC 20 Intelligence (Arcana): An ancient corpse walker can release spores that call loyal undead to it, although wind can disperse the spores. It can become a cloud of deadly spores that can animate corpses. If terribly wounded, it has 2 hours to return to its lair in this form or perish forever.",
+  "Stat Blocks": [
+    {
+      "id": "ancient-corpse-walker",
+      "section_type": "Stat Block",
+      "title": "Ancient Corpse Walker",
+      "creature": {
+        "size": "Large",
+        "type": "undead (shapechanger)",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "16 (natural armor)",
+      "hit_points": "123 (13d10 \u002B 52)",
+      "speed": {
+        "walk": "40 ft."
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 19,
+          "modifier": "\u002B4"
+        },
+        "DEX": {
+          "score": 15,
+          "modifier": "\u002B2"
+        },
+        "CON": {
+          "score": 19,
+          "modifier": "\u002B4"
+        },
+        "INT": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "WIS": {
+          "score": 12,
+          "modifier": "\u002B1"
+        },
+        "CHA": {
+          "score": 9,
+          "modifier": "-1"
+        }
+      },
+      "saving_throws": [
+        "Con \u002B8",
+        "Wis \u002B5"
+      ],
+      "skills": [
+        "Perception \u002B5"
+      ],
+      "vulnerabilities": [],
+      "immunities": [
+        "necrotic",
+        "poison"
+      ],
+      "resistances": [
+        "bludgeoning, piercing, and slashing from nonmagical attacks that aren\u2019t silvered"
+      ],
+      "condition_immunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 15"
+      ],
+      "languages": [
+        "languages it knew in life"
+      ],
+      "challenge_rating": "10 (5,900 XP)",
+      "proficiency_bonus": "\u002B4",
+      "traits": [
+        {
+          "name": "Cursed Gaze",
+          "name_format": "bold_italic",
+          "description": "A humanoid that starts its turn within 30 feet of and able to see the ancient corpse walker must succeed on a DC 16 Charisma saving throw, provided the corpse walker isn\u2019t [[Status|incapacitated]]. On a failure, the humanoid is [[Status|frightened]] for 1 minute. A [[Status|frightened]] target can repeat the saving throw at the end of each of its turns, with disadvantage if it hasn\u2019t averted its eyes from the corpse walker, ending the effect on itself on a success. A creature that fails two of these saving throws becomes cursed with disturbing thoughts and can\u2019t benefit from a short or long rest until the curse is removed. On a successful save, the target is immune to any corpse walker\u2019s Cursed Gaze for 24 hours. Unless surprised, a creature can avert its eyes to avoid the save. If it does so, it can\u2019t see the corpse walker until the start of its next turn. A creature that looks at the corpse walker in the meantime must immediately make the save."
+        },
+        {
+          "name": "Spore Calling",
+          "name_format": "bold_italic",
+          "description": "When the ancient corpse walker attacks, loyal undead within 120 feet come to its aid. Moderate or stronger wind can disperse these spores before they are effective."
+        },
+        {
+          "name": "Spore Fortitude",
+          "name_format": "bold_italic",
+          "description": "If damage reduces the ancient corpse walker to 0 hit points, it must make a Constitution saving throw with a DC of 5 \u002B the damage taken, unless the damage is radiant or from a critical hit. On a success, it drops to 1 hit point instead. When it drops to 0 hit points, it transforms into its Spore Cloud form. If it can\u2019t transform, it is destroyed. The cloud\u2019s spores deal half their normal damage and can\u2019t animate corpses. The ancient corpse walker can\u2019t transform back until it has at least 1 hit point. It must reach its preferred resting place within 2 hours or be destroyed. Once there, it reverts to its normal form, then is [[Status|paralyzed]] and at 0 hit points for 1 hour; after that, it regains 1 hit point and ceases being [[Status|paralyzed]]. If it takes damage while at 0 hit points, it makes the same save that would let it drop to 1 hit point. On a success, it remains at 0 hit points; if it fails or can\u2019t make the save, it is destroyed."
+        },
+        {
+          "name": "Sunlight Hypersensitivity",
+          "name_format": "bold_italic",
+          "description": "The ancient corpse walker takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "name_format": "bold_italic",
+          "description": "The ancient corpse walker makes two slam attacks."
+        },
+        {
+          "name": "Slam",
+          "name_format": "bold_italic",
+          "description": "Melee Weapon Attack: \u002B8 to hit, reach 5 ft., one target. Hit: 11 (2d6 \u002B 4) bludgeoning damage and 10 (3d6) necrotic damage. If the target is a creature, it must succeed on a DC 15 Constitution saving throw, or its hit point maximum is reduced by an amount equal to the necrotic damage taken, and the ancient corpse walker regains hit points equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. A humanoid slain this way rises 24 hours later as a zombie, or as a corpse walker if it was evil; these undead are loyal to the ancient corpse walker.",
+          "inline_formatting": {
+            "Melee Weapon Attack": "italic",
+            "Hit": "italic"
+          }
+        },
+        {
+          "name": "Spore Cloud",
+          "name_format": "bold_italic",
+          "description": "If the ancient corpse walker isn\u2019t in sunlight, it can use its action to polymorph into a Large cloud of spores or back into its true form. Anything it is wearing or carrying transforms with it. It reverts to its true form if it dies. In cloud form, it can\u2019t take actions, speak, or manipulate objects. It is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature\u2019s space and stop there. The cloud spreads around corners; if air can pass through a space, the cloud can do so without squeezing, but it can\u2019t pass through water. It has advantage on Strength, Dexterity, and Constitution saving throws, except those against wind, and is immune to nonmagical damage other than damage from sunlight. A creature that starts its turn in the cloud must make a DC 16 Constitution saving throw. On a failure, it takes 13 (3d8) poison and 10 (3d6) necrotic damage and is [[Status|poisoned]] until the start of its next turn. On a success, it takes half damage and isn\u2019t [[Status|poisoned]]. After 24 hours, corpses of beasts or humanoids that were in the spore area rise as zombies loyal to the ancient corpse walker. An evil humanoid corpse instead rises as a corpse walker loyal to the ancient corpse walker. Each corpse can be animated only once."
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "\u002B2 (12)"
+    }
+  ]
+}

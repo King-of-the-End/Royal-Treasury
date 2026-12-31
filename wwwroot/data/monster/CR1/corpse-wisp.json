@@ -1,0 +1,128 @@
+{
+  "Name": "Corpse Wisp",
+  "Group": "",
+  "Groups": [],
+  "Source": "Grim Hollow",
+  "Information": "Sometimes a soul stays in the mortal world to haunt the living. More often, wicked spiritual remnants linger to haunt the body\u2019s final resting place. These remnants form weird, dead lights\u2014corpse wisps\u2014that float in graveyards and other places of death, searching for the living to feed on. They have little sense of the creatures they once were, still cling to the body they once inhabited, and crave life force. A corpse wisp doesn\u2019t require air, drink, food, or sleep. Lore: DC 10 Intelligence (History): Corpse wisps are undead spirit fragments caught between life and the great beyond. DC 15 Intelligence (Religion): Corpse wisps are nearly immaterial. Radiant damage is most effective against them, while poison, necrotic, and damage from nonmagical attacks are least effective.",
+  "Image": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Grim%20Hollow%20Monster%20Grimoire-p076-1.jpg",
+  "Images": [
+    "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Grim%20Hollow%20Monster%20Grimoire-p076-1.jpg"
+  ],
+  "Image Tabs": [
+    {
+      "Label": "Corpse Wisp",
+      "Url": "https://pub-bf21913a9572403eaaeb529e5bc42880.r2.dev/monsters/CR1/Grim%20Hollow%20Monster%20Grimoire-p076-1.jpg"
+    }
+  ],
+  "Stat Blocks": [
+    {
+      "id": "corpse-wisp",
+      "section_type": "Stat Block",
+      "title": "Corpse Wisp",
+      "creature": {
+        "size": "Tiny",
+        "type": "undead",
+        "alignment": "chaotic evil"
+      },
+      "armor_class": "15",
+      "hit_points": "25 (10d4)",
+      "speed": {
+        "walk": "0 ft.",
+        "fly": "40 ft. (hover)"
+      },
+      "ability_scores": {
+        "STR": {
+          "score": 1,
+          "modifier": "-5"
+        },
+        "DEX": {
+          "score": 20,
+          "modifier": "\u002B5"
+        },
+        "CON": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "INT": {
+          "score": 2,
+          "modifier": "-4"
+        },
+        "WIS": {
+          "score": 10,
+          "modifier": "\u002B0"
+        },
+        "CHA": {
+          "score": 6,
+          "modifier": "-2"
+        }
+      },
+      "saving_throws": [
+        "Wis \u002B2"
+      ],
+      "skills": [],
+      "vulnerabilities": [
+        "radiant"
+      ],
+      "immunities": [
+        "poison"
+      ],
+      "resistances": [
+        "necrotic",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "condition_immunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": [
+        "darkvision 120 ft.",
+        "passive Perception 10"
+      ],
+      "languages": [
+        "\u2014"
+      ],
+      "challenge_rating": "1 (200 XP)",
+      "proficiency_bonus": "\u002B2",
+      "traits": [
+        {
+          "name": "Corpse Bound",
+          "name_format": "bold_italic",
+          "description": "A corpse wisp can\u2019t stray more than 300 feet from the remains that spawned it."
+        },
+        {
+          "name": "Dead Light",
+          "name_format": "bold_italic",
+          "description": "The corpse wisp sheds dim light in a 20-foot radius."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "name_format": "bold_italic",
+          "description": "The corpse wisp can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tendril",
+          "name_format": "bold_italic",
+          "description": "Melee Spell Attack: \u002B7 to hit, reach 15 ft., one creature. Hit: 7 (2d6) necrotic damage. The target\u2019s hit point maximum is reduced by an amount equal to the necrotic damage taken. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. If a target dies, the wisp regains 10 (4d4) hit points, gaining any excess as temporary hit points.",
+          "inline_formatting": {
+            "Melee Spell Attack": "italic",
+            "Hit": "italic"
+          }
+        }
+      ],
+      "bonus_actions": [],
+      "reactions": [],
+      "initiative": "\u002B5 (15)"
+    }
+  ],
+  "Loot": {
+    "title": "Salvage",
+    "description": "When a corpse wisp is destroyed, it leaves behind a soft black rock the size of a coin. This \u201Ccoal\u201D can be used as an extra material component when casting a spell that deals necrotic damage; the spell deals an extra 1d4 necrotic damage. Using the coal this way consumes it."
+  }
+}
